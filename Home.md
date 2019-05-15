@@ -11,5 +11,6 @@ This is how tutorials show changes made to files:
 ```
 
 Here's all we have so far:
-- [Running Shoes](https://github.com/pret/pokered/wiki/Running-Shoes)
 - [Editing the Town Map](https://github.com/pret/pokered/wiki/Edit-the-Town-Map)
+- [Remove Artificial Save Delay](https://github.com/pret/pokered/wiki/Remove-Artificial-Save-Delay)
+- [Running Shoes](https://github.com/pret/pokered/wiki/Running-Shoes)
