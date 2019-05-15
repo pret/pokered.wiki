@@ -1,7 +1,8 @@
 Hi guys! This code was provided to me by [Luna](https://github.com/TheFakeMateo) so credit to that person!
 
 Anyway, what this code does is it makes the player run at double walking speed when holding B, 4x walking speed while holding B on bike, and the surfing speed is also double running speed. 
-Here are the changes required in [home/overworld.asm](https://github.com/pret/pokered/blob/master/home/overworld.asm) starting at about line 284: 
+
+Here are the lines you gotta add in [home/overworld.asm](https://github.com/pret/pokered/blob/master/home/overworld.asm) starting at about line 284: 
 ```diff
 ...
 
