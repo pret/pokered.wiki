@@ -1,3 +1,5 @@
 Welcome to the pokered wiki!
 
-...yeah there's nothing here, [go back to the pokecrystal wiki.](https://github.com/pret/pokecrystal/wiki)
+...yeah there's not much here, you could [go back to the pokecrystal wiki.](https://github.com/pret/pokecrystal/wiki)
+
+- [Running Shoes](#running-shoes)
