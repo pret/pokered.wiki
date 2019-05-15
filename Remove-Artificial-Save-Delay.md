@@ -1,6 +1,6 @@
 Pokemon Red saves quicker than Pokemon Crystal on its own. However, it is still putting in an artificial delay. This is a much simpler fix than Pokemon Crystal's, and here it is: 
 
-Open up [engine/save.asm](https://github.com/pret/pokered/blob/master/engine/save.asm) and scroll down to about line 160, and you will have to remove these four lines: 
+Open up [engine/save.asm](https://github.com/pret/pokered/blob/master/engine/save.asm) and scroll down to about line 160, and you will have to remove these lines: 
 
 ```diff
 SaveSAV: 
@@ -33,5 +33,30 @@ SaveSAVConfirm:
 	coord hl, 0, 7
 ...
 ```
+Optionally, if you want to remove the "Would you like to save the game?" part, you could also remove these: 
 
+[engine/save.asm](https://github.com/pret/pokered/blob/master/engine/save.asm):
+```diff
+
+SaveSAV: 
+	callba PrintSaveScreenText
+-	ld hl, WouldYouLikeToSaveText
+-	call SaveSAVConfirm
+-	and a   ;|0 = Yes|1 = No|
+-	ret nz
+	ld a, [wSaveFileStatus]
+	dec a
+...
+
+-WouldYouLikeToSaveText:
+-	TX_FAR _WouldYouLikeToSaveText
+-	db "@"
+```
+and [text.asm](https://github.com/pret/pokered/blob/master/text.asm) (about line 2012):
+```diff
+-_WouldYouLikeToSaveText::
+-	text "Would you like to"
+-	line "SAVE the game?"
+-	done
+```
 There! It's as simple as that! The game should save quickly without having to say "Now saving...". Enjoy!
