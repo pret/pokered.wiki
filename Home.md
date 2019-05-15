@@ -1,7 +1,5 @@
 Welcome to the pokered wiki!
 
-...yeah there's not much here, you could [go back to the pokecrystal wiki.](https://github.com/pret/pokecrystal/wiki)
-
 This is how tutorials show changes made to files:
 
 ```diff
@@ -9,6 +7,8 @@ This is how tutorials show changes made to files:
 -delete red - lines
 +add green + lines
 ```
+
+There's not too much stuff here right now, but more may be added soon. 
 
 Here's all we have so far:
 - [Editing the Town Map](https://github.com/pret/pokered/wiki/Edit-the-Town-Map)
