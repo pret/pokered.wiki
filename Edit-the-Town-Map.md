@@ -53,7 +53,7 @@ However, if you moved towns and routes into different places, or plan on giving 
 
 First, open up [text/map_names.asm](https://github.com/pret/pokered/blob/master/text/map_names.asm), and add or remove map names as desired, following the layout already there. It might go something like this: 
 
-```
+```diff
 +.NewCityName:
 +	db "NEW CITY@"
 ```
