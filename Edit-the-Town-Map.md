@@ -1,4 +1,4 @@
-In Pokemon Red, the town map is stored in a more compressed form than Pokemon Crystal. After some practice, though editing the layout gets very easy. 
+In Pokemon Red, the town map is stored in a more compressed form than Pokemon Crystal. After some practice, though, editing the layout gets very easy. 
 
 All you really need is a hex editor. 
 
