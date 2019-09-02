@@ -4,7 +4,8 @@ Anyway, what this code does is it makes the player run at double walking speed w
 
 You should also note that your current save file may not be compatible with these changes, as you might be unable to move when you load the game. Restarting your progress will solve this issue, but if there is no problem, then no need to restart. 
 
-Here are the lines you gotta add in [home/overworld.asm](https://github.com/pret/pokered/blob/master/home/overworld.asm) starting at about line 284: 
+Here are the lines you gotta add in [home/overworld.asm](https://github.com/pret/pokered/blob/master/home/overworld.asm) starting at about line 284:
+ 
 ```diff
 ...
 
@@ -39,4 +40,5 @@ Here are the lines you gotta add in [home/overworld.asm](https://github.com/pret
 	and a
 ...
 ```
+
 Done! Not too bad, eh?
