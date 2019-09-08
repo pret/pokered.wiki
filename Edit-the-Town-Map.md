@@ -83,6 +83,8 @@ Next, open up [data/town_map_entries.asm](../blob/master/data/town_map_entries.a
 
 ![gfx/town_map.rle](screenshots/town-map-tilemap-coords.png)
 
+These are the same numbers you see in the Tilemap Studio status bar when you hover over a location.
+
 If you scroll down, you will see another section of code labeled `InternalMapEntries` which should be updated with map info as well.
 
 Last, open up [data/town_map_order.asm](../blob/master/data/town_map_order.asm). This is the order which you scroll through the names in the map. You can sort these using the names given in the `InternalMapEntries` in [data/town_map_entries.asm](../blob/master/data/town_map_entries.asm).
