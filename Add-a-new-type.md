@@ -112,5 +112,5 @@ Edit [data/type_effects.asm](../blob/master/data/type_effects.asm):
 +       db FIGHTING,DARK,20
 +       db PSYCHIC,DARK,00
         db $ff
-
+```
 WIP
