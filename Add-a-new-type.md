@@ -5,7 +5,7 @@ This tutorial is for how to add new types for Pokemon or moves. As an example, w
 - [Give the type a name](#2-give-the-type-a-name)
 - [List the type matchups](#3-list-the-type-matchups)
 - [Update Pokemon types](#4-update-pokemon-types)
-- [Update move types](#5-update-move-types0
+- [Update move types](#5-update-move-types)
 
 ## 1. Define a type constant
 
