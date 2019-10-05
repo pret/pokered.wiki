@@ -26,6 +26,7 @@ Here's all we have so far:
 
 ## How to edit the...
 - [Town Map](Edit-the-Town-Map)
+- [Wild encounters](Edit-the-wild-encounters)
 
 ## Upgrades to existing features
 
