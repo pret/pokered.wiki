@@ -6,7 +6,7 @@ This tutorial is for how to edit the wild encounters of a map.
 
 ## Understanding how wild encounters work
 Each slot in a wild encounter list has a set percentage, as shown below:
-``diff
+```diff
  db $32, $00 ; 20% Chance
  db $65, $02 ; 20% Chance
  db $8C, $04 ; 15% Chance
