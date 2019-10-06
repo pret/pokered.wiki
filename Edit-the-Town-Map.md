@@ -29,7 +29,7 @@ The Town Map tilemap is in [gfx/town_map.rle](../blob/master/gfx/town_map.rle). 
 
 To install Tilemap Studio, just follow the instructions in its [INSTALL.md](https://github.com/Rangi42/tilemap-studio/blob/master/INSTALL.md): download install.bat and tilemapstudio.exe from the latest release; run install.bat with admin privileges; and delete the downloaded files, since a shortcut to the installed copy of Tilemap Studio should now exist on your Desktop. If you need help using it, read the documentation in the Help menu.
 
-Anyway, pick the RBY Town Map format, open the [gfx/town_map.rle](../blob/master/gfx/town_map.rle) tilemap, and load the [gfx/town_map.png](../blob/master/gfx/town_map.png) tileset. Then place the tiles however you want and save the edited Town Map. That's all!
+Anyway, open the [gfx/town_map.rle](../blob/master/gfx/town_map.rle) tilemap, pick the RBY Town Map format, and load the [gfx/town_map.png](../blob/master/gfx/town_map.png) tileset. Then place the tiles however you want and save the edited Town Map. That's all!
 
 ![Tilemap Studio](screenshots/tilemap-studio.png)
 
