@@ -1,2 +1,3 @@
 - [Home](Home)
 - [Tutorials](Tutorials)
+- [Trivia](Trivia)
