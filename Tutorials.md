@@ -35,6 +35,7 @@ Here's all we have so far:
 
 ## Features from different generations
 - [Running Shoes](Running-Shoes)
+- [Turn to face enemy trainers when "Seen" by them](Turn-to-face-enemy-trainers-when-seen-by-them)
 
 ## Assembly programming
 
