@@ -1,0 +1,1 @@
+This tutorial is for how to increase the number of wild encounter slots.
