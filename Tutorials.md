@@ -23,6 +23,7 @@ Here's all we have so far:
 
 ## How to add a new...
 - [Type (Dark)](Add-a-new-Type)
+- [Wild encounter slots](Wild-encounter-slots)
 
 ## How to edit the...
 - [Town Map](Edit-the-Town-Map)
