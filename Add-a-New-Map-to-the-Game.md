@@ -14,7 +14,7 @@ For this tutorial, I am replacing 'UNUSED_MAP_F4' with my custom map.
 
 Replace that line with a line like so:
 
-```
+```diff
 -	mapconst UNUSED_MAP_F4,                  0,  0 ; $F4
 +	mapconst TEST_MAP_1,                     6,  5 ; $F4
 ```
