@@ -20,6 +20,7 @@ Here's all we have so far:
 - [To do](#to-do)
 
 ## Miscellaneous
+- [Build pokered with BLUEMONS.gbc's debugging features](Add-debug-mode-to-red)
 
 ## How to add a new...
 - [Type (Dark)](Add-a-new-Type)
