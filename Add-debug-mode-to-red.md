@@ -1,7 +1,8 @@
 
 This will create a pokemon red debug build to the build option. The reason this is not included in base pokered is because there is no Pokemon Red debug ROM to disassemble. Go to your Makefile and edit these lines.
 
-```- roms := pokered.gbc pokeblue.gbc pokeblue_debug.gbc
+```diff
+- roms := pokered.gbc pokeblue.gbc pokeblue_debug.gbc
 + roms := pokered.gbc pokeblue.gbc pokered_debug.gbc pokeblue_debug.gbc
 
 ...
