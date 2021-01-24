@@ -34,7 +34,7 @@ Now, you know which frameblock you have to change: 52. Because Amnesia and confu
 That's it, you just replaced the question mark tiles without messing with Amnesia's animation. You can use your new tiles now.
 
 
-**### B/ Method 2 : Adding a new tileset**
+* **### B/ Method 2 : Adding a new tileset**
 
 You will be able to add only one tileset of 32 tiles, choose a size of 128*16 preferently but any size should be fine, and of course the tileset must be indexed in 4 colors (black, white, light grey and dark grey). A few limits to this method:
 *You might be restricted to 16 tiles if you add many attack animations (subanimations, frameblocks...).
