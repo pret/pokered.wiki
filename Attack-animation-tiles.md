@@ -1,4 +1,5 @@
 **## Introduction**
+
 The aim of this tutorial is to use additional tiles for the attack animations in battle.
 There are 2 ways to do that: moving black tiles from both attack tilesets to the font tileset, and/or add a new tileset. 
 The 1st method lets you add up to 22 tiles, the 2nd method lets you add 32 tiles more or less but it puts some limitations. You can use both methods to have a total of 54 new tiles.
@@ -6,6 +7,7 @@ Before starting the tutorial, I strongly recommend to know how animations work i
 
 
 **##  A/ Method 1: Moving black tiles and replacing them**
+
 This is the best way if you only need few tiles.
 **# 1) Move your tiles**
 First you need to know that the font tileset (in gfx/font/font.png) is used in battle just like the 2 attack animation tilesets. If you look at this font tileset, you will notice a white empty space (enough for 32 tiles) right after the 64 characters, BUT this space can't be used for the tiles that use 4 colors. The font tileset is coded in 1 bit per pixel (1bpp), which means that it only uses black (and white for the transparency of course). No gray.
