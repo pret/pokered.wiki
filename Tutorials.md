@@ -26,6 +26,7 @@ Here's all we have so far:
 - [Type (Dark)](Add-a-new-Type)
 - [Wild encounter slots](Wild-encounter-slots)
 - [Add a New Map to the Game](Add-a-New-Map-to-the-Game)
+- [Attack animation tiles](Attack-animation-tiles)
 
 ## How to edit the...
 - [Town Map](Edit-the-Town-Map)
