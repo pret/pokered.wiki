@@ -24,6 +24,7 @@ Here's all we have so far:
 
 ## How to add a new...
 - [Type (Dark)](Add-a-new-Type)
+- [Move (Heart Stamp)](Add-a-new-move)
 - [Wild encounter slots](Wild-encounter-slots)
 - [Add a New Map to the Game](Add-a-New-Map-to-the-Game)
 - [Attack animation tiles](Attack-animation-tiles)
