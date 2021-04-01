@@ -10,7 +10,7 @@ This tutorial shows how Generation II fixes this issue.
 
 ## 1. Skip if move accuracy is 100%
 In [engine/battle/core.asm](https://github.com/pret/pokered/blob/master/engine/battle/core.asm), we can go to the label `.doAccuracyCheck` to see the following:
-`
+```
 .doAccuracyCheck
 ; if the random number generated is greater than or equal to the scaled accuracy, the move misses
 ; note that this means that even the highest accuracy is still just a 255/256 chance, not 100%
@@ -18,7 +18,7 @@ In [engine/battle/core.asm](https://github.com/pret/pokered/blob/master/engine/b
 	cp b
 	jr nc, .moveMissed
 	ret
-`
+```
 
 Here's where we insert the proper code. 
 
