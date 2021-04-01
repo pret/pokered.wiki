@@ -11,6 +11,8 @@ This tutorial is for how to add new types for Pokemon or moves. As an example, w
 
 Gen I was before the Physical/Special split, so any types with an index number less than $14 are physical, and anything greater than or equal to it is special. Dark type was classified as a special type in Gen II and III, so we'll include Dark type as Type $1B.
 
+Note that with Physical/Special Split, placement in the list won't matter.
+
 Edit [constants/type_constants.asm](../blob/master/constants/type_constants.asm):
 
 ```diff
@@ -90,8 +92,12 @@ TypeNames:
  .Dragon:   db "DRAGON@"
 +.Dark:     db "DARK@"
 ```
+Repeat this for any move.
+Make sure the top pointer table is in the same order as the move IDs.
 
 ## 3. List the type matchups
+
+Here, we have a set format. For each non-normal type interaction, there is an entry in this list with the attacker, defender, and then multiplier listed. You'll need to add entries if you want your move to have any special interactions with other types.
 
 Edit [data/type_effects.asm](../blob/master/data/type_effects.asm):
 
