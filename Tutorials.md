@@ -42,6 +42,7 @@ Here's all we have so far:
 ## Features from different generations
 - [Running Shoes](Running-Shoes)
 - [Turn to face enemy trainers when "Seen" by them](Turn-to-face-enemy-trainers-when-seen-by-them)
+- [Adding Gender Selection](https://github.com/pret/pokered/wiki/Adding-Gender-Selection-(original-tutorial-done-by-Mateo))
 
 ## Fixing bugs
 - [Fix the 1/255 miss bug](Fix-the-1-in-255-miss-bug)
