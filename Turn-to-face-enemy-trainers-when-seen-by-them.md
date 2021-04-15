@@ -12,7 +12,9 @@ FaceEnemyTrainer::
 	jr z, .facingUp
 	cp SPRITE_FACING_LEFT
 	jr z, .facingLeft
-	jr .facingRight
+; facing right
+	ld a, PLAYER_DIR_LEFT
+	jr .done
 .facingDown
 	ld a, PLAYER_DIR_UP
 	jr .done
@@ -21,9 +23,6 @@ FaceEnemyTrainer::
 	jr .done
 .facingLeft
 	ld a, PLAYER_DIR_RIGHT
-	jr .done
-.facingRight
-	ld a, PLAYER_DIR_LEFT
 .done
 	ld [wPlayerMovingDirection], a ; update player facing
 	ret
