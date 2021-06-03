@@ -143,4 +143,4 @@ MapSpriteSets:
 	assert_table_length SPRITE_SET_LENGTH
 ```
 
-(https://imgur.com/SGWSter)
+!(https://imgur.com/SGWSter)
