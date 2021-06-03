@@ -142,5 +142,3 @@ MapSpriteSets:
 +	db SPRITE_EQUINE
 	assert_table_length SPRITE_SET_LENGTH
 ```
-
-!(https://imgur.com/SGWSter)
