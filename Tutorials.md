@@ -22,6 +22,8 @@ Here's all we have so far:
 
 ## Miscellaneous
 - [Build pokered with BLUEMONS.gbc's debugging features](Add-debug-mode-to-red)
+- [Adding an NPC that will trade your own pokemon back for evolution](https://github.com/pret/pokered/wiki/Adding-an-NPC-that-will-trade-your-own-pokemon-back-for-evolution-purposes)
+
 
 ## How to add a new...
 - [Type (Dark)](Add-a-new-Type)
