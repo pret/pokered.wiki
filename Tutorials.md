@@ -19,6 +19,7 @@ Here's all we have so far:
 - [Fixing bugs](#fixing-bugs)
 - [Assembly programming](#assembly-programming)
 - [To do](#to-do)
+- [Restoring features](#restoring-features)
 
 ## Miscellaneous
 - [Build pokered with BLUEMONS.gbc's debugging features](Add-debug-mode-to-red)
@@ -51,6 +52,9 @@ Here's all we have so far:
 - [Fix the 1/255 miss bug](Fix-the-1-in-255-miss-bug)
 
 ## Assembly programming
+
+## Restoring features
+- [Restore the `PRESENTS` text under the Game Freak logo in the title animation](https://github.com/pret/pokered/wiki/Restore-the-%22PRESENTS%22-subtitle-under-the-Game-Freak-logo-in-the-intro-animation.)
 
 ## To do
 Feel free to contribute one of these!
