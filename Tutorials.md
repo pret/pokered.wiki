@@ -40,6 +40,7 @@ Here's all we have so far:
 - [Wild encounters](Edit-the-wild-encounters)
 
 ## Upgrades to existing features
+- [Improve the Pokemon picture system](Improve-the-Pokemon-picture-system)
 
 ## Removing features
 - [Remove Artificial Save Delay](Remove-Artificial-Save-Delay)
