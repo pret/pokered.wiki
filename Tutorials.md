@@ -27,6 +27,7 @@ Here's all we have so far:
 
 
 ## How to add a new...
+- [Pokemon](Adding-a-New-Pokemon)
 - [Type (Dark)](Add-a-new-Type)
 - [Move (Heart Stamp)](Add-a-new-move)
 - [Wild encounter slots](Wild-encounter-slots)
