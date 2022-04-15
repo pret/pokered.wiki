@@ -174,8 +174,8 @@ We just have to insert the check after the Rock Tunnel check and the jump locati
 
 So the end result would be as follows: 
 ```diff
-	cp ROCK_TUNNEL_1F
-	jr n, .yesRockTunnel         ; New ; If yes, then jump to exception. 
+	cp ROCK_TUNNEL_1F            ; Checks if ROCK_TUNNEL_1F
+	jr n, .yesRockTunnel         ; If yes, then jump to .yesRockTunnel 
 +	cp POWER_PLANT               ; Checks if POWER_PLANT
 +	jr n, .yesPowerPlant         ; If yes, then jump to .yesPowerPlant
 	call PlayMapChangeSound      ; New Normal ; no FLASH needed
