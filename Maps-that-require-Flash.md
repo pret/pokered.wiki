@@ -7,7 +7,7 @@ This tutorial is for how to edit which maps require FLASH to see in.
 ## Location of original code
 
 The location of where this is found is in home/overworld.asm. 
-Credit goes to wrulfy on the pret Discord server for finding it. 
+Credits go to wrulfy on the pret Discord server for finding the location, and Drush for correction with asm logic. 
 
 Specifically it is under the WarpFound2:: section
 
