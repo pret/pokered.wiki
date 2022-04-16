@@ -113,7 +113,7 @@ This applies the FLASH-needed states before it checks for notRockTunnel.
 	ld a, $06                    ; needs FLASH
 	ld [wMapPalOffset], a        ; needs FLASH
 	call GBFadeOutToBlack        ; needs FLASH
-.notRockTunnel                   ; Jump-to location if skipping apply-FLASH
+.notRockTunnel                       ; Jump-to location if skipping apply-FLASH
 	call PlayMapChangeSound
 	jr .done
 ```
