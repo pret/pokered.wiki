@@ -22,6 +22,8 @@ Now, download the equivalent files from pokeyellow.
 
 Replace the files in your pokered-master with those files. The game will run the same, but behind the scenes, we're now using Pokémon Yellow's trainer moveset code.
 
+**Note that this will change the movesets of some trainers to their Pokémon Yellow movesets. The methods outlined below can be used to change them back.** Affected trainers are the Rival, the Gym Leaders, the Elite Four, a single Youngster and a single Bug Catcher.
+
 ## 2. Editing a Trainer's team
 
 We will be using the following files:
