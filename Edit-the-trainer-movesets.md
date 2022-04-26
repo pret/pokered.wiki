@@ -66,6 +66,9 @@ Now that we know what's in the files, making changes to the movesets is simple.
     * Choose which move to replace by checking the Pokémon's current moveset (it will know the four most recent moves it can learn on its basic moveset, in order from lowest-level to highest-level)
     * Add a line to replace this move; `db <Pokémonnumber>, <movenumber>, <move>`
     * Add more lines to replace more moves in the same block. You can change more moves of the same Pokémon, and moves of different Pokémon on the same team, all in the same block.
+* Step 4: Terminate
+    * Add a line after your last move, which contains `db 0`. This finishes up the code block for that trainer.
+    * You're done! You should have a codeblock that looks like all the others.
 
 ## 3. Notes
 
