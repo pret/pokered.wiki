@@ -39,6 +39,7 @@ Here's all we have so far:
 - [Town Map](Edit-the-Town-Map)
 - [Wild encounters](Edit-the-wild-encounters)
 - [Maps that require FLASH](https://github.com/pret/pokered/wiki/Maps-that-require-Flash)
+- [Trainer movesets](https://github.com/pret/pokered/wiki/Edit-the-trainer-movesets)
 
 ## Upgrades to existing features
 - [Improve the Pokemon picture system](Improve-the-Pokemon-picture-system)
