@@ -18,7 +18,7 @@ So, go ahead and make a copy of them, and save them somewhere nice and safe.
 Now, download the equivalent files from pokeyellow.
 
 * [pokeyellow-master/data/trainers/special_moves.asm](../../pokeyellow/blob/master/data/trainers/special_moves.asm)
-* [pokeyellow-master/engine/battle/read_trainer_party.asm](../../pokeyellow/blob/master/engine/battle/read_trainer_party.asmm)
+* [pokeyellow-master/engine/battle/read_trainer_party.asm](../../pokeyellow/blob/master/engine/battle/read_trainer_party.asm)
 
 Replace the files in your pokered-master with those files. The game will run the same, but behind the scenes, we're now using Pokémon Yellow's trainer moveset code.
 
