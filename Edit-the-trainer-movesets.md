@@ -53,19 +53,19 @@ Example: `db 2, 3, TACKLE` - Second Pokémon on the team; third move replaced wi
 Now that we know what's in the files, making changes to the movesets is simple.
 
 * Step 1: Identify the trainer you want to edit.
-* * Open parties.asm
-* * Search for the trainer type your trainer belongs to
-* * Find the exact trainer you want (most likely by matching up the Pokémon team they have) 
-* * Count up the previous trainers of this trainer type to find this trainer's ID.
+    * Open parties.asm
+    * Search for the trainer type your trainer belongs to
+    * Find the exact trainer you want (most likely by matching up the Pokémon team they have) 
+    * Count up the previous trainers of this trainer type to find this trainer's ID.
 * Step 2: Add an entry for that trainer in special_moves.asm
-* * Open special_moves.asm
-* * Check to make sure your trainer doesn't already have an entry. If they do, skip to step 3.
-* * Add a new trainer entry, following the formatting of the other entries: `db <trainertype>, <trainerID>`
+    * Open special_moves.asm
+    * Check to make sure your trainer doesn't already have an entry. If they do, skip to step 3.
+    * Add a new trainer entry, following the formatting of the other entries: `db <trainertype>, <trainerID>`
 * Step 3: Change the team's moves
-* * Find the position of the Pokémon whose move you want to change by checking their team in parties.asm
-* * Choose which move to replace by checking the Pokémon's current moveset (it will know the four most recent moves it can learn on its basic moveset, in order from lowest-level to highest-level)
-* * Add a line to replace this move; `db <Pokémonnumber>, <movenumber>, <move>`
-* * Add more lines to replace more moves in the same block. You can change more moves of the same Pokémon, and moves of different Pokémon on the same team, all in the same block.
+    * Find the position of the Pokémon whose move you want to change by checking their team in parties.asm
+    * Choose which move to replace by checking the Pokémon's current moveset (it will know the four most recent moves it can learn on its basic moveset, in order from lowest-level to highest-level)
+    * Add a line to replace this move; `db <Pokémonnumber>, <movenumber>, <move>`
+    * Add more lines to replace more moves in the same block. You can change more moves of the same Pokémon, and moves of different Pokémon on the same team, all in the same block.
 
 ## 3. Notes
 
