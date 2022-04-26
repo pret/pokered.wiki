@@ -48,6 +48,8 @@ The subsequent lines edit the team's moves. The first number is which Pokémon y
 
 Example: `db 2, 3, TACKLE` - Second Pokémon on the team; third move replaced with Tackle.
 
+The last line, `db 0`, terminates this section. It is added at the end of every team, once all the move changes have been implemented.
+
 ### 2.2 Editing the files
 
 Now that we know what's in the files, making changes to the movesets is simple.
