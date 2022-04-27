@@ -2,7 +2,7 @@ Pokémon Red and Blue have some really awkward methods for changing the trainer 
 
 ## 1. Replacing files
 
-### 1.1 Backup
+### 1.1 Backup Red's files
 
 First, let's make backups of your old files, just in case we make a mistake and need to copy them back.
 
