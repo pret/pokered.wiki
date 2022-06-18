@@ -1,0 +1,110 @@
+This tutorial is for how to add different kinds of new items, including a healing item, Poké Ball, evolution stone, key item, and held item.
+
+
+## Contents
+
+1. [How item constants work](#1-how-item-constants-work)
+2. [Essential item data: name, description, attributes, and effect](#2-essential-item-data-name-description-attributes-and-effect)
+3. [Examples](#3-examples)
+   - [`UnusableItem`: Big Nugget](#no-effect-big-nugget)
+   - [`ItemUseMedicine`: Sweet Heart](#restorehpeffect-sweet-heart)
+   - [`PokeBallEffect`: Hydro Ball](#pokeballeffect-dusk-ball)
+   - [`EvoStoneEffect`: Mist Stone](#evostoneeffect-mist-stone)
+   - [`XItemEffect`: X Sp.Def](#xitemeffect-x-spdef)
+
+
+## 1. How item constants work
+
+Item constants are defined in [constants/item_constants.asm](../blob/master/constants/item_constants.asm). But unlike some constants, they're not a simple sequence where you can append new items to the end.
+
+- `NO_ITEM` is the first item ID, which is used to indicate a lack of item. Leave this alone.
+- Item constants start out as an ordinary sequence, from `MASTER_BALL` to `MAX_ELIXIER`, including 1 <code>UNUSED_ITEM</i></code> constant. It's simplest to replace with any kind of item you want, except for TMs or HMs.
+It's important to understand that there's nothing special about the specific numeric values, except $00 for `NO_ITEM` and $FF which represents the end of the inventory.
+
+## 2. Essential item data: name, description, attributes, and effect
+
+You may have already guessed this from the comment at the top of [constants/item_constants.asm](../blob/master/constants/item_constants.asm):
+
+```asm
+; item ids
+; indexes for:
+; - ItemNames (see data/items/names.asm)
+; - ItemPrices (see data/items/prices.asm)
+; - TechnicalMachinePrices (see data/items/tm_prices.asm)
+; - KeyItemFlags (see data/items/key_items.asm)
+; - ItemUsePtrTable (see engine/items/item_effects.asm)
+```
+
+Every kind of item has these pieces of data. `ItemNames`, `ItemPrices` and `TechnicalMachinePrices`, `KeyItemFlags`, and `ItemUsePtrTable` are five tables with an entry for each item constant, one after another. It's important for them all to be in sync so that the Nth constant correctly matches the Nth name, the Nth price, and so on.
+
+**Names** are defined in [data/items/names.asm](../blob/master/data/items/names.asm). They're simply written as <code>li "<em>NAME</em>"</code>: an opening quote, the name and a closing quote. Names can be up to 12 characters long. The number of *printed* characters also matters, since screens like the Pack and the Mart menus are a fixed width. For example, when the name `"# DOLL"` gets printed as "POKé DOLL", that's 9 characters, not 6.
+
+**Prices** are defined in [data/items/prices.asm](../blob/master/data/items/prices.asm). Each entry is a 6-digit BCD number, represented by the `bcd3` macro.
+
+**Effects** are defined in [engine/items/item_effects.asm](../blob/master/engine/items/item_effects.asm). Their address is stored in a pointer table called `ItemUsePtrTable` defined in the same file.
+
+## 3. Examples
+
+### No effect: Big Nugget
+
+To start with, we'll implement a new item that just has the essential data. A Big Nugget doesn't do anything, it just has a high price. So here's how to add one:
+
+Edit [constants/item_constants.asm](../blob/master/constants/item_constants.asm):
+
+```diff
+	const SECRET_KEY    ; $2B
+-	const UNUSED_ITEM   ; $2C "?????"
++	const BIG_NUGGET    ; $2C
+	const BIKE_VOUCHER  ; $2D
+```
+
+Edit [data/items/names.asm](../blob/master/data/items/names.asm):
+
+```diff
+	li "SECRET KEY"
+-	li "?????"
++	li "BIG NUGGET"
+	li "BIKE VOUCHER"
+```
+
+Edit [data/items/prices.asm](../blob/master/data/items/prices.asm):
+
+```diff
+	bcd3 0     ; SECRET_KEY
+	bcd3 20000 ; BIG_NUGGET
+	bcd3 0     ; BIKE_VOUCHER
+```
+
+Edit [engine/items/item_effects.asm](../blob/master/engine/items/item_effects.asm):
+
+```diff
+	dw UnusableItem      ; SECRET_KEY
+	dw UnusableItem      ; BIG_NUGGET
+	dw UnusableItem      ; BIKE_VOUCHER
+```
+
+Anyway, that's all you need to add a basic item:
+
+Screenshot TBD
+
+
+### `ItemUseMedicine`: Sweet Heart
+
+TBD
+
+### `ItemUseBall`: Hydro Ball
+
+TBD
+
+### `EvoStoneEffect`: Mist Stone
+
+TBD
+
+### `XItemEffect`: X Sp.Def
+
+TBD
+
+
+### `TownMapEffect`: Town Map
+
+TBD
