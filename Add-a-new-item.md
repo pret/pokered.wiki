@@ -1,4 +1,4 @@
-This tutorial is for how to add different kinds of new items, including a healing item, Poké Ball, evolution stone, key item, and held item.
+This tutorial is for how to add different kinds of new items, including a healing item, Poké Ball, evolution stone, and key item.
 
 
 ## Contents
@@ -8,17 +8,17 @@ This tutorial is for how to add different kinds of new items, including a healin
 3. [Examples](#3-examples)
    - [`UnusableItem`: Big Nugget](#no-effect-big-nugget)
    - [`ItemUseMedicine`: Sweet Heart](#restorehpeffect-sweet-heart)
-   - [`PokeBallEffect`: Hydro Ball](#pokeballeffect-dusk-ball)
-   - [`EvoStoneEffect`: Mist Stone](#evostoneeffect-mist-stone)
+   - [`ItemUseBall`: Hydro Ball](#pokeballeffect-dusk-ball)
+   - [`ItemUseEvoStone`: Mist Stone](#evostoneeffect-mist-stone)
    - [`XItemEffect`: X Sp.Def](#xitemeffect-x-spdef)
 
 
 ## 1. How item constants work
 
-Item constants are defined in [constants/item_constants.asm](../blob/master/constants/item_constants.asm). But unlike some constants, they're not a simple sequence where you can append new items to the end.
+Item constants are defined in [constants/item_constants.asm](../blob/master/constants/item_constants.asm). To append items at the end, you have to append them after the elevator floor names.
 
 - `NO_ITEM` is the first item ID, which is used to indicate a lack of item. Leave this alone.
-- Item constants start out as an ordinary sequence, from `MASTER_BALL` to `MAX_ELIXIER`, including 1 <code>UNUSED_ITEM</i></code> constant. It's simplest to replace with any kind of item you want, except for TMs or HMs.
+- Item constants start out as an ordinary sequence, from `MASTER_BALL` to `MAX_ELIXIER`, including 1 <code>UNUSED_ITEM</i></code> constant. It's the simplest to replace with any kind of item you want, except for TMs or HMs.
 It's important to understand that there's nothing special about the specific numeric values, except $00 for `NO_ITEM` and $FF which represents the end of the inventory.
 
 ## 2. Essential item data: name, description, attributes, and effect
@@ -71,7 +71,8 @@ Edit [data/items/prices.asm](../blob/master/data/items/prices.asm):
 
 ```diff
 	bcd3 0     ; SECRET_KEY
-	bcd3 20000 ; BIG_NUGGET
+-       bcd3 0     ; ?????
++	bcd3 20000 ; BIG_NUGGET
 	bcd3 0     ; BIKE_VOUCHER
 ```
 
@@ -79,7 +80,8 @@ Edit [engine/items/item_effects.asm](../blob/master/engine/items/item_effects.as
 
 ```diff
 	dw UnusableItem      ; SECRET_KEY
-	dw UnusableItem      ; BIG_NUGGET
+-       dw UnusableItem
++	dw UnusableItem      ; BIG_NUGGET
 	dw UnusableItem      ; BIKE_VOUCHER
 ```
 
