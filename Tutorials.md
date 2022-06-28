@@ -10,6 +10,7 @@ There's not too much stuff here right now, but more may be added soon.
 
 Here's all we have so far:
 ## Contents
+- [Assembly programming](#assembly-programming)
 - [Miscellaneous](#miscellaneous)
 - [How to add a new…](#how-to-add-a-new)
 - [How to edit the…](#how-to-edit-the)
@@ -17,9 +18,14 @@ Here's all we have so far:
 - [Removing features](#removing-features)
 - [Features from different generations](#features-from-different-generations)
 - [Fixing bugs](#fixing-bugs)
-- [Assembly programming](#assembly-programming)
 - [Restoring features](#restoring-features)
 - [To do](#to-do)
+
+## Assembly programming
+- [Opcode Reference](https://rgbds.gbdev.io/docs/v0.5.2/gbz80.7/)
+- [Opcode Table](https://gbdev.io/gb-opcodes/optables/)
+- [gbdev resources](https://gbdev.io/resources.html#asm)
+- [GB ASM Tutorial](https://eldred.fr/gb-asm-tutorial/)
 
 ## Miscellaneous
 - [Build pokered with BLUEMONS.gbc's debugging features](Add-debug-mode-to-red)
@@ -55,10 +61,6 @@ Here's all we have so far:
 
 ## Fixing bugs
 - [Fix the 1/255 miss bug](Fix-the-1-in-255-miss-bug)
-
-## Assembly programming
-- [gbdev resources](https://gbdev.io/resources.html#asm)
-- [GB ASM Tutorial](https://eldred.fr/gb-asm-tutorial/)
 
 ## Restoring features
 - [Restore the `PRESENTS` text under the Game Freak logo in the title animation](https://github.com/pret/pokered/wiki/Restore-the-PRESENTS-subtitle-under-the-Game-Freak-logo-in-the-intro-animation.)
