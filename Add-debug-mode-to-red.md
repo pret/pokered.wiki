@@ -7,14 +7,14 @@ This will create a pokemon red debug build to the build option. The reason this 
 
 ...
 
-  pokered_debug_obj := $(rom_obj:.o=_red_debug.o)
-+ pokered_debug_obj := $(rom_obj:.o=_red_debug.o)
+  pokered_debug_obj  := $(rom_obj:.o=_red_debug.o)
++ pokered_debug_obj  := $(rom_obj:.o=_red_debug.o)
   pokeblue_debug_obj := $(rom_obj:.o=_blue_debug.o)
 
 ...
 
   blue:       pokeblue.gbc
-+ red_debug: pokered_debug.gbc
++ red_debug:  pokered_debug.gbc
   blue_debug: pokeblue_debug.gbc
 
 ...
@@ -27,7 +27,7 @@ This will create a pokemon red debug build to the build option. The reason this 
 ...
 
   $(pokeblue_obj):       RGBASMFLAGS += -D _BLUE
-+ $(pokered_debug_obj): RGBASMFLAGS += -D _RED -D _DEBUG
++ $(pokered_debug_obj):  RGBASMFLAGS += -D _RED -D _DEBUG
   $(pokeblue_debug_obj): RGBASMFLAGS += -D _BLUE -D _DEBUG
 
 ...
