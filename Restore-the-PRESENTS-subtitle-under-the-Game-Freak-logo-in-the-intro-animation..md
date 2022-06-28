@@ -19,8 +19,8 @@ Change it to:
         pop af
 +       jr c, .next ; skip the delay if the user interrupted the animation
 +       coord hl, 7, 11 ; starting coordinate
-+    ld a, $67       ; starting tile ID
-+    ld c, $06       ; number of tiles
++       ld a, $67       ; starting tile ID
++       ld c, $06       ; number of tiles
 + .loop
 +       ld [hli], a
 +       inc a
