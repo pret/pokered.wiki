@@ -18,8 +18,8 @@ Here's all we have so far:
 - [Features from different generations](#features-from-different-generations)
 - [Fixing bugs](#fixing-bugs)
 - [Assembly programming](#assembly-programming)
-- [To do](#to-do)
 - [Restoring features](#restoring-features)
+- [To do](#to-do)
 
 ## Miscellaneous
 - [Build pokered with BLUEMONS.gbc's debugging features](Add-debug-mode-to-red)
@@ -57,6 +57,8 @@ Here's all we have so far:
 - [Fix the 1/255 miss bug](Fix-the-1-in-255-miss-bug)
 
 ## Assembly programming
+- [gbdev resources](https://gbdev.io/resources.html#asm)
+- [GB ASM Tutorial](https://eldred.fr/gb-asm-tutorial/)
 
 ## Restoring features
 - [Restore the `PRESENTS` text under the Game Freak logo in the title animation](https://github.com/pret/pokered/wiki/Restore-the-PRESENTS-subtitle-under-the-Game-Freak-logo-in-the-intro-animation.)
