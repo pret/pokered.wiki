@@ -2,8 +2,8 @@ This tutorial will cover how to add a new pokemon to the game. Before we begin, 
 
 ## Contents
 - [Define Pokemon constants](#1-define-pokemon-constants)
-- [Pokemon base data and moves](#2-pokemon-base-data-and-moves)
-- [Miscellaneous data](#3-miscellaneous-data)
+- [Base Stats and Moves](#2-base-stats-and-moves)
+- [Miscellaneous Data](#3-miscellaneous-data)
 - [Pokedex Entry](#4-pokedex-entry)
 - [Pokemon Pics](#5-pokemon-pics)
 
@@ -158,7 +158,7 @@ GolbatEvosMoves:
 ...
 ```
 
-Next, item evoltution. If you'd like to add a new evolution item, the method described in [the pokeyellow tutorial](https://github.com/pret/pokeyellow/wiki/A-New-Evolution-Item) also works for pokered.
+Next, item evolution. If you'd like to add a new evolution item, the method described in [the pokeyellow tutorial](https://github.com/pret/pokeyellow/wiki/A-New-Evolution-Item) also works for pokered.
 
 ```diff
 ...
@@ -219,7 +219,7 @@ Note that both of these tables followed the index order. However the next two ta
 	end_nybble_array NUM_POKEMON
 ```
 
-Finally we choose a color palette in [data/pokemon/palettes.asm](../blob/master/data/pokemon/palettes.asm). These color palettes are defined in [data/sgb/sgb_palettes.asm](../blob/master/data/sgb/sgb_palettes) if you want to change them, but that won't be covered in this tutorial.
+Finally we choose a color palette in [data/pokemon/palettes.asm](../blob/master/data/pokemon/palettes.asm). These color palettes are defined in [data/sgb/sgb_palettes.asm](../blob/master/data/sgb/sgb_palettes.asm) if you want to change them, but that won't be covered in this tutorial.
 
 ```diff
 ...
@@ -248,7 +248,7 @@ Now we need to handle our new pokemon's page in the pokedex. We'll start with ad
 ...
 ```
 
-Next we add the pokedex entry data in [data/pokemon/dex_order.asm](../blob/master/data/pokemon/dex_order.asm). First we add a pointer to the (PokedexEntryPointers) table. 
+Next we add the pokedex entry data in [data/pokemon/dex_entries.asm](../blob/master/data/pokemon/dex_entries.asm). First we add a pointer to the (PokedexEntryPointers) table. 
 
 ```diff
 ...
