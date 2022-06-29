@@ -18,18 +18,18 @@ Pokémon Red uses a very simple tileset for the Town Map, made of 16 tiles. It l
 
 ![gfx/town_map.png](screenshots/town-map-tileset-coords.png)
 
-You can edit this tileset in [gfx/town_map.png](../blob/master/gfx/town_map.png).
+You can edit this tileset in [gfx/town_map/town_map.png](../blob/master/gfx/town_map/town_map.png).
 
 I added those numbers above it in the screenshot to aid in editing the layout.
 
 
 ## 2. Editing with Tilemap Studio
 
-The Town Map tilemap is in [gfx/town_map.rle](../blob/master/gfx/town_map.rle). The easiest way to edit it is in [Tilemap Studio](https://github.com/Rangi42/tilemap-studio), a program for Windows or Linux that can edit tilemaps in many different formats.
+The Town Map tilemap is in [gfx/town_map/town_map.rle](../blob/master/gfx/town_map/town_map.rle). The easiest way to edit it is in [Tilemap Studio](https://github.com/Rangi42/tilemap-studio), a program for Windows or Linux that can edit tilemaps in many different formats.
 
 To install Tilemap Studio, just follow the instructions in its [INSTALL.md](https://github.com/Rangi42/tilemap-studio/blob/master/INSTALL.md): download install.bat and tilemapstudio.exe from the latest release; run install.bat with admin privileges; and delete the downloaded files, since a shortcut to the installed copy of Tilemap Studio should now exist on your Desktop. If you need help using it, read the documentation in the Help menu.
 
-Anyway, open the [gfx/town_map.rle](../blob/master/gfx/town_map.rle) tilemap, pick the RBY Town Map format, and load the [gfx/town_map.png](../blob/master/gfx/town_map.png) tileset. Then place the tiles however you want and save the edited Town Map. That's all!
+Anyway, open the [gfx/town_map/town_map.rle](../blob/master/gfx/town_map/town_map.rle) tilemap, pick the RBY Town Map format, and load the [gfx/town_map/town_map.png](../blob/master/gfx/town_map/town_map.png) tileset. Then place the tiles however you want and save the edited Town Map. That's all!
 
 ![Tilemap Studio](screenshots/tilemap-studio.png)
 
@@ -40,7 +40,7 @@ Without a custom program, you would have to know what the compressed bytes in to
 
 Unlike Pokémon Crystal, Pokémon Red's Town Map layout uses a type of encoding called run-length encoding (RLE), which I will explain here.
 
-Open [gfx/town_map.rle](../blob/master/gfx/town_map.rle) in a hex editor. My personal favorite hex editor is [FlexHEX](http://www.flexhex.com/), but any hex editor should work.
+Open [gfx/town_map/town_map.rle](../blob/master/gfx/town_map/town_map.rle) in a hex editor. My personal favorite hex editor is [FlexHEX](http://www.flexhex.com/), but any hex editor should work.
 
 You should see that it starts with "7F 75 6C". If it doesn't, maybe you've edited this before, or you're looking at the wrong file (or you somehow aren't using your hex editor correctly)!
 
@@ -70,7 +70,7 @@ However, if you moved towns and routes into different places, or plan on giving 
 
 ## 5. Moving and renaming locations
 
-First, open up [text/map_names.asm](../blob/master/text/map_names.asm), and add or remove map names as desired, following the layout already there. It might go something like this:
+First, open up [data/maps/names.asm](../blob/master/data/maps/names.asm), and add or remove map names as desired, following the layout already there. It might go something like this:
 
 ```diff
 +.NewCityName:
@@ -79,7 +79,7 @@ First, open up [text/map_names.asm](../blob/master/text/map_names.asm), and add 
 
 You can put new names in any order you want. Don't forget that the names can be a maximum of 15 characters long, and they must end with a "@", which means the end of a text string, internally.
 
-Next, open up [data/town_map_entries.asm](../blob/master/data/town_map_entries.asm), and add the correct codes for your new locations. Now, you might see that there are some numbers listed before the names, and those represent the coordinates of the area. You can use this image as a guide:
+Next, open up [data/maps/town_map_entries.asm](../blob/master/data/maps/town_map_entries.asm), and add the correct codes for your new locations. Now, you might see that there are some numbers listed before the names, and those represent the coordinates of the area. You can use this image as a guide:
 
 ![gfx/town_map.rle](screenshots/town-map-tilemap-coords.png)
 
@@ -87,7 +87,7 @@ These are the same numbers you see in the Tilemap Studio status bar when you hov
 
 If you scroll down, you will see another section of code labeled `InternalMapEntries` which should be updated with map info as well.
 
-Last, open up [data/town_map_order.asm](../blob/master/data/town_map_order.asm). This is the order which you scroll through the names in the map. You can sort these using the names given in the `InternalMapEntries` in [data/town_map_entries.asm](../blob/master/data/town_map_entries.asm).
+Last, open up [data/maps/town_map_order.asm](../blob/master/data/maps/town_map_order.asm). This is the order which you scroll through the names in the map. You can sort these using the names given in the `InternalMapEntries` in [data/maps/town_map_entries.asm](../blob/master/data/maps/town_map_entries.asm).
 
 As for making it correspond to an overworld map, that's beyond this tutorial. I may add a tutorial for this some time.
 
