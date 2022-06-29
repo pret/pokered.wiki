@@ -1,7 +1,7 @@
 This tutorial is for how to edit which maps require FLASH to see in. 
 ## Contents
 - [Location of original code](#location-of-original-code)
-- [1. Understanding the code setup for what needs FLASH](#0-understanding-the-code-setup-for-what-needs-flash)
+- [1. Understanding the code setup for what needs FLASH](#1-understanding-the-code-setup-for-what-needs-flash)
 - [2. Implementing a map](#2-implementing-a-map)
 
 ## Location of original code
