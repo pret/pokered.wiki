@@ -1,4 +1,4 @@
-We will need to include our image files in [gfx/pics.asm](../../blob/master/gfx/pics.asm). However, with this method they can be stored in any bank so long as each pokemon's front and back sprite stay together in the same bank. We will create a new section called `Pics 7` for our new pokemon.
+We will need to include our image files in [gfx/pics.asm](../blob/master/gfx/pics.asm). However, with this method they can be stored in any bank so long as each pokemon's front and back sprite stay together in the same bank. We will create a new section called `Pics 7` for our new pokemon.
 
 ```diff
 ...
@@ -42,7 +42,7 @@ CrobatPicBack::   INCBIN "gfx/pokemon/back/crobatb.pic"
 +GhostPic::             INCBIN "gfx/battle/ghost.pic"
 ```
 
-Next we must change `UncompressMonSprite` in [home/pics.asm](../../blob/master/home/pics.asm) to work with this new method. 
+Next we must change `UncompressMonSprite` in [home/pics.asm](../blob/master/home/pics.asm) to work with this new method. 
 
 ```diff
 UncompressMonSprite::
@@ -126,7 +126,7 @@ UncompressMonSprite::
 ...
 ```
 
-We will now need to add `wMonHPicBank` into [ram/wram.asm](../../blob/master/ram/wram.asm) just before the end of the mon header.
+We will now need to add `wMonHPicBank` into [ram/wram.asm](../blob/master/ram/wram.asm) just before the end of the mon header.
 
 ```diff
 ...
