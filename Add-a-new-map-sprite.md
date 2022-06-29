@@ -65,7 +65,7 @@ SeelSprite::             INCBIN "gfx/sprites/seel.2bpp"
 
 ## 4. Defining properties
 
-Edit [data/sprites/sprites.asm](../blob/data/sprites/sprites.asm). Here you'll define how many tiles each graphics, defined in the prior session, will need. 
+Edit [data/sprites/sprites.asm](../blob/master/data/sprites/sprites.asm). Here you'll define how many tiles each graphics, defined in the prior session, will need. 
 
 ```diff
 SpriteSheetPointerTable:
@@ -83,7 +83,7 @@ SpriteSheetPointerTable:
 
 ## 5. Define which maps will use each sprite
 
-Edit the corresponding file in [data/maps/objects](../blob/data/maps/objects). I changed `SPRITE_SUPER_NERD` to `SPRITE_BROCK` in [data/maps/objects/PewterGym.asm](../blob/data/maps/objects/PewterGym.asm) so Brock's sprite would show up.
+Edit the corresponding file in [data/maps/objects](../blob/master/data/maps/objects). I changed `SPRITE_SUPER_NERD` to `SPRITE_BROCK` in [data/maps/objects/PewterGym.asm](../blob/master/data/maps/objects/PewterGym.asm) so Brock's sprite would show up.
 
 ```diff
 PewterGym_Object:
@@ -100,7 +100,7 @@ PewterGym_Object:
 	def_warps_to PEWTER_GYM
 ```
 
-I decided to change the asleep Gambler sprite in [data/maps/objects/ViridianCity.asm](../blob/data/maps/objects/ViridianCity.asm) with the Equine sprite. 
+I decided to change the asleep Gambler sprite in [data/maps/objects/ViridianCity.asm](../blob/master/data/maps/objects/ViridianCity.asm) with the Equine sprite. 
 
 ```diff
 ViridianCity_Object:
@@ -118,7 +118,7 @@ ViridianCity_Object:
 	def_warps_to VIRIDIAN_CITY
 ```
 
-Since it's used in the overworld, [data/maps/sprite_sets.asm](../blob/data/maps/sprite_sets.asm) needs to be edited as well.
+Since it's used in the overworld, [data/maps/sprite_sets.asm](../blob/master/data/maps/sprite_sets.asm) needs to be edited as well.
 
 ```diff
 MapSpriteSets:
