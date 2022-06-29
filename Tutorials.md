@@ -25,8 +25,8 @@ Here's all we have so far:
 - [Opcode Reference](https://rgbds.gbdev.io/docs/v0.5.2/gbz80.7/)
 - [Opcode Table](https://gbdev.io/gb-opcodes/optables/)
 - [Pan Docs](https://gbdev.io/pandocs/single.html)
-- [gbdev resources](https://gbdev.io/resources.html#asm)
 - [GB ASM Tutorial](https://eldred.fr/gb-asm-tutorial/)
+- [more gbdev resources](https://gbdev.io/resources.html#asm)
 
 ## Miscellaneous
 - [Build pokered with BLUEMONS.gbc's debugging features (a REDMONS.gbc of sorts)](Add-debug-mode-to-red)
