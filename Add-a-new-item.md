@@ -7,10 +7,11 @@ This tutorial is for how to add different kinds of new items, including a healin
 2. [Essential item data: name, description, attributes, and effect](#2-essential-item-data-name-description-attributes-and-effect)
 3. [Examples](#3-examples)
    - [`UnusableItem`: Big Nugget](#no-effect-big-nugget)
-   - [`ItemUseMedicine`: Sweet Heart](#restorehpeffect-sweet-heart)
-   - [`ItemUseBall`: Hydro Ball](#pokeballeffect-dusk-ball)
-   - [`ItemUseEvoStone`: Mist Stone](#evostoneeffect-mist-stone)
-   - [`XItemEffect`: X Sp.Def](#xitemeffect-x-spdef)
+   - [`ItemUseMedicine`: Sweet Heart](#itemusemedicine-sweet-heart)
+   - [`ItemUseBall`: Hydro Ball](#itemuseball-hydro-ball)
+   - [`ItemUseEvoStone`: Mist Stone](#itemuseevostone-mist-stone)
+   - [`ItemUseXStat`: X Sp.Def](#itemusexstat-x-spdef)
+   - [`ItemUseTownMap`: Town Map](#itemusetownmap-town-map)
 
 
 ## 1. How item constants work
@@ -98,15 +99,14 @@ TBD
 
 TBD
 
-### `EvoStoneEffect`: Mist Stone
+### `ItemUseEvoStone`: Mist Stone
 
 TBD
 
-### `XItemEffect`: X Sp.Def
+### `ItemUseXStat`: X Sp.Def
 
 TBD
 
-
-### `TownMapEffect`: Town Map
+### `ItemUseTownMap`: Town Map
 
 TBD
