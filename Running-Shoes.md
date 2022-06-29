@@ -1,4 +1,4 @@
-Hi guys! This code was provided to me by [Luna](https://github.com/TheFakeMateo) so credit to that person!
+Hi guys! This code was provided to me by [Luna](https://github.com/JustRegularLuna) so credit to that person!
 
 Anyway, what this code does is it makes the player run at double walking speed when holding B, 4x walking speed while holding B on bike, and the surfing speed is also double running speed. 
 
