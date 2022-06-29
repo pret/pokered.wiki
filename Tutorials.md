@@ -64,6 +64,7 @@ Here's all we have so far:
 - [Fix the 1/255 miss bug](Fix-the-1-in-255-miss-bug)
 - [Fix the 2x2 block encounter glitches](https://github.com/pret/pokered/wiki/Fix-the-2x2-block-encounter-glitches)
 - [Fix the text used by Prof. Oak when he gives you 5 Pokéballs](https://github.com/pret/pokered/wiki/Fix-the-text-used-by-Prof.-Oak-when-he-gives-you-5-Pok%C3%A9balls)
+- [Fix the oversight that doesn't clear WRAM address 'wd372' after starting a new game at the Cycling Road](https://github.com/pret/pokered/wiki/Fix-the-oversight-that-doesn't-clear-WRAM-address-'wd372'-after-starting-a-new-game-at-the-Cycling-Road)
 
 ## Restoring features
 - [Restore the `PRESENTS` text under the Game Freak logo in the title animation](https://github.com/pret/pokered/wiki/Restore-the-PRESENTS-subtitle-under-the-Game-Freak-logo-in-the-intro-animation.)
