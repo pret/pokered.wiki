@@ -25,7 +25,20 @@ That in mind edit [data/maps/objects/CeladonMart1F.asm](../blob/master/data/maps
 
 	def_warps_to CELADON_MART_1F
 ```
-I've used your Mom as the sprite just to be cheeky, you can obviously use a different sprite. We've placed her near the elevator against the wall. She stands in place and looks down, and she's attached to the 4th script that well be adding next.
+I've used your Mom as the sprite just to be cheeky, you can obviously use a different sprite, like the male CoolTrainer sprite:
+```diff
+	...
+	def_signs
+	sign 11,  4, 2 ; CeladonMart1Text2
+	sign 14,  1, 3 ; CeladonMart1Text3
+
+	def_objects
+	object SPRITE_LINK_RECEPTIONIST, 8, 3, STAY, DOWN, 1 ; person
++	object SPRITE_COOLTRAINER_M, 3, 2, STAY, DOWN, 4 ; person
+
+	def_warps_to CELADON_MART_1F
+```
+Either way, we've placed it near the elevator against the wall. It stands in place and looks down, and it's attached to the 4th script that we'll be adding next.
 
 Next we need to add the script the NPC will be using to the map's script file.
 Edit [scripts/CeladonMart1F.asm](../blob/master/scripts/CeladonMart1F.asm):
