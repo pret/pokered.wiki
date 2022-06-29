@@ -47,7 +47,7 @@ All wild encounter lists are located in [data/wild/maps](../blob/master/data/wil
 The list entries are formatted in this order: db LEVEL, POKEMON
 As such, modifying the level and Pokemon fields will make different Pokemon show up on that map.
 For example, say we wanted Route 1 to have some Spearow spawn.
-Edit [data/wild/maps/Route1.asm](../blob/master/data/wild/maps/route1.asm)
+Edit [data/wild/maps/Route1.asm](../blob/master/data/wild/maps/Route1.asm)
 ```diff
  Route1WildMons:
 	 def_grass_wildmons 25
