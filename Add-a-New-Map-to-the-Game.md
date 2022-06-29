@@ -108,7 +108,7 @@ TestMap1_TextPointers:
 
 As far as I can tell, these two parts are required, even if you have no scripts or texts for the map
 
-### 8. Edit [/maps.asm](../blob/master/maps,asm)
+### 8. Edit [/maps.asm](../blob/master/maps.asm)
 
 We need to include our map's files in this list somewhere. I decided to add mine after the last map in the file, which is Agataha's Room. Look for the line *AgathasRoom_Blocks: INCBIN "maps/AgathasRoom.blk"* and add the following underneath:
 
