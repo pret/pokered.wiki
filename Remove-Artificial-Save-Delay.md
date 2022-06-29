@@ -1,6 +1,6 @@
 Pokemon Red saves quicker than Pokemon Crystal on its own. However, it, like Crystal, uses an artificial delay. This is a much simpler fix than Pokemon Crystal's, and here it is: 
 
-Open up [engine/menus/save.asm](https://github.com/pret/pokered/blob/master/engine/menus/save.asm#L140) and scroll down to about line 140, and you will have to change these lines: 
+Open up [engine/menus/save.asm](https://github.com/pret/pokered/blob/master/engine/menus/save.asm#L143) and scroll down to about line 143, and you will have to change these lines: 
 
 ```diff
 SaveSAV: 
@@ -35,7 +35,7 @@ SaveSAVConfirm:
 ```
 What that does is it removes the part of the code where the "Now saving..." text is drawn, as well as removing the delay during which that text is displayed. It also shortens the delay for after it says "Player saved the game!"
 
-Also, you could edit [engine/menus/main_menu.asm](https://github.com/pret/pokered/blob/master/engine/menus/main_menu.asm#L392), line 392:
+Also, you could edit [engine/menus/main_menu.asm](https://github.com/pret/pokered/blob/master/engine/menus/main_menu.asm#L395), line 395:
 ```diff
 	ld [H_AUTOBGTRANSFERENABLED], a
 -	ld c, 30
@@ -46,7 +46,7 @@ This part makes the game pause for a shorter time after displaying player stats 
 
 Optionally, if you want to remove the "Would you like to save the game?" part, you could also remove these: 
 
-[engine/menus/save.asm](https://github.com/pret/pokered/blob/master/engine/menus/save.asm#L142):
+[engine/menus/save.asm](https://github.com/pret/pokered/blob/master/engine/menus/save.asm#L145):
 ```diff
 
 SaveSAV: 
@@ -58,7 +58,7 @@ SaveSAV:
 	ld a, [wSaveFileStatus]
 	dec a
 ```
-along with [this](https://github.com/pret/pokered/blob/master/engine/menus/save.asm#L182) (line 182): 
+along with [this](https://github.com/pret/pokered/blob/master/engine/menus/save.asm#L189) (line 189): 
 ```diff
 -WouldYouLikeToSaveText:
 -	TX_FAR _WouldYouLikeToSaveText
