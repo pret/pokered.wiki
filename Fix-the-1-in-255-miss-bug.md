@@ -5,7 +5,7 @@ This tutorial shows how Generation II fixes this issue.
 (Code backported from Pokémon Crystal.)
 
 ## Contents
-- [Skip if move accuracy is 100%](#1-skip-if-move-accuracy-is-100%)
+- [Skip if move accuracy is 100%](#1-skip-if-move-accuracy-is-100)
 - [Explaining the fix](#2-explaining-the-fix)
 
 ## 1. Skip if move accuracy is 100%
