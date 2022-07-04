@@ -29,7 +29,7 @@ Here's all we have so far:
 - [more gbdev resources](https://gbdev.io/resources.html#asm)
 
 ## Miscellaneous
-- [Build pokered with BLUEMONS.gbc's debugging features (a REDMONS.gbc of sorts)](Add-debug-mode-to-red)
+- [Build pokered with BLUEMONS.gb's debugging features (a REDMONS.gb of sorts)](Add-debug-mode-to-red)
 - [Adding an NPC that will trade your own pokemon back for evolution](https://github.com/pret/pokered/wiki/Adding-an-NPC-that-will-trade-your-own-pokemon-back-for-evolution-purposes)
 
 
