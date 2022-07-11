@@ -54,7 +54,7 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
 
 ### CoolTrainerFAI switches all the time at 10-20% health instead of 25%
 
-**Fix:** edit [engine/battle/trainer_ai.asm](https://github.com/pret/pokered/blob/master/engine/trainer_ai.asm):
+**Fix:** Edit [engine/battle/trainer_ai.asm](https://github.com/pret/pokered/blob/master/engine/trainer_ai.asm):
 
 ```diff
 	; The intended 25% chance to consider switching will not apply.
