@@ -60,13 +60,6 @@ Here's all we have so far:
 - [Turn to face enemy trainers when "Seen" by them](Turn-to-face-enemy-trainers-when-seen-by-them)
 - [Adding Gender Selection](https://github.com/pret/pokered/wiki/Adding-Gender-Selection-(original-tutorial-done-by-Mateo))
 
-## Fixing bugs
-- [Fix the 1/255 miss bug](Fix-the-1-in-255-miss-bug)
-- [Fix the 2x2 block encounter glitches](https://github.com/pret/pokered/wiki/Fix-the-2x2-block-encounter-glitches)
-- [Fix the text used by Prof. Oak when he gives you 5 Pokéballs](https://github.com/pret/pokered/wiki/Fix-the-text-used-by-Prof.-Oak-when-he-gives-you-5-Pok%C3%A9balls)
-- [Fix a CoolTrainerFAI bug](https://github.com/pret/pokered/wiki/Fix-a-CoolTrainerFAI-bug)
-- [Fix the oversight that doesn't clear WRAM address 'wd372' after starting a new game at the Cycling Road](https://github.com/pret/pokered/wiki/Fix-the-oversight-that-doesn't-clear-WRAM-address-'wd372'-after-starting-a-new-game-at-the-Cycling-Road)
-
 ## Restoring features
 - [Restore the `PRESENTS` text under the Game Freak logo in the title animation](https://github.com/pret/pokered/wiki/Restore-the-PRESENTS-subtitle-under-the-Game-Freak-logo-in-the-intro-animation.)
 
