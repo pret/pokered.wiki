@@ -14,6 +14,7 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
 ## Contents
 - [Multi-player battle engine](#multi-player-battle-engine)
   - [Moves that have 100% accuracy will miss in 1/256 uses](#moves-that-have-100-accuracy-will-miss-in-1256-uses)
+  - [Focus Energy quarters the critical hit chance instead of doubling it when used](#focus-energy-quarters-the-critical-hit-chance-instead-of-doubling-it-when-used)
 - [Single-player battle engine](#single-player-battle-engine)
   - [CoolTrainerFAI switches all the time at 10-20% health instead of 25%](#cooltrainerfai-switches-all-the-time-at-10-20%-health-instead-of-25)
 - [Game engine](#game-engine)
@@ -48,6 +49,46 @@ Moves that are coded as having 100% accuracy, due to an oversight in the game's 
 	cp b
 	jr nc, .moveMissed
 	ret
+```
+
+
+### Focus Energy quarters the critical hit chance instead of doubling it when used
+
+Focus Energy quarters the critical hit chance when it should be quadrupling the critical hit chance instead because the bits are being shifted in the wrong direction for the effect to work properly.
+
+**Fix:** Edit `CriticalHitTest` in [engine/battle/core.asm](https://github.com/pret/pokered/blob/master/engine/battle/core.asm):
+
+```diff
+-	jr nz, .focusEnergyUsed      ; bug: using focus energy causes a shift to the right instead of left,
+-	                             ; resulting in 1/4 the usual crit chance
++	jr nz, .focusEnergyUsed
+	sla b                        ; (effective (base speed/2)*2)
+	jr nc, .noFocusEnergyUsed
+	ld b, $ff                    ; cap at 255/256
+	jr .noFocusEnergyUsed
+.focusEnergyUsed
+-	srl b
++	sla b
+```
+
+
+### Substitute may leave the user with 0 HP after it's used
+
+Due to an oversight in the substitute health-checking code, in rare circumstances it may leave the user with 0 HP after the substitute is raised.
+
+**Fix:** Edit `SubstituteEffect_` in [engine/battle/move_effects/substitute.asm](https://github.com/pret/pokered/blob/master/engine/battle/move_effects/substitute.asm):
+
+```diff
+	ld a, [hld]
+; subtract [max hp / 4] to current HP
+	sub b
+	ld d, a
+	ld a, [hl]
+	sbc 0
+	pop bc
+	jr c, .notEnoughHP ; underflow means user would be left with negative health
+-                           ; bug: since it only branches on carry, it will possibly leave user with 0 HP
++	jr z, .notEnoughHP
 ```
 
 
