@@ -20,6 +20,7 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
   - [CoolTrainerFAI switches all the time at 10-20% health instead of 25%](#cooltrainerfai-switches-all-the-time-at-10-20%-health-instead-of-25)
 - [Game engine](#game-engine)
   - [Cinnabar Island's left-facing shore tiles point to invalid Pokémon](#cinnabar-islands-left-facing-shore-tiles-point-to-invalid-pokémon)
+  - [The Prof. Oak introduction uses Nidorina's cry instead of Nidorino's](#the-prof.-oak-introduction-uses-nidorinas-cry-instead-of-nidorinos)
   - [`wd372` isn't cleared when starting a new game at the Cycling Road](#wd372-isnt-xleared-when-starting-a-new-game-at-the-cycling-road)
 - [Text](#text)
   - [The text used by Prof. Oak when he gives you 5 Pokéballs overwrites the second line with the last line](#the-text-used-by-prof-oak-when-he-gives-you-5-pokéballs-overwrites-the-second-line-with-the-last-line)
@@ -93,6 +94,30 @@ Due to an oversight in the substitute health-checking code, in rare circumstance
 ```
 
 
+### HP draining moves and Dream Eater may hit when they shouldn't
+
+HP draining moves (such as Mega Drain and Giga Drain) and Dream Eater may be able to hit a Pokémon with a Substitute currently up when it should only either miss or break the substitute.
+
+**Fix:** Edit `MoveHitTest.swiftCheck` in [engine/battle/core.asm](https://github.com/pret/pokered/blob/master/engine/battle/core.asm):
+
+```diff
+	ld a, [de]
+	cp SWIFT_EFFECT
+	ret z ; Swift never misses (interestingly, Azure Heights lists this is a myth, but it appears to be true)
+-	call CheckTargetSubstitute ; substitute check (note that this overwrites a)
+-	jr z, .checkForDigOrFlyStatus
+-; This code is buggy. It's supposed to prevent HP draining moves from working on substitutes.
+-; Since CheckTargetSubstitute overwrites a with either $00 or $01, it never works.
+	cp DRAIN_HP_EFFECT
+	jp z, .moveMissed
+	cp DREAM_EATER_EFFECT
+	jp z, .moveMissed
++	call CheckTargetSubstitute ; substitute check (note that this overwrites a)
++	jr z, .checkForDigOrFlyStatus
+.checkForDigOrFlyStatus
+```
+
+
 ## Single-player battle engine
 
 
@@ -111,6 +136,22 @@ Due to a bug in the CoolTrainerFAI routines, the CooltrainerF AI will always swi
 ```
 
 
+### Blaine uses Super Potion even when his Pokémon are below 20% health
+
+Due to an oversight in Blaine's AI in Red/Blue, the routine that checks if Blaine should use a Super Potion doesn't check for if his Pokémon's health is below 20%, rather uses it 25% of the time regardless of this condition. This was fixed in Yellow using the below fix.
+
+**Fix:** Edit `BlaineAI` in [engine/battle/trainer_ai.asm](https://github.com/pret/pokered/blob/master/engine/trainer_ai.asm):
+
+```diff
+	cp 25 percent + 1
+	ret nc
++	ld a, 10
++	call AICheckIfHPBelowFraction
++	ret nc
+	jp AIUseSuperPotion
+```
+
+
 ## Game engine
 
 
@@ -126,6 +167,56 @@ Due to an oversight in the localizations of Red/Blue/Yellow, the left-facing sho
 ; is the bottom right tile (9,9) of the half-block we're standing in a grass/water tile?
 -	hlcoord 9, 9
 +	hlcoord 8, 9
+```
+
+
+### The Prof. Oak introduction uses Nidorina's cry instead of Nidorino's
+
+Red and Blue show a Nidorino in the introductory speech Prof. Oak gives before you start the game, but the Nidorino uses Nidorina's cry.
+
+**Fix:** Edit `TextCommand_SOUND.play` in [home/text.asm](https://github.com/pret/pokered/blob/master/home/text.asm):
+
+```diff
+-	cp TX_SOUND_CRY_NIDORINA
++	cp TX_SOUND_CRY_NIDORINO
+	jr z, .pokemonCry
+	cp TX_SOUND_CRY_PIDGEOT
+	jr z, .pokemonCry
+	cp TX_SOUND_CRY_DEWGONG
+	jr z, .pokemonCry
+```
+
+Then edit `TextCommandSounds` later in the same file:
+
+```diff
+	db TX_SOUND_DEX_PAGE_ADDED,       SFX_DEX_PAGE_ADDED
+-	db TX_SOUND_CRY_NIDORINA,         NIDORINA ; used in OakSpeech
++	db TX_SOUND_CRY_NIDORINO,         NIDORINO ; used in OakSpeech
+	db TX_SOUND_CRY_PIDGEOT,          PIDGEOT  ; used in SaffronCityText12
+	db TX_SOUND_CRY_DEWGONG,          DEWGONG  ; unused
+```
+
+Then edit [macros/scripts/text.asm](https://github.com/pret/pokered/blob/master/macros/scripts/text.asm):
+
+```diff
+-	const TX_SOUND_CRY_NIDORINA ; $14
+-MACRO sound_cry_nidorina
+-	db TX_SOUND_CRY_NIDORINA
++	const TX_SOUND_CRY_NIDORINO ; $14
++MACRO sound_cry_nidorino
++	db TX_SOUND_CRY_NIDORINO
+ENDM
+```
+
+And edit `OakSpeechText2` in [engine/movie/oak_speech/oak_speech.asm](https://github.com/pret/pokered/blob/master/engine/movie/oak_speech/oak_speech.asm):
+
+```diff
+OakSpeechText2:
+	text_far _OakSpeechText2A
+-	sound_cry_nidorina
++	sound_cry_nidorino
+	text_far _OakSpeechText2B
+	text_end
 ```
 
 
