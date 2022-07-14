@@ -16,12 +16,13 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
   - [Moves that have 100% accuracy will miss in 1/256 uses](#moves-that-have-100-accuracy-will-miss-in-1256-uses)
   - [Focus Energy quarters the critical hit chance instead of doubling it when used](#focus-energy-quarters-the-critical-hit-chance-instead-of-doubling-it-when-used)
   - [Substitute may leave the user with 0 HP after it's used](#substitute-may-leave-the-user-with-0-hp-after-its-used)
+  - [HP draining moves and Dream Eater may hit when they shouldn't](#hp-draining-moves-and-dream-eater-may-hit-when-they-shouldnt)
 - [Single-player battle engine](#single-player-battle-engine)
   - [CoolTrainerFAI switches all the time at 10-20% health instead of 25%](#cooltrainerfai-switches-all-the-time-at-10-20%-health-instead-of-25)
-  - [Blaine uses Super Potion even when his Pokémon are below 20% health](#blaine-uses-super-potion-even-when-his-pok%C3%A9mon-are-below-20-health)
+  - [Blaine uses Super Potion even when his Pokémon aren't below 10% health](#blaine-uses-super-potion-even-when-his-pok%C3%A9mon-arent-below-10-health)
 - [Game engine](#game-engine)
   - [Cinnabar Island's left-facing shore tiles point to invalid Pokémon](#cinnabar-islands-left-facing-shore-tiles-point-to-invalid-pokémon)
-  - [The Prof. Oak introduction uses Nidorina's cry instead of Nidorino's](#the-prof.-oak-introduction-uses-nidorinas-cry-instead-of-nidorinos)
+  - [The Prof. Oak introduction uses Nidorina's cry instead of Nidorino's](#the-prof-oak-introduction-uses-nidorinas-cry-instead-of-nidorinos)
   - [`wd732` isn't cleared when starting a new game at the Cycling Road](#wd732-isnt-cleared-when-starting-a-new-game-at-the-cycling-road)
 - [Text](#text)
   - [The text used by Prof. Oak when he gives you 5 Pokéballs overwrites the second line with the last line](#the-text-used-by-prof-oak-when-he-gives-you-5-pokéballs-overwrites-the-second-line-with-the-last-line)
@@ -126,7 +127,7 @@ HP draining moves (such as Mega Drain and Giga Drain) and Dream Eater may be abl
 
 Due to a bug in the CoolTrainerFAI routines, the CooltrainerF AI will always switch when their current Pokémon out has between 10-20% health rather than only 25% of the time.
 
-**Fix:** Edit `CoolTrainerFAI` in [engine/battle/trainer_ai.asm](https://github.com/pret/pokered/blob/master/engine/trainer_ai.asm):
+**Fix:** Edit `CoolTrainerFAI` in [engine/battle/trainer_ai.asm](https://github.com/pret/pokered/blob/master/engine/battle/trainer_ai.asm):
 
 ```diff
 	; The intended 25% chance to consider switching will not apply.
@@ -137,11 +138,11 @@ Due to a bug in the CoolTrainerFAI routines, the CooltrainerF AI will always swi
 ```
 
 
-### Blaine uses Super Potion even when his Pokémon are below 20% health
+### Blaine uses Super Potion even when his Pokémon aren't below 10% health
 
 Due to an oversight in Blaine's AI in Red/Blue, the routine that checks if Blaine should use a Super Potion doesn't check for if his Pokémon's health is below 20%, rather uses it 25% of the time regardless of this condition. This was fixed in Yellow using the below fix.
 
-**Fix:** Edit `BlaineAI` in [engine/battle/trainer_ai.asm](https://github.com/pret/pokered/blob/master/engine/trainer_ai.asm):
+**Fix:** Edit `BlaineAI` in [engine/battle/trainer_ai.asm](https://github.com/pret/pokered/blob/master/engine/battle/trainer_ai.asm):
 
 ```diff
 	cp 25 percent + 1
