@@ -15,6 +15,7 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
 - [Multi-player battle engine](#multi-player-battle-engine)
   - [Moves that have 100% accuracy will miss in 1/256 uses](#moves-that-have-100-accuracy-will-miss-in-1256-uses)
   - [Focus Energy quarters the critical hit chance instead of doubling it when used](#focus-energy-quarters-the-critical-hit-chance-instead-of-doubling-it-when-used)
+  - [Substitute may leave the user with 0 HP after it's used](#substitute-may-leave-the-user-with-0-hp-after-its-used)
 - [Single-player battle engine](#single-player-battle-engine)
   - [CoolTrainerFAI switches all the time at 10-20% health instead of 25%](#cooltrainerfai-switches-all-the-time-at-10-20%-health-instead-of-25)
 - [Game engine](#game-engine)
