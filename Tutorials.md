@@ -17,7 +17,6 @@ Here's all we have so far:
 - [Upgrades to existing features](#upgrades-to-existing-features)
 - [Removing features](#removing-features)
 - [Features from different generations](#features-from-different-generations)
-- [Fixing bugs](#fixing-bugs)
 - [Restoring features](#restoring-features)
 - [To do](#to-do)
 
