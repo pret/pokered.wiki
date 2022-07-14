@@ -18,6 +18,7 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
   - [Substitute may leave the user with 0 HP after it's used](#substitute-may-leave-the-user-with-0-hp-after-its-used)
 - [Single-player battle engine](#single-player-battle-engine)
   - [CoolTrainerFAI switches all the time at 10-20% health instead of 25%](#cooltrainerfai-switches-all-the-time-at-10-20%-health-instead-of-25)
+  - [Blaine uses Super Potion even when his Pokémon are below 20% health](#blaine-uses-super-potion-even-when-his-pok%C3%A9mon-are-below-20-health)
 - [Game engine](#game-engine)
   - [Cinnabar Island's left-facing shore tiles point to invalid Pokémon](#cinnabar-islands-left-facing-shore-tiles-point-to-invalid-pokémon)
   - [The Prof. Oak introduction uses Nidorina's cry instead of Nidorino's](#the-prof.-oak-introduction-uses-nidorinas-cry-instead-of-nidorinos)
