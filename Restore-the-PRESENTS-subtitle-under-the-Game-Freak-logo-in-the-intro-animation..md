@@ -17,8 +17,8 @@ Change it to:
         callba AnimateShootingStar
         push af
         pop af
-+       jr c, .next ; skip the delay if the user interrupted the animation
-+       coord hl, 7, 11 ; starting coordinate
+        jr c, .next ; skip the delay if the user interrupted the animation
++       hlcoord 7, 11   ; starting coordinate
 +       ld a, $67       ; starting tile ID
 +       ld c, $06       ; number of tiles
 + .loop
