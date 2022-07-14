@@ -36,7 +36,7 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
 
 Moves that are coded as having 100% accuracy, due to an oversight in the game's accuracy checking code, will miss roughly 0.4% of the time making the accuracy in reality ~99.6%.
 
-**Fix:** Edit `.doAccuracyCheck` in [engine/battle/core.asm](https://github.com/pret/pokered/blob/master/engine/battle/core.asm):
+**Fix:** Edit `MoveHitTest.doAccuracyCheck` in [engine/battle/core.asm](https://github.com/pret/pokered/blob/master/engine/battle/core.asm):
 
 ```diff
 .doAccuracyCheck
