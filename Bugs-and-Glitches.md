@@ -140,7 +140,7 @@ Due to a bug in the CoolTrainerFAI routines, the CooltrainerF AI will always swi
 
 ### Blaine uses Super Potion even when his Pokémon aren't below 10% health
 
-Due to an oversight in Blaine's AI in Red/Blue, the routine that checks if Blaine should use a Super Potion doesn't check for if his Pokémon's health is below 20%, rather uses it 25% of the time regardless of this condition. This was fixed in Yellow using the below fix.
+Due to an oversight in Blaine's AI in Red/Blue, the routine that checks if Blaine should use a Super Potion doesn't check for if his Pokémon's health is below 10%, rather uses it 25% of the time regardless of this condition. This was fixed in Yellow using the below fix.
 
 **Fix:** Edit `BlaineAI` in [engine/battle/trainer_ai.asm](https://github.com/pret/pokered/blob/master/engine/battle/trainer_ai.asm):
 
