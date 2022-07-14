@@ -126,7 +126,7 @@ HP draining moves (such as Mega Drain and Giga Drain) and Dream Eater may be abl
 
 Due to a bug in the CoolTrainerFAI routines, the CooltrainerF AI will always switch when their current Pokémon out has between 10-20% health rather than only 25% of the time.
 
-**Fix:** Edit [engine/battle/trainer_ai.asm](https://github.com/pret/pokered/blob/master/engine/trainer_ai.asm):
+**Fix:** Edit `CoolTrainerFAI` in [engine/battle/trainer_ai.asm](https://github.com/pret/pokered/blob/master/engine/trainer_ai.asm):
 
 ```diff
 	; The intended 25% chance to consider switching will not apply.
