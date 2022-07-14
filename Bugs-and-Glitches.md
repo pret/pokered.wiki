@@ -22,7 +22,7 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
 - [Game engine](#game-engine)
   - [Cinnabar Island's left-facing shore tiles point to invalid Pokémon](#cinnabar-islands-left-facing-shore-tiles-point-to-invalid-pokémon)
   - [The Prof. Oak introduction uses Nidorina's cry instead of Nidorino's](#the-prof.-oak-introduction-uses-nidorinas-cry-instead-of-nidorinos)
-  - [`wd372` isn't cleared when starting a new game at the Cycling Road](#wd372-isnt-xleared-when-starting-a-new-game-at-the-cycling-road)
+  - [`wd732` isn't cleared when starting a new game at the Cycling Road](#wd732-isnt-cleared-when-starting-a-new-game-at-the-cycling-road)
 - [Text](#text)
   - [The text used by Prof. Oak when he gives you 5 Pokéballs overwrites the second line with the last line](#the-text-used-by-prof-oak-when-he-gives-you-5-pokéballs-overwrites-the-second-line-with-the-last-line)
 - [Internal engine routines](#internal-engine-routines)
@@ -221,9 +221,9 @@ OakSpeechText2:
 ```
 
 
-### `wd372` isn't cleared when starting a new game at the Cycling Road
+### `wd732` isn't cleared when starting a new game at the Cycling Road
 
-Due to an oversight, the game doesn't clear `wd372` when you start a game with your previous save at the Cycling Road. This is a leftover from development when `wd372` was responsible for holding various debug flags.
+Due to an oversight, the game doesn't clear `wd732` when you start a game with your previous save at the Cycling Road. This is a leftover from development when `wd732` was responsible for holding various debug flags.
 
 **Fix:** Edit `SetDefaultNames` in [engine/movie/oak_speech/oak_speech.asm](https://github.com/pret/pokered/blob/master/engine/movie/oak_speech/oak_speech.asm):
 
