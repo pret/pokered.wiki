@@ -14,7 +14,7 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
 ## Contents
 - [Multi-player battle engine](#multi-player-battle-engine)
   - [Moves that have 100% accuracy will miss in 1/256 uses](#moves-that-have-100-accuracy-will-miss-in-1256-uses)
-  - [Focus Energy quarters the critical hit chance instead of doubling it when used](#focus-energy-quarters-the-critical-hit-chance-instead-of-doubling-it-when-used)
+  - [Focus Energy quarters the critical hit chance instead of quadrupling it when used](#focus-energy-quarters-the-critical-hit-chance-instead-of-quadrupling-it-when-used)
   - [Substitute may leave the user with 0 HP after it's used](#substitute-may-leave-the-user-with-0-hp-after-its-used)
   - [HP draining moves and Dream Eater may hit when they shouldn't](#hp-draining-moves-and-dream-eater-may-hit-when-they-shouldnt)
 - [Single-player battle engine](#single-player-battle-engine)
@@ -56,7 +56,7 @@ Moves that are coded as having 100% accuracy, due to an oversight in the game's 
 ```
 
 
-### Focus Energy quarters the critical hit chance instead of doubling it when used
+### Focus Energy quarters the critical hit chance instead of quadrupling it when used
 
 Focus Energy quarters the critical hit chance when it should be quadrupling the critical hit chance instead because the bits are being shifted in the wrong direction for the effect to work properly.
 
