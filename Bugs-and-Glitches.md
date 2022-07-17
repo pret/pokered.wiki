@@ -115,7 +115,6 @@ HP draining moves (such as Mega Drain and Giga Drain) and Dream Eater may be abl
 	cp DREAM_EATER_EFFECT
 	jp z, .moveMissed
 +	call CheckTargetSubstitute ; substitute check (note that this overwrites a)
-+	jr z, .checkForDigOrFlyStatus
 .checkForDigOrFlyStatus
 ```
 
