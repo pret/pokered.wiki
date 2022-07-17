@@ -2,3 +2,4 @@
 - [Tutorials](Tutorials)
 - [Trivia](Trivia)
 - [Bugs and Glitches](Bugs-and-Glitches)
+- [Design Flaws](Design-Flaws)
