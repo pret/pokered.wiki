@@ -22,6 +22,7 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
   - [Blaine uses Super Potion even when his Pokémon aren't below 10% health](#blaine-uses-super-potion-even-when-his-pok%C3%A9mon-arent-below-10-health)
 - [Game engine](#game-engine)
   - [Cinnabar Island's left-facing shore tiles point to invalid Pokémon](#cinnabar-islands-left-facing-shore-tiles-point-to-invalid-pokémon)
+  - [Lt. Surge's gym trash cans do not use the proper trash cans for the locks](#lt-surges-gym-trash-cans-do-not-use-the-proper-trash-cans-for-the-locks)
   - [Using the Escape Rope shows letters or JP characters instead of the proper sprite on SGB or DMG](#using-the-escape-rope-shows-letters-or-jp-characters-instead-of-the-proper-sprite-on-sgb-or-dmg)
   - [The Prof. Oak introduction uses Nidorina's cry instead of Nidorino's](#the-prof-oak-introduction-uses-nidorinas-cry-instead-of-nidorinos)
   - [`wd732` isn't cleared when starting a new game at the Cycling Road](#wd732-isnt-cleared-when-starting-a-new-game-at-the-cycling-road)
@@ -169,6 +170,27 @@ Due to an oversight in the localizations of Red/Blue/Yellow, the left-facing sho
 ; is the bottom right tile (9,9) of the half-block we're standing in a grass/water tile?
 -	hlcoord 9, 9
 +	hlcoord 8, 9
+```
+
+
+### Lt. Surge's gym trash cans do not use the proper trash cans for the locks
+
+Due to an oversight in the code that randomizes the key locations for Lt. Surge's gym, the first trash can can have a lock if any other trash can has the other lock. The intended behavior here is have the first trash can have the lock _only if_ the second or fourth trash cans have the other lock.
+
+**Fix:** Edit `PrintTrashText.openFirstLock` in [engine/events/hidden_objects/vermilion_gym_trash.asm](https://github.com/pret/pokered/blob/master/engine/events/hidden_objects/vermilion_gym_trash.asm):
+
+```diff
+	ldh [hGymTrashCanRandNumMask], a
+	push hl
++.tryagain
+	call Random
+	swap a
+	ld b, a
+	ldh a, [hGymTrashCanRandNumMask]
+	and b
++	jr z, .tryagain
+	dec a
+	pop hl
 ```
 
 
