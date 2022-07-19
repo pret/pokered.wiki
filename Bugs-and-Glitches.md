@@ -22,6 +22,7 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
   - [Blaine uses Super Potion even when his Pokémon aren't below 10% health](#blaine-uses-super-potion-even-when-his-pok%C3%A9mon-arent-below-10-health)
 - [Game engine](#game-engine)
   - [Cinnabar Island's left-facing shore tiles point to invalid Pokémon](#cinnabar-islands-left-facing-shore-tiles-point-to-invalid-pokémon)
+  - [Using the Escape Rope shows letters or JP characters instead of the proper sprite on SGB or DMG](#using-the-escape-rope-shows-letters-or-jp-characters-instead-of-the-proper-sprite-on-sgb-or-dmg)
   - [The Prof. Oak introduction uses Nidorina's cry instead of Nidorino's](#the-prof-oak-introduction-uses-nidorinas-cry-instead-of-nidorinos)
   - [`wd732` isn't cleared when starting a new game at the Cycling Road](#wd732-isnt-cleared-when-starting-a-new-game-at-the-cycling-road)
 - [Text](#text)
@@ -168,6 +169,45 @@ Due to an oversight in the localizations of Red/Blue/Yellow, the left-facing sho
 ; is the bottom right tile (9,9) of the half-block we're standing in a grass/water tile?
 -	hlcoord 9, 9
 +	hlcoord 8, 9
+```
+
+
+### Using the Escape Rope shows letters or JP characters instead of the proper sprite on SGB or DMG
+
+When using the Escape Rope on either a Super Game Boy or original Game Boy, for a split second while the player is shooting up into the sky, the player will use ABCD sprites instead of keep spinning like they're supposed to. The Super Game Boy has a similar error where the player doesn't spin as they shoot up, which are two variants of the same bug.
+
+**Fix:** Edit `PlayerSpinWhileMovingDown` in [engine/overworld/player_animations.asm](https://github.com/pret/pokered/blob/master/engine/overworld/player_animations.asm):
+
+```diff
+	ld hl, wPlayerSpinWhileMovingUpOrDownAnimDeltaY
+	ld a, $10
+	ld [hli], a ; wPlayerSpinWhileMovingUpOrDownAnimDeltaY
+	ld a, $3c
+	ld [hli], a ; wPlayerSpinWhileMovingUpOrDownAnimMaxY
+	call GetPlayerTeleportAnimFrameDelay
+	ld [hl], a ; wPlayerSpinWhileMovingUpOrDownAnimFrameDelay
++	ld hl, wFacingDirectionList
+	jp PlayerSpinWhileMovingUpOrDown
+```
+
+and edit `_LeaveMapAnim.spinWhileMovingUp` later in the same file:
+
+```diff
+	ld a, SFX_TELEPORT_EXIT_1
+	call PlaySound
+	ld hl, wPlayerSpinWhileMovingUpOrDownAnimDeltaY
+	ld a, -$10
+	ld [hli], a ; wPlayerSpinWhileMovingUpOrDownAnimDeltaY
+	ld a, $ec
+	ld [hli], a ; wPlayerSpinWhileMovingUpOrDownAnimMaxY
+	call GetPlayerTeleportAnimFrameDelay
+	ld [hl], a ; wPlayerSpinWhileMovingUpOrDownAnimFrameDelay
++	ld hl, wFacingDirectionList
+	call PlayerSpinWhileMovingUpOrDown
+	call IsPlayerStandingOnWarpPadOrHole
+	ld a, b
+	dec a
+	jr z, .playerStandingOnWarpPad
 ```
 
 
