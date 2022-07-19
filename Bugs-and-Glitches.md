@@ -17,15 +17,20 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
   - [Focus Energy quarters the critical hit chance instead of quadrupling it when used](#focus-energy-quarters-the-critical-hit-chance-instead-of-quadrupling-it-when-used)
   - [Substitute may leave the user with 0 HP after it's used](#substitute-may-leave-the-user-with-0-hp-after-its-used)
   - [HP draining moves and Dream Eater may hit when they shouldn't](#hp-draining-moves-and-dream-eater-may-hit-when-they-shouldnt)
+  - [PP restore moves do not account for PP Ups when used](#pp-restore-moves-do-not-account-for-pp-ups-when-used)
+  - [Bide damage doesn't get cleared properly in link battles if you are the host](#bide-damage-doesnt-get-cleared-properly-in-link-battles-if-you-are-the-host)
 - [Single-player battle engine](#single-player-battle-engine)
   - [CoolTrainerFAI switches all the time at 10-20% health instead of 25%](#cooltrainerfai-switches-all-the-time-at-10-20%-health-instead-of-25)
   - [Blaine uses Super Potion even when his Pokémon aren't below 10% health](#blaine-uses-super-potion-even-when-his-pok%C3%A9mon-arent-below-10-health)
+  - [Transformed Pokémon are assumed to be Dittos](#transformed-pok%C3%A9mon-are-assumed-to-be-dittos)
 - [Game engine](#game-engine)
   - [Cinnabar Island's left-facing shore tiles point to invalid Pokémon](#cinnabar-islands-left-facing-shore-tiles-point-to-invalid-pokémon)
   - [Lt. Surge's gym trash cans do not use the proper trash cans for the locks](#lt-surges-gym-trash-cans-do-not-use-the-proper-trash-cans-for-the-locks)
   - [Using the Escape Rope shows letters or JP characters instead of the proper sprite on SGB or DMG](#using-the-escape-rope-shows-letters-or-jp-characters-instead-of-the-proper-sprite-on-sgb-or-dmg)
+  - [NPCs on the overworld aren't restricted correctly](#npcs-on-the-overworld-arent-restricted-correctly)
   - [The Prof. Oak introduction uses Nidorina's cry instead of Nidorino's](#the-prof-oak-introduction-uses-nidorinas-cry-instead-of-nidorinos)
   - [`wd732` isn't cleared when starting a new game at the Cycling Road](#wd732-isnt-cleared-when-starting-a-new-game-at-the-cycling-road)
+  - [Bad emulators cause the 'ED' tile to not display correctly](#bad-emulators-cause-the-ed-tile-to-not-display-correctly)
 - [Text](#text)
   - [The text used by Prof. Oak when he gives you 5 Pokéballs overwrites the second line with the last line](#the-text-used-by-prof-oak-when-he-gives-you-5-pokéballs-overwrites-the-second-line-with-the-last-line)
 - [Internal engine routines](#internal-engine-routines)
@@ -121,6 +126,50 @@ HP draining moves (such as Mega Drain and Giga Drain) and Dream Eater may be abl
 ```
 
 
+### PP restore moves do not account for PP Ups when used
+
+Due to an oversight in the code used for PP restoring items like Ethers and Elixirs, PP Ups aren't accounted for and may not show 'no effect' like they should on a move with full PP and any PP Ups used on it.
+
+**Fix:** Edit `ItemUsePPRestore.fullyRestorePP` in [engine/items/item_effects.asm](https://github.com/pret/pokered/blob/master/engine/items/item_effects.asm):
+
+```diff
+	ld a, [hl] ; move PP
+-; Note that this code has a bug. It doesn't mask out the upper two bits, which
+-; are used to count how many PP Ups have been used on the move. So, Max Ethers
+-; and Max Elixirs will not be detected as having no effect on a move with full
+-; PP if the move has had any PP Ups used on it.
++	and %00111111 ; lower 6 bits store current PP
+	cp b ; does current PP equal max PP?
+	ret z
+	jr .storeNewAmount
+```
+
+
+### Bide damage doesn't get cleared properly in link battles if you are the host
+
+Due to an oversight, Bide damage doesn't get cleared properly, only clearing the most significant byte and turning the damage value stores into what the damage was modulo (%) 256 instead of 0 like it should be on the host's side of a link battle. The guest's side clears the Bide damage like it should and is unaffected by this bug.
+
+**Fix:** Edit `FaintEnemyPokemon` in [engine/battle/core.asm](https://github.com/pret/pokered/blob/master/engine/battle/core.asm):
+
+```diff
+	xor a
+	ld [wPlayerBideAccumulatedDamage], a
++	ld [wPlayerBideAccumulatedDamage + 1], a
+	ld hl, wEnemyStatsToDouble ; clear enemy statuses
+	ld [hli], a
+	ld [hli], a
+	ld [hli], a
+	ld [hli], a
+	ld [hl], a
+	ld [wEnemyDisabledMove], a
+	ld [wEnemyDisabledMoveNumber], a
+	ld [wEnemyMonMinimized], a
+	ld hl, wPlayerUsedMove
+	ld [hli], a
+	ld [hl], a
+```
+
+
 ## Single-player battle engine
 
 
@@ -152,6 +201,22 @@ Due to an oversight in Blaine's AI in Red/Blue, the routine that checks if Blain
 +	call AICheckIfHPBelowFraction
 +	ret nc
 	jp AIUseSuperPotion
+```
+
+
+### Transformed Pokémon are assumed to be Dittos
+
+Just like the bug from [Generation 2](https://github.com/pret/pokecrystal/blob/master/docs/bugs_and_glitches.md#catching-a-transformed-pok%C3%A9mon-always-catches-a-ditto) [(webpage version here)](https://pret.github.io/pokecrystal/bugs_and_glitches.html#catching-a-transformed-pokmon-always-catches-a-ditto), Transformed Pokémon are assumed to be Dittos and therefore this is a bug that was carried into Gen 2.
+
+**Fix:** Edit `ItemUseBall.skipShakeCalculations` in [engine/items/item_effects.asm](https://github.com/pret/pokered/blob/master/engine/items/item_effects.asm):
+
+```diff
+	ld hl, wEnemyBattleStatus3
+	bit TRANSFORMED, [hl]
+	jr z, .notTransformed
+-	ld a, DITTO
+-	ld [wEnemyMonSpecies2], a
+	jr .skip6
 ```
 
 
@@ -233,6 +298,81 @@ and edit `_LeaveMapAnim.spinWhileMovingUp` later in the same file:
 ```
 
 
+### NPCs on the overworld aren't restricted correctly
+
+Due to an oversight in the overworld NPC sprite restriction code, the checks for checking to ensure the characters don't walk too far don't work correctly, sometimes to hilarious effect.
+
+**Fix:** Edit `CanWalkOntoTile.tilePassableLoop` in [engine/overworld/movement.asm](https://github.com/pret/pokered/blob/master/engine/overworld/movement.asm):
+
+```diff
+-	; bug: these tests against $5 probably were supposed to prevent
+-	; sprites from walking out too far, but this line makes sprites get
+-	; stuck whenever they walked upwards 5 steps
+-	; on the other hand, the amount a sprite can walk out to the
+-	; right of bottom is not limited (until the counter overflows)
+-	cp $5
+-	jr c, .impassable  ; if [x#SPRITESTATEDATA2_YDISPLACEMENT]+d < 5, don't go
++	cp $E
++	jr nc, .impassable
+```
+
+Then edit `.upwards` in the same file:
+
+```diff
+	sub $1
+-	jr c, .impassable  ; if [x#SPRITESTATEDATA2_YDISPLACEMENT] == 0, don't go
++	cp $3
++	jr c, .impassable
+```
+
+Then edit `.checkHorizontal` in the same file:
+
+```diff
+	ld d, a
+	ld a, [hl]         ; x#SPRITESTATEDATA2_XDISPLACEMENT (initialized at $8, keep track of where a sprite did go)
+	bit 7, e           ; check if going left (e=$ff)
+	jr nz, .left
+	add e
+-	cp $5              ; compare, but no conditional jump like in the vertical check above (bug?)
++	cp $E
++	jr nc, .impassable
+	jr .passable
+```
+
+And finally, edit `left` in the same file:
+
+```diff
+	sub $1
+-	jr c, .impassable  ; if [x#SPRITESTATEDATA2_XDISPLACEMENT] == 0, don't go
++	cp $3
++	jr c, .impassable
+```
+
+
+### 'GetNames' applies to all names rather than only item names
+
+Due to a bug in `GetName`, it'll get TM/HM names for all names instead of only TM/HM names for TMs/HMs.
+
+**Fix:** Edit `GetName` in [home/names2.asm](https://github.com/pret/pokered/blob/master/home/names2.asm):
+
+```diff
+-	; BUG: This applies to all names instead of just items.
+-	ASSERT NUM_POKEMON_INDEXES < HM01, \
+-		"A bug in GetName will get TM/HM names for Pokémon above ${x:HM01}."
+-	ASSERT NUM_ATTACKS < HM01, \
+-		"A bug in GetName will get TM/HM names for moves above ${x:HM01}."
+-	ASSERT NUM_TRAINERS < HM01, \
+-		"A bug in GetName will get TM/HM names for trainers above ${x:HM01}."
++	push bc
++	ld b, a
++	ld a, [wNameListType]
++	cp ITEM_NAME
++	ld a, b
++	pop bc
++	jr nz, .notMachine
+```
+
+
 ### The Prof. Oak introduction uses Nidorina's cry instead of Nidorino's
 
 Red and Blue show a Nidorino in the introductory speech Prof. Oak gives before you start the game, but the Nidorino uses Nidorina's cry.
@@ -310,6 +450,23 @@ Due to an oversight, the game doesn't clear `wd732` when you start a game with y
  	ld [wOptions], a
  	pop af
  	ld [wLetterPrintingDelayFlags], a
+```
+
+
+### Bad emulators cause the 'ED' tile to not display correctly
+
+Due to some emulators' poor coding, the 'ED' tile may not display correctly. Good emulators and real hardware don't exhibit this behavior, however this bugfix is added here for those that may want maximum compatibility with these poorly-written emulators.
+
+**Fix:** Edit `LoadEDTile` in [engine/menus/naming_screen.asm](https://github.com/pret/pokered/blob/master/engine/menus/naming_screen.asm):
+
+```diff
+	ld de, ED_Tile
+	ld hl, vFont tile $70
+-	ld bc, (ED_TileEnd - ED_Tile) / $8
+	; to fix the graphical bug on poor emulators
+-	;lb bc, BANK(ED_Tile), (ED_TileEnd - ED_Tile) / $8
++	lb bc, BANK(ED_Tile), (ED_TileEnd - ED_Tile) / $8
+	jp CopyVideoDataDouble
 ```
 
 
