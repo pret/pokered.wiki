@@ -28,6 +28,9 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
   - [Lt. Surge's gym trash cans do not use the proper trash cans for the locks](#lt-surges-gym-trash-cans-do-not-use-the-proper-trash-cans-for-the-locks)
   - [Using the Escape Rope shows letters or JP characters instead of the proper sprite on SGB or DMG](#using-the-escape-rope-shows-letters-or-jp-characters-instead-of-the-proper-sprite-on-sgb-or-dmg)
   - [NPCs on the overworld aren't restricted correctly](#npcs-on-the-overworld-arent-restricted-correctly)
+  - [The lucky slot machine in the Game Corner doesn't stop when it should if you get a 7](#the-lucky-slot-machine-in-the-game-corner-doesnt-stop-when-it-should-if-you-get-a-7)
+  - [The lucky slot machine in the Game Corner doesn't stop when it should if there are two 7s or BARs on the middle or bottom of the wheel](#the-lucky-slot-machine-in-the-game-corner-doesnt-stop-when-it-should-if-there-are-two-7s-or-bars-on-the-middle-or-bottom-of-the-wheel)
+  - [The audio engine may borrow from the high byte of the wrong frequency](#the-audio-engine-may-borrow-from-the-high-byte-of-the-wrong-frequency)
   - [The Prof. Oak introduction uses Nidorina's cry instead of Nidorino's](#the-prof-oak-introduction-uses-nidorinas-cry-instead-of-nidorinos)
   - [`wd732` isn't cleared when starting a new game at the Cycling Road](#wd732-isnt-cleared-when-starting-a-new-game-at-the-cycling-road)
   - [Bad emulators cause the 'ED' tile to not display correctly](#bad-emulators-cause-the-ed-tile-to-not-display-correctly)
@@ -349,6 +352,42 @@ And finally, edit `left` in the same file:
 ```
 
 
+### The lucky slot machine in the Game Corner doesn't stop when it should if you get a 7
+
+Due to a small bug, when you get at least one 7 on the wheel, the wheel will still stop randomly like in other slot machines when it's supposed to stop as soon as you get said 7(s).
+
+**Fix:** Edit `SlotMachine_StopWheel1Early.loop` in [engine/slots/slot_machine.asm](https://github.com/pret/pokered/blob/master/engine/slots/slot_machine.asm):
+
+```diff
+	ld a, [hli]
+	cp HIGH(SLOTS7)
+-	jr c, .stopWheel ; condition never true
++	jr z, .stopWheel
+	dec c
+	jr nz, .loop
+	ret
+```
+
+
+### The lucky slot machine in the Game Corner doesn't stop when it should if there are two 7s or BARs on the middle or bottom of the wheel
+
+Due to another, similar yet possible, [bug to the above](#the-lucky-slot-machine-in-the-game-corner-doesnt-stop-when-it-should-if-you-get-a-7), when you either get two 7s or BARs or the bottom two adjacent wheels get 7s or BARs, the wheel doesn't stop early like it should.
+
+**Fix:** `SlotMachine_StopWheel2Early.sevenAndBarMode` in [engine/slots/slot_machine.asm](https://github.com/pret/pokered/blob/master/engine/slots/slot_machine.asm):
+
+```diff
+	call SlotMachine_FindWheel1Wheel2Matches
++	ret nz
+	ld a, [de]
+	cp HIGH(SLOTSBAR) + 1
+-	ret nc
++	jr c, .stopWheel
++	ld a, [wSlotMachineFlags]
++	bit 6, a
++	ret z
+```
+
+
 ### 'GetNames' applies to all names rather than only item names
 
 Due to a bug in `GetName`, it'll get TM/HM names for all names instead of only TM/HM names for TMs/HMs.
@@ -370,6 +409,33 @@ Due to a bug in `GetName`, it'll get TM/HM names for all names instead of only T
 +	ld a, b
 +	pop bc
 +	jr nz, .notMachine
+```
+
+
+### The audio engine may borrow from the high byte of the wrong frequency
+
+Due to an oversight in the audio engine code, when the slide variables are initialized, the result of borrowing from the high byte of the wrong frequency may make the result $200 (0x200) greater than it should.
+
+**Fix:** Edit `Audio*_InitPitchSlideVars.targetFrequencyGreater`, where * is the number corresponding to the asm file, in [audio/engine_1.asm](https://github.com/pret/pokered/blob/master/audio/engine_1.asm), [audio/engine_2.asm](https://github.com/pret/pokered/blob/master/audio/engine_2.asm), and [audio/engine_3.asm](https://github.com/pret/pokered/blob/master/audio/engine_3.asm):
+
+```diff
+-; Bug. Instead of borrowing from the high byte of the target frequency as it
+-; should, it borrows from the high byte of the current frequency instead.
+-; This means that the result will be 0x200 greater than it should be if the
+-; low byte of the current frequency is greater than the low byte of the
+-; target frequency.
+-	ld a, d
+-	sbc b
+-	ld d, a
+
++	push af
+	ld hl, wChannelPitchSlideTargetFrequencyHighBytes
+	add hl, bc
++	pop af
+	ld a, [hl]
++	sbc b
+	sub d
+	ld d, a
 ```
 
 
