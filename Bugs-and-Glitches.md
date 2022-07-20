@@ -342,7 +342,7 @@ Then edit `.checkHorizontal` in the same file:
 	jr .passable
 ```
 
-And finally, edit `left` in the same file:
+And finally, edit `.left` in the same file:
 
 ```diff
 	sub $1
