@@ -16,6 +16,7 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
   - [Moves that have 100% accuracy will miss in 1/256 uses](#moves-that-have-100-accuracy-will-miss-in-1256-uses)
   - [Focus Energy quarters the critical hit chance instead of quadrupling it when used](#focus-energy-quarters-the-critical-hit-chance-instead-of-quadrupling-it-when-used)
   - [Substitute may leave the user with 0 HP after it's used](#substitute-may-leave-the-user-with-0-hp-after-its-used)
+  - [Dual-type move effectiveness may be misreported](#dual-type-move-effectiveness-may-be-misreported)
   - [HP draining moves and Dream Eater may hit when they shouldn't](#hp-draining-moves-and-dream-eater-may-hit-when-they-shouldnt)
   - [PP restore moves do not account for PP Ups when used](#pp-restore-moves-do-not-account-for-pp-ups-when-used)
   - [Bide damage doesn't get cleared properly in link battles if you are the host](#bide-damage-doesnt-get-cleared-properly-in-link-battles-if-you-are-the-host)
@@ -107,6 +108,50 @@ Due to an oversight in the substitute health-checking code, in rare circumstance
 	jr c, .notEnoughHP ; underflow means user would be left with negative health
 -                           ; bug: since it only branches on carry, it will possibly leave user with 0 HP
 +	jr z, .notEnoughHP
+```
+
+
+### Dual-type move effectiveness may be misreported
+
+Due to an oversight in the type effectiveness message code, effectiveness messages for dual-typed Pokémon may be misreported by the game due to reading the incorrect entry in their effectiveness table.
+
+**Fix:** Edit `AdjustDamageForMoveType.matchingPairFound` in [engine/battle/core.asm](https://github.com/pret/pokered/blob/master/engine/battle/core.asm):
+
+```diff
+	push hl
+	push bc
+	inc hl
+	ld a, [wDamageMultipliers]
+	and $80
+	ld b, a
+	ld a, [hl] ; a = damage multiplier
+	ldh [hMultiplier], a
++	and a
++	jr z, .endmulti
++	ld c, a
++	ld a, [wUnusedC000]
++	bit 4, a
++	ld a, c
++	jr z, .skip_static
++	ld a, [wDamageMultipliers]
++	and $7f
++	jr .endmulti
++.skip_static
++	cp $05
++	jr nz, .nothalf
++	ld a, [wDamageMultipliers]
++	and $7f
++	srl a
++	jr .endmulti
++.nothalf
++	cp $14
++	jr nz, .endmulti
++	ld a, [wDamageMultipliers]
++	and $7f
++	sla a
++.endmulti
+	add b
+	ld [wDamageMultipliers], a
 ```
 
 
