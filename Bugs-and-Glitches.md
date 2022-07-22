@@ -30,12 +30,16 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
   - [NPCs on the overworld aren't restricted correctly](#npcs-on-the-overworld-arent-restricted-correctly)
   - [The lucky slot machine in the Game Corner doesn't stop when it should if you get a 7](#the-lucky-slot-machine-in-the-game-corner-doesnt-stop-when-it-should-if-you-get-a-7)
   - [The lucky slot machine in the Game Corner doesn't stop when it should if there are two 7s or BARs on the middle or bottom of the wheel](#the-lucky-slot-machine-in-the-game-corner-doesnt-stop-when-it-should-if-there-are-two-7s-or-bars-on-the-middle-or-bottom-of-the-wheel)
-  - [The audio engine may borrow from the high byte of the wrong frequency](#the-audio-engine-may-borrow-from-the-high-byte-of-the-wrong-frequency)
-  - [The Prof. Oak introduction uses Nidorina's cry instead of Nidorino's](#the-prof-oak-introduction-uses-nidorinas-cry-instead-of-nidorinos)
   - [`wd732` isn't cleared when starting a new game at the Cycling Road](#wd732-isnt-cleared-when-starting-a-new-game-at-the-cycling-road)
   - [Bad emulators cause the 'ED' tile to not display correctly](#bad-emulators-cause-the-ed-tile-to-not-display-correctly)
+- [Audio](#audio)
+  - [The battle victory music can sometimes play at the wrong time](#the-battle-victory-music-can-sometimes-play-at-the-wrong-time)
+  - [The audio engine may borrow from the high byte of the wrong frequency](#the-audio-engine-may-borrow-from-the-high-byte-of-the-wrong-frequency)
+  - [The Prof. Oak introduction uses Nidorina's cry instead of Nidorino's](#the-prof-oak-introduction-uses-nidorinas-cry-instead-of-nidorinos)
 - [Text](#text)
   - [The text used by Prof. Oak when he gives you 5 Pokéballs overwrites the second line with the last line](#the-text-used-by-prof-oak-when-he-gives-you-5-pokéballs-overwrites-the-second-line-with-the-last-line)
+- [Scripted events](#scripted-events)
+  - [The lucky slot machine can be the nonexistent slot machine 255 (-1)](#the-lucky-slot-machine-can-be-the-nonexistent-slot-machine-255--1)
 - [Internal engine routines](#internal-engine-routines)
   - [Saves corrupted by mid-save shutoff are not handled](#saves-corrupted-by-mid-save-shutoff-are-not-handled)
 
@@ -412,6 +416,92 @@ Due to a bug in `GetName`, it'll get TM/HM names for all names instead of only T
 ```
 
 
+### `wd732` isn't cleared when starting a new game at the Cycling Road
+
+Due to an oversight, the game doesn't clear `wd732` when you start a game with your previous save at the Cycling Road. This is a leftover from development when `wd732` was responsible for holding various debug flags.
+
+**Fix:** Edit `SetDefaultNames` in [engine/movie/oak_speech/oak_speech.asm](https://github.com/pret/pokered/blob/master/engine/movie/oak_speech/oak_speech.asm):
+
+```diff
+ SetDefaultNames:
+ 	ld a, [wLetterPrintingDelayFlags]
+ 	push af
+ 	ld a, [wOptions]
+ 	push af
++IF DEF(_DEBUG)
+ 	ld a, [wd732]
+ 	push af
++ENDC
+ 	ld hl, wPlayerName
+... 
+ 	call FillMemory
++IF DEF(_DEBUG)
+ 	pop af
+ 	ld [wd732], a
++ENDC
+ 	pop af
+ 	ld [wOptions], a
+ 	pop af
+ 	ld [wLetterPrintingDelayFlags], a
+```
+
+
+### Bad emulators cause the 'ED' tile to not display correctly
+
+Due to some emulators' poor coding, the 'ED' tile may not display correctly. Good emulators and real hardware don't exhibit this behavior, however this bugfix is added here for those that may want maximum compatibility with these poorly-written emulators.
+
+**Fix:** Edit `LoadEDTile` in [engine/menus/naming_screen.asm](https://github.com/pret/pokered/blob/master/engine/menus/naming_screen.asm):
+
+```diff
+	ld de, ED_Tile
+	ld hl, vFont tile $70
+-	ld bc, (ED_TileEnd - ED_Tile) / $8
+	; to fix the graphical bug on poor emulators
+-	;lb bc, BANK(ED_Tile), (ED_TileEnd - ED_Tile) / $8
++	lb bc, BANK(ED_Tile), (ED_TileEnd - ED_Tile) / $8
+	jp CopyVideoDataDouble
+```
+
+
+## Audio
+
+
+### The battle victory music can sometimes play at the wrong time
+
+Due to an oversight in the handling of the battle victory music, it can play in some circumstances when you actually lost, for example, when you explode your last Pokémon on a wild one and both faint.
+
+**Fix:** Edit `FaintEnemyPokemon` in [engine/battle/core.asm](https://github.com/pret/pokered/blob/master/engine/battle/core.asm):
+
+```diff
+.wild_win
+	call EndLowHealthAlarm
++	call AnyPartyAlive
++	ld a, d
++	and a
++	push af
+	ld a, MUSIC_DEFEATED_WILD_MON
+-	call PlayBattleVictoryMusic
++	call nz, PlayBattleVictoryMusic
+.sfxplayed
+-; bug: win sfx is played for wild battles before checking for player mon HP
+-; this can lead to odd scenarios where both player and enemy faint, as the win sfx plays yet the player never won the battle
+	ld hl, wBattleMonHP
+	ld a, [hli]
+	or [hl]
+	jr nz, .playermonnotfaint
+	ld a, [wInHandlePlayerMonFainted]
+	and a ; was this called by HandlePlayerMonFainted?
+	jr nz, .playermonnotfaint ; if so, don't call RemoveFaintedPlayerMon twice
+	call RemoveFaintedPlayerMon
+.playermonnotfaint
+-	call AnyPartyAlive
+-	ld a, d
+-	and a
++	pop af
+	ret z
+```
+
+
 ### The audio engine may borrow from the high byte of the wrong frequency
 
 Due to an oversight in the audio engine code, when the slide variables are initialized, the result of borrowing from the high byte of the wrong frequency may make the result $200 (0x200) greater than it should.
@@ -489,53 +579,6 @@ OakSpeechText2:
 ```
 
 
-### `wd732` isn't cleared when starting a new game at the Cycling Road
-
-Due to an oversight, the game doesn't clear `wd732` when you start a game with your previous save at the Cycling Road. This is a leftover from development when `wd732` was responsible for holding various debug flags.
-
-**Fix:** Edit `SetDefaultNames` in [engine/movie/oak_speech/oak_speech.asm](https://github.com/pret/pokered/blob/master/engine/movie/oak_speech/oak_speech.asm):
-
-```diff
- SetDefaultNames:
- 	ld a, [wLetterPrintingDelayFlags]
- 	push af
- 	ld a, [wOptions]
- 	push af
-+IF DEF(_DEBUG)
- 	ld a, [wd732]
- 	push af
-+ENDC
- 	ld hl, wPlayerName
-... 
- 	call FillMemory
-+IF DEF(_DEBUG)
- 	pop af
- 	ld [wd732], a
-+ENDC
- 	pop af
- 	ld [wOptions], a
- 	pop af
- 	ld [wLetterPrintingDelayFlags], a
-```
-
-
-### Bad emulators cause the 'ED' tile to not display correctly
-
-Due to some emulators' poor coding, the 'ED' tile may not display correctly. Good emulators and real hardware don't exhibit this behavior, however this bugfix is added here for those that may want maximum compatibility with these poorly-written emulators.
-
-**Fix:** Edit `LoadEDTile` in [engine/menus/naming_screen.asm](https://github.com/pret/pokered/blob/master/engine/menus/naming_screen.asm):
-
-```diff
-	ld de, ED_Tile
-	ld hl, vFont tile $70
--	ld bc, (ED_TileEnd - ED_Tile) / $8
-	; to fix the graphical bug on poor emulators
--	;lb bc, BANK(ED_Tile), (ED_TileEnd - ED_Tile) / $8
-+	lb bc, BANK(ED_Tile), (ED_TileEnd - ED_Tile) / $8
-	jp CopyVideoDataDouble
-```
-
-
 ## Text
 
 
@@ -550,6 +593,29 @@ Due to an oversight when translating the text for Prof. Oak in English Red/Blue,
 	line "BALL at it and try"
 -	line "to catch it!"
 +	cont "to catch it!"
+```
+
+
+## Scripted events
+
+
+### The lucky slot machine can be the nonexistent slot machine 255 (-1)
+
+Due to an off-by-one error, the slot machine that is determined by the game to be the lucky one can be the nonexistent slot machine -1 (or 255).
+
+**Fix:** Edit `CeladonGameCornerScript_48bcf` in [scripts/GameCorner.asm](https://github.com/pret/pokered/blob/master/scripts/GameCorner.asm):
+
+```diff
+	ld hl, wCurrentMapScriptFlags
+	bit 6, [hl]
+	res 6, [hl]
+	ret z
+	call Random
+	ldh a, [hRandomAdd]
+-	cp $7
++	cp $8
+	jr nc, .asm_48be2
+	ld a, $8
 ```
 
 
