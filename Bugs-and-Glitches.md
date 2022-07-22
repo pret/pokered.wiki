@@ -36,7 +36,8 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
 - [Audio](#audio)
   - [The battle victory music can sometimes play at the wrong time](#the-battle-victory-music-can-sometimes-play-at-the-wrong-time)
   - [The audio engine may borrow from the high byte of the wrong frequency](#the-audio-engine-may-borrow-from-the-high-byte-of-the-wrong-frequency)
-  - [Articuno's cry may get distorted when you see it in the binoculars on Route 15](#articunos-cry-may-get-distorted-when-you-see-it-in-the-binoculars-on-route-15)
+  - [Articuno's cry may get distorted when you see it in the binoculars on Route 15/Fossils play their Pokémon's cry when they shouldn't in Pewter Museum
+](#articunos-cry-may-get-distorted-when-you-see-it-in-the-binoculars-on-route-15fossils-play-their-pok%C3%A9mons-cry-when-they-shouldnt-in-pewter-museum)
   - [The Prof. Oak introduction uses Nidorina's cry instead of Nidorino's](#the-prof-oak-introduction-uses-nidorinas-cry-instead-of-nidorinos)
 - [Text](#text)
   - [The text used by Prof. Oak when he gives you 5 Pokéballs overwrites the second line with the last line](#the-text-used-by-prof-oak-when-he-gives-you-5-pokéballs-overwrites-the-second-line-with-the-last-line)
@@ -575,7 +576,7 @@ Due to an oversight in the audio engine code, when the slide variables are initi
 ```
 
 
-### Articuno's cry may get distorted when you see it in the binoculars on Route 15/Fossils play cry when they shouldn't in Pewter Museum
+### Articuno's cry may get distorted when you see it in the binoculars on Route 15/Fossils play their Pokémon's cry when they shouldn't in Pewter Museum
 
 When you see Articuno in the binoculars on Route 15, it's cry may be distorted and in some cases may sound like Nidoking. Pewter Museum has a similar problem where the fossils play the respective Pokémon's cry when fossils normally don't make any sound.
 
@@ -592,6 +593,19 @@ When you see Articuno in the binoculars on Route 15, it's cry may be distorted a
 +	jr z, .skipCry
 +	call PlayCry
 +.skipCry
+	call WaitForTextScrollButtonPress
+	call LoadScreenTilesFromBuffer1
+	call Delay3
+```
+
+And edit `Route15GateLeftBinoculars` in [engine/events/hidden_objects/route_15_binoculars.asm](https://github.com/pret/pokered/blob/master/engine/events/hidden_objects/route_15_binoculars.asm):
+
+```diff
+	tx_pre Route15UpstairsBinocularsText
+	ld a, ARTICUNO
+	ld [wcf91], a
+-	call PlayCry
+	jp DisplayMonFrontSpriteInBox
 ```
 
 
