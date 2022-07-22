@@ -39,7 +39,7 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
 - [Text](#text)
   - [The text used by Prof. Oak when he gives you 5 Pokéballs overwrites the second line with the last line](#the-text-used-by-prof-oak-when-he-gives-you-5-pokéballs-overwrites-the-second-line-with-the-last-line)
 - [Scripted events](#scripted-events)
-  - [The lucky slot machine can be the nonexistent slot machine 255 (-1)](#the-lucky-slot-machine-can-be-the-nonexistent-slot-machine-255--1)
+  - [The lucky slot machine in the Game Corner can be the nonexistent slot machine 255 (-1)](#the-lucky-slot-machine-in-the-game-corner-can-be-the-nonexistent-slot-machine-255--1)
 - [Internal engine routines](#internal-engine-routines)
   - [Saves corrupted by mid-save shutoff are not handled](#saves-corrupted-by-mid-save-shutoff-are-not-handled)
 
@@ -599,7 +599,7 @@ Due to an oversight when translating the text for Prof. Oak in English Red/Blue,
 ## Scripted events
 
 
-### The lucky slot machine can be the nonexistent slot machine 255 (-1)
+### The lucky slot machine in the Game Corner can be the nonexistent slot machine 255 (-1)
 
 Due to an off-by-one error, the slot machine that is determined by the game to be the lucky one can be the nonexistent slot machine -1 (or 255).
 
