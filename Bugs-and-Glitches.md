@@ -459,6 +459,14 @@ Due to a bug in `GetName`, it'll get TM/HM names for all names instead of only T
 +	ld a, b
 +	pop bc
 +	jr nz, .notMachine
+	cp HM01
+	jp nc, GetMachineName
++.notMachine
+	ldh a, [hLoadedROMBank]
+	push af
+	push hl
+	push bc
+	push de
 ```
 
 
