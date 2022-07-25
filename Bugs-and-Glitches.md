@@ -24,6 +24,7 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
   - [CoolTrainerFAI switches all the time at 10-20% health instead of 25%](#cooltrainerfai-switches-all-the-time-at-10-20%-health-instead-of-25)
   - [Blaine uses Super Potion even when his Pokémon aren't below 10% health](#blaine-uses-super-potion-even-when-his-pok%C3%A9mon-arent-below-10-health)
   - [Transformed Pokémon are assumed to be Dittos](#transformed-pok%C3%A9mon-are-assumed-to-be-dittos)
+  - [Exp. All gives half of the EXP of one participant instead of all participants](#exp-all-gives-half-of-the-exp-of-one-participant-instead-of-all-participants)
 - [Game engine](#game-engine)
   - [Cinnabar Island's left-facing shore tiles point to invalid Pokémon](#cinnabar-islands-left-facing-shore-tiles-point-to-invalid-pok%C3%A9mon)
   - [Lt. Surge's gym trash cans do not use the proper trash cans for the locks](#lt-surges-gym-trash-cans-do-not-use-the-proper-trash-cans-for-the-locks)
@@ -31,8 +32,11 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
   - [NPCs on the overworld aren't restricted correctly](#npcs-on-the-overworld-arent-restricted-correctly)
   - [The lucky slot machine in the Game Corner doesn't stop when it should if you get a 7](#the-lucky-slot-machine-in-the-game-corner-doesnt-stop-when-it-should-if-you-get-a-7)
   - [The lucky slot machine in the Game Corner doesn't stop when it should if there are two 7s or BARs on the middle or bottom of the wheel](#the-lucky-slot-machine-in-the-game-corner-doesnt-stop-when-it-should-if-there-are-two-7s-or-bars-on-the-middle-or-bottom-of-the-wheel)
+  - [`GetName` applies to all names rather than only item names](#getname-applies-to-all-names-rather-than-only-item-names)
   - [`wd732` isn't cleared when starting a new game at the Cycling Road](#wd732-isnt-cleared-when-starting-a-new-game-at-the-cycling-road)
   - [Bad emulators cause the 'ED' tile to not display correctly](#bad-emulators-cause-the-ed-tile-to-not-display-correctly)
+- [Graphics](#graphics)
+  - [Sliding of trainer and Pokémon graphics can cause tearing](#sliding-of-trainer-and-pok%C3%A9mon-graphics-can-cause-tearing)
 - [Audio](#audio)
   - [The battle victory music can sometimes play at the wrong time](#the-battle-victory-music-can-sometimes-play-at-the-wrong-time)
   - [The audio engine may borrow from the high byte of the wrong frequency](#the-audio-engine-may-borrow-from-the-high-byte-of-the-wrong-frequency)
@@ -271,6 +275,14 @@ Just like the bug from [Generation 2](https://github.com/pret/pokecrystal/blob/m
 -	ld [wEnemyMonSpecies2], a
 	jr .skip6
 ```
+
+
+### Exp. All gives half of the EXP of one participant instead of all participants
+
+Due to an oversight in the Exp. All code, the Exp. All gives half of the EXP of *only one* participant instead of half the EXP of all participants to each Pokémon in the party.
+
+**Fix:** Store the number of non-fainted Pokémon participants earlier in the Exp. All code, multiply by the amount of non-fainted members, and store the experience back in the `wEnemyMonBaseStats` structure in the proper locations after this has completed.
+[jojobear13's full explanation of the fix](https://cdn.discordapp.com/attachments/998989424174039141/999408221221560320/new_2.txt)
 
 
 ## Game engine
@@ -514,6 +526,80 @@ Due to some emulators' poor coding, the 'ED' tile may not display correctly. Goo
 -	;lb bc, BANK(ED_Tile), (ED_TileEnd - ED_Tile) / $8
 +	lb bc, BANK(ED_Tile), (ED_TileEnd - ED_Tile) / $8
 	jp CopyVideoDataDouble
+```
+
+
+## Graphics
+
+
+### Sliding of trainer and Pokémon graphics can cause tearing
+
+Tearing will occur when trainer and Pokémon graphics are slid across the screen, in cases of switching out, fainting, trainer dialog, etc.
+This is because background transfers are enabled during when these effects are used.
+
+**Fix:** Edit `SlideDownFaintedMonPic` in [engine/battle/core.asm](https://github.com/pret/pokered/blob/master/engine/battle/core.asm):
+
+```diff
+.slideStepLoop ; each iteration, the mon is slid down one row
+	push bc
+	push de
+	push hl
+	ld b, 6 ; number of rows
++	xor a
++	ld [hAutoBGTransferEnabled], a
+.rowLoop
+	push bc
+	push hl
+	push de
+	ld bc, $7
+	call CopyData
+```
+
+```diff
+	dec b
+	jr nz, .rowLoop
+	ld bc, SCREEN_WIDTH
+	add hl, bc
+	ld de, SevenSpacesText
+	call PlaceString
++	ld a, 1
++	ld [hAutoBGTransferEnabled], a
+	ld c, 2
+	call DelayFrames
+	pop hl
+	pop de
+	pop bc
+```
+
+as well as `SlideTrainerPicOffScreen` later in the same file:
+
+```diff
+	ldh [hSlideAmount], a
+	ld c, a
+.slideStepLoop ; each iteration, the trainer pic is slid one tile left/right
+	push bc
+	push hl
+	ld b, 7 ; number of rows
++	xor a
++	ld [hAutoBGTransferEnabled], a
+.rowLoop
+	push hl
+	ldh a, [hSlideAmount]
+	ld c, a
+```
+
+```diff
+.nextColumn
+	dec c
+	jr nz, .columnLoop
+	pop hl
+	ld de, 20
+	add hl, de
+	dec b
+	jr nz, .rowLoop
++	ld a, 1
++	ld [hAutoBGTransferEnabled], a
+
 ```
 
 
