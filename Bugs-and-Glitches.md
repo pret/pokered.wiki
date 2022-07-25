@@ -599,7 +599,10 @@ as well as `SlideTrainerPicOffScreen` later in the same file:
 	jr nz, .rowLoop
 +	ld a, 1
 +	ld [hAutoBGTransferEnabled], a
-
+	ld c, 2
+	call DelayFrames
+	pop hl
+	pop bc
 ```
 
 
