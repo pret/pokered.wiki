@@ -20,6 +20,7 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
   - [HP draining moves and Dream Eater may hit when they shouldn't](#hp-draining-moves-and-dream-eater-may-hit-when-they-shouldnt)
   - [PP restore moves do not account for PP Ups when used](#pp-restore-moves-do-not-account-for-pp-ups-when-used)
   - [Bide damage doesn't get cleared properly in link battles if you are the host](#bide-damage-doesnt-get-cleared-properly-in-link-battles-if-you-are-the-host)
+  - [Struggle may not function correctly if any move has at least one PP Up](#struggle-may-not-function-correctly-if-any-move-has-at-least-one-pp-up)
 - [Single-player battle engine](#single-player-battle-engine)
   - [CoolTrainerFAI switches all the time at 10-20% health instead of 25%](#cooltrainerfai-switches-all-the-time-at-10-20%-health-instead-of-25)
   - [Blaine uses Super Potion even when his Pokémon aren't below 10% health](#blaine-uses-super-potion-even-when-his-pok%C3%A9mon-arent-below-10-health)
@@ -27,6 +28,7 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
   - [Exp. All gives half of the EXP of one participant instead of all participants](#exp-all-gives-half-of-the-exp-of-one-participant-instead-of-all-participants)
 - [Game engine](#game-engine)
   - [Cinnabar Island's left-facing shore tiles point to invalid Pokémon](#cinnabar-islands-left-facing-shore-tiles-point-to-invalid-pok%C3%A9mon)
+  - [Star grass tiles don't yield any Pokémon encounters](#star-grass-tiles-dont-yield-any-pok%C3%A9mon-encounters)
   - [Lt. Surge's gym trash cans do not use the proper trash cans for the locks](#lt-surges-gym-trash-cans-do-not-use-the-proper-trash-cans-for-the-locks)
   - [Using the Escape Rope shows letters or JP characters instead of the proper sprite on SGB or DMG](#using-the-escape-rope-shows-letters-or-jp-characters-instead-of-the-proper-sprite-on-sgb-or-dmg)
   - [NPCs on the overworld aren't restricted correctly](#npcs-on-the-overworld-arent-restricted-correctly)
@@ -231,6 +233,19 @@ Due to an oversight, Bide damage doesn't get cleared properly, only clearing the
 ```
 
 
+### Struggle may not function correctly if any move has at least one PP Up
+
+Struggle, due to an oversight, doesn't account for any PP Ups on any moves, leaving some Pokémon potentially defenseless without any PP on any moves to use. This was fixed in Yellow.
+
+**Fix:** Edit `AnyMoveToSelect.allMovesChecked` in [engine/battle/core.asm](https://github.com/pret/pokered/blob/master/engine/battle/core.asm):
+
+```diff
+-	and a ; any PP left?
++	and $3f ; any PP left?
+	ret nz ; return if a move has PP left
+```
+
+
 ## Single-player battle engine
 
 
@@ -297,14 +312,48 @@ Due to an oversight in the Exp. All code, the Exp. All gives half of the EXP of 
 
 Due to an oversight in the localizations of Red/Blue/Yellow, the left-facing shore tiles of Cinnabar Island will allow players to encounter Pokémon from a glitched table rather than the normal table for the route. This oversight [was responsible for the discovery of Missingno.](https://github.com/pret/pokered/wiki/Trivia) as well as other various glitch Pokémon.
 
-**Fix:** Edit [engine/battle/wild_encounters.asm](https://github.com/pret/pokered/blob/master/engine/battle/wild_encounters.asm):
+**Fix:** Edit `TryDoWildEncounter.next` in [engine/battle/wild_encounters.asm](https://github.com/pret/pokered/blob/master/engine/battle/wild_encounters.asm):
 
 ```diff
 .next
 ; determine if wild pokemon can appear in the half-block we're standing in
-; is the bottom right tile (9,9) of the half-block we're standing in a grass/water tile?
+-; is the bottom right tile (9,9) of the half-block we're standing in a grass/water tile?
++; is the bottom left tile (8,9) of the half-block we're standing in a grass/water tile?
++; note that by using the bottom left tile, this prevents the "left-shore" tiles from generating grass encounters
 -	hlcoord 9, 9
 +	hlcoord 8, 9
+```
+
+
+### Star grass tiles don't yield any Pokémon encounters
+
+For some reason, in the forest tileset, the extra grass tile, known as 'star grass', has no potential for wild Pokémon encounters like it should.
+
+**Fix:** Edit `TryDoWildEncounter.next` in [engine/battle/wild_encounters.asm](https://github.com/pret/pokered/blob/master/engine/battle/wild_encounters.asm):
+
+```diff
+	hlcoord 9, 9
+	ld c, [hl]
+-	ld a, [wGrassTile]
+-	cp c
++	call TestGrassTile
+	ld a, [wGrassRate]
+```
+
+and add this function (`TestGrassTile`) below `TryDoWildEncounter` later in the same file:
+
+```
+TestGrassTile:
+	ld a, [wGrassTile]
+	cp c
+	jr z, .return
+	ld a, [wCurMapTileset]
+	cp FOREST
+	jr nz, .return
+	ld a, $34	; check for the extra grass tile in the forest tileset
+	cp c
+.return
+	ret
 ```
 
 
