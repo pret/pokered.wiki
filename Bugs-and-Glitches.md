@@ -235,7 +235,7 @@ Due to an oversight, Bide damage doesn't get cleared properly, only clearing the
 
 ### Struggle may not function correctly if any move has at least one PP Up
 
-Struggle, due to an oversight, doesn't account for any PP Ups on any moves, leaving some Pokémon potentially defenseless without any PP on any moves to use. This was fixed in Yellow.
+Struggle, due to an oversight, doesn't account for any PP Ups on any moves, leaving some Pokémon potentially defenseless without any PP on any moves to use (could also occur with Disable on their only move). This was fixed in Yellow.
 
 **Fix:** Edit `AnyMoveToSelect.allMovesChecked` in [engine/battle/core.asm](https://github.com/pret/pokered/blob/master/engine/battle/core.asm):
 
@@ -293,6 +293,36 @@ Just like the bug from [Generation 2](https://github.com/pret/pokecrystal/blob/m
 -	ld a, DITTO
 -	ld [wEnemyMonSpecies2], a
 	jr .skip6
+```
+
+
+### Move swap sound is played in the wrong bank
+
+Due to an oversight, the move swap sound is played from the wrong bank, playing the wrong sound as a result. Fixed in Yellow.
+
+**Fix:** Edit `OneTwoAndText` in [engine/pokemon/learn_move.asm](https://github.com/pret/pokered/blob/master/engine/pokemon/learn_move.asm):
+
+```diff
+	text_far _OneTwoAndText
+	text_pause
+	text_asm
++	push af
++	push bc
++	push de
++	push hl
++	ld a, $1
++	ld [wMuteAudioAndPauseMusic], a
++	call DelayFrame
++	ld a, [wAudioROMBank]
++	push af
++	ld a, BANK(SFX_Swap_1)
++	ld [wAudioROMBank], a
++	ld [wAudioSavedROMBank], a
++	call WaitForSoundToFinish
+	ld a, SFX_SWAP
+-	call PlaySoundWaitForCurrent
+	ld hl, PoofText
+	ret
 ```
 
 
