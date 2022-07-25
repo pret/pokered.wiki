@@ -321,6 +321,17 @@ Due to an oversight, the move swap sound is played from the wrong bank, playing 
 +	call WaitForSoundToFinish
 	ld a, SFX_SWAP
 -	call PlaySoundWaitForCurrent
++	call PlaySound
++	call WaitForSoundToFinish
++	pop af
++	ld [wAudioROMBank], a
++	ld [wAudioSavedROMBank], a
++	xor a
++	ld [wMuteAudioAndPauseMusic], a
++	pop hl
++	pop de
++	pop bc
++	pop af
 	ld hl, PoofText
 	ret
 ```
