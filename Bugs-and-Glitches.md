@@ -30,6 +30,7 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
   - [Lt. Surge's gym trash cans do not use the proper trash cans for the locks](#lt-surges-gym-trash-cans-do-not-use-the-proper-trash-cans-for-the-locks)
   - [Using the Escape Rope shows letters or JP characters instead of the proper sprite on SGB or DMG](#using-the-escape-rope-shows-letters-or-jp-characters-instead-of-the-proper-sprite-on-sgb-or-dmg)
   - [NPCs on the overworld aren't restricted correctly](#npcs-on-the-overworld-arent-restricted-correctly)
+  - [Trainers' end battle text 2 isn't read correctly](#trainers-end-battle-text-2-isnt-read-correctly)
   - [The lucky slot machine in the Game Corner doesn't stop when it should if you get a 7](#the-lucky-slot-machine-in-the-game-corner-doesnt-stop-when-it-should-if-you-get-a-7)
   - [The lucky slot machine in the Game Corner doesn't stop when it should if there are two 7s or BARs on the middle or bottom of the wheel](#the-lucky-slot-machine-in-the-game-corner-doesnt-stop-when-it-should-if-there-are-two-7s-or-bars-on-the-middle-or-bottom-of-the-wheel)
   - [`GetName` applies to all names rather than only item names](#getname-applies-to-all-names-rather-than-only-item-names)
@@ -412,6 +413,37 @@ And finally, edit `.left` in the same file:
 -	jr c, .impassable  ; if [x#SPRITESTATEDATA2_XDISPLACEMENT] == 0, don't go
 +	cp $3
 +	jr c, .impassable
+```
+
+
+### Trainers' end battle text 2 isn't read correctly
+
+Due to a small oversight in the reading and parsing of enemy trainer data, a second end-of-battle text pointer is read yet is overwritten immediately afterwards.
+
+**Fix:** Edit `ReadTrainerHeaderInfo.nonZeroOffset` in [home/trainers.asm](https://github.com/pret/pokered/blob/master/home/trainers.asm):
+
+```diff
+	cp $2
+	jr z, .readPointer ; read flag's byte ptr
+	cp $4
+	jr z, .readPointer ; read before battle text
+	cp $6
+	jr z, .readPointer ; read after battle text
+	cp $8
+	jr z, .readPointer ; read end battle text
+	cp $a
+-	jr nz, .done
+-	ld a, [hli]        ; read end battle text (2) but override the result afterwards (XXX why, bug?)
+-	ld d, [hl]
+-	ld e, a
+-	jr .done
++	jr z, .readPointer ; read end battle text (2)
+```
+
+and edit `TalkToTrainer.trainerNotYetFought` later in the same file:
+
+```diff
+	call ReadTrainerHeaderInfo     ; (?) does nothing apparently (maybe bug in ReadTrainerHeaderInfo)
 ```
 
 
