@@ -436,6 +436,7 @@ Due to a small oversight in the reading and parsing of enemy trainer data, a sec
 -	ld a, [hli]        ; read end battle text (2) but override the result afterwards (XXX why, bug?)
 -	ld d, [hl]
 -	ld e, a
+-	jr .done
 +	jr z, .readPointer ; read end battle text (2)
 .readPointer
 	ld a, [hli]
