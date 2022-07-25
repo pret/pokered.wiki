@@ -31,6 +31,8 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
   - [Using the Escape Rope shows letters or JP characters instead of the proper sprite on SGB or DMG](#using-the-escape-rope-shows-letters-or-jp-characters-instead-of-the-proper-sprite-on-sgb-or-dmg)
   - [NPCs on the overworld aren't restricted correctly](#npcs-on-the-overworld-arent-restricted-correctly)
   - [Trainers' end battle text 2 isn't read correctly](#trainers-end-battle-text-2-isnt-read-correctly)
+  - [Random items can cause Pokémon to evolve](#random-items-can-cause-pok%C3%A9mon-to-evolve)
+  - [Erroneous stone evolutions can cause Pokémon to evolve](#erroneous-stone-evolutions-can-cause-pok%C3%A9mon-to-evolve)
   - [The lucky slot machine in the Game Corner doesn't stop when it should if you get a 7](#the-lucky-slot-machine-in-the-game-corner-doesnt-stop-when-it-should-if-you-get-a-7)
   - [The lucky slot machine in the Game Corner doesn't stop when it should if there are two 7s or BARs on the middle or bottom of the wheel](#the-lucky-slot-machine-in-the-game-corner-doesnt-stop-when-it-should-if-there-are-two-7s-or-bars-on-the-middle-or-bottom-of-the-wheel)
   - [`GetName` applies to all names rather than only item names](#getname-applies-to-all-names-rather-than-only-item-names)
@@ -38,6 +40,7 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
   - [Bad emulators cause the 'ED' tile to not display correctly](#bad-emulators-cause-the-ed-tile-to-not-display-correctly)
 - [Graphics](#graphics)
   - [Sliding of trainer and Pokémon graphics can cause tearing](#sliding-of-trainer-and-pok%C3%A9mon-graphics-can-cause-tearing)
+  - [The lower-right tile of Pokémon backsprites are deleted when sliding offscreen](#the-lower---right-tile-of-pok%C3%A9mon-backsprites-are-deleted-when-sliding-offscreen)
 - [Audio](#audio)
   - [The battle victory music can sometimes play at the wrong time](#the-battle-victory-music-can-sometimes-play-at-the-wrong-time)
   - [The audio engine may borrow from the high byte of the wrong frequency](#the-audio-engine-may-borrow-from-the-high-byte-of-the-wrong-frequency)
@@ -432,12 +435,11 @@ Due to a small oversight in the reading and parsing of enemy trainer data, a sec
 	cp $8
 	jr z, .readPointer ; read end battle text
 	cp $a
--	jr nz, .done
+	jr nz, .done
 -	ld a, [hli]        ; read end battle text (2) but override the result afterwards (XXX why, bug?)
 -	ld d, [hl]
 -	ld e, a
 -	jr .done
-+	jr z, .readPointer ; read end battle text (2)
 .readPointer
 	ld a, [hli]
 	ld h, [hl]
@@ -453,6 +455,67 @@ and edit `TalkToTrainer.trainerNotYetFought` later in the same file:
 	ld a, $a
 -	call ReadTrainerHeaderInfo     ; (?) does nothing apparently (maybe bug in ReadTrainerHeaderInfo)
 +	call ReadTrainerHeaderInfo     ; print end battle text (2)
+```
+
+
+### Random items can cause Pokémon to evolve
+
+An oversight in the level-up evolution code in Red and Blue can cause random items to be able to evolve Pokémon into glitch Pokémon and vice versa as well as glitch Pokémon into other glitch Pokémon. This was fixed in Yellow.
+
+**Fix:** Edit `EvolutionAfterBattle` in [engine/pokemon/evos_moves.asm](https://github.com/pret/pokered/blob/master/engine/engine/pokemon/evos_moves.asm):
+
+```diff
+	ld [wEvolutionOccurred], a
+	dec a
+	ld [wWhichPokemon], a
+	push hl
+	push bc
+	push de
++	ld hl, wStartBattleLevels
++	push hl
+	ld hl, wPartyCount
+	push hl
+```
+
+And edit `Evolution_PartyMonLoop` later in the same file:
+
+```diff
+	ld hl, wWhichPokemon
+	inc [hl]
+	pop hl
++	pop de
++	ld a, [de]
++	ld [wTempCoins1], a
++	inc de
+	inc hl
+	ld a, [hl]
+	cp $ff ; have we reached the end of the party?
+	jp z, .done
+	ld [wEvoOldSpecies], a
++	push de
+	push hl
+	ld a, [wWhichPokemon]
+	ld c, a
+	ld hl, wCanEvolveFlags
+```
+
+
+### Erroneous stone evolutions can cause Pokémon to evolve
+
+Due to an oversight in Red and Blue, erroneous stone evolutions can potentially cause the same effect as with [the above bug](#random-items-can-cause-pok%C3%A9mon-to-evolve). This was fixed in Yellow.
+
+**Fix:** Edit `Evolution_PartyMonLoop.checkItemEvo` in [engine/pokemon/evos_moves.asm](https://github.com/pret/pokered/blob/master/engine/engine/pokemon/evos_moves.asm):
+
+```diff
++	ld a, [wIsInBattle] ; are we in battle?
++	and a
+	ld a, [hli]
++	jp nz, .nextEvoEntry1 ; don't evolve if we're in a battle as wcf91 could be holding the last mon sent out
+	ld b, a ; evolution item
+-	ld a, [wcf91] ; this is supposed to be the last item used, but it is also used to hold species numbers
++	ld a, [wcf91] ; last item used
+	cp b ; was the evolution item in this entry used?
+	jp nz, .nextEvoEntry1 ; if not, go to the next evolution entry
 ```
 
 
@@ -538,7 +601,7 @@ Due to an oversight, the game doesn't clear `wd732` when you start a game with y
  	push af
 +IF DEF(_DEBUG)
  	ld a, [wd732]
- 	push af
+	push af
 +ENDC
  	ld hl, wPlayerName
 ... 
@@ -646,6 +709,39 @@ as well as `SlideTrainerPicOffScreen` later in the same file:
 	call DelayFrames
 	pop hl
 	pop bc
+```
+
+
+### The lower-right tile of Pokémon backsprites are deleted when sliding offscreen
+
+Due to a slight off-by-one error, Pokémon backsprites have their lower-right corner deleted off screen before it has a chance to be slid off.
+This was partially fixed in Yellow.
+
+**Fix:** Edit `_AnimationSlideMonOff` in [engine/battle/animations.asm](https://github.com/pret/pokered/blob/master/engine/battle/animations.asm):
+
+```diff
+	ld a, [hl]
+	add 7
+-; This is a bug. The lower right corner tile of the mon back pic is blanked
+-; while the mon is sliding off the screen. It should compare with the max tile
+-; plus one instead.
+-	cp $61
++	cp $62
+	ret c
+	ld a, " "
+	ret
+```
+
+```diff
+	ld a, [hl]
+	sub 7
+-; This has the same problem as above, but it has no visible effect because
+-; the lower right tile is in the first column to slide off the screen.
+-	cp $30
++	cp $31
+	ret c
+	ld a, " "
+	ret
 ```
 
 
