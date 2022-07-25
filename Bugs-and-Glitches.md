@@ -436,7 +436,6 @@ Due to a small oversight in the reading and parsing of enemy trainer data, a sec
 -	ld a, [hli]        ; read end battle text (2) but override the result afterwards (XXX why, bug?)
 -	ld d, [hl]
 -	ld e, a
--	jr .done
 +	jr z, .readPointer ; read end battle text (2)
 .readPointer
 	ld a, [hli]
@@ -452,7 +451,7 @@ and edit `TalkToTrainer.trainerNotYetFought` later in the same file:
 	call PrintText
 	ld a, $a
 -	call ReadTrainerHeaderInfo     ; (?) does nothing apparently (maybe bug in ReadTrainerHeaderInfo)
-+	call ReadTrainerHeaderInfo     ; read end battle text (2)
++	call ReadTrainerHeaderInfo     ; print end battle text (2)
 ```
 
 
