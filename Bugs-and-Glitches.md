@@ -443,7 +443,12 @@ Due to a small oversight in the reading and parsing of enemy trainer data, a sec
 and edit `TalkToTrainer.trainerNotYetFought` later in the same file:
 
 ```diff
-	call ReadTrainerHeaderInfo     ; (?) does nothing apparently (maybe bug in ReadTrainerHeaderInfo)
+	ld a, $4
+	call ReadTrainerHeaderInfo     ; print before battle text
+	call PrintText
+	ld a, $a
+-	call ReadTrainerHeaderInfo     ; (?) does nothing apparently (maybe bug in ReadTrainerHeaderInfo)
++	call ReadTrainerHeaderInfo     ; read end battle text (2)
 ```
 
 
