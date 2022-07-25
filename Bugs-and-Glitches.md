@@ -282,6 +282,7 @@ Just like the bug from [Generation 2](https://github.com/pret/pokecrystal/blob/m
 Due to an oversight in the Exp. All code, the Exp. All gives half of the EXP of *only one* participant instead of half the EXP of all participants to each Pokémon in the party.
 
 **Fix:** Store the number of non-fainted Pokémon participants earlier in the Exp. All code, multiply by the amount of non-fainted members, and store the experience back in the `wEnemyMonBaseStats` structure in the proper locations after this has completed.
+
 [jojobear13's full explanation of the fix](https://cdn.discordapp.com/attachments/998989424174039141/999408221221560320/new_2.txt)
 
 
@@ -535,6 +536,7 @@ Due to some emulators' poor coding, the 'ED' tile may not display correctly. Goo
 ### Sliding of trainer and Pokémon graphics can cause tearing
 
 Tearing will occur when trainer and Pokémon graphics are slid across the screen, in cases of switching out, fainting, trainer dialog, etc.
+
 This is because background transfers are enabled during when these effects are used.
 
 **Fix:** Edit `SlideDownFaintedMonPic` in [engine/battle/core.asm](https://github.com/pret/pokered/blob/master/engine/battle/core.asm):
