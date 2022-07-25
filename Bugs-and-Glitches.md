@@ -259,7 +259,7 @@ Due to an oversight in Blaine's AI in Red/Blue, the routine that checks if Blain
 
 ### Transformed Pokémon are assumed to be Dittos
 
-Just like the bug from [Generation 2](https://github.com/pret/pokecrystal/blob/master/docs/bugs_and_glitches.md#catching-a-transformed-pok%C3%A9mon-always-catches-a-ditto) [(webpage version here)](https://pret.github.io/pokecrystal/bugs_and_glitches.html#catching-a-transformed-pokmon-always-catches-a-ditto), Transformed Pokémon are assumed to be Dittos and therefore this is a bug that was carried into Gen 2.
+Just like the bug from [Generation 2](https://github.com/pret/pokecrystal/blob/master/docs/bugs_and_glitches.md#catching-a-transformed-pok%C3%A9mon-always-catches-a-ditto) [(webpage version here)](https://pret.github.io/pokecrystal/bugs_and_glitches.html#catching-a-transformed-pok%C3%A9mon-always-catches-a-ditto), Transformed Pokémon are assumed to be Dittos and therefore this is a bug that was carried into Gen 2.
 
 **Fix:** Edit `ItemUseBall.skipShakeCalculations` in [engine/items/item_effects.asm](https://github.com/pret/pokered/blob/master/engine/items/item_effects.asm):
 
@@ -438,7 +438,7 @@ Due to another, similar yet possible, [bug to the above](#the-lucky-slot-machine
 ```
 
 
-### 'GetNames' applies to all names rather than only item names
+### `GetName` applies to all names rather than only item names
 
 Due to a bug in `GetName`, it'll get TM/HM names for all names instead of only TM/HM names for TMs/HMs.
 
