@@ -6,6 +6,7 @@ These are parts of the code that do not work *incorrectly*, like [bugs and glitc
 
 - [_JumpMoveEffect overflows after 128 or more move effects](#_jumpmoveeffect-overflows-after-128-or-more-effects)
 - [Object events and BG events use the same event list](#object-events-and-bg-events-use-the-same-event-list)
+- [Three copies of the audio engine exist](#three-copies-of-the-audio-engine-exist)
 
 
 ### _JumpMoveEffect overflows after 128 or more move effects
