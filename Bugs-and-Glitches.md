@@ -545,7 +545,7 @@ and edit `TalkToTrainer.trainerNotYetFought` later in the same file:
 	call PrintText
 	ld a, $a
 -	call ReadTrainerHeaderInfo     ; (?) does nothing apparently (maybe bug in ReadTrainerHeaderInfo)
-+	call ReadTrainerHeaderInfo     ; print end battle text (2)
++	call ReadTrainerHeaderInfo     ; read end battle text (2)
 ```
 
 
