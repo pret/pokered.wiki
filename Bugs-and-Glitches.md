@@ -1018,8 +1018,8 @@ Due to an oversight when translating the text for Prof. Oak in English Red/Blue,
 ```diff
 	para "Just throw a #"
 -	line "BALL at it and try"
-+	line "BALL at it and"
 -	line "to catch it!"
++	line "BALL at it and"
 +	cont "try to catch it!"
 ```
 
