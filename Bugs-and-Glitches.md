@@ -352,7 +352,7 @@ Due to an oversight in the Exp. All code, the Exp. All gives half of the EXP of 
 
 ### Cinnabar Island's left-facing shore tiles point to invalid Pokémon
 
-Due to an oversight in the localizations of Red/Blue/Yellow, the left-facing shore tiles of Cinnabar Island will allow players to encounter Pokémon from a glitched table rather than the normal table for the route. This oversight [was responsible for the discovery of Missingno.](https://github.com/pret/pokered/wiki/Trivia) as well as other various glitch Pokémon.
+Due to an oversight in the localizations of Red/Blue/Yellow, the left-facing shore tiles of Cinnabar Island will allow players to encounter Pokémon from a glitched table rather than the normal table for the route. This oversight [was responsible for the discovery of Missingno.](https://github.com/pret/pokered/wiki/Trivia) as well as other various glitch Pokémon. This also fixes [the below bug](#star-grass-tiles-dont-yield-any-pok%C3%A9mon-encounters).
 
 **Fix:** Edit `TryDoWildEncounter.next` in [engine/battle/wild_encounters.asm](https://github.com/pret/pokered/blob/master/engine/battle/wild_encounters.asm):
 
@@ -369,7 +369,7 @@ Due to an oversight in the localizations of Red/Blue/Yellow, the left-facing sho
 
 ### Star grass tiles don't yield any Pokémon encounters
 
-For some reason, in the forest tileset, the extra grass tile, known as 'star grass', has no potential for wild Pokémon encounters like it should.
+For some reason, in the forest tileset, the extra grass tile, known as 'star grass', has no potential for wild Pokémon encounters like it should. This fix allows you to fix the star grass without fixing [the above bug](#cinnabar-islands-left-facing-shore-tiles-point-to-invalid-pok%C3%A9mon).
 
 **Fix:** Edit `TryDoWildEncounter.next` in [engine/battle/wild_encounters.asm](https://github.com/pret/pokered/blob/master/engine/battle/wild_encounters.asm):
 
