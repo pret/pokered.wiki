@@ -35,6 +35,7 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
   - [Trainers' end battle text 2 isn't read correctly](#trainers-end-battle-text-2-isnt-read-correctly)
   - [Random items can cause Pokémon to evolve](#random-items-can-cause-pok%C3%A9mon-to-evolve)
   - [Erroneous stone evolutions can cause Pokémon to evolve](#erroneous-stone-evolutions-can-cause-pok%C3%A9mon-to-evolve)
+  - [Smoke puffs from Strength boulders don't show up correctly](#smoke-puffs-from-strength-boulders-dont-show-up-correctly)
   - [The lucky slot machine in the Game Corner doesn't stop when it should if you get a 7](#the-lucky-slot-machine-in-the-game-corner-doesnt-stop-when-it-should-if-you-get-a-7)
   - [The lucky slot machine in the Game Corner doesn't stop when it should if there are two 7s or BARs on the middle or bottom of the wheel](#the-lucky-slot-machine-in-the-game-corner-doesnt-stop-when-it-should-if-there-are-two-7s-or-bars-on-the-middle-or-bottom-of-the-wheel)
   - [`GetName` applies to all names rather than only item names](#getname-applies-to-all-names-rather-than-only-item-names)
@@ -606,6 +607,26 @@ Due to an oversight in Red and Blue, erroneous stone evolutions can potentially 
 +	ld a, [wcf91] ; last item used
 	cp b ; was the evolution item in this entry used?
 	jp nz, .nextEvoEntry1 ; if not, go to the next evolution entry
+```
+
+
+### Smoke puffs from Strength boulders don't show up correctly
+
+Due to an oversight (more precisely, a developer brainfart in the 90s), the puffs of smoke that show for moving boulders with Strength don't show up correctly.
+
+**Fix:** Edit `AdjustOAMBlockYPos2.loop` in [engine/battle/animations.asm](https://github.com/pret/pokered/blob/master/engine/battle/animations.asm):
+
+```diff
+	ld a, [hl]
+	add b
+	cp 112
+	jr c, .skipSettingPreviousEntrysAttribute
+-	dec hl
+	ld a, 160 ; bug, sets previous OAM entry's attribute
+	ld [hli], a
+.skipSettingPreviousEntrysAttribute
+	ld [hl], a
+	add hl, de
 ```
 
 
