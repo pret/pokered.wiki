@@ -622,7 +622,8 @@ Due to an oversight (more precisely, a developer brainfart in the 90s), the puff
 	cp 112
 	jr c, .skipSettingPreviousEntrysAttribute
 -	dec hl
-	ld a, 160 ; bug, sets previous OAM entry's attribute
+-	ld a, 160 ; bug, sets previous OAM entry's attribute
++	ld a, 160
 	ld [hli], a
 .skipSettingPreviousEntrysAttribute
 	ld [hl], a
