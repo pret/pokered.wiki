@@ -5,6 +5,7 @@ These are parts of the code that do not work *incorrectly*, like [bugs and glitc
 ## Contents
 
 - [_JumpMoveEffect overflows after 128 or more move effects](#_jumpmoveeffect-overflows-after-128-or-more-effects)
+- [Object events and BG events use the same event list](#object-events-and-bg-events-use-the-same-event-list)
 
 
 ### _JumpMoveEffect overflows after 128 or more move effects
@@ -36,4 +37,18 @@ This design flaw prevents you from using more than 128 move effects.
      ld l, a
      jp hl
 ```
+
+
+### Object events and BG events use the same event list
+
+The same event list defines both object and BG events, with object events defined at the lower end and BG events defined at the higher end.
+Due to this, it's impossible to have BG events and object events sharing the same ID.
+
+**Fix:** Edit `DisplayTextID` in [home/text_script.asm](https://github.com/pret/pokered/blob/master/home/text_script.asm) to check for these IDs in a fashion that uses one list for BG events and another list for object events.
+
+### Three copies of the audio engine exist
+
+Three identical copies of the audio engine exist and are used in different banks. This is an inefficient way to handle your audio engine code.
+
+**Fix:** Delete the other two copies and call to just one of them everywhere the other two are used.
 
