@@ -32,6 +32,7 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
   - [Lt. Surge's gym trash cans do not use the proper trash cans for the locks](#lt-surges-gym-trash-cans-do-not-use-the-proper-trash-cans-for-the-locks)
   - [Using the Escape Rope shows letters or JP characters instead of the proper sprite on SGB or DMG](#using-the-escape-rope-shows-letters-or-jp-characters-instead-of-the-proper-sprite-on-sgb-or-dmg)
   - [NPCs on the overworld aren't restricted correctly](#npcs-on-the-overworld-arent-restricted-correctly)
+  - [NPC movement delay can be higher than it should be](#npc-movement-delay-can-be-higher-than-it-should-be)
   - [Trainers' end battle text 2 isn't read correctly](#trainers-end-battle-text-2-isnt-read-correctly)
   - [Random items can cause Pokémon to evolve](#random-items-can-cause-pok%C3%A9mon-to-evolve)
   - [Erroneous stone evolutions can cause Pokémon to evolve](#erroneous-stone-evolutions-can-cause-pok%C3%A9mon-to-evolve)
@@ -507,6 +508,27 @@ And finally, edit `.left` in the same file:
 -	jr c, .impassable  ; if [x#SPRITESTATEDATA2_XDISPLACEMENT] == 0, don't go
 +	cp $3
 +	jr c, .impassable
+```
+
+
+### NPC movement delay can be higher than it should be
+
+Due to an off-by-one error, an NPC movement delay value of 0 can wrap around and cause the NPC's movement delay to be roughly 2 seconds greater than it should be.
+
+**Fix:** Edit `UpdateSpriteInWalkingAnimation.initNextMovementCounter` in [engine/overworld/movement.asm](https://github.com/pret/pokered/blob/master/engine/overworld/movement.asm):
+
+```diff
+	ld l, a
+	ldh a, [hRandomAdd]
+	and $7f
+	ld [hl], a                       ; x#SPRITESTATEDATA2_MOVEMENTDELAY:
+	                                 ; set next movement delay to a random value in [0,$7f]
+-	                                 ; note that value 0 actually makes the delay $100 (bug?)
++	inc [hl]
+	dec h ; HIGH(wSpriteStateData1)
+	ldh a, [hCurrentSpriteOffset]
+	inc a
+	ld l, a
 ```
 
 
