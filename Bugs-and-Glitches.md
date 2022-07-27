@@ -658,14 +658,15 @@ Due to an oversight (more precisely, a developer brainfart in the 90s), the puff
 
 Due to a small oversight, the check for whether the player needs to surf or not detects collision in a strange and buggy manner.
 
-**Fix:** Edit `CollisionCheckOnWater` in [home/overworld.asm]():
+**Fix:** Edit `CollisionCheckOnWater` in [home/overworld.asm](https://github.com/pret/pokered/blob/master/home/overworld.asm):
 
 ```diff
 	ld a, [wPlayerDirection] ; the direction that the player is trying to go in
 	ld d, a
 	ld a, [wSpritePlayerStateData1CollisionData]
 	and d ; check if a sprite is in the direction the player is trying to go
-	jr nz, .checkIfNextTileIsPassable ; bug?
+-	jr nz, .checkIfNextTileIsPassable ; bug?
++	jr nz, .collision
 	ld hl, TilePairCollisionsWater
 	call CheckForJumpingAndTilePairCollisions
 	jr c, .collision
