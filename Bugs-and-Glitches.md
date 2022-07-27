@@ -217,7 +217,7 @@ Due to an oversight in the code used for PP restoring items like Ethers and Elix
 Counter simply doubles the value of wDamage which can hold the last value of damage dealt whether it was from you, your opponent, a switched out opponent, or a player in another battle.
 This is because `wDamage` is used for both the player's damage and opponent's damage, and is not cleared out between switching or battles.
 
-**Fix:** Edit `MainInBattleLoop` [engine/battle/core.asm](https://github.com/pret/pokered/blob/master/engine/battle/core.asm) to account for the counter damage. This isn't a simple fix as there are lots of scenarios to consider and you don't want to introduce more bugs by fixing this one!
+**Fix:** Edit `MainInBattleLoop` in [engine/battle/core.asm](https://github.com/pret/pokered/blob/master/engine/battle/core.asm) to account for the counter damage. This isn't a simple fix as there are lots of scenarios to consider and you don't want to introduce more bugs by fixing this one!
 
 
 ### Bide damage doesn't get cleared properly in link battles if you are the host
