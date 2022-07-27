@@ -37,6 +37,7 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
   - [Random items can cause Pokémon to evolve](#random-items-can-cause-pok%C3%A9mon-to-evolve)
   - [Erroneous stone evolutions can cause Pokémon to evolve](#erroneous-stone-evolutions-can-cause-pok%C3%A9mon-to-evolve)
   - [Smoke puffs from Strength boulders don't show up correctly](#smoke-puffs-from-strength-boulders-dont-show-up-correctly)
+  - [`CollisionCheckOnWater` doesn't properly check for collision](#collisioncheckonwater-doesnt-properly-check-for-collision)
   - [The lucky slot machine in the Game Corner doesn't stop when it should if you get a 7](#the-lucky-slot-machine-in-the-game-corner-doesnt-stop-when-it-should-if-you-get-a-7)
   - [The lucky slot machine in the Game Corner doesn't stop when it should if there are two 7s or BARs on the middle or bottom of the wheel](#the-lucky-slot-machine-in-the-game-corner-doesnt-stop-when-it-should-if-there-are-two-7s-or-bars-on-the-middle-or-bottom-of-the-wheel)
   - [`GetName` applies to all names rather than only item names](#getname-applies-to-all-names-rather-than-only-item-names)
@@ -650,6 +651,25 @@ Due to an oversight (more precisely, a developer brainfart in the 90s), the puff
 .skipSettingPreviousEntrysAttribute
 	ld [hl], a
 	add hl, de
+```
+
+
+### `CollisionCheckOnWater` doesn't properly check for whether to Surf or not
+
+Due to a small oversight, the check for whether the player needs to surf or not detects collision in a strange and buggy manner.
+
+**Fix:** Edit `CollisionCheckOnWater` in [home/overworld.asm]():
+
+```diff
+	ld a, [wPlayerDirection] ; the direction that the player is trying to go in
+	ld d, a
+	ld a, [wSpritePlayerStateData1CollisionData]
+	and d ; check if a sprite is in the direction the player is trying to go
+	jr nz, .checkIfNextTileIsPassable ; bug?
+	ld hl, TilePairCollisionsWater
+	call CheckForJumpingAndTilePairCollisions
+	jr c, .collision
+	predef GetTileAndCoordsInFrontOfPlayer ; get tile in front of player (puts it in c and [wTileInFrontOfPlayer])
 ```
 
 
