@@ -49,7 +49,7 @@ Due to this, it's impossible to have BG events and object events sharing the sam
 
 ### Three copies of the audio engine exist
 
-Three identical copies of the audio engine exist and are used in different banks. This is an inefficient way to handle your audio engine code.
+Three identical copies of the audio engine exist (at [audio/engine_1.asm](https://github.com/pret/pokered/blob/master/audio/engine_1.asm), [audio/engine_2.asm](https://github.com/pret/pokered/blob/master/audio/engine_2.asm), and [audio/engine_3.asm](https://github.com/pret/pokered/blob/master/audio/engine_3.asm) respectively) and are used in different banks. This is an inefficient way to handle your audio engine code.
 
 **Fix:** Delete the other two copies and call to just one of them everywhere the other two are used.
 
