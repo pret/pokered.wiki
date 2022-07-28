@@ -1099,6 +1099,26 @@ Due to an off-by-one error, the slot machine that is determined by the game to b
 ```
 
 
+### Player does not face the guard in the Route 8 Gate when stopped by him.
+
+Player is instead faced left, which the player should be facing already.
+
+**Fix:** Edit `Route8GateScript0` in [scripts/Route8Gate.asm](https://github.com/pret/pokered/blob/master/scripts/Route8Gate.asm):
+
+```diff
+Route8GateScript0:
+	ld a, [wd728]
+	bit 6, a
+	ret nz
+	ld hl, CoordsData_1e22c
+	call ArePlayerCoordsInArray
+	ret nc
+-	ld a, PLAYER_DIR_LEFT
++	ld a, PLAYER_DIR_UP
+	ld [wPlayerMovingDirection], a
+	xor a
+```
+
 ## Internal engine routines
 
 
