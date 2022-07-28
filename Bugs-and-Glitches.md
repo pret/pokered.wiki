@@ -56,6 +56,7 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
   - [The text used by Prof. Oak when he gives you 5 Pokéballs overwrites the second line with the last line](#the-text-used-by-prof-oak-when-he-gives-you-5-pok%C3%A9balls-overwrites-the-second-line-with-the-last-line)
 - [Scripted events](#scripted-events)
   - [The lucky slot machine in the Game Corner can be the nonexistent slot machine 255 (-1)](#the-lucky-slot-machine-in-the-game-corner-can-be-the-nonexistent-slot-machine-255--1)
+  - [The player doesn't face the guard in the Route 8 gate when stopped by him](#The-player-doesnt-face-the-guard-in-the-route-8-gate-when-stopped-by-him)
 - [Internal engine routines](#internal-engine-routines)
   - [Saves corrupted by mid-save shutoff are not handled](#saves-corrupted-by-mid-save-shutoff-are-not-handled)
 
@@ -1099,9 +1100,9 @@ Due to an off-by-one error, the slot machine that is determined by the game to b
 ```
 
 
-### Player does not face the guard in the Route 8 Gate when stopped by him.
+### The player doesn't face the guard in the Route 8 gate when stopped by him
 
-Player is instead faced left, which the player should be facing already.
+When the player is stopped by the guard at the Route 8 gate before Cycling Road, the player is facing left, towards the very door the guard is trying to block access to, instead of facing up, directly towards the guard in question.
 
 **Fix:** Edit `Route8GateScript0` in [scripts/Route8Gate.asm](https://github.com/pret/pokered/blob/master/scripts/Route8Gate.asm):
 
