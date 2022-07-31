@@ -89,21 +89,65 @@ Moves that are coded as having 100% accuracy, due to an oversight in the game's 
 
 ### Focus Energy quarters the critical hit chance instead of quadrupling it when used
 
-Focus Energy quarters the critical hit chance when it should be quadrupling the critical hit chance instead because the bits are being shifted in the wrong direction for the effect to work properly.
+Focus Energy quarters the critical hit chance when it should be quadrupling the critical hit chance instead because the bits are being shifted in the wrong direction for the effect to work properly. It is likely that the incorrect conditional jump was used, meaning that this lowered critical hit rate was meant to be the normal rate.
 
 **Fix:** Edit `CriticalHitTest` in [engine/battle/core.asm](https://github.com/pret/pokered/blob/master/engine/battle/core.asm):
 
 ```diff
 -	jr nz, .focusEnergyUsed      ; bug: using focus energy causes a shift to the right instead of left,
 -	                             ; resulting in 1/4 the usual crit chance
-+	jr nz, .focusEnergyUsed
++	jr z, .noFocusEnergyUsed
 	sla b                        ; (effective (base speed/2)*2)
-	jr nc, .noFocusEnergyUsed
+-	jr nc, .noFocusEnergyUsed
++	jr nc, .focusEnergyUsed
+	ld b, $ff                    ; cap at 255/256
+-	jr .noFocusEnergyUsed
++	jr .focusEnergyUsed
+-.focusEnergyUsed
++.noFocusEnergyUsed
+	srl b
+-.noFocusEnergyUsed
++.focusEnergyUsed
+```
+
+Note that this fix will lower the normal critical hit rate. If you would prefer to keep the critical hit rate, instead make the following edits:
+
+```diff
+.handleEnemy
+	ld [wd0b5], a
+	call GetMonHeader
+	ld a, [wMonHBaseSpeed]
+	ld b, a
+-	srl b                        ; (effective (base speed/2))
+	ldh a, [hWhoseTurn]
+	and a
+	ld hl, wPlayerMovePower
+	ld de, wPlayerBattleStatus2
+	jr z, .calcCriticalHitProbability
+	ld hl, wEnemyMovePower
+	ld de, wEnemyBattleStatus2
+.calcCriticalHitProbability
+	ld a, [hld]                  ; read base power from RAM
+	and a
+	ret z                        ; do nothing if zero
+	dec hl
+	ld c, [hl]                   ; read move id
+	ld a, [de]
+	bit GETTING_PUMPED, a        ; test for focus energy
+-	jr nz, .focusEnergyUsed      ; bug: using focus energy causes a shift to the right instead of left,
+-	                             ; resulting in 1/4 the usual crit chance
++	jr z, .noFocusEnergyUsed
+-	sla b                        ; (effective (base speed/2)*2)
++	sla b                        ; (effective (base speed*2))
+	jr nc, .focusEnergyUsed
 	ld b, $ff                    ; cap at 255/256
 	jr .noFocusEnergyUsed
 .focusEnergyUsed
 -	srl b
-+	sla b
++	sla b                        ; (effective ((base speed*2)*2))
++	jr nc, .noFocusEnergyUsed
++	ld b, $ff                    ; cap at 255/256
+.noFocusEnergyUsed
 ```
 
 
