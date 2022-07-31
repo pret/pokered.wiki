@@ -397,7 +397,7 @@ Due to an oversight in the Exp. All code, the Exp. All gives half of the EXP of 
 
 ### Status Curing Items Remove Stat Modifiers
 
-Using an item that cures a pokemon's status conditions will their stats back to their neutral, unmodified values. This is done to remove the stat changes caused by burn and paralysis. However the modifications from stat changing moves as well as badge boosts do not get reapplied. In addition, the number of stat stages does not get updated, which could cause stat changing moves to not behave properly if a stat was at either the +6 or -6 cap. 
+Using an item that cures a pokemon's status conditions will reset their stats back to their neutral, unmodified values. This is done to remove the stat changes caused by burn and paralysis. However, the modifications from stat changing moves, as well as badge boosts, do not get reapplied. In addition, the number of stat stages does not get updated, which could cause stat changing moves to not behave properly if a stat was at either the +6 or -6 cap. 
 
 **Fix:** Edit `ItemUseMedicine.checkMonStatus` in [engine/items/item_effects.asm](https://github.com/pret/pokered/blob/master/engine/items/item_effects.asm):
 
