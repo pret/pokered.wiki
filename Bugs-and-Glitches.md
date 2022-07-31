@@ -27,6 +27,7 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
   - [Blaine uses Super Potion even when his Pokémon aren't below 10% health](#blaine-uses-super-potion-even-when-his-pok%C3%A9mon-arent-below-10-health)
   - [Transformed Pokémon are assumed to be Dittos](#transformed-pok%C3%A9mon-are-assumed-to-be-dittos)
   - [Exp. All gives half of the EXP of one participant instead of all participants](#exp-all-gives-half-of-the-exp-of-one-participant-instead-of-all-participants)
+  - [Status Curing Items Remove Stat Modifiers](#status-curing-items-remove-stat-modifiers)
 - [Game engine](#game-engine)
   - [Cinnabar Island's left-facing shore tiles point to invalid Pokémon](#cinnabar-islands-left-facing-shore-tiles-point-to-invalid-pok%C3%A9mon)
   - [Star grass tiles don't yield any Pokémon encounters](#star-grass-tiles-dont-yield-any-pok%C3%A9mon-encounters)
@@ -392,6 +393,25 @@ Due to an oversight in the Exp. All code, the Exp. All gives half of the EXP of 
 **Fix:** Store the number of non-fainted Pokémon participants earlier in the Exp. All code, multiply by the amount of non-fainted members, and store the experience back in the `wEnemyMonBaseStats` structure in the proper locations after this has completed.
 
 [jojobear13's full explanation of the fix](https://cdn.discordapp.com/attachments/998989424174039141/999408221221560320/new_2.txt)
+
+
+### Status Curing Items Remove Stat Modifiers
+
+Using an item that cures a pokemon's status conditions will their stats back to their neutral, unmodified values. This is done to remove the stat changes caused by burn and paralysis. However the modifications from stat changing moves as well as badge boosts do not get reapplied. In addition, the number of stat stages does not get updated, which could cause stat changing moves to not behave properly if a stat was at either the +6 or -6 cap. 
+
+**Fix:** Edit `ItemUseMedicine.checkMonStatus` in [engine/items/item_effects.asm](https://github.com/pret/pokered/blob/master/engine/items/item_effects.asm):
+
+```diff
+	ld de, wBattleMonStats
+	ld bc, NUM_STATS * 2
+	call CopyData ; copy party stats to in-battle stat data
+-	predef DoubleOrHalveSelectedStats
++	xor a
++	ld [wCalculateWhoseStats], a
++	callfar CalculateModifiedStats
++	callfar ApplyBadgeStatBoosts
+	jp .doneHealing
+```
 
 
 ## Game engine
