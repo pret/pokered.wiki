@@ -142,16 +142,16 @@ Due to an oversight in the type effectiveness message code, effectiveness messag
 	ld b, a
 	ld a, [hl] ; a = damage multiplier
 	ldh [hMultiplier], a
-+	and a
++	and a  ; cp NO_EFFECT
 +	jr z, .gotMultiplier
-+	cp $05
++	cp NOT_VERY_EFFECTIVE
 +	jr nz, .nothalf
 +	ld a, [wDamageMultipliers]
 +	and $7f
 +	srl a
 +	jr .gotMultiplier
 +.nothalf
-+	cp $14
++	cp SUPER_EFFECTIVE
 +	jr nz, .gotMultiplier
 +	ld a, [wDamageMultipliers]
 +	and $7f
