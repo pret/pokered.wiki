@@ -129,7 +129,7 @@ Due to an oversight in the substitute health-checking code, in rare circumstance
 
 ### Dual-type move effectiveness may be misreported
 
-Due to an oversight in the type effectiveness message code, effectiveness messages for dual-typed Pokémon may be misreported by the game due to reading the incorrect entry in their effectiveness table.
+Due to an oversight in the type effectiveness message code, effectiveness messages for dual-typed Pokémon may be misreported by the game due to the second type multiplier overwriting the first.
 
 **Fix:** Edit `AdjustDamageForMoveType.matchingPairFound` in [engine/battle/core.asm](https://github.com/pret/pokered/blob/master/engine/battle/core.asm):
 
@@ -143,29 +143,20 @@ Due to an oversight in the type effectiveness message code, effectiveness messag
 	ld a, [hl] ; a = damage multiplier
 	ldh [hMultiplier], a
 +	and a
-+	jr z, .endmulti
-+	ld c, a
-+	ld a, [wUnusedC000]
-+	bit 4, a
-+	ld a, c
-+	jr z, .skip_static
-+	ld a, [wDamageMultipliers]
-+	and $7f
-+	jr .endmulti
-+.skip_static
++	jr z, .gotMultiplier
 +	cp $05
 +	jr nz, .nothalf
 +	ld a, [wDamageMultipliers]
 +	and $7f
 +	srl a
-+	jr .endmulti
++	jr .gotMultiplier
 +.nothalf
 +	cp $14
-+	jr nz, .endmulti
++	jr nz, .gotMultiplier
 +	ld a, [wDamageMultipliers]
 +	and $7f
 +	sla a
-+.endmulti
++.gotMultiplier
 	add b
 	ld [wDamageMultipliers], a
 ```
