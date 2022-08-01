@@ -32,7 +32,8 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
   - [Cinnabar Island's left-facing shore tiles point to invalid Pokémon](#cinnabar-islands-left-facing-shore-tiles-point-to-invalid-pok%C3%A9mon)
   - [Star grass tiles don't yield any Pokémon encounters](#star-grass-tiles-dont-yield-any-pok%C3%A9mon-encounters)
   - [Lt. Surge's gym trash cans do not use the proper trash cans for the locks](#lt-surges-gym-trash-cans-do-not-use-the-proper-trash-cans-for-the-locks)
-  - [Using the Escape Rope shows letters or JP characters instead of the proper sprite on SGB or DMG](#using-the-escape-rope-shows-letters-or-jp-characters-instead-of-the-proper-sprite-on-sgb-or-dmg)
+  - [Having a stack of 99 items and adding more can cause memory corruption](#having-a-stack-of-99-items-and-adding-more-can-cause-memory-corruption)
+  - [Using the Escape Rope shows letters or JP characters instead of the proper sprite on DMG and doesn't spin correctly on SGB](#using-the-escape-rope-shows-letters-or-jp-characters-instead-of-the-proper-sprite-on-dmg-and-doesnt-spin-correctly-on-sgb)
   - [NPCs on the overworld aren't restricted correctly](#npcs-on-the-overworld-arent-restricted-correctly)
   - [NPC movement delay can be higher than it should be](#npc-movement-delay-can-be-higher-than-it-should-be)
   - [Trainers' end battle text 2 isn't read correctly](#trainers-end-battle-text-2-isnt-read-correctly)
@@ -419,7 +420,7 @@ Using an item that cures a Pokémon's status conditions will reset their stats b
 
 ### Cinnabar Island's left-facing shore tiles point to invalid Pokémon
 
-Due to an oversight in the localizations of Red/Blue/Yellow, the left-facing shore tiles of Cinnabar Island will allow players to encounter Pokémon from a glitched table rather than the normal table for the route. This oversight [was responsible for the discovery of Missingno.](https://github.com/pret/pokered/wiki/Trivia) as well as other various glitch Pokémon. This also fixes [the below bug](#star-grass-tiles-dont-yield-any-pok%C3%A9mon-encounters).
+Due to an oversight in the localizations of Red/Blue, the left-facing shore tiles of Cinnabar Island will allow players to encounter Pokémon from a glitched table rather than the normal table for the route. This oversight [was responsible for the discovery of Missingno.](https://github.com/pret/pokered/wiki/Trivia) as well as other various glitch Pokémon. This also fixes [the below bug](#star-grass-tiles-dont-yield-any-pok%C3%A9mon-encounters) and [various](https://glitchcity.wiki/Old_man_glitch) [other](https://glitchcity.wiki/In-game_trade_shore_encounter_glitch) [2x2](https://glitchcity.wiki/Trade_link_up_shore_encounter_glitch) [block encounter glitches](https://glitchcity.wiki/Fight_Safari_Zone_Pok%C3%A9mon_trick), and was fixed in Yellow.
 
 **Fix:** Edit `TryDoWildEncounter.next` in [engine/battle/wild_encounters.asm](https://github.com/pret/pokered/blob/master/engine/battle/wild_encounters.asm):
 
@@ -436,7 +437,7 @@ Due to an oversight in the localizations of Red/Blue/Yellow, the left-facing sho
 
 ### Star grass tiles don't yield any Pokémon encounters
 
-For some reason, in the forest tileset, the extra grass tile, known as 'star grass', has no potential for wild Pokémon encounters like it should. This fix allows you to fix the star grass without fixing [the above bug](#cinnabar-islands-left-facing-shore-tiles-point-to-invalid-pok%C3%A9mon).
+For some reason, in the forest tileset, the extra grass tile, known as 'star grass', has no potential for wild Pokémon encounters like it should. This fix allows you to fix the star grass without fixing [the above bug](#cinnabar-islands-left-facing-shore-tiles-point-to-invalid-pok%C3%A9mon). This was fixed in Yellow.
 
 **Fix:** Edit `TryDoWildEncounter.next` in [engine/battle/wild_encounters.asm](https://github.com/pret/pokered/blob/master/engine/battle/wild_encounters.asm):
 
@@ -487,9 +488,31 @@ Due to an oversight in the code that randomizes the key locations for Lt. Surge'
 ```
 
 
-### Using the Escape Rope shows letters or JP characters instead of the proper sprite on SGB or DMG
+### Having a stack of 99 items and adding more can cause memory corruption
 
-When using the Escape Rope on either a Super Game Boy or original Game Boy, for a split second while the player is shooting up into the sky, the player will use ABCD sprites instead of keep spinning like they're supposed to. The Super Game Boy has a similar error where the player doesn't spin as they shoot up, which are two variants of the same bug.
+When adding another stack of items, such as Great Balls, to a stack where there's already 99 of said item, there's a chance it can overflow the WRAM space reserved for the item buffer and treat unrelated addresses as items.
+
+**Fix:** Edit `AddItemToInventory_.increaseItemQuantity` in [engine/items/inventory.asm](https://github.com/pret/pokered/blob/master/engine/items/inventory.asm):
+
+```diff
+	ld a, d
+	and a ; is there room for a new item slot?
+	jr z, .increaseItemQuantityFailed
+; if so, store 99 in the current slot and store the rest in a new slot
+	ld a, 99
+	ld [hli], a
+-	jp .notAtEndOfInventory
++	jp .checkIfEndOfInventory
+.increaseItemQuantityFailed
+	pop hl
+	and a
+	jr .done
+```
+
+
+### Using the Escape Rope shows letters or JP characters instead of the proper sprite on DMG and doesn't spin correctly on SGB
+
+When using the Escape Rope on an original Game Boy, for a split second while the player is shooting up into the sky, the player will use ABCD sprites instead of keep spinning like they're supposed to. The Super Game Boy has a similar error where the player doesn't spin as they shoot up, which are two variants of the same bug.
 
 **Fix:** Edit `PlayerSpinWhileMovingDown` in [engine/overworld/player_animations.asm](https://github.com/pret/pokered/blob/master/engine/overworld/player_animations.asm):
 
@@ -641,7 +664,7 @@ and edit `TalkToTrainer.trainerNotYetFought` later in the same file:
 
 An oversight in the level-up evolution code in Red and Blue can cause random items to be able to evolve Pokémon into glitch Pokémon and vice versa as well as glitch Pokémon into other glitch Pokémon. This was fixed in Yellow.
 
-**Fix:** Edit `EvolutionAfterBattle` in [engine/pokemon/evos_moves.asm](https://github.com/pret/pokered/blob/master/engine/engine/pokemon/evos_moves.asm):
+**Fix:** Edit `EvolutionAfterBattle` in [engine/pokemon/evos_moves.asm](https://github.com/pret/pokered/blob/master/engine/pokemon/evos_moves.asm):
 
 ```diff
 	ld [wEvolutionOccurred], a
@@ -656,7 +679,7 @@ An oversight in the level-up evolution code in Red and Blue can cause random ite
 	push hl
 ```
 
-And edit `Evolution_PartyMonLoop` later in the same file:
+Then edit `Evolution_PartyMonLoop` later in the same file:
 
 ```diff
 	ld hl, wWhichPokemon
@@ -678,12 +701,23 @@ And edit `Evolution_PartyMonLoop` later in the same file:
 	ld hl, wCanEvolveFlags
 ```
 
+And edit [ram/wram.asm](https://github.com/pret/pokered/blob/master/ram/wram.asm):
+
+```diff
+wSlotMachineWheel2TopTile:: db
+wSlotMachineWheel3BottomTile:: db
+wSlotMachineWheel3MiddleTile:: db
+wSlotMachineWheel3TopTile:: db
++wStartBattleLevels:: ; ds PARTY_LENGTH which is 6 bytes
+wPayoutCoins:: dw
+```
+
 
 ### Erroneous stone evolutions can cause Pokémon to evolve
 
 Due to an oversight in Red and Blue, erroneous stone evolutions can potentially cause the same effect as with [the above bug](#random-items-can-cause-pok%C3%A9mon-to-evolve). This was fixed in Yellow.
 
-**Fix:** Edit `Evolution_PartyMonLoop.checkItemEvo` in [engine/pokemon/evos_moves.asm](https://github.com/pret/pokered/blob/master/engine/engine/pokemon/evos_moves.asm):
+**Fix:** Edit `Evolution_PartyMonLoop.checkItemEvo` in [engine/pokemon/evos_moves.asm](https://github.com/pret/pokered/blob/master/engine/pokemon/evos_moves.asm):
 
 ```diff
 +	ld a, [wIsInBattle] ; are we in battle?
@@ -760,7 +794,7 @@ Due to a small bug, when you get at least one 7 on the wheel, the wheel will sti
 
 Due to another, similar yet possible, [bug to the above](#the-lucky-slot-machine-in-the-game-corner-doesnt-stop-when-it-should-if-you-get-a-7), when you either get two 7s or BARs or the bottom two adjacent wheels get 7s or BARs, the wheel doesn't stop early like it should.
 
-**Fix:** `SlotMachine_StopWheel2Early.sevenAndBarMode` in [engine/slots/slot_machine.asm](https://github.com/pret/pokered/blob/master/engine/slots/slot_machine.asm):
+**Fix:** Edit `SlotMachine_StopWheel2Early.sevenAndBarMode` in [engine/slots/slot_machine.asm](https://github.com/pret/pokered/blob/master/engine/slots/slot_machine.asm):
 
 ```diff
 	call SlotMachine_FindWheel1Wheel2Matches
