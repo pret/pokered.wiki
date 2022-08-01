@@ -1034,8 +1034,6 @@ Due to an oversight in the handling of the battle victory music, it can play in 
 	jr .sfxplayed
 .wild_win
 	call EndLowHealthAlarm
-+	pop af
-+	push af
 	ld a, MUSIC_DEFEATED_WILD_MON
 -	call PlayBattleVictoryMusic
 +	call nz, PlayBattleVictoryMusic
