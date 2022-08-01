@@ -1009,11 +1009,32 @@ Due to an oversight in the handling of the battle victory music, it can play in 
 **Fix:** Edit `FaintEnemyPokemon` in [engine/battle/core.asm](https://github.com/pret/pokered/blob/master/engine/battle/core.asm):
 
 ```diff
-.wild_win
-	call EndLowHealthAlarm
+	hlcoord 0, 0
+	lb bc, 4, 11
 +	call AnyPartyAlive
 +	ld a, d
 +	and a
++	push af
+	call ClearScreenArea
+	ld a, [wIsInBattle]
+	dec a
+	jr z, .wild_win
+	xor a
+	ld [wFrequencyModifier], a
+	ld [wTempoModifier], a
+	ld a, SFX_FAINT_FALL
+	call PlaySoundWaitForCurrent
+.sfxwait
+	ld a, [wChannelSoundIDs + Ch5]
+	cp SFX_FAINT_FALL
+	jr z, .sfxwait
+	ld a, SFX_FAINT_THUD
+	call PlaySound
+	call WaitForSoundToFinish
+	jr .sfxplayed
+.wild_win
+	call EndLowHealthAlarm
++	pop af
 +	push af
 	ld a, MUSIC_DEFEATED_WILD_MON
 -	call PlayBattleVictoryMusic
