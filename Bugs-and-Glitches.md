@@ -33,9 +33,12 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
   - [Star grass tiles don't yield any Pokémon encounters](#star-grass-tiles-dont-yield-any-pok%C3%A9mon-encounters)
   - [Lt. Surge's gym trash cans do not use the proper trash cans for the locks](#lt-surges-gym-trash-cans-do-not-use-the-proper-trash-cans-for-the-locks)
   - [Having a stack of 99 items and adding more can cause memory corruption](#having-a-stack-of-99-items-and-adding-more-can-cause-memory-corruption)
+  - [Bicycle clerk causes text to appear instantly](#bicycle-clerk-causes-text-to-appear-instantly)
+  - [Falling through a hole on the Bicycle doesn't reset the music](#falling-through-a-hole-on-the-bicycle-doesnt-reset-the-music)
   - [Using the Escape Rope shows letters or JP characters instead of the proper sprite on DMG and doesn't spin correctly on SGB](#using-the-escape-rope-shows-letters-or-jp-characters-instead-of-the-proper-sprite-on-dmg-and-doesnt-spin-correctly-on-sgb)
   - [NPCs on the overworld aren't restricted correctly](#npcs-on-the-overworld-arent-restricted-correctly)
   - [NPC movement delay can be higher than it should be](#npc-movement-delay-can-be-higher-than-it-should-be)
+  - [NPCs can randomly load at the corner of the screen when you first enter an area](#npcs-can-randomly-load-at-the-corner-of-the-screen-when-you-first-enter-an-area)
   - [Trainers' end battle text 2 isn't read correctly](#trainers-end-battle-text-2-isnt-read-correctly)
   - [Random items can cause Pokémon to evolve](#random-items-can-cause-pok%C3%A9mon-to-evolve)
   - [Erroneous stone evolutions can cause Pokémon to evolve](#erroneous-stone-evolutions-can-cause-pok%C3%A9mon-to-evolve)
@@ -510,6 +513,46 @@ When adding another stack of items, such as Great Balls, to a stack where there'
 ```
 
 
+### Bicycle clerk causes text to appear instantly
+
+When talking to the clerk that gives you the Bicycle via either the Bike Voucher or paying 1 million Pokédollars, if exited out the text will then appear instantly from then on.
+
+**Fix:** Edit `BikeShopText1.asm_41190` in [scripts/BikeShop.asm](https://github.com/pret/pokered/blob/master/scripts/BikeShop.asm):
+
+```diff
+	call PrintText
++	ld hl, wd730
++	res 6, [hl]
+	call HandleMenuInput
+	bit BIT_B_BUTTON, a
+	jr nz, .cancel
+-	ld hl, wd730
+-	res 6, [hl]
+	ld a, [wCurrentMenuItem]
+	and a
+	jr nz, .cancel
+	ld hl, BikeShopCantAffordText
+	call PrintText
+```
+
+
+### Falling through a hole on the Bicycle doesn't reset the music
+
+When falling through a hole, if you're riding the bicycle, the music doesn't switch back to the map's music (because you fall off the Bicycle when you fall down the hole).
+
+**Fix:** Edit `LeaveMapThroughHoleAnim` in [engine/overworld/player_animations.asm](https://github.com/pret/pokered/blob/master/engine/overworld/player_animations.asm):
+
+```diff
++	ld a, [wLastMusicSoundID]
++	cp MUSIC_BIKE_RIDING
++	call z, PlayDefaultMusic
+	ld a, $ff
+	ld [wUpdateSpritesEnabled], a ; disable UpdateSprites
+	; shift upper half of player's sprite down 8 pixels and hide lower half
+	ld a, [wShadowOAMSprite00TileID]
+```
+
+
 ### Using the Escape Rope shows letters or JP characters instead of the proper sprite on DMG and doesn't spin correctly on SGB
 
 When using the Escape Rope on an original Game Boy, for a split second while the player is shooting up into the sky, the player will use ABCD sprites instead of keep spinning like they're supposed to. The Super Game Boy has a similar error where the player doesn't spin as they shoot up, which are two variants of the same bug.
@@ -618,6 +661,39 @@ Due to an off-by-one error, an NPC movement delay value of 0 can wrap around and
 	ldh a, [hCurrentSpriteOffset]
 	inc a
 	ld l, a
+```
+
+
+### NPCs can randomly load at the corner of the screen when you first enter an area
+
+If you've never visited an area before, if you press start just as the area loads, you can see a random person just standing there in the corner of the screen. Also happens to objects. Fixed in Yellow.
+
+**Fix:** Edit `InitializeSpriteStatus` in [engine/overworld/movement.asm](https://github.com/pret/pokered/blob/master/engine/overworld/movement.asm):
+
+```diff
+	ldh a, [hCurrentSpriteOffset]
+	add $2
+	ld l, a
+	ld a, $8
+	ld [hli], a   ; [x#SPRITESTATEDATA2_YDISPLACEMENT] = 8
+	ld [hl], a    ; [x#SPRITESTATEDATA2_XDISPLACEMENT] = 8
+-	ret
+```
+
+And edit `CheckForHiddenObject.foundMatchingObject` in [engine/overworld/hidden_objects.asm](https://github.com/pret/pokered/blob/master/engine/overworld/hidden_objects.asm):
+
+```diff
+	ld a, [hli]
+	ld [wHiddenObjectFunctionArgument], a
+	ld a, [hli]
+	ld [wHiddenObjectFunctionRomBank], a
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
++	push hl
++	call UpdateSprites
++	pop hl
+	ret
 ```
 
 
