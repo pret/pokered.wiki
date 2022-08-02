@@ -29,7 +29,7 @@ Here's all we have so far:
 
 ## Miscellaneous
 - [Build pokered with BLUEMONS.gb's debugging features (a REDMONS.gb of sorts)](Add-debug-mode-to-red)
-- [Adding an NPC that will trade your own pokemon back for evolution](https://github.com/pret/pokered/wiki/Adding-an-NPC-that-will-trade-your-own-pokemon-back-for-evolution-purposes)
+- [Adding an NPC that will trade your own pokemon back for evolution purposes](Adding-an-NPC-that-will-trade-your-own-pokemon-back-for-evolution-purposes)
 
 
 ## How to add a new...
@@ -57,10 +57,10 @@ Here's all we have so far:
 ## Features from different generations
 - [Running Shoes](Running-Shoes)
 - [Turn to face enemy trainers when "Seen" by them](Turn-to-face-enemy-trainers-when-seen-by-them)
-- [Adding Gender Selection](https://github.com/pret/pokered/wiki/Adding-Gender-Selection-(original-tutorial-done-by-Mateo))
+- [Adding Gender Selection](Adding-Gender-Selection-(original-tutorial-done-by-Mateo))
 
 ## Restoring features
-- [Restore the `PRESENTS` text under the Game Freak logo in the title animation](https://github.com/pret/pokered/wiki/Restore-the-PRESENTS-subtitle-under-the-Game-Freak-logo-in-the-intro-animation.)
+- [Restore the `PRESENTS` text under the Game Freak logo in the title animation](Restore-the-PRESENTS-subtitle-under-the-Game-Freak-logo-in-the-intro-animation.)
 
 ## To do
 Feel free to contribute one of these!
