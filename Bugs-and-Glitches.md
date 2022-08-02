@@ -36,6 +36,7 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
   - [Bicycle clerk causes text to appear instantly](#bicycle-clerk-causes-text-to-appear-instantly)
   - [Falling through a hole on the Bicycle doesn't reset the music](#falling-through-a-hole-on-the-bicycle-doesnt-reset-the-music)
   - [Using the Escape Rope shows letters or JP characters instead of the proper sprite on DMG and doesn't spin correctly on SGB](#using-the-escape-rope-shows-letters-or-jp-characters-instead-of-the-proper-sprite-on-dmg-and-doesnt-spin-correctly-on-sgb)
+  - [The Item Finder won't detect items at X or Y coordinate 0](#the-item-finder-wont-detect-items-at-x-or-y-coordinate-0)
   - [NPCs on the overworld aren't restricted correctly](#npcs-on-the-overworld-arent-restricted-correctly)
   - [NPC movement delay can be higher than it should be](#npc-movement-delay-can-be-higher-than-it-should-be)
   - [NPCs can randomly load at the corner of the screen when you first enter an area](#npcs-can-randomly-load-at-the-corner-of-the-screen-when-you-first-enter-an-area)
@@ -515,7 +516,7 @@ When adding another stack of items, such as Great Balls, to a stack where there'
 
 ### Bicycle clerk causes text to appear instantly
 
-When talking to the clerk that gives you the Bicycle via either the Bike Voucher or paying 1 million Pokédollars, if exited out the text will then appear instantly from then on.
+When talking to the clerk that gives you the Bicycle via either the Bike Voucher or paying 1 million Pokédollars, if exited out the text will then appear instantly from then on. This was fixed in Yellow.
 
 **Fix:** Edit `BikeShopText1.asm_41190` in [scripts/BikeShop.asm](https://github.com/pret/pokered/blob/master/scripts/BikeShop.asm):
 
@@ -589,6 +590,49 @@ and edit `_LeaveMapAnim.spinWhileMovingUp` later in the same file:
 	ld a, b
 	dec a
 	jr z, .playerStandingOnWarpPad
+```
+
+
+### The Item Finder won't detect items at X or Y coordinate 0
+
+If a hidden item happens to be placed at X coordinate 0 or Y coordinate 0, the Item Finder will fail to detect this item.
+
+**Fix:** Edit `HiddenItemNear` in [engine/items/itemfinder.asm](https://github.com/pret/pokered/blob/master/engine/items/itemfinder.asm):
+
+```diff
+	ld a, [wYCoord]
+	call Sub5ClampTo0
+	cp d
++	jr z, .y_zflag
+	jr nc, .loop
++.y_zflag
+	ld a, [wYCoord]
+	add 4
+	cp d
+	jr c, .loop
+	ld a, [wXCoord]
+	call Sub5ClampTo0
+	cp e
++	jr z, .x_zflag
+	jr nc, .loop
++.x_zflag
+	ld a, [wXCoord]
+	add 5
+	cp e
+	jr c, .loop
+	scf
+	ret
+```
+
+And edit `Sub5ClampTo0` later in the same file:
+
+```diff
+-	sub 5
++	sub 4
+	cp $f0
+	ret c
+	xor a
+	ret
 ```
 
 
