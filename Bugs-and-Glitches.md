@@ -680,6 +680,17 @@ If you've never visited an area before, if you press start just as the area load
 -	ret
 ```
 
+Then edit `Route16GateScript1` in [scripts/Route16Gate1F.asm](https://github.com/pret/pokered/blob/master/scripts/Route16Gate1F.asm):
+
+```diff
+	ld a, [wSimulatedJoypadStatesIndex]
+	and a
+	ret nz
+	ld a, $f0
+	ld [wJoyIgnore], a
++	call UpdateSprites
+```
+
 And edit `CheckForHiddenObject.foundMatchingObject` in [engine/overworld/hidden_objects.asm](https://github.com/pret/pokered/blob/master/engine/overworld/hidden_objects.asm):
 
 ```diff
