@@ -43,6 +43,7 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
   - [Trainers' end battle text 2 isn't read correctly](#trainers-end-battle-text-2-isnt-read-correctly)
   - [Random items can cause Pokémon to evolve](#random-items-can-cause-pok%C3%A9mon-to-evolve)
   - [Erroneous stone evolutions can cause Pokémon to evolve](#erroneous-stone-evolutions-can-cause-pok%C3%A9mon-to-evolve)
+  - [Glitch Pokémon can corrupt SRAM](#glitch-pok%C3%A9mon-can-corrupt-sram)
   - [Smoke puffs from Strength boulders don't show up correctly](#smoke-puffs-from-strength-boulders-dont-show-up-correctly)
   - [`CollisionCheckOnWater` doesn't properly check for whether to Surf or not](#collisioncheckonwater-doesnt-properly-check-for-whether-to-surf-or-not)
   - [The lucky slot machine in the Game Corner doesn't stop when it should if you get a 7](#the-lucky-slot-machine-in-the-game-corner-doesnt-stop-when-it-should-if-you-get-a-7)
@@ -860,6 +861,43 @@ Due to an oversight in Red and Blue, erroneous stone evolutions can potentially 
 +	ld a, [wcf91] ; last item used
 	cp b ; was the evolution item in this entry used?
 	jp nz, .nextEvoEntry1 ; if not, go to the next evolution entry
+```
+
+
+### Glitch Pokémon can corrupt SRAM
+
+As a side effect of the glitchy sprite Missingno. and other glitch Pokémon have, they can corrupt SRAM and various other sections of memory if not careful. This fix serves as a safeguard against typical corruption of Hall of Fame data among other SRAM sections.
+
+**Fix:** Edit `_UncompressSpriteData` in [home/uncompress.asm](https://github.com/pret/pokered/blob/master/home/uncompress.asm):
+
+```diff
+	xor a
+	ld [wSpriteCurPosX], a
+	ld [wSpriteCurPosY], a
+	ld [wSpriteLoadFlags], a
+	call ReadNextInputByte    ; first byte of input determines sprite width (high nybble) and height (low nybble) in tiles (8x8 pixels)
+	ld b, a
+-	and $f
++	and $7
++	jr nz, .skip1
++	inc a
++.skip1
+	add a
+	add a
+	add a
+	ld [wSpriteHeight], a
+	ld a, b
+	swap a
+-	and $f
++	and $7
++	jr nz, .skip2
++	inc a
++.skip2
+	add a
+	add a
+	add a
+	ld [wSpriteWidth], a
+	call ReadNextInputBit
 ```
 
 
