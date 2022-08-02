@@ -60,7 +60,7 @@ Here's all we have so far:
 - [Adding Gender Selection](Adding-Gender-Selection-(original-tutorial-done-by-Mateo))
 
 ## Restoring features
-- [Restore the `PRESENTS` text under the Game Freak logo in the title animation](Restore-the-PRESENTS-subtitle-under-the-Game-Freak-logo-in-the-intro-animation.)
+- [Restore the `PRESENTS` text under the Game Freak logo in the title animation](Restore-the-PRESENTS-subtitle-under-the-Game-Freak-logo-in-the-intro-animation)
 
 ## To do
 Feel free to contribute one of these!
