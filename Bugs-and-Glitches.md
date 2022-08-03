@@ -44,6 +44,7 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
   - [Trainers' end battle text 2 isn't read correctly](#trainers-end-battle-text-2-isnt-read-correctly)
   - [Random items can cause Pokémon to evolve](#random-items-can-cause-pok%C3%A9mon-to-evolve)
   - [Erroneous stone evolutions can cause Pokémon to evolve](#erroneous-stone-evolutions-can-cause-pok%C3%A9mon-to-evolve)
+  - [Using the Pokédoll on the ghost Marowak can allow you to sequence break](#using-the-pok%C3%A9doll-on-the-ghost-marowak-can-allow-you-to-sequence-break)
   - [Glitch Pokémon can corrupt SRAM](#glitch-pok%C3%A9mon-can-corrupt-sram)
   - [Smoke puffs from Strength boulders don't show up correctly](#smoke-puffs-from-strength-boulders-dont-show-up-correctly)
   - [`CollisionCheckOnWater` doesn't properly check for whether to Surf or not](#collisioncheckonwater-doesnt-properly-check-for-whether-to-surf-or-not)
@@ -52,7 +53,7 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
   - [`GetName` applies to all names rather than only item names](#getname-applies-to-all-names-rather-than-only-item-names)
   - [`wd732` isn't cleared when starting a new game at the Cycling Road](#wd732-isnt-cleared-when-starting-a-new-game-at-the-cycling-road)
   - [Bad emulators cause the 'ED' tile to not display correctly](#bad-emulators-cause-the-ed-tile-to-not-display-correctly)
-  - [The player can escape from the safari zone by resetting the game or via poison damage](#the-player-can-escape-from-the-safari-zone-by-resetting-the-game-or-via-poison-damage)
+  - [The player can escape from the Safari Zone by resetting the game or via poison damage](#the-player-can-escape-from-the-safari-zone-by-resetting-the-game-or-via-poison-damage)
 - [Graphics](#graphics)
   - [Sliding of trainer and Pokémon graphics can cause tearing](#sliding-of-trainer-and-pok%C3%A9mon-graphics-can-cause-tearing)
   - [The lower-right tile of Pokémon backsprites are deleted when sliding offscreen](#the-lower---right-tile-of-pok%C3%A9mon-backsprites-are-deleted-when-sliding-offscreen)
@@ -423,7 +424,11 @@ Using an item that cures a Pokémon's status conditions will reset their stats b
 
 
 ### Fly and Dig do not remove the invulnerable status when prevented from reaching their second stage by paralysis or confusion damage
-**Fix:** Edit `.MonHurtItselfOrFullyParalysed` in [engine/battle/core.asm](https://github.com/pret/pokered/blob/master/engine/battle/core.asm)
+
+When using Fly or Dig, if you are hit by confusion damage or fully paralyzed after the first stage, it can cause your Pokémon to become impenetrable until you use Fly or Dig again.
+
+**Fix:** Edit `.MonHurtItselfOrFullyParalysed` in [engine/battle/core.asm](https://github.com/pret/pokered/blob/master/engine/battle/core.asm):
+
 ```diff
 .MonHurtItselfOrFullyParalysed
 	ld hl, wPlayerBattleStatus1
@@ -881,6 +886,25 @@ Due to an oversight in Red and Blue, erroneous stone evolutions can potentially 
 ```
 
 
+### Using the Pokédoll on the ghost Marowak can allow you to sequence break
+
+The ghost Marowak can be easily skipped by using a Pokédoll on it, which allows you to win the battle and sequence break, never having to acquire the Silph Scope to see the ghost's true form.
+
+*Note that this fix is a subjective one, fix it if you want to!*
+
+**Fix:** Edit `ItemUsePokedoll` in [engine/items/item_effects.asm](https://github.com/pret/pokered/blob/master/engine/items/item_effects.asm):
+
+```diff
+	ld a, [wIsInBattle]
+	dec a
+	jp nz, ItemUseNotTime
+	ld a, $01
++	ld [wBattleResult], a
+	ld [wEscapedFromBattle], a
+	jp PrintItemUseTextAndRemoveItem
+```
+
+
 ### Glitch Pokémon can corrupt SRAM
 
 As a side effect of the glitchy sprite Missingno. and other glitch Pokémon have, they can corrupt SRAM and various other sections of memory if not careful. This fix serves as a safeguard against typical corruption of Hall of Fame data among other SRAM sections.
@@ -1073,12 +1097,14 @@ Due to some emulators' poor coding, the 'ED' tile may not display correctly. Goo
 	jp CopyVideoDataDouble
 ```
 
-### The player can escape from the safari zone by resetting the game or via poison damage
-By exiting the safari zone to the main gate, answering no to the would you like to leave question, saving once back in the safari zone, resetting the game, and leaving the safari zone again it is possible to exit the safari zone while the game is still counting your steps. 
+### The player can escape from the Safari Zone by resetting the game or via poison damage
 
-How this fix tackles that issue is by checking the coordinates that you stand on when return from the safari zone and jumping to the 'do you want to leave' code which will guarantee that no matter the way you come through this exit the correct thing will happen.
+By exiting the Safari Zone to the main gate, answering no to the 'would you like to leave' question, saving once back in the Safari Zone, resetting the game, and leaving the Safari Zone again it is possible to exit the Safari Zone while the game is still counting your steps. 
 
-**Fix:** Edit SafariZoneGate.asm [scripts/SafariZoneGate.asm](https://github.com/pret/pokered/blob/master/scripts/SafariZoneGate.asm)
+How this fix tackles that issue is by checking the coordinates that you stand on when return from the Safari Zone and jumping to the 'do you want to leave' code which will guarantee that, no matter the way you come through this exit, the correct thing will happen. Partially fixed in Yellow.
+
+**Fix:** Edit [scripts/SafariZoneGate.asm](https://github.com/pret/pokered/blob/master/scripts/SafariZoneGate.asm):
+
 ```diff
 ...
 .SafariZoneEntranceScript0
@@ -1103,9 +1129,11 @@ How this fix tackles that issue is by checking the coordinates that you stand on
 +	dbmapcoord  4,  0
 +	db -1 ; end
 ```
-Additionally you can leave the safari zone by having your last pokemon faint to poison damage, here we'll just use yellow's fix for that though which basically just tells the game you're not in the safari zone anymore if that happens.
 
-**Fix:** Edit `DisplayPlayerBlackedOutText` in [home/text_script.asm](https://github.com/pret/pokered/blob/master/home/text_script.asm)
+Additionally you can leave the Safari Zone by having your last Pokémon faint to poison damage, here we'll just use Yellow's fix for that though which basically just tells the game you're not in the Safari Zone anymore if that happens.
+
+**Fix:** Edit `DisplayPlayerBlackedOutText` in [home/text_script.asm](https://github.com/pret/pokered/blob/master/home/text_script.asm):
+
 ```diff
 ...
 DisplayPlayerBlackedOutText::
@@ -1126,6 +1154,7 @@ DisplayPlayerBlackedOutText::
 +.didnotblackoutinsafari
 	jp HoldTextDisplayOpen
 ```
+
 
 ## Graphics
 
