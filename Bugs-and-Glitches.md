@@ -51,6 +51,7 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
   - [`GetName` applies to all names rather than only item names](#getname-applies-to-all-names-rather-than-only-item-names)
   - [`wd732` isn't cleared when starting a new game at the Cycling Road](#wd732-isnt-cleared-when-starting-a-new-game-at-the-cycling-road)
   - [Bad emulators cause the 'ED' tile to not display correctly](#bad-emulators-cause-the-ed-tile-to-not-display-correctly)
+  - [The player can escape from the safari zone by resetting the game or via poison damage]
 - [Graphics](#graphics)
   - [Sliding of trainer and Pokémon graphics can cause tearing](#sliding-of-trainer-and-pok%C3%A9mon-graphics-can-cause-tearing)
   - [The lower-right tile of Pokémon backsprites are deleted when sliding offscreen](#the-lower---right-tile-of-pok%C3%A9mon-backsprites-are-deleted-when-sliding-offscreen)
@@ -1056,6 +1057,59 @@ Due to some emulators' poor coding, the 'ED' tile may not display correctly. Goo
 	jp CopyVideoDataDouble
 ```
 
+### The player can escape from the safari zone by resetting the game or via poison damage
+By exiting the safari zone to the main gate, answering no to the would you like to leave question, saving once back in the safari zone, resetting the game, and leaving the safari zone again it is possible to exit the safari zone while the game is still counting your steps. 
+
+How this fix tackles that issue is by checking the coordinates that you stand on when return from the safari zone and jumping to the 'do you want to leave' code which will guarantee that no matter the way you come through this exit the correct thing will happen.
+
+**Fix:** Edit SafariZoneGate.asm [https://github.com/pret/pokered/blob/master/scripts/SafariZoneGate.asm]
+```diff
+...
+.SafariZoneEntranceScript0
+	ld hl, .CoordsData_75221
+	call ArePlayerCoordsInArray
+-	ret nc
++	jr c, .playerInfrontOfClerk
++	ld hl, .exitCoords
++	call ArePlayerCoordsInArray
++	jr c, .SafariZoneEntranceScript5
++	ret
++ .playerInfrontOfClerk
+	ld a, $3
+...
+.CoordsData_75221:
+	dbmapcoord  3,  2
+	dbmapcoord  4,  2
+	db -1 ; end
+
++.exitCoords
++	dbmapcoord  3,  0
++	dbmapcoord  4,  0
++	db -1 ; end
+```
+Additionally you can leave the safari zone by having your last pokemon faint to poison damage, here we'll just use yellow's fix for that though which basically just tells the game you're not in the safari zone anymore if that happens.
+**Fix:** Edit `DisplayPlayerBlackedOutText` in [https://github.com/pret/pokered/blob/master/home/text_script.asm]
+```diff
+...
+DisplayPlayerBlackedOutText::
+	ld hl, PlayerBlackedOutText
+	call PrintText
+	ld a, [wd732]
+	res 5, a ; reset forced to use bike bit
+	ld [wd732], a
++	CheckEvent EVENT_IN_SAFARI_ZONE
++	jr z, .didnotblackoutinsafari
++	xor a
++	ld [wNumSafariBalls], a
++	ld [wSafariSteps], a
++	ld [wSafariSteps + 1], a
++	ResetEvent EVENT_IN_SAFARI_ZONE
++	ld [wcf0d], a
++	ld [wSafariZoneGateCurScript], a
++.didnotblackoutinsafari
+	jp HoldTextDisplayOpen
+
+```
 
 ## Graphics
 
