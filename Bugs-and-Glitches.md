@@ -1099,9 +1099,9 @@ Due to some emulators' poor coding, the 'ED' tile may not display correctly. Goo
 
 ### The player can escape from the Safari Zone by resetting the game or via poison damage
 
-By exiting the Safari Zone to the main gate, answering no to the 'would you like to leave' question, saving once back in the Safari Zone, resetting the game, and leaving the Safari Zone again it is possible to exit the Safari Zone while the game is still counting your steps. 
+By exiting the Safari Zone to the main gate, answering no to the 'would you like to leave' question, saving once back in the Safari Zone, resetting the game, and leaving the Safari Zone again it is possible to exit the Safari Zone while the game is still counting your steps. This was partially fixed in Yellow.
 
-How this fix tackles that issue is by checking the coordinates that you stand on when return from the Safari Zone and jumping to the 'do you want to leave' code which will guarantee that, no matter the way you come through this exit, the correct thing will happen. Partially fixed in Yellow.
+How this fix tackles that issue is by checking the coordinates that you stand on when return from the Safari Zone and jumping to the 'do you want to leave' code which will guarantee that, no matter the way you come through this exit, the correct thing will happen.
 
 **Fix:** Edit [scripts/SafariZoneGate.asm](https://github.com/pret/pokered/blob/master/scripts/SafariZoneGate.asm):
 
