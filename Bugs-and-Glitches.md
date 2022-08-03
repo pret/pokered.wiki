@@ -52,6 +52,7 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
   - [`wd732` isn't cleared when starting a new game at the Cycling Road](#wd732-isnt-cleared-when-starting-a-new-game-at-the-cycling-road)
   - [Bad emulators cause the 'ED' tile to not display correctly](#bad-emulators-cause-the-ed-tile-to-not-display-correctly)
   - [The player can escape from the safari zone by resetting the game or via poison damage](#the-player-can-escape-from-the-safari-zone-by-resetting-the-game-or-via-poison-damage)
+  - [Fly and Dig do not remove the invulnerable status when prevented from reaching their second stage by paralysis or confusion damage](fly-and-dig-do-not-remove-the-invulnerable-status-when-prevented-from-reaching-their-second-stage-by-paralysis-or-confusion-damage)
 - [Graphics](#graphics)
   - [Sliding of trainer and Pokémon graphics can cause tearing](#sliding-of-trainer-and-pok%C3%A9mon-graphics-can-cause-tearing)
   - [The lower-right tile of Pokémon backsprites are deleted when sliding offscreen](#the-lower---right-tile-of-pok%C3%A9mon-backsprites-are-deleted-when-sliding-offscreen)
@@ -1088,6 +1089,7 @@ How this fix tackles that issue is by checking the coordinates that you stand on
 +	db -1 ; end
 ```
 Additionally you can leave the safari zone by having your last pokemon faint to poison damage, here we'll just use yellow's fix for that though which basically just tells the game you're not in the safari zone anymore if that happens.
+
 **Fix:** Edit `DisplayPlayerBlackedOutText` in [home/text_script.asm](https://github.com/pret/pokered/blob/master/home/text_script.asm)
 ```diff
 ...
@@ -1108,7 +1110,19 @@ DisplayPlayerBlackedOutText::
 +	ld [wSafariZoneGateCurScript], a
 +.didnotblackoutinsafari
 	jp HoldTextDisplayOpen
-
+```
+### Fly and Dig do not remove the invulnerable status when prevented from reaching their second stage by paralysis or confusion damage
+**Fix:** Edit `.MonHurtItselfOrFullyParalysed` in [engine/battle/core.asm](https://github.com/pret/pokered/blob/master/engine/battle/core.asm)
+```diff
+.MonHurtItselfOrFullyParalysed
+	ld hl, wPlayerBattleStatus1
+	ld a, [hl]
+-	; clear bide, thrashing, charging up, and trapping moves such as warp (already cleared for confusion damage)
+-	and ~((1 << STORING_ENERGY) | (1 << THRASHING_ABOUT) | (1 << CHARGING_UP) | (1 << USING_TRAPPING_MOVE))
++	; clear bide, thrashing, charging up, trapping moves such as wrap (already cleared for confusion damage), and invulnerable moves
++	and ~((1 << STORING_ENERGY) | (1 << THRASHING_ABOUT) | (1 << CHARGING_UP) | (1 << USING_TRAPPING_MOVE) | (1 << INVULNERABLE ))
+	ld [hl], a
+	ld a, [wPlayerMoveEffect]
 ```
 
 ## Graphics
