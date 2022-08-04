@@ -36,6 +36,7 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
   - [Having a stack of 99 items and adding more can cause memory corruption](#having-a-stack-of-99-items-and-adding-more-can-cause-memory-corruption)
   - [Bicycle clerk causes text to appear instantly](#bicycle-clerk-causes-text-to-appear-instantly)
   - [A sign in Route 16 isn't readable at its front](#a-sign-in-route-16-isnt-readable-at-its-front)
+  - [Invisible PCs exist at the Celadon Hotel and most of the Safari Zone rest houses](#invisible-pcs-exist-at-the-celadon-hotel-and-most-of-the-safari-zone-rest-houses)
   - [Falling through a hole on the Bicycle doesn't reset the music](#falling-through-a-hole-on-the-bicycle-doesnt-reset-the-music)
   - [Using the Escape Rope shows letters or JP characters instead of the proper sprite on DMG and doesn't spin correctly on SGB](#using-the-escape-rope-shows-letters-or-jp-characters-instead-of-the-proper-sprite-on-dmg-and-doesnt-spin-correctly-on-sgb)
   - [The Item Finder won't detect items at X or Y coordinate 0](#the-item-finder-wont-detect-items-at-x-or-y-coordinate-0)
@@ -575,6 +576,23 @@ And edit [data/maps/objects/Route16.asm](https://github.com/pret/pokered/blob/ma
 -	bg_event  5, 17, 9 ; Route16Text9
 +	bg_event  5, 15, 9 ; Route16Text9
 ```
+
+
+### Invisible PCs exist at the Celadon Hotel and most of the Safari Zone rest houses
+
+At the Celadon Hotel, where a PC at the Pokémon Center would be, there's an invisible PC easily accessible and usable.
+There are also invisible PCs in 3 of the 4 Safari Zone rest houses out of bounds, only accessible by cheating.
+It's likely the intent was to remove these invisible PCs from their associated maps as they were removed in Yellow.
+
+**Fix:** Edit `CeladonHotelHiddenObjects` in [data/events/hidden_objects.asm](https://github.com/pret/pokered/blob/master/data/events/hidden_objects.asm):
+
+```diff
+-	hidden_object 13,  3, SPRITE_FACING_UP, OpenPokemonCenterPC
+	hidden_object  0,  4, SPRITE_FACING_LEFT, PrintBenchGuyText
+	db -1 ; end
+```
+
+and delete `SafariZoneRestHouse*HiddenObjects`, where * is the number of the rest house, later in the same file.
 
 
 ### Falling through a hole on the Bicycle doesn't reset the music
