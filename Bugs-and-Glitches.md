@@ -35,6 +35,7 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
   - [Lt. Surge's gym trash cans do not use the proper trash cans for the locks](#lt-surges-gym-trash-cans-do-not-use-the-proper-trash-cans-for-the-locks)
   - [Having a stack of 99 items and adding more can cause memory corruption](#having-a-stack-of-99-items-and-adding-more-can-cause-memory-corruption)
   - [Bicycle clerk causes text to appear instantly](#bicycle-clerk-causes-text-to-appear-instantly)
+  - [A sign in Route 16 isn't readable at its front](#a-sign-in-route-16-isnt-readable-at-its-front)
   - [Falling through a hole on the Bicycle doesn't reset the music](#falling-through-a-hole-on-the-bicycle-doesnt-reset-the-music)
   - [Using the Escape Rope shows letters or JP characters instead of the proper sprite on DMG and doesn't spin correctly on SGB](#using-the-escape-rope-shows-letters-or-jp-characters-instead-of-the-proper-sprite-on-dmg-and-doesnt-spin-correctly-on-sgb)
   - [The Item Finder won't detect items at X or Y coordinate 0](#the-item-finder-wont-detect-items-at-x-or-y-coordinate-0)
@@ -436,7 +437,7 @@ When using Fly or Dig, if you are hit by confusion damage or fully paralyzed aft
 -	; clear bide, thrashing, charging up, and trapping moves such as warp (already cleared for confusion damage)
 -	and ~((1 << STORING_ENERGY) | (1 << THRASHING_ABOUT) | (1 << CHARGING_UP) | (1 << USING_TRAPPING_MOVE))
 +	; clear bide, thrashing, charging up, trapping moves such as wrap (already cleared for confusion damage), and invulnerable moves
-+	and ~((1 << STORING_ENERGY) | (1 << THRASHING_ABOUT) | (1 << CHARGING_UP) | (1 << USING_TRAPPING_MOVE) | (1 << INVULNERABLE ))
++	and ~((1 << STORING_ENERGY) | (1 << THRASHING_ABOUT) | (1 << CHARGING_UP) | (1 << USING_TRAPPING_MOVE) | (1 << INVULNERABLE))
 	ld [hl], a
 	ld a, [wPlayerMoveEffect]
 ```
@@ -557,6 +558,33 @@ When talking to the clerk that gives you the Bicycle via either the Bike Voucher
 	jr nz, .cancel
 	ld hl, BikeShopCantAffordText
 	call PrintText
+```
+
+
+### A sign in Route 16 isn't readable at its front
+
+When trying to read the sign at Route 16 showing Celadon <-> Fuchsia, the sign won't be interactable if you read it from the front.
+
+**Fix:** Edit [maps/Route16.blk](https://github.com/pret/pokered/blob/master/maps/Route16.blk):
+
+```diff
+111117}~wVwwwwwwN1
+
+-11111111N1
+-
+-11bQQQQQN111
++11111111N1
++11bQQQQQN1111
+N
+```
+
+And edit [data/maps/objects/Route16.asm](https://github.com/pret/pokered/blob/master/data/maps/objects/Route16.asm):
+
+```diff
+	def_bg_events
+	bg_event 27, 11, 8 ; Route16Text8
+-	bg_event  5, 17, 9 ; Route16Text9
++	bg_event  5, 15, 9 ; Route16Text9
 ```
 
 
