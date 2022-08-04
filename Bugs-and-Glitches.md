@@ -581,8 +581,8 @@ And edit [data/maps/objects/Route16.asm](https://github.com/pret/pokered/blob/ma
 ### Invisible PCs and Bench Dudes exist at the Celadon Hotel and most of the Safari Zone rest houses
 
 At the Celadon Hotel, where a PC at the Pokémon Center would be, there's an invisible PC easily accessible and usable.
-There are also invisible PCs in 3 of the 4 Safari Zone rest houses out of bounds, only accessible by cheating.
-It's likely the intent was to remove these invisible PCs from their associated maps as they were removed in Yellow.
+There are also invisible PCs and bench dudes in 3 of the 4 Safari Zone rest houses out of bounds, only accessible by cheating.
+It's likely the intent was to remove these invisible PCs and bench dudes from their associated maps as they were removed in Yellow.
 
 **Fix:** Edit `CeladonHotelHiddenObjects` in [data/events/hidden_objects.asm](https://github.com/pret/pokered/blob/master/data/events/hidden_objects.asm):
 
