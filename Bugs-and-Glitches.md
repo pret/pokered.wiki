@@ -566,7 +566,15 @@ When talking to the clerk that gives you the Bicycle via either the Bike Voucher
 
 When trying to read the sign at Route 16 showing Celadon <-> Fuchsia, the sign won't be interactable if you read it from the front.
 
-**Fix:** Replace [maps/Route16.blk](https://github.com/pret/pokered/blob/master/maps/Route16.blk) with this file: https://cdn.discordapp.com/attachments/442462691542695957/1004828489167421580/Route16.blk
+**Fix:** Edit [maps/Route16.blk](https://github.com/pret/pokered/blob/master/maps/Route16.blk):
+
+Before:
+
+![image](https://user-images.githubusercontent.com/17090935/183082212-cc1cbb61-5ca4-433f-ad49-84e272d58ce5.png)
+
+After:
+
+![image](https://user-images.githubusercontent.com/17090935/183082259-66a62bea-d2c8-4208-9c9b-a7db2286644d.png)
 
 And edit [data/maps/objects/Route16.asm](https://github.com/pret/pokered/blob/master/data/maps/objects/Route16.asm):
 
