@@ -23,13 +23,13 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
   - [Unexpected Counter damage](#unexpected-counter-damage)
   - [Bide damage doesn't get cleared properly in link battles if you are the host](#bide-damage-doesnt-get-cleared-properly-in-link-battles-if-you-are-the-host)
   - [Struggle may not function correctly if any move has at least one PP Up](#struggle-may-not-function-correctly-if-any-move-has-at-least-one-pp-up)
+  - [Fly and Dig do not remove the invulnerable status when prevented from reaching their second stage by paralysis or confusion damage](#fly-and-dig-do-not-remove-the-invulnerable-status-when-prevented-from-reaching-their-second-stage-by-paralysis-or-confusion-damage)
 - [Single-player battle engine](#single-player-battle-engine)
   - [CoolTrainerFAI switches all the time at 10-20% health instead of 25%](#cooltrainerfai-switches-all-the-time-at-10-20%-health-instead-of-25)
   - [Blaine uses Super Potion even when his Pokémon aren't below 10% health](#blaine-uses-super-potion-even-when-his-pok%C3%A9mon-arent-below-10-health)
   - [Transformed Pokémon are assumed to be Dittos](#transformed-pok%C3%A9mon-are-assumed-to-be-dittos)
   - [Exp. All gives half of the EXP of one participant instead of all participants](#exp-all-gives-half-of-the-exp-of-one-participant-instead-of-all-participants)
   - [Status-curing items remove stat modifiers](#status-curing-items-remove-stat-modifiers)
-  - [Fly and Dig do not remove the invulnerable status when prevented from reaching their second stage by paralysis or confusion damage](#fly-and-dig-do-not-remove-the-invulnerable-status-when-prevented-from-reaching-their-second-stage-by-paralysis-or-confusion-damage)
 - [Game engine](#game-engine)
   - [Cinnabar Island's left-facing shore tiles point to invalid Pokémon](#cinnabar-islands-left-facing-shore-tiles-point-to-invalid-pok%C3%A9mon)
   - [Star grass tiles don't yield any Pokémon encounters](#star-grass-tiles-dont-yield-any-pok%C3%A9mon-encounters)
@@ -367,6 +367,25 @@ Struggle, due to an oversight, doesn't account for any PP Ups on any moves, leav
 ```
 
 
+### Fly and Dig do not remove the invulnerable status when prevented from reaching their second stage by paralysis or confusion damage
+
+When using Fly or Dig, if you are hit by confusion damage or fully paralyzed after the first stage, it can cause your Pokémon to become impenetrable until you use Fly or Dig again.
+
+**Fix:** Edit `.MonHurtItselfOrFullyParalysed` in [engine/battle/core.asm](https://github.com/pret/pokered/blob/master/engine/battle/core.asm):
+
+```diff
+.MonHurtItselfOrFullyParalysed
+	ld hl, wPlayerBattleStatus1
+	ld a, [hl]
+-	; clear bide, thrashing, charging up, and trapping moves such as warp (already cleared for confusion damage)
+-	and ~((1 << STORING_ENERGY) | (1 << THRASHING_ABOUT) | (1 << CHARGING_UP) | (1 << USING_TRAPPING_MOVE))
++	; clear bide, thrashing, charging up, trapping moves such as wrap (already cleared for confusion damage), and invulnerable moves
++	and ~((1 << STORING_ENERGY) | (1 << THRASHING_ABOUT) | (1 << CHARGING_UP) | (1 << USING_TRAPPING_MOVE) | (1 << INVULNERABLE))
+	ld [hl], a
+	ld a, [wPlayerMoveEffect]
+```
+
+
 ## Single-player battle engine
 
 
@@ -483,25 +502,6 @@ Using an item that cures a Pokémon's status conditions will reset their stats b
 +	callfar CalculateModifiedStats
 +	callfar ApplyBadgeStatBoosts
 	jp .doneHealing
-```
-
-
-### Fly and Dig do not remove the invulnerable status when prevented from reaching their second stage by paralysis or confusion damage
-
-When using Fly or Dig, if you are hit by confusion damage or fully paralyzed after the first stage, it can cause your Pokémon to become impenetrable until you use Fly or Dig again.
-
-**Fix:** Edit `.MonHurtItselfOrFullyParalysed` in [engine/battle/core.asm](https://github.com/pret/pokered/blob/master/engine/battle/core.asm):
-
-```diff
-.MonHurtItselfOrFullyParalysed
-	ld hl, wPlayerBattleStatus1
-	ld a, [hl]
--	; clear bide, thrashing, charging up, and trapping moves such as warp (already cleared for confusion damage)
--	and ~((1 << STORING_ENERGY) | (1 << THRASHING_ABOUT) | (1 << CHARGING_UP) | (1 << USING_TRAPPING_MOVE))
-+	; clear bide, thrashing, charging up, trapping moves such as wrap (already cleared for confusion damage), and invulnerable moves
-+	and ~((1 << STORING_ENERGY) | (1 << THRASHING_ABOUT) | (1 << CHARGING_UP) | (1 << USING_TRAPPING_MOVE) | (1 << INVULNERABLE))
-	ld [hl], a
-	ld a, [wPlayerMoveEffect]
 ```
 
 
