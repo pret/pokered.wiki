@@ -144,7 +144,6 @@ Note that this fix will lower the normal critical hit rate. If you would prefer 
 	ret z                        ; do nothing if zero
 	dec hl
 	ld c, [hl]                   ; read move id
-
 +	ld hl, HighCriticalMoves     ; table of high critical hit moves
 +.Loop
 +	ld a, [hli]                  ; read move from move table
@@ -180,7 +179,6 @@ Note that this fix will lower the normal critical hit rate. If you would prefer 
 +	jr nc, .noFocusEnergyUsed
 +	ld b, $ff                    ; cap at 255/256
 .noFocusEnergyUsed
-
 -	ld hl, HighCriticalMoves     ; table of high critical hit moves
 -.Loop
 -	ld a, [hli]                  ; read move from move table
