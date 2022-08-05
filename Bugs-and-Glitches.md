@@ -24,6 +24,7 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
   - [Bide damage doesn't get cleared properly in link battles if you are the host](#bide-damage-doesnt-get-cleared-properly-in-link-battles-if-you-are-the-host)
   - [Struggle may not function correctly if any move has at least one PP Up](#struggle-may-not-function-correctly-if-any-move-has-at-least-one-pp-up)
   - [Fly and Dig do not remove the invulnerable status when prevented from reaching their second stage by paralysis or confusion damage](#fly-and-dig-do-not-remove-the-invulnerable-status-when-prevented-from-reaching-their-second-stage-by-paralysis-or-confusion-damage)
+  - [Healing moves will fail if max HP is 255 or 511 points higher than current HP](#healing-moves-will-fail-if-max-hp-is-255-or-511-points-higher-than-current-hp)
 - [Single-player battle engine](#single-player-battle-engine)
   - [CoolTrainerFAI switches all the time at 10-20% health instead of 25%](#cooltrainerfai-switches-all-the-time-at-10-20%-health-instead-of-25)
   - [Blaine uses Super Potion even when his Pokémon aren't below 10% health](#blaine-uses-super-potion-even-when-his-pok%C3%A9mon-arent-below-10-health)
@@ -383,6 +384,30 @@ When using Fly or Dig, if you are hit by confusion damage or fully paralyzed aft
 +	and ~((1 << STORING_ENERGY) | (1 << THRASHING_ABOUT) | (1 << CHARGING_UP) | (1 << USING_TRAPPING_MOVE) | (1 << INVULNERABLE))
 	ld [hl], a
 	ld a, [wPlayerMoveEffect]
+```
+
+
+### Healing moves will fail if max HP is 255 or 511 points higher than current HP
+
+HP restoring moves will fail if the user's max HP is 255 or 511 points higher than their current HP. This is because when the HP values are compared, nothing is done with the result of the high byte comparison.
+
+**Fix:** Edit `HealEffect_` in [engine/battle/move_effects/heal.asm](https://github.com/pret/pokered/blob/master/engine/battle/move_effects/heal.asm)
+
+```diff
+.healEffect
+	ld b, a
+	ld a, [de]
+-	cp [hl] ; most significant bytes comparison is ignored
+-	        ; causes the move to miss if max HP is 255 or 511 points higher than the current HP
++	cp [hl]
+	inc de
+	inc hl
++	jr nz, .passed
+	ld a, [de]
+	sbc [hl]
+	jp z, .failed ; no effect if user's HP is already at its maximum
++.passed
+	ld a, b
 ```
 
 
