@@ -151,7 +151,8 @@ Note that this fix will lower the normal critical hit rate. If you would prefer 
 +	jr z, .noFocusEnergyUsed
 -	sla b                        ; (effective (base speed/2)*2)
 +	sla b                        ; (effective (base speed*2))
-	jr nc, .focusEnergyUsed
+-	jr nc, .noFocusEnergyUsed
++	jr nc, .focusEnergyUsed
 	ld b, $ff                    ; cap at 255/256
 	jr .noFocusEnergyUsed
 .focusEnergyUsed
