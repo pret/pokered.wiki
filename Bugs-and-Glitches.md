@@ -14,6 +14,7 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
 ## Contents
 - [Multi-player battle engine](#multi-player-battle-engine)
   - [Moves that have 100% accuracy will miss in 1/256 uses](#moves-that-have-100-accuracy-will-miss-in-1256-uses)
+  - [Moves that have a 100% chance to critical hit will not crit in 1/256 uses] (#moves-that-have-a-100-chance-to-critical-hit-will-not-crit-in-1256-uses)
   - [Focus Energy quarters the critical hit chance instead of quadrupling it when used](#focus-energy-quarters-the-critical-hit-chance-instead-of-quadrupling-it-when-used)
   - [Substitute may leave the user with 0 HP after it's used](#substitute-may-leave-the-user-with-0-hp-after-its-used)
   - [Dual-type move effectiveness may be misreported](#dual-type-move-effectiveness-may-be-misreported)
@@ -78,7 +79,7 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
 
 ### Moves that have 100% accuracy will miss in 1/256 uses
 
-Moves that are coded as having 100% accuracy, due to an oversight in the game's accuracy checking code, will miss roughly 0.4% of the time making the accuracy in reality ~99.6%.
+Moves that are coded as having 100% accuracy, will miss roughly 0.4% of the time making the accuracy in reality ~99.6%. This is because the game checks if the random number is less than the accuracy value, meaning it fails if they are equal.
 
 **Fix:** Edit `MoveHitTest.doAccuracyCheck` in [engine/battle/core.asm](https://github.com/pret/pokered/blob/master/engine/battle/core.asm):
 
@@ -95,6 +96,29 @@ Moves that are coded as having 100% accuracy, due to an oversight in the game's 
 	call BattleRandom
 	cp b
 	jr nc, .moveMissed
+	ret
+```
+
+### Moves that have a 100% chance to critical hit will not crit in 1/256 uses
+
+For the same reason as the above bug, even if a pokemon would have a 100% chance for a critical hit, it will have a 1/256 chance to miss.
+
+**Fix:** Edit `CriticalHitTest` in [engine/battle/core.asm](https://github.com/pret/pokered/blob/master/engine/battle/core.asm):
+
+```diff
+.SkipHighCritical
++	ld a, b
++	inc a ; optimization of "cp $ff"
++	jr z, .guaranteedCriticalHit
+	call BattleRandom            ; generates a random value, in "a"
+	rlc a
+	rlc a
+	rlc a
+	cp b                         ; check a against calculated crit rate
+	ret nc                       ; no critical hit if no borrow
++.guaranteedCriticalHit
+	ld a, $1
+	ld [wCriticalHitOrOHKO], a   ; set critical hit flag
 	ret
 ```
 
