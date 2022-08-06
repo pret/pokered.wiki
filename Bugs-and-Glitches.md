@@ -652,7 +652,41 @@ When talking to the clerk that gives you the Bicycle via either the Bike Voucher
 
 When trying to read the sign at Route 16 showing Celadon <-> Fuchsia, the sign won't be interactable if you read it from the front.
 
-**Fix:** Edit [maps/Route16.blk](https://github.com/pret/pokered/blob/master/maps/Route16.blk) with [Polished Map](https://github.com/Rangi42/polished-map) so that the sign is not at the very bottom of the map.
+**Fix:** Edit [data/maps/objects/Route17.asm](https://github.com/pret/pokered/blob/master/data/maps/objects/Route17.asm):
+
+```diff
+	bg_event  9, 87, 14 ; Route17Text14
+	bg_event  9, 111, 15 ; Route17Text15
+	bg_event  9, 141, 16 ; Route17Text16
++	bg_event  5, -1, 17 ; Route17Text17 which is a repeat of Route16Text9
+```
+
+And edit [scripts/Route17.asm](https://github.com/pret/pokered/blob/master/data/scripts/Route17.asm):
+
+```diff
+	dw Route17Text14
+	dw Route17Text15
+	dw Route17Text16
++	dw Route17Text17
+...
+Route17Text14:
+	text_far _Route17Text14
+	text_end
+
+Route17Text15:
+	text_far _Route17Text15
+	text_end
+
+Route17Text16:
+	text_far _Route17Text16
+	text_end
++
++Route17Text17:
++	text_far _Route16Text9
++	text_end
+```
+
+Or edit [maps/Route16.blk](https://github.com/pret/pokered/blob/master/maps/Route16.blk) with [Polished Map](https://github.com/Rangi42/polished-map) so that the sign is not at the very bottom of the map.
 
 
 ### Invisible PCs and Bench Dudes exist at the Celadon Hotel and most of the Safari Zone rest houses
