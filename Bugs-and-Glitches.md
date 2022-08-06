@@ -607,8 +607,20 @@ Due to an oversight in the code that randomizes the key locations for Lt. Surge'
 
 When adding another stack of items, such as Great Balls, to a stack where there's already 99 of said item, there's a chance it can overflow the WRAM space reserved for the item buffer and treat unrelated addresses as items.
 
-**Fix:** Edit `AddItemToInventory_.increaseItemQuantity` in [engine/items/inventory.asm](https://github.com/pret/pokered/blob/master/engine/items/inventory.asm):
-
+**Fix:** Edit `AddItemToInventory_.notAtEndOfInventory` as well as `AddItemToInventory_.increaseItemQuantity` in [engine/items/inventory.asm](https://github.com/pret/pokered/blob/master/engine/items/inventory.asm):
+```diff
+.notAtEndOfInventory
+	ld a, [hli]
+	ld b, a ; b = ID of current item in table
+	ld a, [wcf91] ; a = ID of item being added
+	cp b ; does the current item in the table match the item being added?
+	jp z, .increaseItemQuantity ; if so, increase the item's quantity
+	inc hl
++.checkIfEndOfInventory
+	ld a, [hl]
+	cp $ff ; is it the end of the table?
+	jr nz, .notAtEndOfInventory
+```
 ```diff
 	ld a, d
 	and a ; is there room for a new item slot?
