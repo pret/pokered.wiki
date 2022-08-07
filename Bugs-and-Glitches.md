@@ -54,6 +54,7 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
   - [`CollisionCheckOnWater` doesn't properly check for whether to Surf or not](#collisioncheckonwater-doesnt-properly-check-for-whether-to-surf-or-not)
   - [The lucky slot machine in the Game Corner doesn't stop when it should if you get a 7](#the-lucky-slot-machine-in-the-game-corner-doesnt-stop-when-it-should-if-you-get-a-7)
   - [The lucky slot machine in the Game Corner doesn't stop when it should if there are two 7s or BARs on the middle or bottom of the wheel](#the-lucky-slot-machine-in-the-game-corner-doesnt-stop-when-it-should-if-there-are-two-7s-or-bars-on-the-middle-or-bottom-of-the-wheel)
+  - [The hidden 40-coin stash in the Game Corner only gives half](#the-hidden-40-coin-stash-in-the-game-corner-only-gives-half)
   - [`GetName` applies to all names rather than only item names](#getname-applies-to-all-names-rather-than-only-item-names)
   - [`wd732` isn't cleared when starting a new game at the Cycling Road](#wd732-isnt-cleared-when-starting-a-new-game-at-the-cycling-road)
   - [Bad emulators cause the 'ED' tile to not display correctly](#bad-emulators-cause-the-ed-tile-to-not-display-correctly)
@@ -607,7 +608,7 @@ Due to an oversight in the code that randomizes the key locations for Lt. Surge'
 
 When adding another stack of items, such as Great Balls, to a stack where there's already 99 of said item, there's a chance it can overflow the WRAM space reserved for the item buffer and treat unrelated addresses as items.
 
-**Fix:** Edit `AddItemToInventory_.notAtEndOfInventory` as well as `AddItemToInventory_.increaseItemQuantity` in [engine/items/inventory.asm](https://github.com/pret/pokered/blob/master/engine/items/inventory.asm):
+**Fix:** Edit `AddItemToInventory_.notAtEndOfInventory` in [engine/items/inventory.asm](https://github.com/pret/pokered/blob/master/engine/items/inventory.asm):
 ```diff
 .notAtEndOfInventory
 	ld a, [hli]
@@ -621,6 +622,9 @@ When adding another stack of items, such as Great Balls, to a stack where there'
 	cp $ff ; is it the end of the table?
 	jr nz, .notAtEndOfInventory
 ```
+
+And edit `AddItemToInventory_.increaseItemQuantity` later in the same file:
+
 ```diff
 	ld a, d
 	and a ; is there room for a new item slot?
@@ -1174,6 +1178,43 @@ Due to another, similar yet possible, [bug to the above](#the-lucky-slot-machine
 +	ld a, [wSlotMachineFlags]
 +	bit 6, a
 +	ret z
+```
+
+
+### The hidden 40-coin stash in the Game Corner only gives half
+
+The hidden stash of 40 coins in the Game Corner only gives you half the coins it's supposed to.
+
+**Fix:** Edit [engine/events/hidden_items.asm](https://github.com/pret/pokered/blob/master/engine/events/hidden_items.asm):
+
+```diff
+	cp 10
+	jr z, .bcd10
+	cp 20
+	jr z, .bcd20
+	cp 40
+-	jr z, .bcd20 ; should be bcd40
++	jr z, .bcd40
+	jr .bcd100
+.bcd10
+	ld a, $10
+	ldh [hCoins + 1], a
+	jr .bcdDone
+.bcd20
+	ld a, $20
+	ldh [hCoins + 1], a
+	jr .bcdDone
+-.bcd40 ; due to a typo, this is never used
++.bcd40
+	ld a, $40
+	ldh [hCoins + 1], a
+	jr .bcdDone
+.bcd100
+	ld a, $1
+	ldh [hCoins], a
+.bcdDone
+	ld de, wPlayerCoins + 1
+	ld hl, hCoins + 1
 ```
 
 
