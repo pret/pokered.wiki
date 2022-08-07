@@ -52,6 +52,7 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
   - [Glitch Pokémon can corrupt SRAM](#glitch-pok%C3%A9mon-can-corrupt-sram)
   - [Smoke puffs from Strength boulders don't show up correctly](#smoke-puffs-from-strength-boulders-dont-show-up-correctly)
   - [`CollisionCheckOnWater` doesn't properly check for whether to Surf or not](#collisioncheckonwater-doesnt-properly-check-for-whether-to-surf-or-not)
+  - [`GetBattleTransitionID_IsDungeonMap` fails to recognize some maps as dungeon maps](#getbattletransitionid_isdungeonmap-fails-to-recognize-some-maps-as-dungeon-maps)
   - [The slot machine's tile loading routine loads too many tiles](#the-slot-machines-tile-loading-routine-loads-too-many-tiles)
   - [The lucky slot machine in the Game Corner doesn't stop when it should if you get a 7](#the-lucky-slot-machine-in-the-game-corner-doesnt-stop-when-it-should-if-you-get-a-7)
   - [The lucky slot machine in the Game Corner doesn't stop when it should if there are two 7s or BARs on the middle or bottom of the wheel](#the-lucky-slot-machine-in-the-game-corner-doesnt-stop-when-it-should-if-there-are-two-7s-or-bars-on-the-middle-or-bottom-of-the-wheel)
@@ -1146,6 +1147,64 @@ Due to a small oversight, the check for whether the player needs to surf or not 
 	call CheckForJumpingAndTilePairCollisions
 	jr c, .collision
 	predef GetTileAndCoordsInFrontOfPlayer ; get tile in front of player (puts it in c and [wTileInFrontOfPlayer])
+```
+
+
+### `GetBattleTransitionID_IsDungeonMap` fails to recognize some maps as dungeon maps
+
+Some maps aren't caught by the dungeon map check when they are obviously dungeon maps, those maps being:
+* The second and third floors of Victory Road
+* Rocket Hideout
+* The first floor of the Pokémon Mansion
+* The first through fourth basement floors of the Seafoam Islands
+* Power Plant
+* Diglett's Cave
+* The ninth through eleventh floors of Silph Co.
+
+**Fix:** Edit [data/maps/dungeon_maps.asm](https://github.com/pret/pokered/blob/master/data/maps/dungeon_maps.asm):
+
+```diff
+-; GetBattleTransitionID_IsDungeonMap fails to recognize
+-; VICTORY_ROAD_2F, VICTORY_ROAD_3F, all ROCKET_HIDEOUT maps,
+-; POKEMON_MANSION_1F, SEAFOAM_ISLANDS_[B1F-B4F], POWER_PLANT,
+-; DIGLETTS_CAVE, and SILPH_CO_[9-11]F as dungeon maps
+-
+```
+
+Then edit `DungeonMaps1` later in the same file:
+
+```diff
+	db VIRIDIAN_FOREST
+	db ROCK_TUNNEL_1F
+	db SEAFOAM_ISLANDS_1F
+	db ROCK_TUNNEL_B1F
++	db POKEMON_MANSION_1F
++	db POWER_PLANT
++	db DIGLETTS_CAVE
+	db -1 ; end
+```
+
+And edit `DungeonMaps2` also later in the same file:
+
+```diff
+	; all MT_MOON maps
+	db MT_MOON_1F, MT_MOON_B2F
+	; all SS_ANNE maps, VICTORY_ROAD_1F, LANCES_ROOM, and HALL_OF_FAME
+	db SS_ANNE_1F, HALL_OF_FAME
+	; all POKEMON_TOWER maps and Lavender Town buildings
+	db LAVENDER_POKECENTER, LAVENDER_CUBONE_HOUSE
+	; SILPH_CO_[2-8]F, POKEMON_MANSION[2F-B1F], SAFARI_ZONE, and
+	; CERULEAN_CAVE maps, except for SILPH_CO_1F
+	db SILPH_CO_2F, CERULEAN_CAVE_1F
++	; SILPH_CO_[9-11]F
++	db SILPH_CO_9F, SILPH_CO_11F
++	; SEAFOAM_ISLANDS_[B1F-B4F]
++	db SEAFOAM_ISLANDS_B1F, SEAFOAM_ISLANDS_B4F
++	; VICTORY_ROAD_[2-3]F
++	db VICTORY_ROAD_2F, VICTORY_ROAD_3F
++	; all ROCKET_HIDEOUT maps
++	db ROCKET_HIDEOUT_B1F, ROCKET_HIDEOUT_ELEVATOR
+	db -1 ; end
 ```
 
 
