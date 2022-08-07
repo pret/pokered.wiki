@@ -55,6 +55,8 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
   - [The lucky slot machine in the Game Corner doesn't stop when it should if you get a 7](#the-lucky-slot-machine-in-the-game-corner-doesnt-stop-when-it-should-if-you-get-a-7)
   - [The lucky slot machine in the Game Corner doesn't stop when it should if there are two 7s or BARs on the middle or bottom of the wheel](#the-lucky-slot-machine-in-the-game-corner-doesnt-stop-when-it-should-if-there-are-two-7s-or-bars-on-the-middle-or-bottom-of-the-wheel)
   - [The hidden 40-coin stash in the Game Corner only gives half](#the-hidden-40-coin-stash-in-the-game-corner-only-gives-half)
+  - [The splash screen adds 2 more stars than it should](#the-splash-screen-adds-2-more-stars-than-it-should)
+  - [The PC screen in the healing machine doesn't flash correctly](#the-pc-screen-in-the-healing-machine-doesnt-flash-correctly)
   - [`GetName` applies to all names rather than only item names](#getname-applies-to-all-names-rather-than-only-item-names)
   - [`wd732` isn't cleared when starting a new game at the Cycling Road](#wd732-isnt-cleared-when-starting-a-new-game-at-the-cycling-road)
   - [Bad emulators cause the 'ED' tile to not display correctly](#bad-emulators-cause-the-ed-tile-to-not-display-correctly)
@@ -1145,6 +1147,38 @@ Due to a small oversight, the check for whether the player needs to surf or not 
 ```
 
 
+### The slot machine's tile loading routine loads too many tiles
+
+The slot machine's tile loading routine loads $04 too many tiles when it loads the slot machine tiles for initializing the Game Corner slot machine minigame. This doesn't cause issues during normal play however.
+
+**Fix:** Edit `LoadSlotMachineTiles` in [engine/slots/slot_machine.asm](https://github.com/pret/pokered/blob/master/engine/slots/slot_machine.asm):
+
+```diff
+	call DisableLCD
+	ld hl, SlotMachineTiles2
+	ld de, vChars0
+	ld bc, $1c tiles ; should be SlotMachineTiles2End - SlotMachineTiles2, or $18 tiles
+	ld a, BANK(SlotMachineTiles2)
+	call FarCopyData2
+	ld hl, SlotMachineTiles1
+	ld de, vChars2
+	ld bc, SlotMachineTiles1End - SlotMachineTiles1
+	ld a, BANK(SlotMachineTiles1)
+	call FarCopyData2
+	ld hl, SlotMachineTiles2
+	ld de, vChars2 tile $25
+	ld bc, $1c tiles ; should be SlotMachineTiles2End - SlotMachineTiles2, or $18 tiles
+	ld a, BANK(SlotMachineTiles2)
+	call FarCopyData2
+	ld hl, SlotMachineMap
+	decoord 0, 0
+	ld bc, SlotMachineMapEnd - SlotMachineMap
+	call CopyData
+	call EnableLCD
+	ld hl, wSlotMachineWheel1Offset
+```
+
+
 ### The lucky slot machine in the Game Corner doesn't stop when it should if you get a 7
 
 Due to a small bug, when you get at least one 7 on the wheel, the wheel will still stop randomly like in other slot machines when it's supposed to stop as soon as you get said 7(s).
@@ -1185,7 +1219,7 @@ Due to another, similar yet possible, [bug to the above](#the-lucky-slot-machine
 
 The hidden stash of 40 coins in the Game Corner only gives you half the coins it's supposed to.
 
-**Fix:** Edit [engine/events/hidden_items.asm](https://github.com/pret/pokered/blob/master/engine/events/hidden_items.asm):
+**Fix:** Edit `HiddenCoins` in [engine/events/hidden_items.asm](https://github.com/pret/pokered/blob/master/engine/events/hidden_items.asm):
 
 ```diff
 	cp 10
@@ -1215,6 +1249,38 @@ The hidden stash of 40 coins in the Game Corner only gives you half the coins it
 .bcdDone
 	ld de, wPlayerCoins + 1
 	ld hl, hCoins + 1
+```
+
+
+### The splash screen adds 2 more stars than it should
+
+The splash screen appears to add 2 extra yet invisible stars during the shooting star animation.
+
+**Fix:** Edit `AnimateShootingStar.smallStarsInnerLoop` in [engine/movie/splash.asm](https://github.com/pret/pokered/blob/master/engine/movie/splash.asm):
+
+```diff
+	ld a, [wMoveDownSmallStarsOAMCount]
+	cp 24
+	jr z, .next2
+-	add 6 ; should be 4, but the extra 2 aren't visible on screen
++	add 4
+	ld [wMoveDownSmallStarsOAMCount], a
+```
+
+
+### The PC screen in the healing machine doesn't flash correctly
+
+The PC screen in the healing machine exhibits some odd behavior when your Pokémon are being healed.
+
+**Fix:** Edit `AnimateHealingMachine` in [engine/overworld/healing_machine.asm](https://github.com/pret/pokered/blob/master/engine/overworld/healing_machine.asm):
+
+```diff
+	ld de, PokeCenterFlashingMonitorAndHealBall
+	ld hl, vChars0 tile $7c
+-	lb bc, BANK(PokeCenterFlashingMonitorAndHealBall), 3 ; should be 2
++	lb bc, BANK(PokeCenterFlashingMonitorAndHealBall), 2
+	call CopyVideoData
+	ld hl, wUpdateSpritesEnabled
 ```
 
 
