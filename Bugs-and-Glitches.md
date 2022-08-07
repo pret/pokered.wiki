@@ -108,7 +108,7 @@ Moves that are coded as having 100% accuracy, will miss roughly 0.4% of the time
 
 ### Moves that have a 100% chance to critical hit will not crit in 1/256 uses
 
-For the same reason as the above bug, even if a pokemon would have a 100% chance for a critical hit, it will have a 1/256 chance to miss.
+For the same reason as the above bug, even if a Pokémon would have a 100% chance for a critical hit, it will have a 1/256 chance to miss.
 
 **Fix:** Edit `CriticalHitTest` in [engine/battle/core.asm](https://github.com/pret/pokered/blob/master/engine/battle/core.asm):
 
