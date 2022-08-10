@@ -25,6 +25,7 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
   - [Struggle may not function correctly if any move has at least one PP Up](#struggle-may-not-function-correctly-if-any-move-has-at-least-one-pp-up)
   - [Fly and Dig do not remove the invulnerable status when prevented from reaching their second stage by paralysis or confusion damage](#fly-and-dig-do-not-remove-the-invulnerable-status-when-prevented-from-reaching-their-second-stage-by-paralysis-or-confusion-damage)
   - [Healing moves will fail if max HP is 255 or 511 points higher than current HP](#healing-moves-will-fail-if-max-hp-is-255-or-511-points-higher-than-current-hp)
+  - [Haze can prevent a pokemon from attacking after curing freeze](#haze-can-prevent-a-pokemon-from-attacking-after-curing-freeze)
 - [Single-player battle engine](#single-player-battle-engine)
   - [CoolTrainerFAI switches all the time at 10-20% health instead of 25%](#cooltrainerfai-switches-all-the-time-at-10-20%-health-instead-of-25)
   - [Blaine uses Super Potion even when his Pokémon aren't below 10% health](#blaine-uses-super-potion-even-when-his-pok%C3%A9mon-arent-below-10-health)
@@ -414,6 +415,23 @@ HP restoring moves will fail if the user's max HP is 255 or 511 points higher th
 	jp z, .failed ; no effect if user's HP is already at its maximum
 +.passed
 	ld a, b
+```
+
+
+### Haze can prevent a pokemon from attacking after curing freeze
+
+If an enemy pokemon freezes the player pokemon while it must recharge from hyper beam and then cures the freeze status with haze, the player will be unable to move for the rest of the battle. This is because, while the hyper beam recharge bit is reset when the player inflicts freeze, it is not reset when the enemy does so. Haze loads `$ff` as the target's last selected move if it is frozen, which prevents it from moving when the player hasn't selected a move. However, because the recharge bit is still set the player is unable to select a new move, and because `$ff` is the last selected move the routine that checks and resets the recharge bit is never run. This permanently locks the player out of making a move.
+
+**Fix:** Edit `FreezeBurnParalyzeEffect` in [engine/battle/effects.asm](https://github.com/pret/pokered/blob/master/engine/battle/effects.asm)
+
+```diff
+.freeze2
+-; hyper beam bits aren't reseted for opponent's side
++	call ClearHyperBeam
+	ld a, 1 << FRZ
+	ld [wBattleMonStatus], a
+	ld hl, FrozenText
+	jp PrintText
 ```
 
 
