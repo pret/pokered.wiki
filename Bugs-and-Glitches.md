@@ -25,7 +25,7 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
   - [Struggle may not function correctly if any move has at least one PP Up](#struggle-may-not-function-correctly-if-any-move-has-at-least-one-pp-up)
   - [Fly and Dig do not remove the invulnerable status when prevented from reaching their second stage by paralysis or confusion damage](#fly-and-dig-do-not-remove-the-invulnerable-status-when-prevented-from-reaching-their-second-stage-by-paralysis-or-confusion-damage)
   - [Healing moves will fail if max HP is 255 or 511 points higher than current HP](#healing-moves-will-fail-if-max-hp-is-255-or-511-points-higher-than-current-hp)
-  - [Haze can prevent a Pokémon from attacking after curing freeze](#haze-can-prevent-a-pokemon-from-attacking-after-curing-freeze)
+  - [Haze can prevent a Pokémon from attacking after curing freeze](#haze-can-prevent-a-pok%C3%A9mon-from-attacking-after-curing-freeze)
 - [Single-player battle engine](#single-player-battle-engine)
   - [CoolTrainerFAI switches all the time at 10-20% health instead of 25%](#cooltrainerfai-switches-all-the-time-at-10-20%-health-instead-of-25)
   - [Blaine uses Super Potion even when his Pokémon aren't below 10% health](#blaine-uses-super-potion-even-when-his-pok%C3%A9mon-arent-below-10-health)
