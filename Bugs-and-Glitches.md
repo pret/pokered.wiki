@@ -69,7 +69,7 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
   - [The lower-right tile of Pokémon backsprites are deleted when sliding offscreen](#the-lower---right-tile-of-pok%C3%A9mon-backsprites-are-deleted-when-sliding-offscreen)
 - [Audio](#audio)
   - [The battle victory music can sometimes play at the wrong time](#the-battle-victory-music-can-sometimes-play-at-the-wrong-time)
-  - [The 'acquired an item' jingle can sometimes be cut off](#the-item-jingle-can-sometimes-be-cut-off)
+  - [The 'acquired an item' jingle can sometimes be cut off](#the-acquired-an-item-jingle-can-sometimes-be-cut-off)
   - [The audio engine may borrow from the high byte of the wrong frequency](#the-audio-engine-may-borrow-from-the-high-byte-of-the-wrong-frequency)
   - [Articuno's cry may get distorted when you see it in the binoculars on Route 15/Fossils play their Pokémon's cry when they shouldn't in Pewter Museum](#articunos-cry-may-get-distorted-when-you-see-it-in-the-binoculars-on-route-15fossils-play-their-pok%C3%A9mons-cry-when-they-shouldnt-in-pewter-museum)
   - [The Prof. Oak introduction uses Nidorina's cry instead of Nidorino's](#the-prof-oak-introduction-uses-nidorinas-cry-instead-of-nidorinos)
