@@ -25,7 +25,7 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
   - [Struggle may not function correctly if any move has at least one PP Up](#struggle-may-not-function-correctly-if-any-move-has-at-least-one-pp-up)
   - [Fly and Dig do not remove the invulnerable status when prevented from reaching their second stage by paralysis or confusion damage](#fly-and-dig-do-not-remove-the-invulnerable-status-when-prevented-from-reaching-their-second-stage-by-paralysis-or-confusion-damage)
   - [Healing moves will fail if max HP is 255 or 511 points higher than current HP](#healing-moves-will-fail-if-max-hp-is-255-or-511-points-higher-than-current-hp)
-  - [Haze can prevent a pokemon from attacking after curing freeze](#haze-can-prevent-a-pokemon-from-attacking-after-curing-freeze)
+  - [Haze can prevent a Pokémon from attacking after curing freeze](#haze-can-prevent-a-pokemon-from-attacking-after-curing-freeze)
 - [Single-player battle engine](#single-player-battle-engine)
   - [CoolTrainerFAI switches all the time at 10-20% health instead of 25%](#cooltrainerfai-switches-all-the-time-at-10-20%-health-instead-of-25)
   - [Blaine uses Super Potion even when his Pokémon aren't below 10% health](#blaine-uses-super-potion-even-when-his-pok%C3%A9mon-arent-below-10-health)
@@ -77,6 +77,7 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
 - [Scripted events](#scripted-events)
   - [The lucky slot machine in the Game Corner can be the nonexistent slot machine 255 (-1)](#the-lucky-slot-machine-in-the-game-corner-can-be-the-nonexistent-slot-machine-255--1)
   - [The player doesn't face the guard in the Route 8 gate when stopped by him](#The-player-doesnt-face-the-guard-in-the-route-8-gate-when-stopped-by-him)
+  - [The Lift Key can be immediately grabbed after the Rocket Grunt drops it](#the-lift-key-can-be-immediately-grabbed-after-the-rocket-grunt-drops-it)
   - [`CoordsData_6055e` doesn't have a proper ending terminator](#coordsdata_6055e-doesnt-have-a-proper-ending-terminator)
 - [Internal engine routines](#internal-engine-routines)
   - [Saves corrupted by mid-save shutoff are not handled](#saves-corrupted-by-mid-save-shutoff-are-not-handled)
@@ -418,14 +419,13 @@ HP restoring moves will fail if the user's max HP is 255 or 511 points higher th
 ```
 
 
-### Haze can prevent a pokemon from attacking after curing freeze
+### Haze can prevent a Pokémon from attacking after curing freeze
 
-If an enemy pokemon freezes the player pokemon while it must recharge from hyper beam and then cures the freeze status with haze, the player will be unable to move for the rest of the battle. This is because, while the hyper beam recharge bit is reset when the player inflicts freeze, it is not reset when the enemy does so. Haze loads `$ff` as the target's last selected move if it is frozen, which prevents it from moving when the player hasn't selected a move. However, because the recharge bit is still set the player is unable to select a new move, and because `$ff` is the last selected move the routine that checks and resets the recharge bit is never run. This permanently locks the player out of making a move.
+If an enemy Pokémon freezes the player Pokémon while it must recharge from Hyper Beam and then cures the freeze status with Haze, the player will be unable to move for the rest of the battle. This is because, while the Hyper Beam recharge bit is reset when the player inflicts freeze, it is not reset when the enemy does so. Haze loads `$ff` as the target's last selected move if it is frozen, which prevents it from moving when the player hasn't selected a move. However, because the recharge bit is still set, the player is unable to select a new move, and because `$ff` is the last selected move, the routine that checks and resets the recharge bit is never run. This permanently locks the player out of making a move.
 
-**Fix:** Edit `FreezeBurnParalyzeEffect` in [engine/battle/effects.asm](https://github.com/pret/pokered/blob/master/engine/battle/effects.asm)
+**Fix:** Edit `FreezeBurnParalyzeEffect.freeze2` in [engine/battle/effects.asm](https://github.com/pret/pokered/blob/master/engine/battle/effects.asm):
 
 ```diff
-.freeze2
 -; hyper beam bits aren't reseted for opponent's side
 +	call ClearHyperBeam
 	ld a, 1 << FRZ
@@ -1845,11 +1845,44 @@ Route8GateScript0:
 ```
 
 
+### The Lift Key can be immediately grabbed after the Rocket Grunt drops it
+
+The Rocket Grunt that drops the Lift Key can be stood in front of and allow the player to grab the Lift Key quickly. Fixed in Yellow.
+
+**Fix:** Edit `RocketHideout4EndBattleText4` in [scripts/RocketHideoutB4F.asm](https://github.com/pret/pokered/blob/master/scripts/RocketHideoutB4F.asm):
+
+```diff
+	text_far _RocketHideout4EndBattleText4
+-	text_end
++	text_promptbutton
++	text_asm
++	SetEvent EVENT_ROCKET_DROPPED_LIFT_KEY
++	ld a, HS_ROCKET_HIDEOUT_B4F_ITEM_5
++	ld [wMissableObjectIndex], a
++	predef ShowObject
++	jp TextScriptEnd
+```
+
+and edit `RocketHideout4AfterBattleText4` later in the same file:
+
+```diff
+	ld hl, RocketHideout4Text_455ec
+	call PrintText
+-	CheckAndSetEvent EVENT_ROCKET_DROPPED_LIFT_KEY
+-	jr nz, .asm_455e9
+-	ld a, HS_ROCKET_HIDEOUT_B4F_ITEM_5
+-	ld [wMissableObjectIndex], a
+-	predef ShowObject
+-.asm_455e9
+	jp TextScriptEnd
+```
+
+
 ### `CoordsData_6055e` doesn't have a proper ending terminator
 
 In the second floor of the Pokémon Tower, there's some coordinate data that isn't properly terminated and may cause adverse effects ingame.
 
-**Fix:** Edit `CoordsData_6055e` in [scripts/PokemonTower2F.asm]():
+**Fix:** Edit `CoordsData_6055e` in [scripts/PokemonTower2F.asm](https://github.com/pret/pokered/blob/master/scripts/PokemonTower2F.asm):
 
 ```diff
 	dbmapcoord 15,  5
