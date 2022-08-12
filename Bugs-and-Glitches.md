@@ -39,6 +39,7 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
   - [Having a stack of 99 items and adding more can cause memory corruption](#having-a-stack-of-99-items-and-adding-more-can-cause-memory-corruption)
   - [Bicycle clerk causes text to appear instantly](#bicycle-clerk-causes-text-to-appear-instantly)
   - [A sign in Route 16 isn't readable at its front](#a-sign-in-route-16-isnt-readable-at-its-front)
+  - [A cuttable tree can return and block the player like it was never cut](#a-cuttable-tree-can-return-and-block-the-player-like-it-was-never-cut)
   - [Invisible PCs and Bench Dudes exist at the Celadon Hotel and most of the Safari Zone rest houses](#invisible-pcs-and-bench-dudes-exist-at-the-celadon-hotel-and-most-of-the-safari-zone-rest-houses)
   - [Falling through a hole on the Bicycle doesn't reset the music](#falling-through-a-hole-on-the-bicycle-doesnt-reset-the-music)
   - [Using the Escape Rope shows letters or JP characters instead of the proper sprite on DMG and doesn't spin correctly on SGB](#using-the-escape-rope-shows-letters-or-jp-characters-instead-of-the-proper-sprite-on-dmg-and-doesnt-spin-correctly-on-sgb)
@@ -52,6 +53,7 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
   - [Using the Pokédoll on the ghost Marowak can allow you to sequence break](#using-the-pok%C3%A9doll-on-the-ghost-marowak-can-allow-you-to-sequence-break)
   - [Glitch Pokémon can corrupt SRAM](#glitch-pok%C3%A9mon-can-corrupt-sram)
   - [Smoke puffs from Strength boulders don't show up correctly](#smoke-puffs-from-strength-boulders-dont-show-up-correctly)
+  - [Fainted parties can be walked around with through resets if poisoned](#fainted-parties-can-be-walked-around-with-through-resets-if-poisoned)
   - [`CollisionCheckOnWater` doesn't properly check for whether to Surf or not](#collisioncheckonwater-doesnt-properly-check-for-whether-to-surf-or-not)
   - [`GetBattleTransitionID_IsDungeonMap` fails to recognize some maps as dungeon maps](#getbattletransitionid_isdungeonmap-fails-to-recognize-some-maps-as-dungeon-maps)
   - [The slot machine's tile loading routine loads too many tiles](#the-slot-machines-tile-loading-routine-loads-too-many-tiles)
@@ -729,6 +731,144 @@ Route17Text16:
 Or edit [maps/Route16.blk](https://github.com/pret/pokered/blob/master/maps/Route16.blk) with [Polished Map](https://github.com/Rangi42/polished-map) so that the sign is not at the very bottom of the map.
 
 
+### A cuttable tree can return and block the player like it was never cut
+
+The cuttable tree near the map border at Route 14 can in some circumstances 'return' and act like it wasn't cut when it clearly was.
+
+**Fix:** Edit `_GetTileAndCoordsInFrontOfPlayer` in [engine/overworld/player_state.asm](https://github.com/pret/pokered/blob/master/engine/overworld/player_state.asm):
+
+```diff
+	and a ; cp SPRITE_FACING_DOWN
+	jr nz, .notFacingDown
+; facing down
++	ld a, 8
++	ld [wTempColCoords], a
++	ld a, 11
++	ld [wTempColCoords + 1], a
+	lda_coord 8, 11
+	inc d
+	jr .storeTile
+```
+
+```diff
+	cp SPRITE_FACING_UP
+	jr nz, .notFacingUp
+; facing up
++	ld a, 8
++	ld [wTempColCoords], a
++	ld a, 7
++	ld [wTempColCoords + 1], a
+	lda_coord 8, 7
+	dec d
+	jr .storeTile
+```
+
+```diff
+	cp SPRITE_FACING_LEFT
+	jr nz, .notFacingLeft
+; facing left
++	ld a, 6
++	ld [wTempColCoords], a
++	ld a, 9
++	ld [wTempColCoords + 1], a
+	lda_coord 6, 9
+	dec e
+	jr .storeTile
+```
+
+```diff
+	cp SPRITE_FACING_RIGHT
+	jr nz, .storeTile
+; facing right
++	ld a, 10
++	ld [wTempColCoords], a
++	ld a, 9
++	ld [wTempColCoords + 1], a
+	lda_coord 10, 9
+	inc e
+```
+
+Then edit `.storeTile` later in the same file:
+
+```diff
++	cp $3d
++	call z, ReadTileFromVram
+	ld c, a
+	ld [wTileInFrontOfPlayer], a
+	ret
+```
+
+And add a new function, `ReadTileFromVram`, just below the function that was just edited:
+
+```
+ReadTileFromVram:
+	;b=X window offset
+	;c=Y window offset
+	push bc
+	ld a, [wTempColCoords]
+	ld b, a
+	ld a, [wTempColCoords + 1]
+	ld c, a
+	;get the x offset in vram
+	ld a, [rSCX]
+	call .div8
+	add b
+	cp $20
+	call nc, .sub20
+	ld b, a
+	;get the y offset in vram
+	ld a, [rSCY]
+	call .div8
+	add c
+	cp $20
+	call nc, .sub20
+	ld c, a
+	;set vram starting address
+	push hl
+	ld hl, $9800
+	;move to proper y coordinate
+	push de
+	ld de, $0020
+.loop	
+	sub 1
+	jr c, .endloop
+	add hl, de
+	jr .loop
+.endloop
+	;move to proper x coordinate
+	ld d, $00
+	ld e, b
+	add hl, de
+	pop de
+.wait
+	ld a, [hl]
+	cp $ff
+	jr z, .wait
+	pop hl
+	pop bc
+	ret
+.div8
+	srl a
+	srl a
+	srl a
+	ret
+.sub20
+	sub $20
+	ret
+```
+
+And finally, edit [ram/wram.asm](https://github.com/pret/pokered/blob/master/ram/wram.asm):
+
+```diff
+NEXTU
++wTempColCoords::
+	ds 30
+wEngagedTrainerClass:: db
+wEngagedTrainerSet:: db
+ENDU
+```
+
+
 ### Invisible PCs and Bench Dudes exist at the Celadon Hotel and most of the Safari Zone rest houses
 
 At the Celadon Hotel, where a PC at the Pokémon Center would be, there's an invisible PC easily accessible and usable.
@@ -1146,6 +1286,24 @@ Due to an oversight (more precisely, a developer brainfart in the 90s), the puff
 .skipSettingPreviousEntrysAttribute
 	ld [hl], a
 	add hl, de
+```
+
+
+### Fainted parties can be walked around with through resets if poisoned
+
+You can walk around with a fainted party for 3 steps if at least one of them is poisoned with saving and resetting after those three steps are taken. Fixed in Yellow.
+
+**Fix:** Edit `ApplyOutOfBattlePoisonDamage` in [engine/events/poison.asm](https://github.com/pret/pokered/blob/master/engine/events/poison.asm):
+
+```diff
+	call IncrementDayCareMonExp
+	ld a, [wStepCounter]
+	and $3 ; is the counter a multiple of 4?
+-	jp nz, .noBlackOut ; only apply poison damage every fourth step
++	jp nz, .skipPoisonEffectAndSound ; only apply poison damage every fourth step
+	ld [wWhichPokemon], a
+	ld hl, wPartyMon1Status
+	ld de, wPartySpecies
 ```
 
 
