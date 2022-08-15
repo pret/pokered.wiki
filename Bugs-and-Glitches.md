@@ -53,6 +53,7 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
   - [Erroneous stone evolutions can cause Pokémon to evolve](#erroneous-stone-evolutions-can-cause-pok%C3%A9mon-to-evolve)
   - [Using the Pokédoll on the ghost Marowak can allow you to sequence break](#using-the-pok%C3%A9doll-on-the-ghost-marowak-can-allow-you-to-sequence-break)
   - [Glitch Pokémon can corrupt SRAM](#glitch-pok%C3%A9mon-can-corrupt-sram)
+  - [Glitch moves can have variable PP](#glitch-moves-can-have-variable-pp)
   - [Smoke puffs from Strength boulders don't show up correctly](#smoke-puffs-from-strength-boulders-dont-show-up-correctly)
   - [Fainted parties can be walked around with through resets if poisoned](#fainted-parties-can-be-walked-around-with-through-resets-if-poisoned)
   - [`CollisionCheckOnWater` doesn't properly check for whether to Surf or not](#collisioncheckonwater-doesnt-properly-check-for-whether-to-surf-or-not)
@@ -82,6 +83,7 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
   - [The lucky slot machine in the Game Corner can be the nonexistent slot machine 255 (-1)](#the-lucky-slot-machine-in-the-game-corner-can-be-the-nonexistent-slot-machine-255--1)
   - [The player doesn't face the guard in the Route 8 gate when stopped by him](#The-player-doesnt-face-the-guard-in-the-route-8-gate-when-stopped-by-him)
   - [The Lift Key can be immediately grabbed after the Rocket Grunt drops it](#the-lift-key-can-be-immediately-grabbed-after-the-rocket-grunt-drops-it)
+  - [Saving Mr. Fuji and warping to his house doesn't let you immediately leave](#saving-mr-fuji-and-warping-to-his-house-doesnt-let-you-immediately-leave)
   - [`CoordsData_6055e` doesn't have a proper ending terminator](#coordsdata_6055e-doesnt-have-a-proper-ending-terminator)
 - [Internal engine routines](#internal-engine-routines)
   - [Saves corrupted by mid-save shutoff are not handled](#saves-corrupted-by-mid-save-shutoff-are-not-handled)
@@ -1295,6 +1297,57 @@ As a side effect of the glitchy sprite Missingno. and other glitch Pokémon have
 ```
 
 
+### Glitch moves can have variable PP
+
+Some glitch moves read from unrelated areas of memory for their PP values, which can appear as variable PP. This fix acts as a safeguard against variable PP, unintended effects of the glitch moves themselves, and more.
+
+**Fix:** Edit `HealParty.pp` in [engine/events/heal_party.asm](https://github.com/pret/pokered/blob/master/engine/events/heal_party.asm):
+
+```diff
+	push hl
+	push de
+	push bc
+
+	ld hl, Moves
++	ld de, hl
+	ld bc, MOVE_LENGTH
+	call AddNTimes
+
++	ld a, l
++	sub e
++	ld a, h
++	sbc d
++	ld a, 0
++	jr c, .basePP_loaded    ; if HL is < Moves, this is a glitch move and load 0 PP
++	ld de, MovesEndOfList
++	ld a, l
++	sub e
++	ld a, h
++	sbc d
++	ld a, 0
++	jr nc, .basePP_loaded    ; if HL is >= MovesEndOfList, this is a glitch move and load 0 PP
+	ld de, wcd6d
+	ld a, BANK(Moves)
+	call FarCopyData
+	ld a, [wcd6d + 5] ; PP is byte 5 of move data
+
++.basePP_loaded
+	pop bc
+	pop de
+	pop hl
+```
+
+and edit [data/moves/moves.asm](https://github.com/pret/pokered/blob/master/data/moves/moves.asm):
+
+```diff
+	move SLASH,        NO_ADDITIONAL_EFFECT,        70, NORMAL,       100, 20
+	move SUBSTITUTE,   SUBSTITUTE_EFFECT,            0, NORMAL,       100, 10
+	move STRUGGLE,     RECOIL_EFFECT,               50, NORMAL,       100, 10
+	assert_table_length NUM_ATTACKS
++MovesEndOfList:
+```
+
+
 ### Smoke puffs from Strength boulders don't show up correctly
 
 Due to an oversight (more precisely, a developer brainfart in the 90s), the puffs of smoke that show for moving boulders with Strength don't show up correctly.
@@ -2089,6 +2142,30 @@ and edit `RocketHideout4AfterBattleText4` later in the same file:
 ```
 
 
+### Saving Mr. Fuji and warping to his house doesn't let you immediately leave
+
+Saving Mr. Fuji from the Pokémon Tower doesn't let you immediately leave his house once you warp in unless you move a tile in any direction first.
+
+**Fix:** Edit `PokemonTower7Script4` in [scripts/PokemonTower7F.asm](https://github.com/pret/pokered/blob/master/scripts/PokemonTower7F.asm):
+
+```diff
+	ld a, MR_FUJIS_HOUSE
+	ldh [hWarpDestinationMap], a
+	ld a, $1
+	ld [wDestinationWarpID], a
+	ld a, LAVENDER_TOWN
+	ld [wLastMap], a
++	ld hl, wd736
++	set 2, [hl]
+	ld hl, wd72d
+	set 3, [hl]
+	ld a, $0
+	ld [wPokemonTower7FCurScript], a
+	ld [wCurMapScript], a
+	ret
+```
+
+
 ### `CoordsData_6055e` doesn't have a proper ending terminator
 
 In the second floor of the Pokémon Tower, there's some coordinate data that isn't properly terminated and may cause adverse effects ingame.
@@ -2108,4 +2185,48 @@ In the second floor of the Pokémon Tower, there's some coordinate data that isn
 
 ### Saves corrupted by mid-save shutoff are not handled
 
-This allows Pokémon to be duplicated, among other effects. It does not have a simple and accurate fix. A fix would involve redesigning parts of the save system for Pokémon boxes.
+This allows Pokémon to be duplicated, among other effects, like being able to access Pokémon beyond the 6th slot, arbitrary code execution, etc.
+
+**Fix:** Edit `SaveSAV.save` in [engine/menus/save.asm](https://github.com/pret/pokered/blob/master/engine/menus/save.asm):
+
+```diff
+-	call SaveSAVtoSRAM
+	hlcoord 1, 13
+	lb bc, 4, 18
+	call ClearScreenArea
+	hlcoord 1, 14
+	ld de, NowSavingString
+	call PlaceString
+	ld c, 120
+	call DelayFrames
++	call SaveSAVtoSRAM
+	ld hl, GameSavedText
+	call PrintText
+	ld a, SFX_SAVE
+```
+
+Then edit `SaveSAVtoSRAM0` later in the same file:
+
+```diff
+	ld de, sSpriteData
+	ld bc, wSpriteDataEnd - wSpriteDataStart
+	call CopyData
++	ld hl, wPartyDataStart
++	ld de, sPartyData
++	ld bc, wPartyDataEnd - wPartyDataStart
++	call CopyData
+	ld hl, wBoxDataStart
+	ld de, sCurBoxData
+	ld bc, wBoxDataEnd - wBoxDataStart
+```
+
+And edit `SaveSAVtoSRAM` also later in the same file:
+
+```diff
+	ld a, $2
+	ld [wSaveFileStatus], a
+-	call SaveSAVtoSRAM0
+-	call SaveSAVtoSRAM1
+-	jp SaveSAVtoSRAM2
++	jp SaveSAVtoSRAM0
+```
