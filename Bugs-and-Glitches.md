@@ -41,6 +41,7 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
   - [A sign in Route 16 isn't readable at its front](#a-sign-in-route-16-isnt-readable-at-its-front)
   - [A cuttable tree can return and block the player like it was never cut](#a-cuttable-tree-can-return-and-block-the-player-like-it-was-never-cut)
   - [Invisible PCs and Bench Dudes exist at the Celadon Hotel and most of the Safari Zone rest houses](#invisible-pcs-and-bench-dudes-exist-at-the-celadon-hotel-and-most-of-the-safari-zone-rest-houses)
+  - [The player can jump a ledge to land on top of an NPC](#the-player-can-jump-a-ledge-to-land-on-top-of-an-npc)
   - [Falling through a hole on the Bicycle doesn't reset the music](#falling-through-a-hole-on-the-bicycle-doesnt-reset-the-music)
   - [Using the Escape Rope shows letters or JP characters instead of the proper sprite on DMG and doesn't spin correctly on SGB](#using-the-escape-rope-shows-letters-or-jp-characters-instead-of-the-proper-sprite-on-dmg-and-doesnt-spin-correctly-on-sgb)
   - [The Item Finder won't detect items at X or Y coordinate 0](#the-item-finder-wont-detect-items-at-x-or-y-coordinate-0)
@@ -884,6 +885,23 @@ It's likely the intent was to remove these invisible PCs and bench dudes from th
 ```
 
 and delete `SafariZoneRestHouse*HiddenObjects`, where * is the number of the rest house, later in the same file.
+
+
+### The player can jump a ledge to land on top of an NPC
+
+A quirk in how the ledge collision detection works causes you to be able to land directly on an NPC if you time a ledge jump just right.
+
+**Fix:** Edit `HandleLedges.foundMatch` in [engine/overworld/ledges.asm](https://github.com/pret/pokered/blob/master/engine/overworld/ledges.asm):
+
+```diff
+	ldh a, [hJoyHeld]
+	and e
+	ret z
+	ld a, $ff
+	ld [wJoyIgnore], a
+	ld hl, wd736
+	set 6, [hl] ; jumping down ledge
+```
 
 
 ### Falling through a hole on the Bicycle doesn't reset the music
