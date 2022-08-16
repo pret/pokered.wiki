@@ -23,6 +23,8 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
   - [Unexpected Counter damage](#unexpected-counter-damage)
   - [Bide damage doesn't get cleared properly in link battles if you are the host](#bide-damage-doesnt-get-cleared-properly-in-link-battles-if-you-are-the-host)
   - [Struggle may not function correctly if any move has at least one PP Up](#struggle-may-not-function-correctly-if-any-move-has-at-least-one-pp-up)
+  - [Psychic/Psywave/Night Shade's animation doesn't wiggle the top 3 screen lines](#psychic-psywave-night-shades-animation-doesnt-wiggle-the-top-3-screen-lines)
+  - [Psywave can desync a link battle](#psywave-can-desync-a-link-battle)
   - [Fly and Dig do not remove the invulnerable status when prevented from reaching their second stage by paralysis or confusion damage](#fly-and-dig-do-not-remove-the-invulnerable-status-when-prevented-from-reaching-their-second-stage-by-paralysis-or-confusion-damage)
   - [Healing moves will fail if max HP is 255 or 511 points higher than current HP](#healing-moves-will-fail-if-max-hp-is-255-or-511-points-higher-than-current-hp)
   - [Haze can prevent a Pokémon from attacking after curing freeze](#haze-can-prevent-a-pok%C3%A9mon-from-attacking-after-curing-freeze)
@@ -30,6 +32,7 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
   - [CoolTrainerFAI switches all the time at 10-20% health instead of 25%](#cooltrainerfai-switches-all-the-time-at-10-20%-health-instead-of-25)
   - [Blaine uses Super Potion even when his Pokémon aren't below 10% health](#blaine-uses-super-potion-even-when-his-pok%C3%A9mon-arent-below-10-health)
   - [Transformed Pokémon are assumed to be Dittos](#transformed-pok%C3%A9mon-are-assumed-to-be-dittos)
+  - [Ghost Pokémon can be identified without the Silph Scope](#ghost-pok%C3%A9mon-can-be-identified-without-the-silph-scope)
   - [Exp. All gives half of the EXP of one participant instead of all participants](#exp-all-gives-half-of-the-exp-of-one-participant-instead-of-all-participants)
   - [Status-curing items remove stat modifiers](#status-curing-items-remove-stat-modifiers)
 - [Game engine](#game-engine)
@@ -72,8 +75,11 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
 - [Graphics](#graphics)
   - [Sliding of trainer and Pokémon graphics can cause tearing](#sliding-of-trainer-and-pok%C3%A9mon-graphics-can-cause-tearing)
   - [The lower-right tile of Pokémon backsprites are deleted when sliding offscreen](#the-lower---right-tile-of-pok%C3%A9mon-backsprites-are-deleted-when-sliding-offscreen)
+  - [OAM updates can be interrupted by V-Blank](#oam-updates-can-be-interrupted-by-vblank)
+  - [Trainer Card transition screens can show brief garbage on DMG](#trainer-card-transition-screens-can-show-brief-garbage-on-dmg)
 - [Audio](#audio)
   - [The battle victory music can sometimes play at the wrong time](#the-battle-victory-music-can-sometimes-play-at-the-wrong-time)
+  - [Prof. Oak's lab music can sometimes play with a channel cut off](#prof-oaks-lab-music-can-sometimes-play-with-a-channel-cut-off)
   - [The 'acquired an item' jingle can sometimes be cut off](#the-acquired-an-item-jingle-can-sometimes-be-cut-off)
   - [The audio engine may borrow from the high byte of the wrong frequency](#the-audio-engine-may-borrow-from-the-high-byte-of-the-wrong-frequency)
   - [Articuno's cry may get distorted when you see it in the binoculars on Route 15/Fossils play their Pokémon's cry when they shouldn't in Pewter Museum](#articunos-cry-may-get-distorted-when-you-see-it-in-the-binoculars-on-route-15fossils-play-their-pok%C3%A9mons-cry-when-they-shouldnt-in-pewter-museum)
@@ -383,6 +389,43 @@ Struggle, due to an oversight, doesn't account for any PP Ups on any moves, leav
 ```
 
 
+### Psychic/Psywave/Night Shade's animation doesn't wiggle the top 3 screen lines
+
+Hardware limitations prevent the top 3 screen lines from wiggling as they should during the use of Psychic/Psywave/Night Shade. This fix works around that limitation.
+
+**Fix:** Edit `AnimationWavyScreen` in [engine/battle/animations.asm](https://github.com/pret/pokered/blob/master/engine/battle/animations.asm):
+
+```diff
+.loop
++	ld a, [hl]
++	ldh [hSCX], a
+	push hl
+...
+.next
+	dec c
+	jr nz, .loop
+	xor a
++	ldh [hSCX], a
+	ldh [hWY], a
+```
+
+
+### Psywave can desync a link battle
+
+Due to the way Psywave's RNG works, Psywave can deal 0 damage on the target's side yet can't on the attacker's side, which leads to a link battle desync.
+
+**Fix:** Edit `ApplyAttackToPlayerPokemon.loop` in [engine/battle/core.asm](https://github.com/pret/pokered/blob/master/engine/battle/core.asm):
+
+```diff
+	call BattleRandom
++	and a
++	jr z, .loop
+	cp b
+	jr nc, .loop
+	ld b, a
+```
+
+
 ### Fly and Dig do not remove the invulnerable status when prevented from reaching their second stage by paralysis or confusion damage
 
 When using Fly or Dig, if you are hit by confusion damage or fully paralyzed after the first stage, it can cause your Pokémon to become impenetrable until you use Fly or Dig again.
@@ -489,6 +532,27 @@ Just like the bug from [Generation 2](https://github.com/pret/pokecrystal/blob/m
 -	ld a, DITTO
 -	ld [wEnemyMonSpecies2], a
 	jr .skip6
+```
+
+
+### Ghost Pokémon can be identified without the Silph Scope
+
+In a Ghost Battle, if you swap to the party menu or bag and then swap back to battle, the Pokémon behind the ghost can be identified by the player.
+
+**Fix:** Edit `PartyMenuOrRockOrRun.partyMonWasSelected` in [engine/battle/core.asm](https://github.com/pret/pokered/blob/master/engine/battle/core.asm):
+
+```diff
+	ld a, [wEnemyMonSpecies]
+	ld [wcf91], a
+	ld [wd0b5], a
+	call GetMonHeader
+	ld de, vFrontPic
+-	call LoadMonFrontSprite
++	call IsGhostBattle
++	push af
++	call nz, LoadMonFrontSprite
++	pop af
++	call z, LoadGhostPic
 ```
 
 
@@ -1875,6 +1939,81 @@ This was partially fixed in Yellow.
 ```
 
 
+### OAM updates can be interrupted by V-Blank
+
+OAM updates for some maps can be interrupted if V-Blank runs during the OAM update, which can lead to graphical corruption. This fix allows the OAM updater to be skipped during V-Blank.
+
+**Fix:** Edit `UpdateSprites` in [home/update_sprites.asm](https://github.com/pret/pokered/blob/master/home/update_sprites.asm):
+
+```diff
+	ld a, [wUpdateSpritesEnabled]
+	dec a
+	ret nz
++	ld hl, hSkipOAMUpdates
++	set 0, [hl]
+	homecall _UpdateSprites
++	ld hl, hSkipOAMUpdates
++	res 0, [hl]
+	ret
+```
+
+Then edit `VBlank.ok` in [home/vblank.asm](https://github.com/pret/pokered/blob/master/home/vblank.asm):
+
+```diff
+	call AutoBgMapTransfer
+	call VBlankCopyBgMap
+	call RedrawRowOrColumn
+	call VBlankCopy
+	call VBlankCopyDouble
+	call UpdateMovingBgTiles
++	ld a, [hSkipOAMUpdates]
++	bit 0, a
++	jr nz, .skipOAM
+	call hDMARoutine
+	ld a, BANK(PrepareOAMData)
+	ldh [hLoadedROMBank], a
+	ld [MBC1RomBank], a
+	call PrepareOAMData
++.skipOAM
+```
+
+And edit [ram/hram.asm](https://github.com/pret/pokered/blob/master/ram/hram.asm):
+
+```diff
+hWhoseTurn:: db ; 0 on player's turn, 1 on enemy's turn
+
+hClearLetterPrintingDelayFlags:: db
+
+-	ds 1
++hSkipOAMUpdates:: db
+
+; bit 0: draw HP fraction to the right of bar instead of below (for party menu)
+; bit 1: menu is double spaced
+hUILayoutFlags:: db
+```
+
+
+### Trainer Card transition screens can show brief garbage on DMG
+
+The Trainer Card screen on a DMG with a modern IPS LCD screen mod can show a short period of garbage when loading into and out of it due to not having time to load and unload the data.
+
+**Fix:** Edit `StartMenu_TrainerInfo` in [engine/menus/start_sub_menus.asm](https://github.com/pret/pokered/blob/master/engine/menus/start_sub_menus.asm):
+
+```diff
+	call RunPaletteCommand
++	call Delay3
+	call GBPalNormal
+	call WaitForTextScrollButtonPress ; wait for button press
+	call GBPalWhiteOut
+	call LoadFontTilePatterns
+	call LoadScreenTilesFromBuffer2 ; restore saved screen
+	call RunDefaultPaletteCommand
+	call ReloadMapData
++	call Delay3
+	call LoadGBPal
+```
+
+
 ## Audio
 
 
@@ -1932,6 +2071,20 @@ Due to an oversight in the handling of the battle victory music, it can play in 
 -	and a
 +	pop af
 	ret z
+```
+
+
+### Prof. Oak's lab music can sometimes play with a channel cut off
+
+One of the channels for Prof. Oak's lab music can effectively be stopped before it plays if V-Blank interrupts it.
+
+**Fix:** Edit `OaksLabScript4` in [scripts/OaksLab.asm](https://github.com/pret/pokered/blob/master/scripts/OaksLab.asm):
+
+```diff
+	ld hl, wFlags_D733
+	res 1, [hl]
++	call DelayFrame
+	call PlayDefaultMusic
 ```
 
 
