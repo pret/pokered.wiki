@@ -46,6 +46,7 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
   - [Using the Escape Rope shows letters or JP characters instead of the proper sprite on DMG and doesn't spin correctly on SGB](#using-the-escape-rope-shows-letters-or-jp-characters-instead-of-the-proper-sprite-on-dmg-and-doesnt-spin-correctly-on-sgb)
   - [The Item Finder won't detect items at X or Y coordinate 0](#the-item-finder-wont-detect-items-at-x-or-y-coordinate-0)
   - [NPCs on the overworld aren't restricted correctly](#npcs-on-the-overworld-arent-restricted-correctly)
+  - [NPCs can treat the bottom row or the rightmost column of a map as offscreen](#npcs-can-treat-the-bottom-row-or-the-rightmost-column-of-a-map-as-offscreen)
   - [NPC movement delay can be higher than it should be](#npc-movement-delay-can-be-higher-than-it-should-be)
   - [NPCs can randomly load at the corner of the screen when you first enter an area](#npcs-can-randomly-load-at-the-corner-of-the-screen-when-you-first-enter-an-area)
   - [Trainers' end battle text 2 isn't read correctly](#trainers-end-battle-text-2-isnt-read-correctly)
@@ -1062,6 +1063,28 @@ And finally, edit `.left` in the same file:
 -	jr c, .impassable  ; if [x#SPRITESTATEDATA2_XDISPLACEMENT] == 0, don't go
 +	cp $3
 +	jr c, .impassable
+```
+
+
+### NPCs can treat the bottom row or the rightmost column of a map as offscreen
+
+NPCs detect the bottom row and/or the rightmost column of maps as offscreen when in reality they're very much on screen.
+
+**Fix:** Edit `CanWalkOntoTile.tilePassableLoop` in [engine/overworld/movement.asm](https://github.com/pret/pokered/blob/master/engine/overworld/movement.asm):
+
+```diff
+	ld a, [hli]        ; x#SPRITESTATEDATA1_YPIXELS
+	add $4             ; align to blocks (Y pos is always 4 pixels off)
+	add d              ; add Y delta
+-	cp $80             ; if value is >$80, the destination is off screen (either $81 or $FF underflow)
++	cp $81             ; if value is >$81, the destination is off screen (either $82 or $FF underflow)
+	jr nc, .impassable ; don't walk off screen
+	inc l
+	ld a, [hl]         ; x#SPRITESTATEDATA1_XPIXELS
+	add e              ; add X delta
+-	cp $90             ; if value is >$90, the destination is off screen (either $91 or $FF underflow)
++	cp $91             ; if value is >$91, the destination is off screen (either $92 or $FF underflow)
+	jr nc, .impassable ; don't walk off screen
 ```
 
 
