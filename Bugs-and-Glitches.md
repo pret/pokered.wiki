@@ -1942,7 +1942,7 @@ This was partially fixed in Yellow.
 
 ### Minimize and Substitute can cause sprite glitches with enemy Pokémon
 
-Sprite weirdness can occur if you use either Minimize or Substitute and look Minimize's variant of this is turning the enemy sprite into a garbled mess of what you just looked at in the Pokédex, Substitute's turns the enemy sprite into the Substitute sprite. Fixed in Yellow.
+Sprite weirdness can occur if you use either Minimize or Substitute, look at any random Pokémon in the Pokédex, then exit back into the battle. Minimize's variant of this is turning the enemy sprite into a garbled mess of what you just looked at in the Pokédex, Substitute's turns the enemy sprite into the Substitute sprite. Fixed in Yellow.
 
 **Fix:** Edit `PartyMenuOrRockOrRun.partyMonWasSelected` in [engine/battle/core.asm](https://github.com/pret/pokered/blob/master/engine/battle/core.asm):
 
