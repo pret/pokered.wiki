@@ -23,7 +23,7 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
   - [Unexpected Counter damage](#unexpected-counter-damage)
   - [Bide damage doesn't get cleared properly in link battles if you are the host](#bide-damage-doesnt-get-cleared-properly-in-link-battles-if-you-are-the-host)
   - [Struggle may not function correctly if any move has at least one PP Up](#struggle-may-not-function-correctly-if-any-move-has-at-least-one-pp-up)
-  - [Psychic/Psywave/Night Shade's animation doesn't wiggle the top 3 screen lines](#psychic-psywave-night-shades-animation-doesnt-wiggle-the-top-3-screen-lines)
+  - [Psychic/Psywave/Night Shade's animation doesn't wiggle the top 3 screen lines](#psychicpsywavenight-shades-animation-doesnt-wiggle-the-top-3-screen-lines)
   - [Psywave can desync a link battle](#psywave-can-desync-a-link-battle)
   - [Fly and Dig do not remove the invulnerable status when prevented from reaching their second stage by paralysis or confusion damage](#fly-and-dig-do-not-remove-the-invulnerable-status-when-prevented-from-reaching-their-second-stage-by-paralysis-or-confusion-damage)
   - [Healing moves will fail if max HP is 255 or 511 points higher than current HP](#healing-moves-will-fail-if-max-hp-is-255-or-511-points-higher-than-current-hp)
