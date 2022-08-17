@@ -2514,11 +2514,12 @@ Various dialogs in-game, such as the save dialog, can be held on-screen until yo
 +	jp CloseStartMenu
 ```
 
-**Optional fix:** If you want all menus to be closeable with pressing A instead of releasing A, edit `AfterDisplayingTextID` in [home/text_script.asm]():
+**Optional fix:** If you want all menus to be closeable with pressing A instead of releasing A, edit `AfterDisplayingTextID` in [home/text_script.asm](https://github.com/pret/pokered/blob/master/home/text_script.asm):
 
 ```diff
 	ld a, [wEnteringCableClub]
 	and a
 	jr nz, HoldTextDisplayOpen
 	call WaitForTextScrollButtonPress ; wait for a button press after displaying all the text
++	jr CloseTextDisplay
 ```
