@@ -89,6 +89,7 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
   - [The Prof. Oak introduction uses Nidorina's cry instead of Nidorino's](#the-prof-oak-introduction-uses-nidorinas-cry-instead-of-nidorinos)
 - [Text](#text)
   - [The text used by Prof. Oak when he gives you 5 Pokéballs overwrites the second line with the last line](#the-text-used-by-prof-oak-when-he-gives-you-5-pok%C3%A9balls-overwrites-the-second-line-with-the-last-line)
+  - [An in-game trade NPC talks about an 'evolving Raichu'](#an-in-game-trade-npc-talks-about-an-evolving-raichu)
 - [Scripted events](#scripted-events)
   - [The lucky slot machine in the Game Corner can be the nonexistent slot machine 255 (-1)](#the-lucky-slot-machine-in-the-game-corner-can-be-the-nonexistent-slot-machine-255--1)
   - [The player doesn't face the guard in the Route 8 gate when stopped by him](#The-player-doesnt-face-the-guard-in-the-route-8-gate-when-stopped-by-him)
@@ -2321,6 +2322,24 @@ Due to an oversight when translating the text for Prof. Oak in English Red/Blue,
 -	line "to catch it!"
 +	line "BALL at it and"
 +	cont "try to catch it!"
+```
+
+
+### An in-game trade NPC talks about an 'evolving Raichu'
+
+When you trade a Raichu to one of the in-game trade NPCs, he will talk about how said Raichu 'went and evolved.'
+
+**Fix:** Edit `_AfterTrade2Text` in [data/text/text_7.asm](https://github.com/pret/pokered/blob/master/data/text/text_7.asm):
+
+```diff
+	text "The @"
+	text_ram wInGameTradeGiveMonName
+	text " you"
+	line "traded to me"
+
+-	para "went and evolved!"
++	para "has grown strong!"
+	done
 ```
 
 
