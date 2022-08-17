@@ -32,6 +32,7 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
   - [CoolTrainerFAI switches all the time at 10-20% health instead of 25%](#cooltrainerfai-switches-all-the-time-at-10-20%-health-instead-of-25)
   - [Blaine uses Super Potion even when his Pokémon aren't below 10% health](#blaine-uses-super-potion-even-when-his-pok%C3%A9mon-arent-below-10-health)
   - [Transformed Pokémon are assumed to be Dittos](#transformed-pok%C3%A9mon-are-assumed-to-be-dittos)
+  - [The Pokémon behind the Ghost is identified as seen in the Pokédex even if you didn't use the Silph Scope on it](#the-pok%C3%A9mon-behind-the-ghost-is-identified-as-seen-in-the-pok%C3%A9dex-even-if-you-didnt-use-the-silph-scope-on-it)
   - [Ghost Pokémon can be identified without the Silph Scope](#ghost-pok%C3%A9mon-can-be-identified-without-the-silph-scope)
   - [Exp. All gives half of the EXP of one participant instead of all participants](#exp-all-gives-half-of-the-exp-of-one-participant-instead-of-all-participants)
   - [Status-curing items remove stat modifiers](#status-curing-items-remove-stat-modifiers)
@@ -91,10 +92,12 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
   - [The lucky slot machine in the Game Corner can be the nonexistent slot machine 255 (-1)](#the-lucky-slot-machine-in-the-game-corner-can-be-the-nonexistent-slot-machine-255--1)
   - [The player doesn't face the guard in the Route 8 gate when stopped by him](#The-player-doesnt-face-the-guard-in-the-route-8-gate-when-stopped-by-him)
   - [The Lift Key can be immediately grabbed after the Rocket Grunt drops it](#the-lift-key-can-be-immediately-grabbed-after-the-rocket-grunt-drops-it)
+  - [The Silph Co. elevator can exhibit strange behavior on the 11th floor](#the-silph-co-elevator-can-exhibit-strange-behavior-on-the-11th-floor)
   - [Saving Mr. Fuji and warping to his house doesn't let you immediately leave](#saving-mr-fuji-and-warping-to-his-house-doesnt-let-you-immediately-leave)
   - [`CoordsData_6055e` doesn't have a proper ending terminator](#coordsdata_6055e-doesnt-have-a-proper-ending-terminator)
 - [Internal engine routines](#internal-engine-routines)
   - [Saves corrupted by mid-save shutoff are not handled](#saves-corrupted-by-mid-save-shutoff-are-not-handled)
+  - [Multiple dialogs are able to be held on-screen with the A button](#multiple-dialogs-are-able-to-be-held-on-screen-with-the-A-button)
 
 
 ## Multi-player battle engine
@@ -536,9 +539,46 @@ Just like the bug from [Generation 2](https://github.com/pret/pokecrystal/blob/m
 ```
 
 
+### The Pokémon behind the Ghost is identified as seen in the Pokédex even if you didn't use the Silph Scope on it
+
+In a Ghost battle, the Pokémon behind the Ghost will be identified as seen in the Pokédex, 'hinting' at what Pokémon's behind the Ghost.
+
+*Note that this fix is a subjective one, fix it if you want to!*
+
+**Fix:** Edit `LoadEnemyMonData.copyBaseStatsLoop` in [engine/battle/core.asm](https://github.com/pret/pokered/blob/master/engine/battle/core.asm):
+
+```diff
+	ld a, [hl]     ; base exp
+	ld [de], a
+	ld a, [wEnemyMonSpecies2]
+	ld [wd11e], a
+	call GetMonName
+	ld hl, wcd6d
+	ld de, wEnemyMonNick
+	ld bc, NAME_LENGTH
+	call CopyData
+	ld a, [wEnemyMonSpecies2]
+	ld [wd11e], a
+	predef IndexToPokedex
++	call IsGhostBattle
++	jr nz, .noMarkSeen
+	ld a, [wd11e]
+	dec a
+	ld c, a
+	ld b, FLAG_SET
+	ld hl, wPokedexSeen
+	predef FlagActionPredef ; mark this mon as seen in the pokedex
++.noMarkSeen
+	ld hl, wEnemyMonLevel
+	ld de, wEnemyMonUnmodifiedLevel
+	ld bc, 1 + NUM_STATS * 2
+	call CopyData
+```
+
+
 ### Ghost Pokémon can be identified without the Silph Scope
 
-In a Ghost Battle, if you swap to the party menu or bag and then swap back to battle, the Pokémon behind the ghost can be identified by the player.
+In a Ghost battle, if you swap to the party menu or bag and then swap back to battle, the Pokémon behind the ghost can be identified by the player without needing the Silph Scope.
 
 **Fix:** Edit `PartyMenuOrRockOrRun.partyMonWasSelected` in [engine/battle/core.asm](https://github.com/pret/pokered/blob/master/engine/battle/core.asm):
 
@@ -2338,6 +2378,37 @@ and edit `RocketHideout4AfterBattleText4` later in the same file:
 ```
 
 
+### The Silph Co. elevator can exhibit strange behavior on the 11th floor
+
+You can reenter the elevator as soon as you get off it on the 11th floor (potentially other floors as well), and the exit mats will work even if you don't move anywhere. Fixed in Yellow.
+
+**Fix:** Edit [data/tilesets/door_tile_ids.asm](https://github.com/pret/pokered/blob/master/data/tilesets/door_tile_ids.asm):
+
+```diff
+	dbw OVERWORLD,   .OverworldDoorTileIDs
+	dbw FOREST,      .ForestDoorTileIDs
+	dbw MART,        .MartDoorTileIDs
+	dbw HOUSE,       .HouseDoorTileIDs
+	dbw FOREST_GATE, .TilesetMuseumDoorTileIDs
+	dbw MUSEUM,      .TilesetMuseumDoorTileIDs
+	dbw GATE,        .TilesetMuseumDoorTileIDs
+	dbw SHIP,        .ShipDoorTileIDs
+	dbw LOBBY,       .LobbyDoorTileIDs
+	dbw MANSION,     .MansionDoorTileIDs
+	dbw LAB,         .LabDoorTileIDs
+	dbw FACILITY,    .FacilityDoorTileIDs
+	dbw PLATEAU,     .PlateauDoorTileIDs
++	dbw INTERIOR,    .InteriorDoorTileIDs
+...
+.PlateauDoorTileIDs:
+	door_tiles $3b, $1b
+
++.InteriorDoorTileIDs:
++	door_tiles $04, $15
++
+```
+
+
 ### Saving Mr. Fuji and warping to his house doesn't let you immediately leave
 
 Saving Mr. Fuji from the Pokémon Tower doesn't let you immediately leave his house once you warp in unless you move a tile in any direction first.
@@ -2425,4 +2496,29 @@ And edit `SaveSAVtoSRAM` also later in the same file:
 -	call SaveSAVtoSRAM1
 -	jp SaveSAVtoSRAM2
 +	jp SaveSAVtoSRAM0
+```
+
+### Multiple dialogs are able to be held on-screen with the A button
+
+Various dialogs in-game, such as the save dialog, can be held on-screen until you release the button. This may have been unintentional behavior for these dialogs.
+
+**Fix:** Edit `StartMenu_SaveReset` in [engine/menus/start_sub_menus.asm](https://github.com/pret/pokered/blob/master/engine/menus/start_sub_menus.asm):
+
+```diff
+	ld a, [wd72e]
+	bit 6, a ; is the player using the link feature?
+	jp nz, Init
+	predef SaveSAV ; save the game
+	call LoadScreenTilesFromBuffer2 ; restore saved screen
+-	jp HoldTextDisplayOpen
++	jp CloseStartMenu
+```
+
+**Optional fix:** If you want all menus to be closeable with pressing A instead of releasing A, edit `AfterDisplayingTextID` in [home/text_script.asm]():
+
+```diff
+	ld a, [wEnteringCableClub]
+	and a
+	jr nz, HoldTextDisplayOpen
+	call WaitForTextScrollButtonPress ; wait for a button press after displaying all the text
 ```
