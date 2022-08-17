@@ -78,7 +78,7 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
   - [Sliding of trainer and Pokémon graphics can cause tearing](#sliding-of-trainer-and-pok%C3%A9mon-graphics-can-cause-tearing)
   - [The lower-right tile of Pokémon backsprites are deleted when sliding offscreen](#the-lower---right-tile-of-pok%C3%A9mon-backsprites-are-deleted-when-sliding-offscreen)
   - [Minimize and Substitute can cause sprite glitches with enemy Pokémon](#minimize-and-substitute-can-cause-sprite-glitches-with-enemy-pok%C3%A9mon)
-  - [OAM updates can be interrupted by V-Blank](#oam-updates-can-be-interrupted-by-vblank)
+  - [OAM updates can be interrupted by V-Blank](#oam-updates-can-be-interrupted-by-v-blank)
   - [Trainer Card transition screens can show brief garbage on DMG](#trainer-card-transition-screens-can-show-brief-garbage-on-dmg)
 - [Audio](#audio)
   - [The battle victory music can sometimes play at the wrong time](#the-battle-victory-music-can-sometimes-play-at-the-wrong-time)
