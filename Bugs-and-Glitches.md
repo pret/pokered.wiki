@@ -53,6 +53,7 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
   - [NPCs can treat the bottom row or the rightmost column of a map as offscreen](#npcs-can-treat-the-bottom-row-or-the-rightmost-column-of-a-map-as-offscreen)
   - [NPC movement delay can be higher than it should be](#npc-movement-delay-can-be-higher-than-it-should-be)
   - [NPCs can randomly load at the corner of the screen when you first enter an area](#npcs-can-randomly-load-at-the-corner-of-the-screen-when-you-first-enter-an-area)
+  - [NPCs can be stopped by holding down A at the left side of the Route 12 gate binoculars](#npcs-can-be-stopped-by-holding-down-a-at-the-left-side-of-the-route-12-gate-binoculars)
   - [Trainers' end battle text 2 isn't read correctly](#trainers-end-battle-text-2-isnt-read-correctly)
   - [Random items can cause Pokémon to evolve](#random-items-can-cause-pok%C3%A9mon-to-evolve)
   - [Erroneous stone evolutions can cause Pokémon to evolve](#erroneous-stone-evolutions-can-cause-pok%C3%A9mon-to-evolve)
@@ -1255,6 +1256,28 @@ And edit `CheckForHiddenObject.foundMatchingObject` in [engine/overworld/hidden_
 +	call UpdateSprites
 +	pop hl
 	ret
+```
+
+
+### NPCs can be stopped by holding down A at the left side of the Route 12 gate binoculars
+
+If you head to the left side of the binoculars, turn towards them, and press and hold down A, you can stop NPCs from moving when they shouldn't stop moving.
+
+**Fix:** Edit `GateUpstairsScript_PrintIfFacingUp` in [scripts/Route12Gate2F.asm](https://github.com/pret/pokered/blob/master/scripts/Route12Gate2F.asm):
+
+```diff
+	ld a, [wSpritePlayerStateData1FacingDirection]
+	cp SPRITE_FACING_UP
+	jr z, .up
+-	ld a, TRUE
+-	jr .done
++	ld hl, TVWrongSideText
+.up
+	call PrintText
+-	xor a
+-.done
+-	ld [wDoNotWaitForButtonPressAfterDisplayingText], a
+	jp TextScriptEnd
 ```
 
 
