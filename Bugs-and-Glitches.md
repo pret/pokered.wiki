@@ -2085,7 +2085,9 @@ The Trainer Card screen on a DMG with a modern IPS LCD screen mod can show a sho
 
 ```diff
 	call RunPaletteCommand
-+	call Delay3
++	ld a, [wOnSGB]
++	and a
++	call z, Delay3
 	call GBPalNormal
 	call WaitForTextScrollButtonPress ; wait for button press
 	call GBPalWhiteOut
@@ -2093,7 +2095,9 @@ The Trainer Card screen on a DMG with a modern IPS LCD screen mod can show a sho
 	call LoadScreenTilesFromBuffer2 ; restore saved screen
 	call RunDefaultPaletteCommand
 	call ReloadMapData
-+	call Delay3
++	ld a, [wOnSGB]
++	and a
++	call z, Delay3
 	call LoadGBPal
 ```
 
