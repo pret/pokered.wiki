@@ -2346,6 +2346,17 @@ When you trade a Raichu to one of the in-game trade NPCs, he will talk about how
 	done
 ```
 
+Or edit `TradeMons` in [data/events/trades.asm](https://github.com/pret/pokered/blob/master/data/events/trades.asm):
+
+```diff
+	db SLOWBRO,    LICKITUNG, TRADE_DIALOGSET_CASUAL, "MARC@@@@@@@"
+-	db POLIWHIRL,  JYNX,      TRADE_DIALOGSET_POLITE, "LOLA@@@@@@@"
+-	db RAICHU,     ELECTRODE, TRADE_DIALOGSET_POLITE, "DORIS@@@@@@"
++	db POLIWHIRL,  JYNX,      TRADE_DIALOGSET_CASUAL, "LOLA@@@@@@@"
++	db RAICHU,     ELECTRODE, TRADE_DIALOGSET_CASUAL, "DORIS@@@@@@"
+	db VENONAT,    TANGELA,   TRADE_DIALOGSET_HAPPY,  "CRINKLES@@@"
+```
+
 
 ## Scripted events
 
