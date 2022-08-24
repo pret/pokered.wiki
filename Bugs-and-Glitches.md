@@ -1197,7 +1197,7 @@ NPCs detect the bottom row and/or the rightmost column of maps as offscreen when
 
 ### NPC movement delay can be higher than it should be
 
-Due to an off-by-one error, an NPC movement delay value of 0 can wrap around and cause the NPC's movement delay to be roughly 2 seconds greater than it should be.
+Due to an off-by-one error, an NPC movement delay value of 0 can wrap around and cause the NPC's movement delay to be roughly 4.3 seconds greater than it should be.
 
 **Fix:** Edit `UpdateSpriteInWalkingAnimation.initNextMovementCounter` in [engine/overworld/movement.asm](https://github.com/pret/pokered/blob/master/engine/overworld/movement.asm):
 
