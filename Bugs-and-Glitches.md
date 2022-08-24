@@ -27,6 +27,7 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
   - [Psywave can desync a link battle](#psywave-can-desync-a-link-battle)
   - [Fly and Dig do not remove the invulnerable status when prevented from reaching their second stage by paralysis or confusion damage](#fly-and-dig-do-not-remove-the-invulnerable-status-when-prevented-from-reaching-their-second-stage-by-paralysis-or-confusion-damage)
   - [Healing moves will fail if max HP is 255 or 511 points higher than current HP](#healing-moves-will-fail-if-max-hp-is-255-or-511-points-higher-than-current-hp)
+  - [Switch-out messages do not account for underflow](#switch-out-messages-ddo-not-account-for-underflow)
   - [Haze can prevent a Pokémon from attacking after curing freeze](#haze-can-prevent-a-pok%C3%A9mon-from-attacking-after-curing-freeze)
 - [Single-player battle engine](#single-player-battle-engine)
   - [CoolTrainerFAI switches all the time at 10-20% health instead of 25%](#cooltrainerfai-switches-all-the-time-at-10-20%-health-instead-of-25)
@@ -472,6 +473,47 @@ HP restoring moves will fail if the user's max HP is 255 or 511 points higher th
 	jp z, .failed ; no effect if user's HP is already at its maximum
 +.passed
 	ld a, b
+```
+
+
+### Switch-out messages do not account for underflow
+
+The code that handles switch-out messages does not account for HP underflow, resulting in strange behavior with the switch-out messages.
+
+**Fix:** Edit `PlayerMon2Text` in [engine/battle/common_text.asm](https://github.com/pret/pokered/blob/master/engine/battle/common_text.asm):
+
+```diff
+	dec de
+	ld b, [hl]
+	ld a, [de]
+	sbc b
++	jr c, .gainedHP ; if we underflow, print default text
+	ldh [hMultiplicand + 1], a
+	ld a, 25
+	ldh [hMultiplier], a
+...
+	ldh a, [hQuotient + 3] ; a = ((LastSwitchInEnemyMonHP - CurrentEnemyMonHP) / 25) / (EnemyMonMaxHP / 4)
+; Assuming that the enemy mon hasn't gained HP since the last switch in,
+; a approximates the percentage that the enemy mon's total HP has decreased
+; since the last switch in.
+; If the enemy mon has gained HP, then a is garbage due to wrap-around and
+; can fall in any of the ranges below.
+	ld hl, EnoughText ; HP stayed the same
+	and a
+	ret z
+	ld hl, ComeBackText ; HP went down 1% - 29%
+	cp 30
+	ret c
+	ld hl, OKExclamationText ; HP went down 30% - 69%
+	cp 70
+	ret c
+	ld hl, GoodText ; HP went down 70% or more
+	ret
++.gainedHP
++	pop bc
++	pop de
++	ld hl, EnoughText ; default text, a custom message can be used here for this
++	ret
 ```
 
 
