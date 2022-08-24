@@ -27,7 +27,7 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
   - [Psywave can desync a link battle](#psywave-can-desync-a-link-battle)
   - [Fly and Dig do not remove the invulnerable status when prevented from reaching their second stage by paralysis or confusion damage](#fly-and-dig-do-not-remove-the-invulnerable-status-when-prevented-from-reaching-their-second-stage-by-paralysis-or-confusion-damage)
   - [Healing moves will fail if max HP is 255 or 511 points higher than current HP](#healing-moves-will-fail-if-max-hp-is-255-or-511-points-higher-than-current-hp)
-  - [Switch-out messages do not account for underflow](#switch-out-messages-ddo-not-account-for-underflow)
+  - [Switch-out messages do not account for underflow](#switch-out-messages-do-not-account-for-underflow)
   - [Haze can prevent a Pokémon from attacking after curing freeze](#haze-can-prevent-a-pok%C3%A9mon-from-attacking-after-curing-freeze)
 - [Single-player battle engine](#single-player-battle-engine)
   - [CoolTrainerFAI switches all the time at 10-20% health instead of 25%](#cooltrainerfai-switches-all-the-time-at-10-20%-health-instead-of-25)
@@ -1583,7 +1583,7 @@ You can walk around with a fainted party for 3 steps if at least one of them is 
 
 ### `CollisionCheckOnWater` doesn't properly check for whether to Surf or not
 
-Due to a small oversight, the check for whether the player needs to surf or not detects collision in a strange and buggy manner.
+Due to a small oversight, the check for whether the player needs to surf or not detects collision in a strange and buggy manner. Fixed in Yellow.
 
 **Fix:** Edit `CollisionCheckOnWater` in [home/overworld.asm](https://github.com/pret/pokered/blob/master/home/overworld.asm):
 
