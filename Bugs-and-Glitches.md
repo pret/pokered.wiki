@@ -91,7 +91,7 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
 - [Text](#text)
   - [The text used by Prof. Oak when he gives you 5 Pokéballs overwrites the second line with the last line](#the-text-used-by-prof-oak-when-he-gives-you-5-pok%C3%A9balls-overwrites-the-second-line-with-the-last-line)
   - [An in-game trade NPC talks about an 'evolving Raichu'](#an-in-game-trade-npc-talks-about-an-evolving-raichu)
-  - [The text used by one of the Route 8 battles has text cut off](#the-text-used-by-one-of-the-route-8-bettles-has-text-cut-off)
+  - [The text used by one of the Route 8 battles has text cut off](#the-text-used-by-one-of-the-route-8-battles-has-text-cut-off)
 - [Scripted events](#scripted-events)
   - [The lucky slot machine in the Game Corner can be the nonexistent slot machine 255 (-1)](#the-lucky-slot-machine-in-the-game-corner-can-be-the-nonexistent-slot-machine-255--1)
   - [The player doesn't face the guard in the Route 8 gate when stopped by him](#The-player-doesnt-face-the-guard-in-the-route-8-gate-when-stopped-by-him)
@@ -2415,7 +2415,7 @@ The text for one of the NPCs that battle you on Route 8 has text that can sound 
 -	cont "how's your chem?"
 +	cont "how's your"
 +
-+	para "chemsitry grade?"
++	para "chemistry grade?"
 	done
 ```
 
