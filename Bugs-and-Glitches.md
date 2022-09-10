@@ -2389,6 +2389,22 @@ When you trade a Raichu to one of the in-game trade NPCs, he will talk about how
 	done
 ```
 
+Alternatively, this fix from Yellow:
+
+```diff
+-	text "The @"
++	text "Hello there! Your"
++	line "old @"
+	text_ram wInGameTradeGiveMonName
+-	text " you"
++	text " is"
+-	line "traded to me"
++	cont "magnificent!"
+-
+-	para "went and evolved!"
+	done
+```
+
 Or edit `TradeMons` in [data/events/trades.asm](https://github.com/pret/pokered/blob/master/data/events/trades.asm):
 
 ```diff
