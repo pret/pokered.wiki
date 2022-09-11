@@ -13,13 +13,14 @@ This tutorial is for how to add new moves to the game. This is a relatively simp
 
 ## 1. Define a move constant
 
-The first thing we will do is establish a constant value for our new move in [constants/move_constants.asm](../blob/master/constants/move_constants.asm).
+The first thing we will do is establish a constant value for our new move in [constants/move_constants.asm](../blob/master/constants/move_constants.asm). We must place our constant so that struggle is still the last move in the list, otherwise it will cause issues with the move metronome.
 
 ```diff
     const SLASH        ; a3
     const SUBSTITUTE   ; a4
-    const STRUGGLE     ; a5
-    const HEART_STAMP  ; a6 ; New move
++   const HEART_STAMP  ; a5
+-   const STRUGGLE     ; a5
++   const STRUGGLE     ; a6
 NUM_ATTACKS EQU const_value - 1 
 ```
 
@@ -32,8 +33,8 @@ Next, we will put the text name that will be displayed. Go to [data/moves/names.
 ```diff
     li "SLASH"
     li "SUBSTITUTE"
++   li "HEART STAMP
     li "STRUGGLE"
-    li "HEART STAMP" ; Add this
 ```
 
 "HEART STAMP" is 11 characters long. As a rule of thumb, try not to exceed 12 characters (e.g. "SELFDESTRUCT"). 12 is the limit that will fit on screen w/o causing glitches.
@@ -57,8 +58,8 @@ Next, we need to give our move an animation for when it is used in battle. Go to
 ```diff
 	dw SlashAnim
 	dw SubstituteAnim
++	dw HeartStampAnim
 	dw StruggleAnim
-	dw HeartStampAnim
 	assert_table_length NUM_ATTACKS
 ```
 
@@ -80,8 +81,8 @@ Almost done! Go to [data/moves/sfx.asm](../blob/master/data/moves/sfx.asm). Agai
 ```diff
 	db SFX_NOT_VERY_EFFECTIVE, $01, $ff ; SLASH
 	db SFX_BATTLE_2C,          $d8, $04 ; SUBSTITUTE
++	db SFX_BATTLE_09,          $88, $10 ; HEART_STAMP
 	db SFX_BATTLE_0B,          $00, $80 ; STRUGGLE
-	db SFX_BATTLE_09,          $88, $10 ; HEART_STAMP
 	assert_table_length NUM_ATTACKS
 ```
 
