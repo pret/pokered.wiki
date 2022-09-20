@@ -54,6 +54,7 @@ Here's all we have so far:
 
 ## Removing features
 - [Remove Artificial Save Delay](Remove-Artificial-Save-Delay)
+- [Remove SHIFT Mode](Remove-SHIFT-Mode)
 
 ## Features from different generations
 - [Running Shoes](Running-Shoes)
