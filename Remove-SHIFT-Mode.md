@@ -1,4 +1,4 @@
-This tutorial details how to permanently turn off the SWITCH battle style, or in other words, making the SET battle style permanent.
+This tutorial details how to permanently turn off the `SHIFT` battle style, or in other words, making the `SET` battle style permanent.
 
 Open the file [engine/menus/main_menu.asm](https://github.com/pret/pokered/blob/master/engine/menus/main_menu.asm#L558) and delete (or comment out) the following line.
 ```diff
