@@ -75,6 +75,7 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
   - [`wd732` isn't cleared when starting a new game at the Cycling Road](#wd732-isnt-cleared-when-starting-a-new-game-at-the-cycling-road)
   - [Bad emulators cause the 'ED' tile to not display correctly](#bad-emulators-cause-the-ed-tile-to-not-display-correctly)
   - [The player can escape from the Safari Zone by resetting the game or via poison damage](#the-player-can-escape-from-the-safari-zone-by-resetting-the-game-or-via-poison-damage)
+  - [NPCs can receive the wrong movement byte and behave incorrectly](#NPCs-can-receive-the-wrong-movement-byte-and-behave-incorrectly)
 - [Graphics](#graphics)
   - [Sliding of trainer and Pokémon graphics can cause tearing](#sliding-of-trainer-and-pok%C3%A9mon-graphics-can-cause-tearing)
   - [The lower-right tile of Pokémon backsprites are deleted when sliding offscreen](#the-lower---right-tile-of-pok%C3%A9mon-backsprites-are-deleted-when-sliding-offscreen)
@@ -1933,6 +1934,47 @@ DisplayPlayerBlackedOutText::
 +	ld [wSafariZoneGateCurScript], a
 +.didnotblackoutinsafari
 	jp HoldTextDisplayOpen
+```
+### NPCs can receive the wrong movement byte and behave incorrectly
+NPCs are defined in map object files for each map in the game. They are assigned movement behaviour, such as WALK or STAY, and a direction, such as LEFT_RIGHT, UP_DOWN, ANY_DIR, etc.
+
+Due to an oversight/error in `movement.asm` code, subroutine tag `UpdateNPCSprite`, when finding the address of the NPC to check its movement byte, for NPCs at an index higher than 10 (only 15 NPCs / sprites are allowed per map objects definition) can receive an incorrect movement byte and behave incorrectly seemingly for no reason.
+
+```
+UpdateNPCSprite:
+	ldh a, [hCurrentSpriteOffset]
+	swap a
+	dec a
+	add a
+	ld hl, wMapSpriteData
+	add l ; BUG: there can be a carry from this addition, and it isn't accounted for
+	ld l, a
+	ld a, [hl]        ; read movement byte 2
+	ld [wCurSpriteMovement2], a
+	ld h, HIGH(wSpriteStateData1)
+```
+
+wMapSpriteData is the address of the current map's first sprite object data. hCurrentSpriteOffset is the offset in the data of the sprite we are currently looking at. By adding hCurrentSpriteOffset to l, we're supposed to get the offset of the NPC's movement byte. However adding l to hCurrentSpriteOffset can cause a carry to happen, meaning we need to account for this in the `h` portion of the 16 bit address representing wMapSpriteData. Otherwise we can get an address that points to an arbitrary value that could cause different behaviour than expected.
+
+The fix is simply accounting for the carry in the h portion of the address:
+
+```
+UpdateNPCSprite:
+	ldh a, [hCurrentSpriteOffset]
+	swap a
+	dec a
+	add a
+	ld hl, wMapSpriteData
+	add l
+	ld l, a
+;;;;;;;;;;; FIXED: Account for carry
+	jr nc, .nc 
+	inc h
+.nc
+;;;;;;;;;;;
+	ld a, [hl]        ; read movement byte 2
+	ld [wCurSpriteMovement2], a
+	ld h, HIGH(wSpriteStateData1)
 ```
 
 
