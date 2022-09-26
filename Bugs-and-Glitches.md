@@ -1936,9 +1936,9 @@ DisplayPlayerBlackedOutText::
 	jp HoldTextDisplayOpen
 ```
 ### NPCs can receive the wrong movement byte and behave incorrectly
-NPCs are defined in map object files for each map in the game. They are assigned movement behaviour, such as WALK or STAY, and a direction, such as LEFT_RIGHT, UP_DOWN, ANY_DIR, etc.
+NPCs are defined in map object files for each map in the game. They are assigned movement behaviour, such as `WALK` or `STAY`, and a direction, such as `LEFT_RIGHT`, `UP_DOWN`, `ANY_DIR`, etc.
 
-Due to an oversight/error in `movement.asm` code, subroutine tag `UpdateNPCSprite`, when finding the address of the NPC to check its movement byte, for NPCs at an index higher than 10 (only 15 NPCs / sprites are allowed per map objects definition) can receive an incorrect movement byte and behave incorrectly seemingly for no reason.
+Due to an oversight/error in `movement.asm` code, subroutine tag `UpdateNPCSprite`, when finding the address of the NPC to check its movement byte, for NPCs at specific offsets that generate a carry in the below code, we can receive an incorrect movement byte and behave incorrectly seemingly for no reason. If you see NPCs in your game behaving differently than what you assigned to them, this is probably why.
 
 ```
 UpdateNPCSprite:
@@ -1954,11 +1954,11 @@ UpdateNPCSprite:
 	ld h, HIGH(wSpriteStateData1)
 ```
 
-wMapSpriteData is the address of the current map's first sprite object data. hCurrentSpriteOffset is the offset in the data of the sprite we are currently looking at. By adding hCurrentSpriteOffset to l, we're supposed to get the offset of the NPC's movement byte. However adding l to hCurrentSpriteOffset can cause a carry to happen, meaning we need to account for this in the `h` portion of the 16 bit address representing wMapSpriteData. Otherwise we can get an address that points to an arbitrary value that could cause different behaviour than expected.
+`wMapSpriteData` is the address of the current map's first sprite object data. `hCurrentSpriteOffset` is the offset in the data of the sprite we are currently looking at. By adding `hCurrentSpriteOffset` to `l`, we're supposed to get the offset of the NPC's movement byte. However adding `l` to `hCurrentSpriteOffset` can cause a carry to happen, meaning we need to account for this in the `h` portion of the 16 bit address representing `wMapSpriteData`. Otherwise we can get an address that points to an arbitrary value that could cause different behaviour than expected.
 
 The fix is simply accounting for the carry in the h portion of the address:
 
-```
+```diff
 UpdateNPCSprite:
 	ldh a, [hCurrentSpriteOffset]
 	swap a
@@ -1967,11 +1967,11 @@ UpdateNPCSprite:
 	ld hl, wMapSpriteData
 	add l
 	ld l, a
-;;;;;;;;;;; FIXED: Account for carry
-	jr nc, .nc 
-	inc h
-.nc
-;;;;;;;;;;;
++;;;;;;;;;;; FIXED: Account for carry
++	jr nc, .nc 
++	inc h
++.nc
++;;;;;;;;;;;
 	ld a, [hl]        ; read movement byte 2
 	ld [wCurSpriteMovement2], a
 	ld h, HIGH(wSpriteStateData1)
