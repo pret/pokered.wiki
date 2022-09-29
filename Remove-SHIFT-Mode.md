@@ -21,7 +21,7 @@ BattleStyleOptionText:
 ...
 ```
 This removes the presence of `SHIFT` in the options menu.
-Lastly, when you start the game for the first time, you may remember that the cursor is automatically set to `SHIFT` mode, so we need to initialize it to `SET` mode. Make the following change to correct this.
+Next, when you start the game for the first time, you may remember that the cursor is automatically set to `SHIFT` mode, so we need to initialize it to `SET` mode. Make the following change to correct this.
 ```diff
 ...
 .storeBattleAnimationCursorX
@@ -33,6 +33,20 @@ Lastly, when you start the game for the first time, you may remember that the cu
 +       ld a, 10
         jr nc, .storeBattleStyleCursorX
         ld a, 10
+...
+```
+Finally the initial value of `[wOptionsBattleStyleCursorX]` is also automatically set for `SHIFT` mode. So we force the `SET` battle style with the following change
+```
+...
+.battleStyleSet
+        set 6, d
+        jr .storeOptions
+.battleStyleShift
+-       res 6, d
++       set 6, d
+.storeOptions
+        ld a, d
+        ld [wOptions], a
 ...
 ```
 That's it. Now you can force yourself and others to play the real way.
