@@ -36,7 +36,7 @@ Next, when you start the game for the first time, you may remember that the curs
 ...
 ```
 Finally the initial value of `[wOptionsBattleStyleCursorX]` is also automatically set for `SHIFT` mode. So we force the `SET` battle style with the following change
-```
+```diff
 ...
 .battleStyleSet
         set 6, d
