@@ -31,6 +31,7 @@ Here's all we have so far:
 - [Build pokered with BLUEMONS.gb's debugging features (a REDMONS.gb of sorts)](Add-debug-mode-to-red)
 - [Adding an NPC that will trade your own pokemon back for evolution purposes](Adding-an-NPC-that-will-trade-your-own-pokemon-back-for-evolution-purposes)
 - [Restoring/adding PC tiles to the Celadon Hotel invisible PC](Restore-the-invisible-PC-in-the-Celadon-Hotel)
+- [Nuzlocke Mode](Nuzlocke-Mode-(UNDER-CONSTRUCTION))
 
 
 ## How to add a new...
