@@ -1,4 +1,4 @@
-### Nuzlocke Mode
+# Nuzlocke Mode
 This tutorial will help you get a rudimentary Nuzlocke mode running. 
 The following changes will be implemented
 -Pokemon cannot be resurrected when fainted.
@@ -9,7 +9,7 @@ Discord if you discover any bugs or have suggestions.
 
 ## Handling Fainted Pokemon
 
-# Remove revive and max revive effects 
+### Remove revive and max revive effects 
 Open the file [engine/items/item_effects.asm](https://github.com/pret/pokered/blob/master/engine/items/item_effects.asm#L860) and make the following modification.
 ```diff
 ...
@@ -68,7 +68,7 @@ Finding the last `REVIVE` and `MAX_REVIVE`, we make the changes.
 ```
 This does it for revive type items. Next we need to stop the Pokemon centers (or other locations) from fully reviving fainted Pokemon.
 
-# Disable revive effect from PokeCenters (and other locations)
+### Disable revive effect from PokeCenters (and other locations)
 This can all be done in the file [engine/events/heal_party.asm](https://github.com/pret/pokered/blob/master/engine/events/heal_party.asm#L68)
 Make the following changes:
 ```diff
@@ -108,7 +108,7 @@ Pokemon if the flag is set to 0, but the flag will be set to 1 immediately after
 encounter. This makes it so that every subsequent encounter in that region will not be
 capturable.
 
-# Defining the encounter flags
+### Defining the encounter flags
 The first thing we'll do is to allocate space for these Nuzlocke flags. In
 [ram/wram.asm](https://github.com/pret/pokered/blob/master/ram/wram.asm#L2294h) add the
 following line
@@ -657,7 +657,7 @@ Pokeballs. I personally, believe a Nuzlocke doesn't start until one acquires a P
 so we will add some more changes to reset the Nuzlocke flags for `ROUTE 1` and `ROUTE 2`
 as these two regions can be explored before acquiring Pokeballs.
 
-# Reset Route 1 and Route 2 for Nuzlocke mode
+### Reset Route 1 and Route 2 for Nuzlocke mode
 
 Head to [engine/items/inventory.asm](https://github.com/pret/pokered/blob/master/engine/items/inventory.asm#L53h) and make the following changes:
 ```diff
@@ -695,7 +695,7 @@ we are getting a Pokeball and if it is the first time, then we reset Routes 1 an
 That does it for all the initializing; we now need to handle the Pokemon encounters and a
 few edge cases.
 
-# Handling Nuzlocke encounters
+## Handling Nuzlocke encounters
 
 For wild Nuzlocke encounters there are essentially four
 cases to handle. 
@@ -763,20 +763,20 @@ cp ROAR
 ...
 ```
 
-# Edge cases (UNDER CONSTRUCTION)
+## Edge cases (UNDER CONSTRUCTION)
 
 1. Magikarp salesman outside Mt. Moon
 2. Goldenrod (Gamecorner)
 3. Saffron City (Lapras, Hitmonlee, Hitmonchan)
 
-# Indicator for catchable Pokemon (UNDER CONSTRUCTION)
+## Indicator for catchable Pokemon (UNDER CONSTRUCTION)
 Add a small Pokeball next to health bar to show a Pokemon is
 catchable.
 
-# Game over/delete save (UNDER CONSTRUCTION)
+## Game over/delete save (UNDER CONSTRUCTION)
 Delete the save if the player faints.
 
-# Balancing (UNDER CONSTRUCTION)
+## Balancing (UNDER CONSTRUCTION)
 
 1. Change old rod to prevent catching too many Magikarps.
 2. Implement a soft level cap by repurposing the badge level cap for
