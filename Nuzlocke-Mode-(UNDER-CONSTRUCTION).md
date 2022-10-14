@@ -1,11 +1,9 @@
 # Nuzlocke Mode
 This tutorial will help you get a rudimentary Nuzlocke mode running. 
 The following changes will be implemented
--Pokemon cannot be resurrected when fainted.
--You may only catch/obtain the first Pokemon you encounter/find per area.
-We will not cover dupes clause or other variations on the Nuzlocke
-rule set. This tutorial is currently under construction let me know on
-Discord if you discover any bugs or have suggestions.
+1. Pokemon cannot be resurrected when fainted.
+2. You may only catch/obtain the first Pokemon you encounter/find per area.
+Currently, this tutorial will not cover dupes clause or other variations on the Nuzlocke rule set. **This tutorial is currently under construction** let me know on Discord if you discover any bugs or have suggestions.
 
 ## Handling Fainted Pokemon
 
