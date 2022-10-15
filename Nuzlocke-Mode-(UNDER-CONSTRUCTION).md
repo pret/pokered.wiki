@@ -722,8 +722,9 @@ and set the Nuzlocke flag,
         ld a, SFX_RUN
 ...
 ```
-Head down a bit to about line 792 and add the set the Nuzlocke flag
-defeating the wild Pokemon,
+Note we needed to push and pop `hl` before calling `setNuzlockeFlag`
+as this subroutine modifies `hl`.  Head down a bit to about line 792
+and add the set the Nuzlocke flag defeating the wild Pokemon,
 ```diff
 ...
 .wild_win
@@ -733,8 +734,7 @@ defeating the wild Pokemon,
         call PlayBattleVictoryMusic
 ...
 ```
-Note we needed to push and pop `hl` before calling `setNuzlockeFlag`
-as this subroutine modifies `hl`.  For the third case, in the same
+For the third case, in the same
 file, head down to about line 1583 and make the following change,
 ```diff
 ...
@@ -763,15 +763,137 @@ cp ROAR
 ...
 ```
 
+## Indicator for catchable Pokemon
+We need to let the player know that a Pokemon is or is not catchable,
+as the player may not be keeping track of all the locations. To do
+this, we will simply display some extra text letting the player know
+that they can catch the Pokemon.
+
+First, we will create the text that is displayed when the Pokemon is
+catchable. Open up
+[data/text/text_2.asm](https://github.com/pret/pokered/blob/master/data/text/text_2.asm#L1242h) and add the following,
+```diff
+...
++_WildMonCatchableText::
++	text "@"
++	text_ram wEnemyMonNick
++	text_start
++	line "is catchable!"
++	prompt
+
+_HookedMonAttackedText::
+ 	text "The hooked"
+...
+```
+Now we display this text if the Pokemon is catchable, otherwise, no
+additional text is displayed. Open up
+[engine/battle/common_text.asm](https://github.com/pret/pokered/blob/master/engine/battle/common_text.asm#L29h)
+and add the following,
+```diff
+...
+	callfar DrawAllPokeballs
+ 	pop hl
+ 	call PrintText
++	callfar checkNuzlockeStatus
++	jr nz, .done
++	ld hl, WildMonCatchableText
++	call PrintText
+ 	jr .done
+ .pokemonTower
+ 	ld b, SILPH_SCOPE
+...
+```
+and a bit further down add
+```diff
+...
+WildMonAppearedText:
+        text_far _WildMonAppearedText
+        text_end
+
++WildMonCatchableText:
++       text_far _WildMonCatchableText
++       text_end
+...
+```
+And that covers it for this section. I'd prefer a visual cue, like a
+some kind of Pokeball next to the Pokemon name or health bar for
+indicating the catchable status. But currently that is beyond my
+ability. Edit this wiki if you have a way to do that. 
+
 ## Edge cases (UNDER CONSTRUCTION)
 
-1. Magikarp salesman outside Mt. Moon
-2. Goldenrod (Gamecorner)
-3. Saffron City (Lapras, Hitmonlee, Hitmonchan)
+This section mainly concerns gifted Pokemon or Pokemon attained
+through the Gamecorner. Some people allow these Pokemon to be attained
+independently of the Nuzlocke rules, but we will not be giving any
+freebies. This section details how to actually handle these cases for
+the Nuzlocke rules.
 
-## Indicator for catchable Pokemon (UNDER CONSTRUCTION)
-Add a small Pokeball next to health bar to show a Pokemon is
-catchable.
+### Magikarp salesman at Mt. Moon
+
+For the Magikarp salesman, we will check if the Pokemon has been
+encountered already on Route 3. If the player has, then they will be
+unable to purchase the Magikarp and a different text will be
+displayed.
+
+First, lets add the alternative text for when the Route 3 flag has
+been set. Make the following changes to
+[text/MtMoonPokecenter.asm](https://github.com/pret/pokered/blob/master/text/MtMoonPokecenter.asm#L29h)
+```diff
+...
++_MagikarpSalesmanNoPokemon::
++	text "What do I look"
++        line "like? A MAGIKARP"
++        cont "salesman?"
++
++        para "Get outa' here!"
++        done
+...
+```
+You're free to make him say whatever. Also this text can be added
+anywhere in this file (except in the middle of a subroutine!)
+
+Now open up
+[scripts/MtMoonPokecenter.asm](https://github.com/pret/pokered/blob/master/scripts/MtMoonPokecenter.asm#L27h) and make the following changes,
+
+```diff
+...
+MagikarpSalesmanText:
+        text_asm
+        CheckEvent EVENT_BOUGHT_MAGIKARP, 1
+        jp c, .alreadyBoughtMagikarp
++       ; Since our current position is not in one of the regions defined 
++       ; in checkNuzlockeStatus, we manually check the status.
++       ld hl, wNuzlockeRegions
++       inc hl
++       bit 2, [hl] ; This bit corresponds to Route 3.
++       jr nz, .noPokemon
+        ld hl, .Text1
+        call PrintText
+...
+```
+and
+```diff
+...
+        jr .printText
+.enoughMoney
+        lb bc, MAGIKARP, 5
++       ; Hard set Route 3 when purchasing Pokemon.
++       ld hl, wNuzlockeRegions
++       inc hl
++       set 2, [hl] ; Third bit in the second byte corresponds to Route  
+        call GivePokemon
+        jr nc, .done
+...
+```
+I also recommend changing the Pokemon from `MAGIKARP` to something like
+`GOLDEEN` as Gyrados often considered overpowered in Nuzlockes. But
+that's entirely up to you. 
+
+**UPCOMING CHANGES (UNDER CONSTRUCTION)**
+
+1. Goldenrod (Gamecorner)
+2. Saffron City (Lapras, Hitmonlee, Hitmonchan)
+3. Cinnabar Island (Fossil Pokemon)
 
 ## Game over/delete save (UNDER CONSTRUCTION)
 Delete the save if the player faints.
