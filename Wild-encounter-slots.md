@@ -37,5 +37,15 @@ Edit
 +	db 255, $16 ;  3/256 =  1.2% chance of slot 11
 ```
 
-## 3. Edit the RAM
+## 3. Change the number of wild Pokemon constant
+In [constants/pokemon_data_constants.asm](https://github.com/pret/pokered/blob/master/constants/pokemon_data_constants.asm#L102h) change the number of wild pokemon from 10 to 12,
+```diff
+...
+; wild data (see data/wild/maps/*.asm)
+-DEF NUM_WILDMONS EQU 10
++DEF NUM_WILDMONS EQU 12
+DEF WILDDATA_LENGTH EQU 1 + NUM_WILDMONS * 2
+```
+
+## 4. Edit the RAM
 Last, but not least, go to [engine/overworld/wild_mons.asm](../blob/master/engine/overworld/wild_mons.asm), and change every instance of "ld bc, $14" you find there to "ld bc, $18".
