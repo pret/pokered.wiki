@@ -3,7 +3,8 @@ This tutorial is for how to increase the number of wild encounter slots.
 - [Introduction](#introduction)
 - [1. Adding the slots to each map](#1-adding-the-slots-to-each-map)
 - [2. Increasing the slot number](#2-increasing-the-slot-number)
-- [3. Edit the RAM](#3-edit-the-ram)
+- [3. Change the number of wild Pokemon constant](#3-change-the-number-of-wild-Pokemon-constant)
+- [4. Edit the RAM](#4-edit-the-ram)
 
 ## Introduction
 You may use this tutorial to increase the number of wild encounter slots to any number you like, but for the purposes of this tutorial, we will learn how to expand the number of slots from 10 to 12, as it was in Generation III.
