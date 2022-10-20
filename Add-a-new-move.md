@@ -2,6 +2,7 @@ This tutorial is for how to add new moves to the game. This is a relatively simp
 
 **DISCLAIMER:** Always backup your disassembly before editing anything. Neither I (RetroKoH), or anyone in the community, are responsible for anything going awry. Always take care and be sure to report any issues or ask any questions if you are unsure.
 **ALSO:** This guide assumes you are using the latest build of pokered. Older versions may have Labels and/or data in other files or folders. When in doubt, search through your disassembly or ask for help.
+**ONE OTHER THING:** If you're using this guide, the practical limit for moves is 218. If you want to add more than that, you're going to have to do some things that are out of the scope of this tutorial.
 
 ## Contents
 - [Define a move constant](#1-define-a-move-constant)
