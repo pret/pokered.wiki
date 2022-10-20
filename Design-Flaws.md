@@ -7,6 +7,7 @@ These are parts of the code that do not work *incorrectly*, like [bugs and glitc
 - [_JumpMoveEffect overflows after 128 or more move effects](#_jumpmoveeffect-overflows-after-128-or-more-effects)
 - [Object events and BG events use the same event list](#object-events-and-bg-events-use-the-same-event-list)
 - [Three copies of the audio engine exist](#three-copies-of-the-audio-engine-exist)
+- [To-do list](#to-do-list)
 
 
 ### _JumpMoveEffect overflows after 128 or more move effects
@@ -53,3 +54,5 @@ Three identical copies of the audio engine exist (at [audio/engine_1.asm](https:
 
 **Fix:** Delete the other two copies and call to just one of them everywhere the other two are used.
 
+### To-do list
+- Moves and animations using the same constant (limitation)
