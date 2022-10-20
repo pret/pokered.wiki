@@ -794,6 +794,9 @@ and add the following,
 	callfar DrawAllPokeballs
  	pop hl
  	call PrintText
++       ld a, [wIsInBattle]
++       dec a 
++       jr nz, .done ; Check if trainer battle or not
 +	callfar checkNuzlockeStatus
 +	jr nz, .done
 +	ld hl, WildMonCatchableText
