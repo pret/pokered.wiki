@@ -99,7 +99,36 @@ Make the following changes:
 	ld h, d
 ...
 ```
-That should cover all possible circumstances for reviving fainted Pokemon.
+
+### First Rival Fight Doesn't Count
+A common rule adopted by Nuzlocke players, is that losing the first
+rival fight doesn't mean you must restart the game. After the rival fight,
+`HealParty` is called, but we've changed it to not heal fainted Pokemon.
+Therefore, we need to manually restore the Pokemon's health. Head to
+[scripts/OaksLab.asm](https://github.com/pret/pokered/blob/master/scripts/OaksLab.asm#L431h) and make the following changes,
+```diff
+...
+        xor a ; SPRITE_FACING_DOWN
+        ldh [hSpriteFacingDirection], a
+        call SetSpriteFacingDirectionAndDelay
++; Restore the health of the Pokemon after 1st rival fight
++       ld hl, wPartyMon1MaxHP
++       ld de, wPartyMon1HP
++       ld a, [hli]
++       ld [de], a
++
++       inc de
++       ld a, [hl]
++       ld [de], a
+-       predef HealParty
+        SetEvent EVENT_BATTLED_RIVAL_IN_OAKS_LAB
+
+        ld a, $d
+        ld [wOaksLabCurScript], a
+        ret
+...
+```
+Note, we don't restore the PP, but its not really necessary. That should cover all possible circumstances for handling fainted Pokemon.
 
 ## Catch First Encounters
 
