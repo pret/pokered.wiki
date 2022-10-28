@@ -67,4 +67,5 @@ Here's all we have so far:
 
 ## To do
 Feel free to contribute one of these!
+- Fix AI glitch of Sabrina's Alakazam only using Recover against other Psychic Pokemon
 - Effectively everything. We need to add tutorials.
