@@ -918,7 +918,7 @@ and
 ...
 ```
 I also recommend changing the Pokemon from `MAGIKARP` to something like
-`GOLDEEN` as Gyrados often considered overpowered in Nuzlockes. But
+`GOLDEEN` as Gyarados is often considered overpowered in Nuzlockes. But
 that's entirely up to you. 
 
 **UPCOMING CHANGES (UNDER CONSTRUCTION)**
@@ -933,6 +933,74 @@ Delete the save if the player faints.
 ## Balancing (UNDER CONSTRUCTION)
 
 1. Change old rod to prevent catching too many Magikarps.
-2. Implement a soft level cap by repurposing the badge level cap for
-   traded Pokemon.
+2. Remove legendary birds from world map.
 
+### Soft level cap
+
+A common rule for balancing Nuzlocke runs is to impose a level cap
+based on the next gym leaders highest level Pokemon. I've personally
+chosen to implement a soft level cap. That is to repurpose the
+"loafing around" mechanic for traded Pokemon. 
+Head to [engine/battle/core.asm](https://github.com/pret/pokered/blob/master/engine/battle/core.asm#L3966h) and make the following changes,
+```diff
+...
+	call AddNTimes
+        ld a, [wPlayerID]
+        cp [hl]
+-	jr nz, .monIsTraded
+-	inc hl
+-	ld a, [wPlayerID + 1]
+-	cp [hl]
+-	jp z, .canUseMove
+; it was traded
+.monIsTraded
+; what level might disobey?
++	CheckEvent EVENT_BEAT_CHAMPION_RIVAL
++	ld a, 101
++	jr nz, .next
+        ld hl, wObtainedBadges
+        bit BIT_EARTHBADGE, [hl]
+-	ld a, 101
++	ld a, 65 ; Venasaur/Charizard/Blastoise's level
+        jr nz, .next
++	bit BIT_VOLCANOBADGE, [hl]
++	ld a, 50 ; Rhydon's level
++	jr nz, .next
+        bit BIT_MARSHBADGE, [hl]
+-	ld a, 70
++	ld a, 47 ; Arcanine's level
+        jr nz, .next
++	bit BIT_SOULBADGE, [hl]
++	ld a, 43 ; Alakazam's level
++	jr nz, .next
+        bit BIT_RAINBOWBADGE, [hl]
+-	ld a, 50
++	ld a, 43 ; Weezing's level
+        jr nz, .next
++	big BIT_THUNDERBADGE, [hl]
++	ld a, 29 ; Vileplume's level
++	jr nz, .next
+        bit BIT_CASCADEBADGE, [hl]
+-       ld a, 30
++       ld a, 24 ; Raichu's level
+        jr nz, .next
++	bit BIT_BOULDERBADGE, [hl]
++	ld a, 21 ; Starmie's level
++	jr nz, .next
+-	ld a, 10
++	ld a, 14 ; Onix's level
+.next
+	ld b, a
+...
+```
+At the beginning we remove the check to see if the Pokemon is traded
+so that the level check applys to all Pokemon. Then as might be
+evident, we check the which badge we have and set the level
+requirement accordingly. Obviously you can change the level cap to
+whatever you'd like. 
+
+An alternative to this would be a strict level cap. That could be
+implemented by stopping experience gain once the Pokemon has attained
+the restricted level. We could do this by implementing this bitwise
+check in the routine where experience is awarded. Feel update the
+tutorial if you've done this.
