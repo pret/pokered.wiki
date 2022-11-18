@@ -83,6 +83,7 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
   - [Minimize and Substitute can cause sprite glitches with enemy Pokémon](#minimize-and-substitute-can-cause-sprite-glitches-with-enemy-pok%C3%A9mon)
   - [OAM updates can be interrupted by V-Blank](#oam-updates-can-be-interrupted-by-v-blank)
   - [Trainer Card transition screens can show brief garbage on DMG](#trainer-card-transition-screens-can-show-brief-garbage-on-dmg)
+  - [Double Edge looks weird when the opponent uses it](#Double-Edge-looks-weird-when-the-opponent-uses-it)
 - [Audio](#audio)
   - [The battle victory music can sometimes play at the wrong time](#the-battle-victory-music-can-sometimes-play-at-the-wrong-time)
   - [Prof. Oak's lab music can sometimes play with a channel cut off](#prof-oaks-lab-music-can-sometimes-play-with-a-channel-cut-off)
@@ -1980,10 +1981,11 @@ UpdateNPCSprite:
 ### Tile collision detection while on certain tiles causes bad performance and strange behaviour if more tiles are added to collision arrays
 There are a list of tiles in the game meant for preventing moving between elevations through tiles where this should not be possible. Like northern-facing cave ridges and cave floors. You can find these arrays in the code defined as `TilePairCollisionsLand` and `TilePairCollisionsWater`. You might notice strangeness when attempting to add new collision pairs to these arrays. It's due to an oversight in the code. Specifically, within the subroutine `CheckForTilePairCollisions`. This code loops over these pairs to check if the player should collide with them. However, things get strange when the first tile in a pair matches the tile the player is standing on. This code will get hit:
 
-```
+```diff
 .currentTileMatchesFirstInPair
 	inc hl
-	ld a, [hl] ; bug happens due to this line
+-	ld a, [hl]
++	ld a, [hli]
 	cp c
 	jr z, .foundMatch
 	jr .tilePairCollisionLoop
@@ -2199,6 +2201,18 @@ The Trainer Card screen on a DMG with a modern IPS LCD screen mod can show a sho
 +	and a
 +	call z, Delay3
 	call LoadGBPal
+```
+
+### Double Edge looks weird when the opponent uses it
+
+When the player uses double edge, circular orbs come in from the 4 corners of the player's sprite. However when the opponent uses it, they don't- instead they come from strange locations. The fix is very simple. Modify the definition of `Subanim_0CirclesCentering`.
+
+```diff
+Subanim_0CirclesCentering:
+-	subanim SUBANIMTYPE_COORDFLIP, 6 ; should be SUBANIMTYPE_HVFLIP
++	subanim SUBANIMTYPE_HVFLIP, 6
+	db FRAMEBLOCK_44, BASECOORD_64, FRAMEBLOCKMODE_00
+	db FRAMEBLOCK_45, BASECOORD_65, FRAMEBLOCKMODE_00
 ```
 
 
