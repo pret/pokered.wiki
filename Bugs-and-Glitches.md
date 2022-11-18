@@ -76,6 +76,7 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
   - [Bad emulators cause the 'ED' tile to not display correctly](#bad-emulators-cause-the-ed-tile-to-not-display-correctly)
   - [The player can escape from the Safari Zone by resetting the game or via poison damage](#the-player-can-escape-from-the-safari-zone-by-resetting-the-game-or-via-poison-damage)
   - [NPCs can receive the wrong movement byte and behave incorrectly](#NPCs-can-receive-the-wrong-movement-byte-and-behave-incorrectly)
+  - [Tile collision detection while on certain tiles causes bad performance and strange behaviour if more tiles are added to collision arrays](#Tile-collision-detection-while-on-certain-tiles-causes-bad-performance-and-strange-behaviour-if-more-tiles-are-added-to-collision-arrays)
 - [Graphics](#graphics)
   - [Sliding of trainer and Pokémon graphics can cause tearing](#sliding-of-trainer-and-pok%C3%A9mon-graphics-can-cause-tearing)
   - [The lower-right tile of Pokémon backsprites are deleted when sliding offscreen](#the-lower---right-tile-of-pok%C3%A9mon-backsprites-are-deleted-when-sliding-offscreen)
@@ -103,7 +104,7 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
 - [Internal engine routines](#internal-engine-routines)
   - [Saves corrupted by mid-save shutoff are not handled](#saves-corrupted-by-mid-save-shutoff-are-not-handled)
   - [Multiple dialogs are able to be held on-screen with the A button](#multiple-dialogs-are-able-to-be-held-on-screen-with-the-A-button)
-
+  
 
 ## Multi-player battle engine
 
@@ -1976,7 +1977,21 @@ UpdateNPCSprite:
 	ld [wCurSpriteMovement2], a
 	ld h, HIGH(wSpriteStateData1)
 ```
+### Tile collision detection while on certain tiles causes bad performance and strange behaviour if more tiles are added to collision arrays
+There are a list of tiles in the game meant for preventing moving between elevations through tiles where this should not be possible. Like northern-facing cave ridges and cave floors. You can find these arrays in the code defined as `TilePairCollisionsLand` and `TilePairCollisionsWater`. You might notice strangeness when attempting to add new collision pairs to these arrays. It's due to an oversight in the code. Specifically, within the subroutine `CheckForTilePairCollisions`. This code loops over these pairs to check if the player should collide with them. However, things get strange when the first tile in a pair matches the tile the player is standing on. This code will get hit:
 
+```
+.currentTileMatchesFirstInPair
+	inc hl
+	ld a, [hl] ; bug happens due to this line
+	cp c
+	jr z, .foundMatch
+	jr .tilePairCollisionLoop
+```
+
+It correctly will detect if a collision should happen with that pair, but after that, the pair list stored in hl register is still pointing to second tile pair if a collision doesn't happen, making every subsequent loop not work correctly. Eventually, due to sheer luck, the loop will end, but often it will do over 100 loops of this collision checking code when you are standing on a tile that is in the list of collision pairs in one of the first tile positions, but doesn't need to generate a collision. The result is a performance hit (although rather unnoticeable) when walking on these tiles, and subsequent pairs in the array not being checked correctly. This luckily doesn't manifest in the vanilla game collision-detection-wise, but if you added more pairs, you might encounter some of them not being processed due to this oversight.
+
+The fix is very simple, change `ld a, [hl]` in `.currentTileMatchesFirstInPair` to `ld a, [hli]`. You can see this was done correctly in the branch of the loop called `.currentTileMatchesSecondInPair`. It's worth adding even if you don't experience any issues due to the performance improvement.
 
 ## Graphics
 
