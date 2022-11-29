@@ -746,10 +746,10 @@ AIPrintItemUseAndUpdateHPBar:
 	xor a
 	ld [wHPBarType], a
 	predef UpdateHPBar2
-	push af
++	push af
 +	farcall DrawEnemyHUDAndHPBar
 +	pop af
-+	jp DecrementAICount
+	jp DecrementAICount
 ```
 
 
