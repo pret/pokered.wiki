@@ -37,7 +37,7 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
   - [Ghost Pokémon can be identified without the Silph Scope](#ghost-pok%C3%A9mon-can-be-identified-without-the-silph-scope)
   - [Exp. All gives half of the EXP of one participant instead of all participants](#exp-all-gives-half-of-the-exp-of-one-participant-instead-of-all-participants)
   - [Status-curing items remove stat modifiers](#status-curing-items-remove-stat-modifiers)
-  - [AI trainers's HUD does not update when it uses healing items](#ai-trainerss-hud-does-not-update-when-it-uses-healing-items)
+  - [AI trainer HUD does not update when it uses healing items](#ai-trainer-hud-does-not-update-when-it-uses-healing-items)
 - [Game engine](#game-engine)
   - [Cinnabar Island's left-facing shore tiles point to invalid Pokémon](#cinnabar-islands-left-facing-shore-tiles-point-to-invalid-pok%C3%A9mon)
   - [Star grass tiles don't yield any Pokémon encounters](#star-grass-tiles-dont-yield-any-pok%C3%A9mon-encounters)
@@ -715,7 +715,7 @@ Using an item that cures a Pokémon's status conditions will reset their stats b
 ```
 
 
-### AI trainers's HUD does not update when it uses healing items
+### AI trainer HUD does not update when it uses healing items
 
 When an AI trainer uses a Full Heal (such as Brock), the status of the opposing pokemon does not update until after the player's turn. When playing with Super Gameboy colors, and the opponent is in yellow or red health, and the AI trainer uses a healing item to restore HP up into a new color (such as back into green health), the color of the HP bar will not update until after the player's turn. The AI's version of using a Full Restore combines both of these observations. Why does this happen? The cause is that, unlike what is done in the core battle engine, the function DrawEnemyHUDAndHPBar never gets run when executing the AI item functions.
 
