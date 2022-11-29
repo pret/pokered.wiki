@@ -714,6 +714,44 @@ Using an item that cures a Pokémon's status conditions will reset their stats b
 ```
 
 
+### AI trainers's HUD does not update when it uses healing items
+
+When an AI trainer uses a Full Heal (such as Brock), the status of the opposing pokemon does not update until after the player's turn. When playing with Super Gameboy colors, and the opponent is in yellow or red health, and the AI trainer uses a healing item to restore HP up into a new color (such as back into green health), the color of the HP bar will not update until after the player's turn. The AI's version of using a Full Restore combines both of these observations. Why does this happen? The cause is that, unlike what is done in the core battle engine, the function DrawEnemyHUDAndHPBar never gets run when executing the AI item functions.
+
+**Fix:** Edit `AIPrintItemUseAndUpdateHPBar` and `AICureStatus` in [engine/battle/trainer_ai.asm](https://github.com/pret/pokered/blob/master/engine/battle/trainer_ai.asm):
+
+```diff
+AICureStatus:
+; cures the status of enemy's active pokemon
+	ld a, [wEnemyMonPartyPos]
+	ld hl, wEnemyMon1Status
+	ld bc, wEnemyMon2 - wEnemyMon1
+	call AddNTimes
+	xor a
+	ld [hl], a ; clear status in enemy team roster
+	ld [wEnemyMonStatus], a ; clear status of active enemy
+	ld hl, wEnemyBattleStatus3
+	res 0, [hl]
++	push af
++	farcall DrawEnemyHUDAndHPBar
++	pop af
+	ret
+```
+
+```diff
+AIPrintItemUseAndUpdateHPBar:
+	call AIPrintItemUse_
+	hlcoord 2, 2
+	xor a
+	ld [wHPBarType], a
+	predef UpdateHPBar2
+	push af
++	farcall DrawEnemyHUDAndHPBar
++	pop af
++	jp DecrementAICount
+```
+
+
 ## Game engine
 
 
