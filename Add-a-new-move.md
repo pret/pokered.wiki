@@ -69,7 +69,7 @@ Now we need to define this animation. You could create a new animation specific 
 ```diff
 HeartStampAnim:
 LovelyKissAnim:
-	battle_anim LOVELY_KISS, SUBANIM_12, 0, 6
+	battle_anim LOVELY_KISS, SUBANIM_0_HEART_1_MUSIC, 0, 6
 	db -1 ; end
 ```
 
