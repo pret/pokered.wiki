@@ -32,6 +32,7 @@ Here's all we have so far:
 - [Adding an NPC that will trade your own pokemon back for evolution purposes](Adding-an-NPC-that-will-trade-your-own-pokemon-back-for-evolution-purposes)
 - [Restoring/adding PC tiles to the Celadon Hotel invisible PC](Restore-the-invisible-PC-in-the-Celadon-Hotel)
 - [Nuzlocke Mode](Nuzlocke-Mode-(UNDER-CONSTRUCTION))
+- [Elite Four Members play Gym Leader Battle Theme](https://github.com/pret/pokered/wiki/Elite-Four-Members-play-Gym-Leader-Battle-Theme)
 
 
 ## How to add a new...
