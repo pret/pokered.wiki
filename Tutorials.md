@@ -59,7 +59,7 @@ Here's all we have so far:
 - [Remove SHIFT Mode](Remove-SHIFT-Mode)
 - [Remove Redundant TrainerNamePointers](https://github.com/pret/pokered/wiki/Remove-Redundant-TrainerNamePointers)
 - [Remove Dakutens and Handakutens feature](https://github.com/pret/pokered/wiki/Remove-Dakutens-and-Handakutens-feature)
-- [Remove Japanese Opening Quote and put BOLD P in gfx font gfx/font/font_battle_extra.png](https://github.com/pret/pokered/wiki/Remove-Japanese-Opening-Quote-and-put-BOLD-P-in-gfx-font-font_battle_extra.png)
+- [Remove Japanese Opening Quote and put BOLD P in gfx/font/font_battle_extra.png](https://github.com/pret/pokered/wiki/Remove-Japanese-Opening-Quote-and-put-BOLD-P-in-gfx-font-font_battle_extra.png)
 
 ## Features from different generations
 - [Running Shoes](Running-Shoes)
