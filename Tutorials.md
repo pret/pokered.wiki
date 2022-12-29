@@ -58,6 +58,7 @@ Here's all we have so far:
 - [Remove Artificial Save Delay](Remove-Artificial-Save-Delay)
 - [Remove SHIFT Mode](Remove-SHIFT-Mode)
 - [Deleting Redundant TrainerNamePointers](https://github.com/pret/pokered/wiki/Deleting-Redundant-TrainerNamePointers)
+- [Removing Dakutens and Handakutens feature](https://github.com/pret/pokered/wiki/Removing-Dakutens-and-Handakutens-feature)
 
 ## Features from different generations
 - [Running Shoes](Running-Shoes)
