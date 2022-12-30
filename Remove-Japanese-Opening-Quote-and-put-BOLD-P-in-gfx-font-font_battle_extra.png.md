@@ -1,4 +1,4 @@
-The BOLD P to print "PP" in the Mon's Status Screen 2 is loaded from a separate tile ([gfx/font/P.png](https://github.com/pret/pokered/blob/master/gfx/font/P.png)). This replace the japanese opening quote, who, obviously, is not used in the international releases. This code remove that unused tile to replace with necessary BOLD P.
+The BOLD P to print `PP` in the Mon's Status Screen 2 is loaded from a separate tile ([gfx/font/P.png](https://github.com/pret/pokered/blob/master/gfx/font/P.png)). This replace the japanese opening quote, who, obviously, is not used in the international releases. This code remove that unused tile to replace with necessary BOLD P.
 
 # Go to [charmap.asm](https://github.com/pret/pokered/blob/master/charmap.asm)
 
