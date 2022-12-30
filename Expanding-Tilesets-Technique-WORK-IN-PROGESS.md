@@ -347,54 +347,42 @@ This is one of three Battle Huds who obviously load in Battle Scene.
 
 Unused tiles: `…` (japanese ellipsis).
 
-I'm marking this because you can replace `…` with a character [engine/battle/core.asm](https://github.com/pret/pokered/blob/master/engine/battle/core.asm):
+[engine/battle/draw_hud_pokeball_gfx.asm](https://github.com/pret/pokered/blob/master/engine/battle/draw_hud_pokeball_gfx.asm):
 
 ``` diff
 ...
-LoadHudTilePatterns:
-	ldh a, [rLCDC]
-	add a ; is LCD disabled?
-	jr c, .lcdEnabled
-.lcdDisabled
-	ld hl, BattleHudTiles1
-	ld de, vChars2 tile $6d
-	ld bc, BattleHudTiles1End - BattleHudTiles1
-	ld a, BANK(BattleHudTiles1)
-	call FarCopyDataDouble
-	ld hl, BattleHudTiles2
-	ld de, vChars2 tile $73
-	ld bc, BattleHudTiles3End - BattleHudTiles2
-	ld a, BANK(BattleHudTiles2)
-	jp FarCopyDataDouble
-.lcdEnabled
-	ld de, BattleHudTiles1
-	ld hl, vChars2 tile $6d
-	lb bc, BANK(BattleHudTiles1), (BattleHudTiles1End - BattleHudTiles1) / $8
-	call CopyVideoDataDouble
-	ld de, BattleHudTiles2
-	ld hl, vChars2 tile $73
-	lb bc, BANK(BattleHudTiles2), (BattleHudTiles3End - BattleHudTiles2) / $8
-	jp CopyVideoDataDouble
+PlayerBattleHUDGraphicsTiles:
+; The tile numbers for specific parts of the battle display for the player's pokemon
+	db $73 ; unused ($73 is hardcoded into the routine that uses these bytes)
+-	db $77 ; lower-right corner tile of the HUD
++       db $76 ; lower-right corner tile of the HUD
+	db $6F ; lower-left triangle tile of the HUD
 ...
-```
-
-[gfx/font.asm](https://github.com/pret/pokered/blob/master/gfx/font.asm):
-
-``` diff
-PokemonLogoGraphics: INCBIN "gfx/title/pokemon_logo.2bpp"
-FontGraphics:: INCBIN "gfx/font/font.1bpp"
-FontGraphicsEnd::
-
-ABTiles: INCBIN "gfx/font/AB.2bpp"
-
-HpBarAndStatusGraphics:: INCBIN "gfx/font/font_battle_extra.2bpp"
-HpBarAndStatusGraphicsEnd::
-
-BattleHudTiles1: INCBIN "gfx/battle/battle_hud_1.1bpp"
-BattleHudTiles1End:
-BattleHudTiles2: INCBIN "gfx/battle/battle_hud_2.1bpp"
-BattleHudTiles3: INCBIN "gfx/battle/battle_hud_3.1bpp"
-BattleHudTiles3End:
+...
+EnemyBattleHUDGraphicsTiles:
+; The tile numbers for specific parts of the battle display for the enemy
+	db $73 ; unused ($73 is hardcoded in the routine that uses these bytes)
+	db $74 ; lower-left corner tile of the HUD
+-       db $78 ; lower-right triangle tile of the HUD
++	db $77 ; lower-right triangle tile of the HUD
+...
+PlaceHUDTiles:
+	ld [hl], $73
+	ld bc, SCREEN_WIDTH
+	add hl, bc
+	ld a, [wHUDGraphicsTiles + 1] ; leftmost tile
+	ld [hl], a
+	ld a, 8
+.loop
+	add hl, de
+-	ld [hl], $76
++       ld [hl], $75
+	dec a
+	jr nz, .loop
+	add hl, de
+	ld a, [wHUDGraphicsTiles + 2] ; rightmost tile
+	ld [hl], a
+	ret
 ...
 ```
 
