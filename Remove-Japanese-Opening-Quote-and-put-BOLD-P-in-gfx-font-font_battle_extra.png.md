@@ -73,6 +73,10 @@ PrintStatsBox:
 
 ![font_battle_extra](https://user-images.githubusercontent.com/71769330/210007297-1b0f9f61-e06b-40a4-980e-977d827ccf08.png)
 
+You can just download the image above and rename to `font_battle_extra.png`, replacing in [gfx/font](https://github.com/pret/pokered/blob/master/gfx/font).
+
+## Extra
+
 With this change, you can make print `PP` in the Battle Scene like this:
 
 ![rogerio](https://user-images.githubusercontent.com/71769330/210097804-955414bf-eb97-4075-9b9c-2c88605c1f2e.png)
