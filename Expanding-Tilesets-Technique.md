@@ -377,7 +377,7 @@ HoFDisplayPlayerStats:
 ...
 ```
 
-and in [engine/menus/main_menu.asm](https://github.com/pret/pokered/blob/master/engine/menus/main_menu.asm):
+in [engine/menus/main_menu.asm](https://github.com/pret/pokered/blob/master/engine/menus/main_menu.asm):
 
 ``` diff
 ...
@@ -391,6 +391,36 @@ PrintPlayTime:
 	ld de, wPlayTimeMinutes
 	lb bc, LEADING_ZEROES | 1, 2
 	jp PrintNumber
+...
+```
+
+and in [engine/menus/start_sub_menus.asm](https://github.com/pret/pokered/blob/master/engine/menus/start_sub_menus.asm):
+
+``` diff
+...
+; loads tile patterns and draws everything except for gym leader faces / badges
+DrawTrainerInfo:
+...
+	ld de, wPlayerName
+	call PlaceString
+	hlcoord 8, 4
+	ld de, wPlayerMoney
+	ld c, $e3
+	call PrintBCDNumber
+	hlcoord 9, 6
+	ld de, wPlayTimeHours ; hours
+	lb bc, LEFT_ALIGN | 1, 3
+	call PrintNumber
+-	ld [hl], $d6 ; colon tile ID
++       ld [hl], "<COLON>"
+	inc hl
+	ld de, wPlayTimeMinutes ; minutes
+	lb bc, LEADING_ZEROES | 1, 2
+	jp PrintNumber
+
+TrainerInfo_FarCopyData:
+	ld a, BANK(TrainerInfoTextBoxTileGraphics)
+	jp FarCopyData2
 ...
 ```
 
