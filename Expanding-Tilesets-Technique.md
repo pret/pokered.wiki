@@ -394,6 +394,50 @@ PrintPlayTime:
 ...
 ```
 
+Now delete unused staff in [charmap.asm](https://github.com/pret/pokered/blob/master/charmap.asm):
+
+``` diff
+...
+; Actual characters (from gfx/font/font_extra.png)
+
+-	charmap "<BOLD_A>",  $60 ; unused
+-	charmap "<BOLD_B>",  $61 ; unused
+-	charmap "<BOLD_C>",  $62 ; unused
+-	charmap "<BOLD_D>",  $63 ; unused
+-	charmap "<BOLD_E>",  $64 ; unused
+-	charmap "<BOLD_F>",  $65 ; unused
+-	charmap "<BOLD_G>",  $66 ; unused
+-	charmap "<BOLD_H>",  $67 ; unused
+-	charmap "<BOLD_I>",  $68 ; unused
+-	charmap "<BOLD_V>",  $69
+-	charmap "<BOLD_S>",  $6a
+-	charmap "<BOLD_L>",  $6b ; unused
+-	charmap "<BOLD_M>",  $6c ; unused
+-	charmap "<COLON>",   $6d ; colon with tinier dots than ":"
+-	charmap "ぃ",         $6e ; hiragana small i, unused
+-	charmap "ぅ",         $6f ; hiragana small u, unused
+-	charmap "‘",         $70 ; opening single quote
+-	charmap "’",         $71 ; closing single quote
+-	charmap "“",         $72 ; opening quote
+-	charmap "”",         $73 ; closing quote
+-	charmap "·",         $74 ; middle dot, unused
+-	charmap "…",         $75 ; ellipsis
+-	charmap "ぁ",         $76 ; hiragana small a, unused
+-	charmap "ぇ",         $77 ; hiragana small e, unused
+-	charmap "ぉ",         $78 ; hiragana small o, unused
+
+	charmap "┌",         $79
+	charmap "─",         $7a
+	charmap "┐",         $7b
+	charmap "│",         $7c
+	charmap "└",         $7d
+	charmap "┘",         $7e
+	charmap " ",         $7f
+
+; Actual characters (from gfx/font/font_battle_extra.png)
+...
+```
+
 ## [gfx/battle/battle_hud_2.png](https://github.com/pret/pokered/blob/master/gfx/battle/battle_hud_2.png)
 
 This is one of three Battle Huds who obviously load in Battle Scene.
@@ -742,3 +786,51 @@ in [charmap.asm](https://github.com/pret/pokered/blob/master/charmap.asm):
 ...
 ```
 note who I have centered the `.`, diffent from vanilla, and I removed the `<DOT>`.
+
+## Using Expanded Tileset
+
+
+![Captura de Tela (260)](https://user-images.githubusercontent.com/71769330/210110904-cef6e893-0d3e-4ee3-9398-e75f583f6477.png)
+
+The last square tile represent the last tile who you can use.
+
+When you let bigger the [gfx/tilesets/overworld.png](https://github.com/pret/pokered/blob/master/gfx/tilesets/overworld.png) like above, will pass the ROMX limit. You can move to a new SECTION in [gfx/tilesets.asm](https://github.com/pret/pokered/blob/master/gfx/tilesets.asm):
+
+``` diff
+SECTION "Tilesets 1", ROMX
+
+-Overworld_GFX::     INCBIN "gfx/tilesets/overworld.2bpp"
+-Overworld_Block::   INCBIN "gfx/blocksets/overworld.bst"
+
+RedsHouse1_GFX::
+RedsHouse2_GFX::    INCBIN "gfx/tilesets/reds_house.2bpp"
+RedsHouse1_Block::
+RedsHouse2_Block::  INCBIN "gfx/blocksets/reds_house.bst"
+
+House_GFX::         INCBIN "gfx/tilesets/house.2bpp"
+House_Block::       INCBIN "gfx/blocksets/house.bst"
+Mansion_GFX::       INCBIN "gfx/tilesets/mansion.2bpp"
+Mansion_Block::     INCBIN "gfx/blocksets/mansion.bst"
+ShipPort_GFX::      INCBIN "gfx/tilesets/ship_port.2bpp"
+ShipPort_Block::    INCBIN "gfx/blocksets/ship_port.bst"
+Interior_GFX::      INCBIN "gfx/tilesets/interior.2bpp"
+Interior_Block::    INCBIN "gfx/blocksets/interior.bst"
+Plateau_GFX::       INCBIN "gfx/tilesets/plateau.2bpp"
+Plateau_Block::     INCBIN "gfx/blocksets/plateau.bst"
+
+
+SECTION "Tilesets 2", ROMX
+...
+...
++SECTION "Tilesets 4", ROMX
+
++Overworld_GFX::     INCBIN "gfx/tilesets/overworld.2bpp"
++Overworld_Block::   INCBIN "gfx/blocksets/overworld.bst"
+
+
+```
+
+
+![yeah-](https://user-images.githubusercontent.com/71769330/210111824-aee904de-9933-494f-9138-db33e1007046.png)
+
+
