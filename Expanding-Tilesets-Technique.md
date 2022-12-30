@@ -1,8 +1,12 @@
 First, this code not has development for me. This code is from Dannye, Rangi42 (in Red Star/Blue Star) and I think others persons from iimarckus, but I don't remenber who.
 
-WORK IN PROGESS
+At a first moment, let see the tiles in vChars2 who are used in vanilla RGBY and move they to [gfx/font/font.png](https://github.com/pret/pokered/blob/master/gfx/font/font.png).
+
+Obs.: in [gfx/font/font.png](https://github.com/pret/pokered/blob/master/gfx/font/font.png) you don't need to let a empty space for space between words. This space is the last tile in [gfx/font/font_extra.png](https://github.com/pret/pokered/blob/master/gfx/font/font_extra.png).
 
 Use [charmap.asm](https://github.com/pret/pokered/blob/master/charmap.asm) to know tile's number in the VRAM.
+
+Here some tiles than can be replaced:
 
 ## Subtitles:
 
@@ -95,6 +99,7 @@ ShowPokedexDataInternal:
 	ld a, %10
 	ldh [hClearLetterPrintingDelayFlags], a
 	call TextCommandProcessor ; print pokedex description text
+...
 ```
 and finally in  [engine/pokemon/status_screen.asm](https://github.com/pret/pokered/blob/master/engine/pokemon/status_screen.asm):
 
@@ -119,7 +124,7 @@ The diference between the `<DOT>` to the default final point `.` next to `ァ` (
 
 Unused tiles: `ァ` (katakana small "a"), `ゥ` (katakana small "u"), `ェ` (katakana small "e").
 
-The empty space below `z` is `の` (hiragana "no") in the japanese version and it remains in the nickname screen, as you can see in PrintNamingText in [engine/menus/naming_screen.asm](https://github.com/pret/pokered/blob/master/engine/menus/naming_screen.asm): 
+The empty space below `z` is `の` in the japanese version (hiragana "no") and it remains in the nickname screen, as you can see in PrintNamingText in [engine/menus/naming_screen.asm](https://github.com/pret/pokered/blob/master/engine/menus/naming_screen.asm): 
 
 ![i](https://user-images.githubusercontent.com/71769330/210029763-7057161b-0870-48e1-9bf3-be0daa428e18.png)
 
@@ -156,6 +161,8 @@ To delete this code, just delete the red lines above, but, thanks to this code, 
 
 ``` diff
 ...
+PrintNamingText:
+...
 	hlcoord 4, 1
 	call PlaceString
 -	ld hl, $1
@@ -172,56 +179,6 @@ To delete this code, just delete the red lines above, but, thanks to this code, 
 ```
 
 ![bezetaczio](https://user-images.githubusercontent.com/71769330/210101182-f4992e5d-9a72-4219-add1-a7ecd0a69aaa.png)
-
-You can have a arrangement like this:
-
-![example](https://user-images.githubusercontent.com/71769330/210102855-09cec4de-6493-4f03-a35e-62bafa9c0751.png)
-
-in [charmap.asm](https://github.com/pret/pokered/blob/master/charmap.asm):
-
-``` diff
-...
-	charmap "é",         $ba
-	charmap "'d",        $bb
-	charmap "'l",        $bc
-	charmap "'s",        $bd
-	charmap "'t",        $be
-	charmap "'v",        $bf
-
-	charmap "'",         $e0
-	charmap "<PK>",      $e1
-	charmap "<MN>",      $e2
-	charmap "-",         $e3
-
-	charmap "'r",        $e4
-	charmap "'m",        $e5
-
-	charmap "?",         $e6
-	charmap "!",         $e7
-	charmap ".",         $e8
-
--	charmap "ァ",         $e9 ; katakana small a, unused
--	charmap "ゥ",         $ea ; katakana small u, unused
--	charmap "ェ",         $eb ; katakana small e, unused
-+	charmap "<COLON>",   $e9
-+	charmap "<BOLD_V>",  $ea
-+	charmap "<BOLD_S>",  $eb
-
-	charmap "▷",         $ec
-	charmap "▶",         $ed
-	charmap "▼",         $ee
-	charmap "♂",         $ef
-	charmap "¥",         $f0
-	charmap "×",         $f1
--	charmap "<DOT>",     $f2 ; decimal point; same as "." in English
-	charmap "/",         $f3
-	charmap ",",         $f4
-	charmap "♀",         $f5
-
-	charmap "0",         $f6
-...
-```
-note who I have centered the `.`, diffent from vanilla, and removed the `<DOT>`.
 
 ## [gfx/font/font_battle_extra.png](https://github.com/pret/pokered/blob/master/gfx/font/font_battle_extra.png)
 
@@ -256,6 +213,7 @@ EnemyText::       db "Enemy @"
 PlacePKMNText::   db "<PK><MN>@"
 
 ContText::
+...
 ...
 TextCommand_DOTS::
 -; wait for button press or 30 frames while printing "…"s
@@ -301,21 +259,7 @@ If your [gfx/font/font_extra.png](https://github.com/pret/pokered/blob/master/gf
 ``` diff
 ...
 PrintNicknameAndUnderscores:
-	call CalcStringLength
-	ld a, c
-	ld [wNamingScreenNameLength], a
-	hlcoord 10, 2
-	lb bc, 1, 10
-	call ClearScreenArea
-	hlcoord 10, 2
-	ld de, wStringBuffer
-	call PlaceString
-	hlcoord 10, 3
-	ld a, [wNamingScreenType]
-	cp NAME_MON_SCREEN
-	jr nc, .pokemon1
-	ld b, 7 ; player or rival max name length
-	jr .playerOrRival1
+...
 .pokemon1
 	ld b, 10 ; pokemon max name length
 .playerOrRival1
@@ -550,7 +494,9 @@ StatusScreen:
 ...
 ```
 
-[home/overworld.asm](https://github.com/pret/pokered/blob/master/home/overworld.asm):
+## Expanding Tileset
+
+Determine tileset's maximum tile number in [home/overworld.asm](https://github.com/pret/pokered/blob/master/home/overworld.asm):
 
 ``` diff
 ...
@@ -572,17 +518,9 @@ LoadTilesetTilePatternData::
 ...
 ```
 
-[engine/overworld/movement.asm](https://github.com/pret/pokered/blob/master/engine/overworld/movement.asm)
+Now determine where [gfx/font/font_extra.png](https://github.com/pret/pokered/blob/master/gfx/font/font_extra.png) is loaded in VRAM. 
 
-``` diff
--DEF MAP_TILESET_SIZE EQU $60
-+DEF MAP_TILESET_SIZE EQU $79
-
-UpdatePlayerSprite:
-...
-```
-
-[home/load_font.asm](https://github.com/pret/pokered/blob/master/home/load_font.asm):
+Go to [home/load_font.asm](https://github.com/pret/pokered/blob/master/home/load_font.asm):
 
 ``` diff
 ...
@@ -608,49 +546,18 @@ LoadHpBarAndStatusTilePatterns::
 ...
 ```
 
-[engine/menus/naming_screen.asm](https://github.com/pret/pokered/blob/master/engine/menus/naming_screen.asm):
+If you don't edit [engine/overworld/movement.asm](https://github.com/pret/pokered/blob/master/engine/overworld/movement.asm), characters above the new tiles will dissapears:
 
 ``` diff
-AskName:
-	call SaveScreenTilesToBuffer1
-	call GetPredefRegisters
-	push hl
-	ld a, [wIsInBattle]
-	dec a
-	hlcoord 0, 0
-	ld b, 4
-	ld c, 11
-	call z, ClearScreenArea ; only if in wild battle
-	ld a, [wcf91]
-	ld [wd11e], a
-	call GetMonName
-	ld hl, DoYouWantToNicknameText
-	call PrintText
-	hlcoord 14, 7
-	lb bc, 8, 15
-	ld a, TWO_OPTION_MENU
-	ld [wTextBoxID], a
-	call DisplayTextBoxID
-	pop hl
-	ld a, [wCurrentMenuItem]
-	and a
-	jr nz, .declinedNickname
-	ld a, [wUpdateSpritesEnabled]
-	push af
-	xor a
-	ld [wUpdateSpritesEnabled], a
-	push hl
-	ld a, NAME_MON_SCREEN
-	ld [wNamingScreenType], a
-	call DisplayNamingScreen
-	ld a, [wIsInBattle]
-	and a
-	jr nz, .inBattle
-	call ReloadMapSpriteTilePatterns
-+       call ReloadMapData 
-.inBattle
+-DEF MAP_TILESET_SIZE EQU $60
++DEF MAP_TILESET_SIZE EQU $79
+
+UpdatePlayerSprite:
 ...
 ```
+The last thing now.
+
+We need to use the function `call ReloadMapData` to some menus don't be load above the new tileset space.
 
 [engine/menus/start_sub_menus.asm](https://github.com/pret/pokered/blob/master/engine/menus/start_sub_menus.asm):
 
@@ -715,6 +622,50 @@ ErasePartyMenuCursors::
 ...
 ```
 
+[engine/menus/naming_screen.asm](https://github.com/pret/pokered/blob/master/engine/menus/naming_screen.asm):
+
+``` diff
+AskName:
+	call SaveScreenTilesToBuffer1
+	call GetPredefRegisters
+	push hl
+	ld a, [wIsInBattle]
+	dec a
+	hlcoord 0, 0
+	ld b, 4
+	ld c, 11
+	call z, ClearScreenArea ; only if in wild battle
+	ld a, [wcf91]
+	ld [wd11e], a
+	call GetMonName
+	ld hl, DoYouWantToNicknameText
+	call PrintText
+	hlcoord 14, 7
+	lb bc, 8, 15
+	ld a, TWO_OPTION_MENU
+	ld [wTextBoxID], a
+	call DisplayTextBoxID
+	pop hl
+	ld a, [wCurrentMenuItem]
+	and a
+	jr nz, .declinedNickname
+	ld a, [wUpdateSpritesEnabled]
+	push af
+	xor a
+	ld [wUpdateSpritesEnabled], a
+	push hl
+	ld a, NAME_MON_SCREEN
+	ld [wNamingScreenType], a
+	call DisplayNamingScreen
+	ld a, [wIsInBattle]
+	and a
+	jr nz, .inBattle
+	call ReloadMapSpriteTilePatterns
++       call ReloadMapData 
+.inBattle
+...
+```
+
 [engine/items/town_map.asm](https://github.com/pret/pokered/blob/master/engine/items/town_map.asm):
 
 ``` diff
@@ -740,4 +691,54 @@ DrawPlayerOrBirdSprite:
 ...
 ```
 
-## ?
+## Final Result
+
+You can have a arrangement like this:
+
+![example](https://user-images.githubusercontent.com/71769330/210102855-09cec4de-6493-4f03-a35e-62bafa9c0751.png)
+
+in [charmap.asm](https://github.com/pret/pokered/blob/master/charmap.asm):
+
+``` diff
+...
+	charmap "é",         $ba
+	charmap "'d",        $bb
+	charmap "'l",        $bc
+	charmap "'s",        $bd
+	charmap "'t",        $be
+	charmap "'v",        $bf
+
+	charmap "'",         $e0
+	charmap "<PK>",      $e1
+	charmap "<MN>",      $e2
+	charmap "-",         $e3
+
+	charmap "'r",        $e4
+	charmap "'m",        $e5
+
+	charmap "?",         $e6
+	charmap "!",         $e7
+	charmap ".",         $e8
+
+-	charmap "ァ",         $e9 ; katakana small a, unused
+-	charmap "ゥ",         $ea ; katakana small u, unused
+-	charmap "ェ",         $eb ; katakana small e, unused
++	charmap "<COLON>",   $e9
++	charmap "<BOLD_V>",  $ea
++	charmap "<BOLD_S>",  $eb
+
+	charmap "▷",         $ec
+	charmap "▶",         $ed
+	charmap "▼",         $ee
+	charmap "♂",         $ef
+	charmap "¥",         $f0
+	charmap "×",         $f1
+-	charmap "<DOT>",     $f2 ; decimal point; same as "." in English
+	charmap "/",         $f3
+	charmap ",",         $f4
+	charmap "♀",         $f5
+
+	charmap "0",         $f6
+...
+```
+note who I have centered the `.`, diffent from vanilla, and I removed the `<DOT>`.
