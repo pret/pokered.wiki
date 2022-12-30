@@ -73,3 +73,31 @@ PrintStatsBox:
 
 ![font_battle_extra](https://user-images.githubusercontent.com/71769330/210007297-1b0f9f61-e06b-40a4-980e-977d827ccf08.png)
 
+With this change, you can make print `PP` in the Battle Scene like this:
+
+![rogerio](https://user-images.githubusercontent.com/71769330/210097804-955414bf-eb97-4075-9b9c-2c88605c1f2e.png)
+
+## Go to [engine/battle/core.asm](https://github.com/pret/pokered/blob/master/engine/battle/core.asm)
+
+``` diff
+...
+; print TYPE/<type> and <curPP>/<maxPP>
+	hlcoord 1, 9
+	ld de, TypeText
+	call PlaceString
++	hlcoord 1, 11
++	ld a, "<BOLD_P>"
++	ld [hli], a
++	ld [hl], "<BOLD_P>"
+	hlcoord 7, 11
+	ld [hl], "/"
+	hlcoord 5, 9
+	ld [hl], "/"
+	hlcoord 5, 11
+	ld de, wcd6d
+	lb bc, 1, 2
+	call PrintNumber
+...
+```
+
+
