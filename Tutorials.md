@@ -33,6 +33,7 @@ Here's all we have so far:
 - [Restoring/adding PC tiles to the Celadon Hotel invisible PC](Restore-the-invisible-PC-in-the-Celadon-Hotel)
 - [Nuzlocke Mode](Nuzlocke-Mode-(UNDER-CONSTRUCTION))
 - [Elite Four Members play Gym Leader Battle Theme](https://github.com/pret/pokered/wiki/Elite-Four-Members-play-Gym-Leader-Battle-Theme)
+- [Expanding Tilesets Technique](https://github.com/pret/pokered/wiki/Expanding-Tilesets-Technique)
 
 
 ## How to add a new...
