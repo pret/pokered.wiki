@@ -115,9 +115,11 @@ StatusScreen:
 ...
 ```
 
+The diference between the `<DOT>` to the default final point `.` next to `ァ` (katakana small "a") is one pixel to the right.
+
 Unused tiles: `ァ` (katakana small "a"), `ゥ` (katakana small "u"), `ェ` (katakana small "e").
 
-the empty space below `z` is `の` (hiragana "no") in the japanese version and it remains in the nickname screen, as you can see in PrintNamingText in [engine/menus/naming_screen.asm](https://github.com/pret/pokered/blob/master/engine/menus/naming_screen.asm): 
+The empty space below `z` is `の` (hiragana "no") in the japanese version and it remains in the nickname screen, as you can see in PrintNamingText in [engine/menus/naming_screen.asm](https://github.com/pret/pokered/blob/master/engine/menus/naming_screen.asm): 
 
 ![i](https://user-images.githubusercontent.com/71769330/210029763-7057161b-0870-48e1-9bf3-be0daa428e18.png)
 
@@ -169,6 +171,58 @@ To delete this code, just delete the red lines above, but, thanks to this code, 
 ...
 ```
 
+![bezetaczio](https://user-images.githubusercontent.com/71769330/210101182-f4992e5d-9a72-4219-add1-a7ecd0a69aaa.png)
+
+You can have a arrangement like this:
+
+![example](https://user-images.githubusercontent.com/71769330/210102855-09cec4de-6493-4f03-a35e-62bafa9c0751.png)
+
+in [charmap.asm](https://github.com/pret/pokered/blob/master/charmap.asm):
+
+``` diff
+...
+	charmap "é",         $ba
+	charmap "'d",        $bb
+	charmap "'l",        $bc
+	charmap "'s",        $bd
+	charmap "'t",        $be
+	charmap "'v",        $bf
+
+	charmap "'",         $e0
+	charmap "<PK>",      $e1
+	charmap "<MN>",      $e2
+	charmap "-",         $e3
+
+	charmap "'r",        $e4
+	charmap "'m",        $e5
+
+	charmap "?",         $e6
+	charmap "!",         $e7
+	charmap ".",         $e8
+
+-	charmap "ァ",         $e9 ; katakana small a, unused
+-	charmap "ゥ",         $ea ; katakana small u, unused
+-	charmap "ェ",         $eb ; katakana small e, unused
++	charmap "<COLON>",   $e9
++	charmap "<BOLD_V>",  $ea
++	charmap "<BOLD_S>",  $eb
+
+	charmap "▷",         $ec
+	charmap "▶",         $ed
+	charmap "▼",         $ee
+	charmap "♂",         $ef
+	charmap "¥",         $f0
+	charmap "×",         $f1
+-	charmap "<DOT>",     $f2 ; decimal point; same as "." in English
+	charmap "/",         $f3
+	charmap ",",         $f4
+	charmap "♀",         $f5
+
+	charmap "0",         $f6
+...
+```
+note who I have centered the `.`, diffent from vanilla, and removed the `<DOT>`.
+
 ## [gfx/font/font_battle_extra.png](https://github.com/pret/pokered/blob/master/gfx/font/font_battle_extra.png)
 
 This font is load in Battle Scene, Pokémon Party, Mon's Status Screens, when you Startup the PC and Naming Screen.
@@ -177,9 +231,66 @@ This font is load in Battle Scene, Pokémon Party, Mon's Status Screens, when yo
 
 Limited use: `『` (japanese opening quote) this tile itself is unused, but when you see the 2nd page in Status Screen the BOLD P to print `PP` is load above this one. You can make [this tutorial](https://github.com/pret/pokered/wiki/Remove-Japanese-Opening-Quote-and-put-BOLD-P-in-gfx-font-font_battle_extra.png) to remove [gfx/font/P.png](https://github.com/pret/pokered/blob/master/gfx/font/P.png) and move his to [gfx/font/font_battle_extra.png](https://github.com/pret/pokered/blob/master/gfx/font/font_battle_extra.png).
 
-`┌`, `─`, `┐`, `│`, `└`, `┘` and ` ` (tiles for Text Box and the empty space) that ones are complete desnecessary and they are load above the ones from [gfx/font/font_extra.png](https://github.com/pret/pokered/blob/master/gfx/font/font_extra.png).
+`┌`, `─`, `┐`, `│`, `└`, `┘` and ` ` (tiles for Text Box and the empty space) that ones are complete desnecessary since they are load above the ones from [gfx/font/font_extra.png](https://github.com/pret/pokered/blob/master/gfx/font/font_extra.png).
 
-Unused tiles: `…` (japanese ellipsis). 
+Unused tiles: `…` (japanese ellipsis). This is mencioned in [home/text.asm](https://github.com/pret/pokered/blob/master/home/text.asm), but I don't known what this means, I just replace with another random character:
+
+``` diff
+...
+PlaceCommandCharacter::
+	call PlaceString
+	ld h, b
+	ld l, c
+	pop de
+	inc de
+	jp PlaceNextChar
+
+TMCharText::      db "TM@"
+TrainerCharText:: db "TRAINER@"
+PCCharText::      db "PC@"
+RocketCharText::  db "ROCKET@"
+PlacePOKeText::   db "POKé@"
+-SixDotsCharText:: db "……@"
++SixDotsCharText:: db "..@"
+EnemyText::       db "Enemy @"
+PlacePKMNText::   db "<PK><MN>@"
+
+ContText::
+...
+TextCommand_DOTS::
+-; wait for button press or 30 frames while printing "…"s
++; wait for button press or 30 frames while printing "."s
+	pop hl
+	ld a, [hli]
+	ld d, a
+	push hl
+	ld h, b
+	ld l, c
+
+.loop
+-	ld a, "…"
++       ld a, "."
+	ld [hli], a
+	push de
+	call Joypad
+	pop de
+	ldh a, [hJoyHeld] ; joypad state
+	and A_BUTTON | B_BUTTON
+	jr nz, .next ; if so, skip the delay
+	ld c, 10
+	call DelayFrames
+.next
+	dec d
+	jr nz, .loop
+
+	ld b, h
+	ld c, l
+	pop hl
+	jp NextTextCommand
+
+TextCommand_WAIT_BUTTON::
+...
+```
 
 The two others indent/hyphen are underscore tiles used in [engine/menus/naming_screen.asm](https://github.com/pret/pokered/blob/master/engine/menus/naming_screen.asm). There's no charmap for they.
 
@@ -256,7 +367,7 @@ This font is load in Overworld.
 
 ![font_extra](https://user-images.githubusercontent.com/71769330/210024806-2067036c-d7d9-4bd9-9a0f-df4f9e7f96e3.png)
 
-Unused tiles: the BOLD incomplete alphabet `A`, `B`, `C`, `D`, `E`, `F`, `G`, `H`, `I`, `L`, `M`. Probably this has come from Yoshi no Tamago (JP)/Yoshi (US)/Mario & Yoshi (EU), who too has developt earlier by Game Freak. 
+Unused tiles: the BOLD incomplete alphabet `A`, `B`, `C`, `D`, `E`, `F`, `G`, `H`, `I`, `L`, `M`. Probably this has come from Yoshi no Tamago (JP)/Yoshi (US)/Mario & Yoshi (EU), who too has developt earlier by Game Freak, as seen [here](https://tcrf.net/Development:Pok%C3%A9mon_Red_and_Blue/Sprites#Miscellaneous_Graphics). 
 
 `ぃ` (hiragana small "i"), `ぅ` (hiragana small "u"), `‘`, `’`, `“`, `”`, `·`, `…`, `ぁ` (hiragana small "a"), `ぇ` (hiragana small "e") and `ぉ` (hiragana small "o").
 
@@ -290,7 +401,7 @@ DisplayLinkBattleVersusTextBox:
 	jp DelayFrames
 ```
 
-The alternative `:` (known in [charmap.asm](https://github.com/pret/pokered/blob/master/charmap.asm) as `<COLON>`) is used to print Time in [engine/movie/hall_of_fame.asm](https://github.com/pret/pokered/blob/master/engine/movie/hall_of_fame.asm):
+The alternative : (known in [charmap.asm](https://github.com/pret/pokered/blob/master/charmap.asm) as `<COLON>`) is used to print Time in [engine/movie/hall_of_fame.asm](https://github.com/pret/pokered/blob/master/engine/movie/hall_of_fame.asm):
 
 ``` diff
 ...
@@ -347,7 +458,9 @@ This is one of three Battle Huds who obviously load in Battle Scene.
 
 Unused tiles: `…` (japanese ellipsis).
 
-[engine/battle/draw_hud_pokeball_gfx.asm](https://github.com/pret/pokered/blob/master/engine/battle/draw_hud_pokeball_gfx.asm):
+![okami-san](https://user-images.githubusercontent.com/71769330/210099400-e8d6a8fd-9e6d-4aa9-bda6-34c2c6f5abfa.png)
+
+Making the above alternance, now go to [engine/battle/draw_hud_pokeball_gfx.asm](https://github.com/pret/pokered/blob/master/engine/battle/draw_hud_pokeball_gfx.asm) and make that edit:
 
 ``` diff
 ...
@@ -385,5 +498,11 @@ PlaceHUDTiles:
 	ret
 ...
 ```
+## [gfx/battle/battle_hud_1.png](https://github.com/pret/pokered/blob/master/gfx/battle/battle_hud_1.png) and [gfx/battle/battle_hud_3.png](https://github.com/pret/pokered/blob/master/gfx/battle/battle_hud_3.png)
 
+![battle_hud_1](https://user-images.githubusercontent.com/71769330/210099065-1e47c423-b2ef-4a2a-b803-dd5c2e49b84c.png)
+
+![battle_hud_3](https://user-images.githubusercontent.com/71769330/210099069-3dc836e5-b27c-4bc0-aca8-a105cae04b11.png)
+
+Limited use: `<LV>` (level symbol), lower-left triangle tile of the HUD (no charmap) and lower-right triangle tile of the HUD (no charmap) are complete desnecessary since they are load above the ones from [gfx/font/font_battle_extra.png](https://github.com/pret/pokered/blob/master/gfx/font/font_battle_extra.png).
 
