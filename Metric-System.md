@@ -77,30 +77,8 @@ Code from Japanese and European (Spanish, Italian, French and German) releases (
 	jr nc, .next
 	ld [hl], "0" ; if the weight is less than 10, put a 0 before the decimal point
 .next
-	inc hl
-	ld a, [hli]
-	ld [hld], a ; make space for the decimal point by moving the last digit forward one tile
-	ld [hl], "<DOT>" ; decimal point tile
-	pop af
-	ldh [hDexWeight + 1], a ; restore original value of [hDexWeight + 1]
-	pop af
-	ldh [hDexWeight], a ; restore original value of [hDexWeight]
-	pop hl
-	inc hl ; hl = address of pokedex description text
-	bccoord 1, 11
-	ld a, %10
-	ldh [hClearLetterPrintingDelayFlags], a
-	call TextCommandProcessor ; print pokedex description text
-	xor a
-	ldh [hClearLetterPrintingDelayFlags], a
-.waitForButtonPress
-	call JoypadLowSensitivity
-	ldh a, [hJoy5]
-	and A_BUTTON | B_BUTTON
-	jr z, .waitForButtonPress
-	pop af
-	ldh [hTileAnimations], a
-	call GBPalWhiteOut
+...
+...
 	call ClearScreen
 	call RunDefaultPaletteCommand
 	call LoadTextBoxTilePatterns
