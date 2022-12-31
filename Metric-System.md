@@ -1,6 +1,6 @@
 In the English releases, the Pokédex shows Height and Weight in the Imperial System (height in feet, inches; and weight in pounds). Lets replace to the Metric System (height in meters; and weight in kilograms).
 
-Code from Japanese and European (French, German, Spanish and Italian) releases ([pokered-jp](https://github.com/luckytyphlosion/pokered-jp), [pokered-fr](https://github.com/einstein95/pokered-fr), [pokered-de](https://github.com/einstein95/pokered-de), [pokered-it](https://github.com/einstein95/pokered-it) and [pokered-es](https://github.com/einstein95/pokered-es))
+Code from Japanese and European (French, German, Spanish and Italian) releases ([pokered-jp (luckytyphlosion)](https://github.com/luckytyphlosion/pokered-jp), [pokejp (Masaru2)](https://github.com/Masaru2/pokejp), [pokered-fr](https://github.com/einstein95/pokered-fr), [pokered-de](https://github.com/einstein95/pokered-de) and [pokered-es](https://github.com/einstein95/pokered-es))
 
 [engine/menus/pokedex.asm](https://github.com/pret/pokered/blob/master/engine/menus/pokedex.asm):
 
