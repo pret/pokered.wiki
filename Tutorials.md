@@ -34,6 +34,7 @@ Here's all we have so far:
 - [Nuzlocke Mode](Nuzlocke-Mode-(UNDER-CONSTRUCTION))
 - [Elite Four Members play Gym Leader Battle Theme](https://github.com/pret/pokered/wiki/Elite-Four-Members-play-Gym-Leader-Battle-Theme)
 - [Expanding Tilesets Technique](https://github.com/pret/pokered/wiki/Expanding-Tilesets-Technique)
+- [Metric System](https://github.com/pret/pokered/wiki/Metric-System)
 
 
 ## How to add a new...
