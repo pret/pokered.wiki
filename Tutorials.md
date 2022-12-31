@@ -67,6 +67,7 @@ Here's all we have so far:
 - [Running Shoes](Running-Shoes)
 - [Turn to face enemy trainers when "Seen" by them](Turn-to-face-enemy-trainers-when-seen-by-them)
 - [Adding Gender Selection](Adding-Gender-Selection-(original-tutorial-done-by-Mateo))
+- [Item Descriptions](https://github.com/pret/pokered/wiki/Item-Descriptions)
 
 ## Restoring features
 - [Restore the `PRESENTS` text under the Game Freak logo in the title animation](Restore-the-PRESENTS-subtitle-under-the-Game-Freak-logo-in-the-intro-animation)
