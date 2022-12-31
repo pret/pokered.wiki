@@ -2,6 +2,19 @@ In the japanese versions, the Trainer Card display the names of Gym Leaders abov
 
 Delete [gfx/trainer_card/blank_leader_names.png](https://github.com/pret/pokered/blob/master/gfx/trainer_card/blank_leader_names.png) and `blank_leader_names.2bpp`.
 
+[gfx/trainer_card.asm](https://github.com/pret/pokered/blob/master/gfx/trainer_card.asm):
+
+``` diff
+TrainerInfoTextBoxTileGraphics:  INCBIN "gfx/trainer_card/trainer_info.2bpp"
+TrainerInfoTextBoxTileGraphicsEnd:
+
+-BlankLeaderNames: INCBIN "gfx/trainer_card/blank_leader_names.2bpp"
+
+CircleTile: INCBIN "gfx/trainer_card/circle_tile.2bpp"
+
+BadgeNumbersTileGraphics: INCBIN "gfx/trainer_card/badge_numbers.2bpp"
+```
+
 [engine/menus/draw_badges.asm](https://github.com/pret/pokered/blob/master/engine/menus/draw_badges.asm):
 
 ``` diff
