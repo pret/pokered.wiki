@@ -72,6 +72,7 @@ Here's all we have so far:
 
 ## Restoring features
 - [Restore the `PRESENTS` text under the Game Freak logo in the title animation](Restore-the-PRESENTS-subtitle-under-the-Game-Freak-logo-in-the-intro-animation)
+- [Restore Japanese Title Screen (Red and Green)](https://github.com/pret/pokered/wiki/Restoring-Japanese-Title-Screen-from-Red-and-Green)
 
 ## To do
 Feel free to contribute one of these!
