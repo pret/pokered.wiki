@@ -780,7 +780,7 @@ ExitTownMap:
 	call ClearSprites
 	call LoadPlayerSpriteGraphics
 	call LoadFontTilePatterns
-+	call ReloadMapData
++	call ReloadTilesetTilePatterns
 	call UpdateSprites
 	jp RunDefaultPaletteCommand
 
