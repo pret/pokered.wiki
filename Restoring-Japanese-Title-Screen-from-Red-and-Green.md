@@ -1,5 +1,7 @@
 The japanese Title Screen from Red and Green is displayed a bit different to japanese Blue and international releases. With this code, we'll restore that.
 
+Code from [pokered-jp (luckytyphlosion)](https://github.com/luckytyphlosion/pokered-jp).
+
 ## [engine/movie/title.asm](https://github.com/pret/pokered/blob/master/engine/movie/title.asm)
 
 ``` diff
