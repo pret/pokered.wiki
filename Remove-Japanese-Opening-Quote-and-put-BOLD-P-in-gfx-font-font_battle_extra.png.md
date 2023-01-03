@@ -40,8 +40,9 @@ StatusScreen:
 -	ld de, PTile
 -	ld hl, vChars2 tile $72
 -	lb bc, BANK(PTile), 1
-+       ld a, "<BOLD_P>"
-	call CopyVideoDataDouble ; bold P (for PP)
+-	call CopyVideoDataDouble ; bold P (for PP)
+	ldh a, [hTileAnimations]
+	push af
 ...
 DrawLineBox:
 	ld de, SCREEN_WIDTH ; New line
