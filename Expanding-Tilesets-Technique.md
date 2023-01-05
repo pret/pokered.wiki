@@ -394,7 +394,7 @@ PrintPlayTime:
 ...
 ```
 
-and in [engine/menus/start_sub_menus.asm](https://github.com/pret/pokered/blob/master/engine/menus/start_sub_menus.asm):
+in [engine/menus/start_sub_menus.asm](https://github.com/pret/pokered/blob/master/engine/menus/start_sub_menus.asm):
 
 ``` diff
 ...
@@ -421,6 +421,17 @@ DrawTrainerInfo:
 TrainerInfo_FarCopyData:
 	ld a, BANK(TrainerInfoTextBoxTileGraphics)
 	jp FarCopyData2
+...
+```
+
+and in `_DexRatingText` in [data/text/text_2.asm](https://github.com/pret/pokered/blob/master/data/text/text_2.asm):
+
+``` diff
+...
+_DexRatingText::
+-	text "#DEX Rating<COLON>"
++       text "#DEX Rating:"
+	done
 ...
 ```
 
