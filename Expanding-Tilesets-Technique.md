@@ -770,7 +770,7 @@ AskName:
 	and a
 	jr nz, .inBattle
 	call ReloadMapSpriteTilePatterns
-+       call ReloadMapData 
++       call ReloadTilesetTilePatterns
 .inBattle
 ...
 ```
