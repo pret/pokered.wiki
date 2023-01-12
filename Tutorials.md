@@ -58,6 +58,7 @@ Here's all we have so far:
 ## Battle engine changes
 - [Attack after waking up from sleep](https://github.com/pret/pokered/wiki/Attack-after-waking-up-from-sleep)
 - [Poison, burn, and leech seed does 1/8th damage](https://github.com/pret/pokered/wiki/Poison,-burn-and-leech-seed-do-1-8th-of-max-HP)
+- [Check base power before skipping damage calculation](https://github.com/pret/pokered/wiki/Check-base-power-before-skipping-damage-calculation)
 
 ## Upgrades to existing features
 - [Improve the Pokemon picture system](Improve-the-Pokemon-picture-system)
