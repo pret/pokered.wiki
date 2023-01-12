@@ -27,6 +27,9 @@ Here's all we have so far:
 - [GB ASM Tutorial](https://eldred.fr/gb-asm-tutorial/)
 - [more gbdev resources](https://gbdev.io/resources.html#asm)
 
+## Bugs & Glitches
+- [Fixes for Bugs and Glitches](https://github.com/pret/pokered/wiki/Bugs-and-Glitches)
+
 ## Miscellaneous
 - [Build pokered with BLUEMONS.gb's debugging features (a REDMONS.gb of sorts)](Add-debug-mode-to-red)
 - [Adding an NPC that will trade your own pokemon back for evolution purposes](Adding-an-NPC-that-will-trade-your-own-pokemon-back-for-evolution-purposes)
@@ -35,7 +38,6 @@ Here's all we have so far:
 - [Elite Four Members play Gym Leader Battle Theme](https://github.com/pret/pokered/wiki/Elite-Four-Members-play-Gym-Leader-Battle-Theme)
 - [Expanding Tilesets Technique](https://github.com/pret/pokered/wiki/Expanding-Tilesets-Technique)
 - [Metric System](https://github.com/pret/pokered/wiki/Metric-System)
-
 
 ## How to add a new...
 - [Pokemon](Adding-a-New-Pokemon)
@@ -53,6 +55,9 @@ Here's all we have so far:
 - [Maps that require FLASH](https://github.com/pret/pokered/wiki/Maps-that-require-Flash)
 - [Trainer movesets](https://github.com/pret/pokered/wiki/Edit-the-trainer-movesets)
 
+## Battle engine changes
+- [Attack after waking up from sleep](https://github.com/pret/pokered/wiki/Attack-after-waking-up-from-sleep)
+
 ## Upgrades to existing features
 - [Improve the Pokemon picture system](Improve-the-Pokemon-picture-system)
 
@@ -69,7 +74,6 @@ Here's all we have so far:
 - [Turn to face enemy trainers when "Seen" by them](Turn-to-face-enemy-trainers-when-seen-by-them)
 - [Adding Gender Selection](Adding-Gender-Selection-(original-tutorial-done-by-Mateo))
 - [Item Descriptions](https://github.com/pret/pokered/wiki/Item-Descriptions)
-- [Attack after waking up from sleep](https://github.com/pret/pokered/wiki/Attack-after-waking-up-from-sleep)
 
 ## Restoring features
 - [Restore the `PRESENTS` text under the Game Freak logo in the title animation](Restore-the-PRESENTS-subtitle-under-the-Game-Freak-logo-in-the-intro-animation)
