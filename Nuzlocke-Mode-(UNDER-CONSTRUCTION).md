@@ -5,9 +5,35 @@ The following changes will be implemented
 1. Pokemon cannot be resurrected when fainted.
 2. You may only catch/obtain the first Pokemon you encounter/find per area.
 
-Currently, this tutorial will not cover dupes clause or other variations on the Nuzlocke rule set. **This tutorial is currently under construction** let me know on Discord if you discover any bugs or have suggestions.
+Note, this tutorial will not cover the so-called "dupes clause". 
 
-## Handling Fainted Pokemon
+**DISCLAIMER**: This tutorial is currently under construction. Let me know on Discord (@Xillicis) if you discover any bugs or have suggestions.
+
+## Contents
+
+1. [Handling Fainted Pokemon](#1-handling-fainted-pokemon)
+   - [Remove revive and max revive effects](#remove-revive-and-max-revive-effects)
+   - [Disable revive effect from PokeCenters and other locations](#disable-revive-effect-from-pokecenters-and-other-locations)
+   - [First Rival Fight Doesn't Count](#first-rival-fight-doesnt-count)
+2. [Catch First Encounters](#2-catch-first-encounters)
+   - [Defining the encounter flags](#defining-the-encounter-flags)
+   - [Reset Route 1 and Route 2 for Nuzlocke mode](#reset-route-1-and-route-2-for-nuzlocke-mode)
+   - [Handling Nuzlocke encounters](#handling-nuzlocke-encounters)
+   - [Indicator for catchable Pokemon](#indicator-for-catchable-pokemon)
+3. [Edge cases (UNDER CONSTRUCTION)](#edge-cases-under-construction)
+   - [Magikarp salesman at Mt. Moon](#magikarp-salesman-at-mt-moon)
+   - [Goldenrod City (Gamecorner)](#goldenrod-city-gamecorner)
+   - [Saffron City](#saffron-city)
+   - [Cinnabar Island (Fossil Pokemon)](#cinnabar-island-fossil-pokemon)
+4. [Game over and delete save (UNDER CONSTRUCTION)](#4-game-over-and-delete-save-under-construction)
+5. [Balancing (UNDER CONSTRUCTION)](#5-balancing-under-construction)
+   - [Old rod catches Goldeens]()
+   - [Remove legendary birds from world map](#remove-legendary-birds-from-world-map)
+   - [Soft level cap](#soft-level-cap)
+
+
+
+## 1. Handling Fainted Pokemon
 
 ### Remove revive and max revive effects 
 Open the file [engine/items/item_effects.asm](https://github.com/pret/pokered/blob/master/engine/items/item_effects.asm#L860) and make the following modification.
@@ -68,7 +94,7 @@ Finding the last `REVIVE` and `MAX_REVIVE`, we make the changes.
 ```
 This does it for revive type items. Next we need to stop the Pokemon centers (or other locations) from fully reviving fainted Pokemon.
 
-### Disable revive effect from PokeCenters (and other locations)
+### Disable revive effect from PokeCenters and other locations
 This can all be done in the file [engine/events/heal_party.asm](https://github.com/pret/pokered/blob/master/engine/events/heal_party.asm#L68)
 Make the following changes:
 ```diff
@@ -130,7 +156,7 @@ Therefore, we need to manually restore the Pokemon's health. Head to
 ```
 Note, we don't restore the PP, but its not really necessary. That should cover all possible circumstances for handling fainted Pokemon.
 
-## Catch First Encounters
+## 2. Catch First Encounters
 
 The idea for this section to set a flag for each encounter area. We can only catch the
 Pokemon if the flag is set to 0, but the flag will be set to 1 immediately after the
@@ -724,7 +750,7 @@ we are getting a Pokeball and if it is the first time, then we reset Routes 1 an
 That does it for all the initializing; we now need to handle the Pokemon encounters and a
 few edge cases.
 
-## Handling Nuzlocke encounters
+### Handling Nuzlocke encounters
 
 For wild Nuzlocke encounters there are essentially four
 cases to handle. 
@@ -792,7 +818,7 @@ cp ROAR
 ...
 ```
 
-## Indicator for catchable Pokemon
+### Indicator for catchable Pokemon
 We need to let the player know that a Pokemon is or is not catchable,
 as the player may not be keeping track of all the locations. To do
 this, we will simply display some extra text letting the player know
@@ -852,7 +878,7 @@ some kind of Pokeball next to the Pokemon name or health bar for
 indicating the catchable status. But currently that is beyond my
 ability. Edit this wiki if you have a way to do that. 
 
-## Edge cases (UNDER CONSTRUCTION)
+## 3. Edge cases (UNDER CONSTRUCTION)
 
 This section mainly concerns gifted Pokemon or Pokemon attained
 through the Gamecorner. Some people allow these Pokemon to be attained
@@ -923,17 +949,34 @@ that's entirely up to you.
 
 **UPCOMING CHANGES (UNDER CONSTRUCTION)**
 
-1. Goldenrod (Gamecorner)
-2. Saffron City (Lapras, Hitmonlee, Hitmonchan)
-3. Cinnabar Island (Fossil Pokemon)
+### Goldenrod (Gamecorner)
 
-## Game over/delete save (UNDER CONSTRUCTION)
+### Saffron City (Lapras, Hitmonlee, Hitmonchan)
+
+### Cinnabar Island (Fossil Pokemon)
+
+## 4. Game over and delete save (UNDER CONSTRUCTION)
 Delete the save if the player faints.
 
-## Balancing (UNDER CONSTRUCTION)
+## 5. Balancing (UNDER CONSTRUCTION)
+In this section, I present a few ideas and solutions for balancing the Nuzlocke game mode.
 
-1. Change old rod to prevent catching too many Magikarps.
-2. Remove legendary birds from world map.
+### Old rod catches Goldeens
+
+This is an easy change. Open up [engine/items/item_effects.asm](https://github.com/pret/pokered/blob/master/engine/items/item_effects.asm#L1823)
+and make the following change,
+```diff
+ItemUseOldRod:
+	call FishingInit
+	jp c, ItemUseNotTime
+-       lb bc, 5, MAGIKARP
++       lb bc, 5, GOLDEEN
+	ld a, $1 ; set bite
+	jr RodResponse
+```
+
+### Remove legendary birds from world map
+`TBD`
 
 ### Soft level cap
 
@@ -995,12 +1038,13 @@ Head to [engine/battle/core.asm](https://github.com/pret/pokered/blob/master/eng
 ```
 At the beginning we remove the check to see if the Pokemon is traded
 so that the level check applys to all Pokemon. Then as might be
-evident, we check the which badge we have and set the level
-requirement accordingly. Obviously you can change the level cap to
-whatever you'd like. 
+evident, we check for which badge we have and set the level
+requirement accordingly. You are free to change the level cap to
+whatever you'd like. I've chosen the values to be the highest levels
+of the gym leaders' Pokemon.
 
 An alternative to this would be a strict level cap. That could be
 implemented by stopping experience gain once the Pokemon has attained
 the restricted level. We could do this by implementing this bitwise
-check in the routine where experience is awarded. Feel update the
-tutorial if you've done this.
+check in the routine where experience is awarded. Feel free to update
+this tutorial if you've done this.
