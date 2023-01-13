@@ -70,12 +70,12 @@ and make the following change,
 ld a, [de]
         cp $44
         jr nc, .ApplyBadgeBoostsAndStatusPenalties
-+       ldh a, [hWhoseTurn] ; Check who is using the move
++       ldh a, [hWhoseTurn] ; check who is using the move
 +       and a
-+       jr nz, .enemysPower
 +	ld a, [wPlayerMovePower]
-+.enemysPower
++       jr z, .playersPower
 +       ld a, [wEnemyMovePower]
++.playersPower
 +	and a ; Skip animation if damage dealing move
 +	jr nz, .ApplyBadgeBoostsAndStatusPenalties
         call PlayCurrentMoveAnimation2
