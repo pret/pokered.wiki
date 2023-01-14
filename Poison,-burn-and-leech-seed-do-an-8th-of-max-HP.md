@@ -1,8 +1,8 @@
-In generation 1, poison, burn and leech seed to 1/16th of the users
+In generation 1, poison, burn and leech seed deals 1/16th of the users
 max hp. This was changed in later generations to be 1/8th of the users
-max hp. This is an easy fix, head to
+max hp. Changing this is simple, head to
 [engine/battle/core.asm](https://github.com/pret/pokered/blob/master/engine/items/item_effects.asm#L565)
-and make the following changes
+and make the following change:
 ```diff
 ...
         ld [wHPBarMaxHP], a
