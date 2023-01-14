@@ -1,4 +1,3 @@
-# Poison, Burn, Leech Seed does 1/8th damage
 In generation 1, poison, burn and leech seed to 1/16th of the users
 max hp. This was changed in later generations to be 1/8th of the users
 max hp. This is an easy fix, head to
@@ -19,5 +18,5 @@ and make the following changes
         jr nz, .nonZeroDamage
 ...
 ```
-That's it, `srl c` halves the value in register `c`, so by commenting
-out that one keep the value of `c` to be (max HP)/8
+That's it, `srl c` halves the value in register `c`, so by commenting it
+out, the value of `c` stays at (max HP)/8.
