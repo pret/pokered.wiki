@@ -35,6 +35,7 @@ Here's all we have so far:
 - [Type (Dark)](Add-a-new-Type)
 - [Item (Big Nugget)](Add-a-new-item)
 - [Move (Heart Stamp)](Add-a-new-move)
+- [Move (Payback)](https://github.com/pret/pokered/wiki/Move-(Payback))
 - [Wild encounter slots](Wild-encounter-slots)
 - [Add a New Map to the Game](Add-a-New-Map-to-the-Game)
 - [Attack animation tiles](Attack-animation-tiles)
