@@ -176,13 +176,76 @@ wDaycareMon:: box_struct wDayCareMon
 wMainDataEnd::
 ...
 ```
-We will need 6 bytes of data as as there are about 45 locations for encountering pokemon
-(45 < 6 * 8 = 48). Note the location in `wram.asm` to define these bytes is up to you. 
+We will need 6 bytes of data as as there are 43 locations for encountering Pokemon
+(43 < 6 * 8 = 48). Note the location in `wram.asm` to define these bytes is up to you. 
 Depending on the modifications you've made to your code already, you may have to define
 these bytes else where. 
 
-Now we need to set the appropriate nuzlocke flag after we encounter a pokemon and also to
-check the flag to determine if a pokemon is catchable. We add two subroutines to do this:
+In order to better keep track of these locations we define some constants add the end of 
+the file [constants/battle_constants.asm](https://github.com/pret/pokered/blob/master/constants/battle_constants.asm#L100).
+```diff
+...
++; wNuzlockeRegions
++	const_def ; First byte 
++	const RESET_ROUTES_NUZ    ; 0
++	const PALLET_TOWN_NUZ     ; 1
++	const VIRIDIAN_CITY_NUZ   ; 2
++	const CERULEAN_CITY_NUZ   ; 3
++	const VERMILION_CITY_NUZ  ; 4
++	const CELADON_CITY_NUZ    ; 5
++	const FUCHSIA_CITY_NUZ    ; 6
++	const CINNABAR_ISLAND_NUZ ; 7
+	
++	const_def ; Second byte
++	const SAFFRON_CITY_NUZ    ; 0
++	const ROUTE_1_NUZ         ; 1
++	const ROUTE_2_NUZ         ; 2
++	const ROUTE_3_NUZ         ; 3
++	const ROUTE_4_NUZ         ; 4
++	const ROUTE_5_NUZ         ; 5
++	const ROUTE_6_NUZ         ; 6
++	const ROUTE_7_NUZ         ; 7
+		
++	const_def ; Third byte
++	const ROUTE_8_NUZ         ; 0
++	const ROUTE_9_NUZ         ; 1
++	const ROUTE_10_NUZ        ; 2
++	const ROUTE_11_NUZ        ; 3
++	const ROUTE_12_NUZ        ; 4
++	const ROUTE_13_NUZ        ; 5
++	const ROUTE_14_NUZ        ; 6
++	const ROUTE_15_NUZ        ; 7
+	
++	const_def ; Fourth byte
++	const ROUTE_16_NUZ        ; 0
++	const ROUTE_17_NUZ        ; 1
++	const ROUTE_18_NUZ        ; 2
++	const ROUTE_19_NUZ        ; 3
++	const ROUTE_20_NUZ        ; 4
++	const ROUTE_21_NUZ        ; 5
++	const ROUTE_22_NUZ        ; 6
++	const ROUTE_23_NUZ        ; 7
+		
++	const_def ; Fifth byte
++	const ROUTE_24_NUZ        ; 0
++	const ROUTE_25_NUZ        ; 1
++	const VIRIDIAN_FOREST_NUZ ; 2
++	const MT_MOON_NUZ         ; 3
++	const ROCK_TUNNEL_NUZ     ; 4
++	const POWER_PLANT_NUZ     ; 5
++	const VICTORY_ROAD_NUZ    ; 6
++	const POKEMON_TOWER_NUZ   ; 7
+
++	const_def ; Sixth byte
++	const SEAFOAM_ISLANDS_NUZ ; 0
++	const DIGLETTS_CAVE_NUZ   ; 1
++	const POKEMON_MANSION_NUZ ; 2
++	const SAFARI_ZONE_NUZ     ; 3
+```
+These constant values will be used to reference the different bits of the different bytes of `wNuzlockeRegions`.
+
+Now we need to set the appropriate Nuzlocke flag after we encounter a Pokemon and also to
+check the flag to determine if a Pokemon is catchable. We add two subroutines to do this:
 `setNuzlockeFlag` and `checkNuzlockeStatus`. These two functions are added into a new
 file, `nuzlocke.asm` in the `engine/` directory. The file is long and cumbersome, so I
 recommend just copy pasting it in. Is it elegent? No. Is there a better way to do this?
@@ -191,7 +254,7 @@ Probably. Feel free to suggest a better implementation if you have one.
 setNuzlockeFlag::
 	ld hl, wNuzlockeRegions
 	ld a, [wCurMap]
-	cp UNUSED_MAP_0B
+	cp INDIGO_PLATEAU
 	jr nc, .routeRegion1
 	cp PALLET_TOWN
 	jr z, .nuzPalletTownFlag
@@ -202,38 +265,40 @@ setNuzlockeFlag::
 	cp VERMILION_CITY
 	jr z, .nuzVermilionCityFlag
 	cp CELADON_CITY
-	jr z, .nuzCeledonCityFlag
+	jr z, .nuzCeladonCityFlag
+	cp FUCHSIA_CITY
+	jr z, .nuzFuchsiaCityFlag
 	cp CINNABAR_ISLAND
 	jr z, .nuzCinnabarIslandFlag
-	cp SAFFRON_CITY
-	jr z, .nuzSaffronCityFlag
-
+	
 .nuzPalletTownFlag
-	set 1, [hl]	
+	set PALLET_TOWN_NUZ, [hl]	
 	ret
 .nuzViridianCityFlag
-	set 2, [hl]	
+	set VIRIDIAN_CITY_NUZ, [hl]	
 	ret
 .nuzCeruleanCityFlag
-	set 3, [hl]	
+	set CERULEAN_CITY_NUZ, [hl]	
 	ret
 .nuzVermilionCityFlag
-	set 4, [hl]	
+	set VERMILION_CITY_NUZ, [hl]	
 	ret
-.nuzCeledonCityFlag
-	set 5, [hl]	
+.nuzCeladonCityFlag
+	set CELADON_CITY_NUZ, [hl]	
+	ret
+.nuzFuchsiaCityFlag
+	set FUCHSIA_CITY_NUZ, [hl]
 	ret
 .nuzCinnabarIslandFlag
-	set 6, [hl]	
-	ret
-.nuzSaffronCityFlag
-	set 7, [hl]	
+	set CINNABAR_ISLAND_NUZ, [hl]
 	ret
 
 .routeRegion1
 	inc hl
-	cp ROUTE_9
+	cp ROUTE_8
 	jr nc, .routeRegion2
+	cp SAFFRON_CITY
+	jr z, .nuzSaffronCityFlag
 	cp ROUTE_1
 	jr z, .nuzRoute1Flag
 	cp ROUTE_2
@@ -248,38 +313,38 @@ setNuzlockeFlag::
 	jr z, .nuzRoute6Flag
 	cp ROUTE_7
 	jr z, .nuzRoute7Flag
-	cp ROUTE_8
-	jr z, .nuzRoute8Flag
-
+	
+.nuzSaffronCityFlag
+	set SAFFRON_CITY_NUZ, [hl]	
+	ret	
 .nuzRoute1Flag
-	set 0, [hl]	
+	set ROUTE_1_NUZ, [hl]	
 	ret
 .nuzRoute2Flag
-	set 1, [hl]
+	set ROUTE_2_NUZ, [hl]
 	ret
 .nuzRoute3Flag
-	set 2, [hl]
+	set ROUTE_3_NUZ, [hl]
 	ret
 .nuzRoute4Flag
-	set 3, [hl]
+	set ROUTE_4_NUZ, [hl]
 	ret
 .nuzRoute5Flag
-	set 4, [hl]
+	set ROUTE_5_NUZ, [hl]
 	ret
 .nuzRoute6Flag
-	set 5, [hl]
+	set ROUTE_6_NUZ, [hl]
 	ret
 .nuzRoute7Flag
-	set 6, [hl]
-	ret
-.nuzRoute8Flag
-	set 7, [hl]
+	set ROUTE_7_NUZ, [hl]
 	ret
 
 .routeRegion2
 	inc hl
-	cp ROUTE_17
+	cp ROUTE_16
 	jr nc, .routeRegion3
+	cp ROUTE_8
+	jr z, .nuzRoute8Flag
 	cp ROUTE_9
 	jr z, .nuzRoute9Flag
 	cp ROUTE_10
@@ -294,37 +359,38 @@ setNuzlockeFlag::
 	jr z, .nuzRoute14Flag
 	cp ROUTE_15
 	jr z, .nuzRoute15Flag
-	cp ROUTE_16
-	jr z, .nuzRoute16Flag
+
+.nuzRoute8Flag
+	set ROUTE_8_NUZ, [hl]
+	ret
 .nuzRoute9Flag
-	set 0, [hl]
+	set ROUTE_9_NUZ, [hl]
 	ret
 .nuzRoute10Flag
-	set 1, [hl]
+	set ROUTE_10_NUZ, [hl]
 	ret
 .nuzRoute11Flag
-	set 2, [hl]	
+	set ROUTE_11_NUZ, [hl]
 	ret
 .nuzRoute12Flag
-	set 3, [hl]
+	set ROUTE_12_NUZ, [hl]
 	ret
 .nuzRoute13Flag
-	set 4, [hl]
+	set ROUTE_13_NUZ, [hl]
 	ret
 .nuzRoute14Flag
-	set 5, [hl]
+	set ROUTE_14_NUZ, [hl]
 	ret
 .nuzRoute15Flag
-	set 6, [hl]
-	ret
-.nuzRoute16Flag
-	set 7, [hl]
+	set ROUTE_15_NUZ, [hl]
 	ret
 
 .routeRegion3
 	inc hl
-	cp ROUTE_25
+	cp ROUTE_24
 	jr nc, .routeRegion4
+	cp ROUTE_16
+	jr z, .nuzRoute16Flag
 	cp ROUTE_17
 	jr z, .nuzRoute17Flag
 	cp ROUTE_18
@@ -339,38 +405,38 @@ setNuzlockeFlag::
 	jr z, .nuzRoute22Flag
 	cp ROUTE_23
 	jr z, .nuzRoute23Flag
-	cp ROUTE_24
-	jr z, .nuzRoute24Flag
 
+.nuzRoute16Flag
+	set ROUTE_16_NUZ, [hl]
+	ret
 .nuzRoute17Flag
-	set 0, [hl]
+	set ROUTE_17_NUZ, [hl]
 	ret
 .nuzRoute18Flag
-	set 1, [hl]
+	set ROUTE_18_NUZ, [hl]
 	ret
 .nuzRoute19Flag
-	set 2, [hl]
+	set ROUTE_19_NUZ, [hl]
 	ret
 .nuzRoute20Flag
-	set 3, [hl]
+	set ROUTE_20_NUZ, [hl]
 	ret
 .nuzRoute21Flag
-	set 4, [hl]
+	set ROUTE_21_NUZ, [hl]
 	ret
 .nuzRoute22Flag
-	set 5, [hl]
+	set ROUTE_22_NUZ, [hl]
 	ret
 .nuzRoute23Flag
-	set 6, [hl]
-	ret
-.nuzRoute24Flag
-	set 7, [hl]
+	set ROUTE_23_NUZ, [hl]
 	ret
 
 .routeRegion4
 	inc hl
 	cp MR_FUJIS_HOUSE
 	jr nc, .finalRegion
+	cp ROUTE_24
+	jr z, .nuzRoute24Flag
 	cp ROUTE_25
 	jr z, .nuzRoute25Flag
 	cp VIRIDIAN_FOREST
@@ -385,26 +451,29 @@ setNuzlockeFlag::
 	jr z, .nuzVictoryRoadFlag
 	jr .nuzPokemonTowerFlag ; Last remaining option is Pokemon Tower
 
+.nuzRoute24Flag
+	set ROUTE_24_NUZ, [hl]
+	ret
 .nuzRoute25Flag
-	set 0, [hl]
+	set ROUTE_25_NUZ, [hl]
 	ret
 .nuzViridianForestFlag
-	set 1, [hl]
+	set VIRIDIAN_FOREST_NUZ, [hl]
 	ret
 .nuzMtMoonFlag
-	set 2, [hl]
+	set MT_MOON_NUZ, [hl]
 	ret
 .nuzRockTunnelFlag
-	set 3, [hl]
+	set ROCK_TUNNEL_NUZ, [hl]
 	ret
 .nuzPowerPlantFlag
-	set 4, [hl]
+	set POWER_PLANT_NUZ, [hl]
 	ret
 .nuzVictoryRoadFlag
-	set 5, [hl]
+	set VICTORY_ROAD_NUZ, [hl]
 	ret
 .nuzPokemonTowerFlag
-	set 6, [hl]
+	set POKEMON_TOWER_NUZ, [hl]
 	ret
 
 .finalRegion
@@ -422,26 +491,26 @@ setNuzlockeFlag::
 	cp SAFARI_ZONE_EAST ; Check pokemon mansion 2F, 3F, and B1F
 	jr c, .nuzPokemonMansionFlag
 	cp SAFARI_ZONE_CENTER_REST_HOUSE
-	jr c, .nuzSafariZone
+	jr c, .nuzSafariZoneFlag
 	jr .nuzRockTunnelFlag ; Last remaining zone for nuzlocke is rock tunnel B1F
 
 .nuzSeafoamIslandsFlag
-	set 0, [hl]
+	set SEAFOAM_ISLANDS_NUZ, [hl]
 	ret
 .nuzDiglettsCaveFlag
-	set 1, [hl]
+	set DIGLETTS_CAVE_NUZ, [hl]
 	ret
 .nuzPokemonMansionFlag
-	set 2, [hl]
+	set POKEMON_MANSION_NUZ, [hl]
 	ret
-.nuzSafariZone
-	set 3, [hl]
+.nuzSafariZoneFlag
+	set SAFARI_ZONE_NUZ, [hl]
 	ret
 
 checkNuzlockeStatus::
         ld hl, wNuzlockeRegions
         ld a, [wCurMap]
-        cp UNUSED_MAP_0B
+        cp INDIGO_PLATEAU
         jr nc, .routeRegion1
         cp PALLET_TOWN
         jr z, .nuzPalletTown
@@ -452,38 +521,40 @@ checkNuzlockeStatus::
         cp VERMILION_CITY
         jr z, .nuzVermilionCity
         cp CELADON_CITY
-        jr z, .nuzCeledonCity
+        jr z, .nuzCeladonCity
+	cp FUCHSIA_CITY
+	jr z, .nuzFuchsiaCity
         cp CINNABAR_ISLAND
         jr z, .nuzCinnabarIsland
-        cp SAFFRON_CITY
-        jr z, .nuzSaffronCity
-
+        
 .nuzPalletTown
-        bit 1, [hl]
-        ret
+	bit PALLET_TOWN_NUZ, [hl]	
+	ret
 .nuzViridianCity
-        bit 2, [hl]
-        ret
+	bit VIRIDIAN_CITY_NUZ, [hl]	
+	ret
 .nuzCeruleanCity
-        bit 3, [hl]
-        ret
+	bit CERULEAN_CITY_NUZ, [hl]	
+	ret
 .nuzVermilionCity
-        bit 4, [hl]
-        ret
-.nuzCeledonCity
-        bit 5, [hl]
-        ret
+	bit VERMILION_CITY_NUZ, [hl]	
+	ret
+.nuzCeladonCity
+	bit CELADON_CITY_NUZ, [hl]	
+	ret
+.nuzFuchsiaCity
+	bit FUCHSIA_CITY_NUZ, [hl]
+	ret
 .nuzCinnabarIsland
-        bit 6, [hl]
-        ret
-.nuzSaffronCity
-        bit 7, [hl]
-        ret
+	bit CINNABAR_ISLAND_NUZ, [hl]
+	ret
 
 .routeRegion1
         inc hl
-        cp ROUTE_9
+        cp ROUTE_8
         jr nc, .routeRegion2
+	cp SAFFRON_CITY
+        jr z, .nuzSaffronCity
         cp ROUTE_1
         jr z, .nuzRoute1
         cp ROUTE_2
@@ -498,38 +569,38 @@ checkNuzlockeStatus::
         jr z, .nuzRoute6
         cp ROUTE_7
         jr z, .nuzRoute7
-        cp ROUTE_8
-        jr z, .nuzRoute8
 
+.nuzSaffronCity
+	bit SAFFRON_CITY_NUZ, [hl]	
+	ret	
 .nuzRoute1
-        bit 0, [hl]
-        ret
+	bit ROUTE_1_NUZ, [hl]	
+	ret
 .nuzRoute2
-        bit 1, [hl]
-        ret
+	bit ROUTE_2_NUZ, [hl]
+	ret
 .nuzRoute3
-        bit 2, [hl]
-        ret
+	bit ROUTE_3_NUZ, [hl]
+	ret
 .nuzRoute4
-        bit 3, [hl]
-        ret
+	bit ROUTE_4_NUZ, [hl]
+	ret
 .nuzRoute5
-        bit 4, [hl]
-        ret
+	bit ROUTE_5_NUZ, [hl]
+	ret
 .nuzRoute6
-        bit 5, [hl]
-        ret
+	bit ROUTE_6_NUZ, [hl]
+	ret
 .nuzRoute7
-        bit 6, [hl]
-        ret
-.nuzRoute8
-        bit 7, [hl]
-        ret
+	bit ROUTE_7_NUZ, [hl]
+	ret
 
 .routeRegion2
         inc hl
-        cp ROUTE_17
+        cp ROUTE_16
         jr nc, .routeRegion3
+	cp ROUTE_8
+        jr z, .nuzRoute8
         cp ROUTE_9
         jr z, .nuzRoute9
         cp ROUTE_10
@@ -544,38 +615,38 @@ checkNuzlockeStatus::
         jr z, .nuzRoute14
         cp ROUTE_15
         jr z, .nuzRoute15
-        cp ROUTE_16
-        jr z, .nuzRoute16
 
+.nuzRoute8
+	bit ROUTE_8_NUZ, [hl]
+	ret
 .nuzRoute9
-        bit 0, [hl]
-        ret
+	bit ROUTE_9_NUZ, [hl]
+	ret
 .nuzRoute10
-        bit 1, [hl]
-        ret
+	bit ROUTE_10_NUZ, [hl]
+	ret
 .nuzRoute11
-        bit 2, [hl]
-        ret
+	bit ROUTE_11_NUZ, [hl]
+	ret
 .nuzRoute12
-        bit 3, [hl]
-        ret
+	bit ROUTE_12_NUZ, [hl]
+	ret
 .nuzRoute13
-        bit 4, [hl]
-        ret
+	bit ROUTE_13_NUZ, [hl]
+	ret
 .nuzRoute14
-        bit 5, [hl]
-        ret
+	bit ROUTE_14_NUZ, [hl]
+	ret
 .nuzRoute15
-        bit 6, [hl]
-        ret
-.nuzRoute16
-        bit 7, [hl]
-        ret
+	bit ROUTE_15_NUZ, [hl]
+	ret
 
 .routeRegion3
         inc hl
-        cp ROUTE_25
+        cp ROUTE_24
         jr nc, .routeRegion4
+	cp ROUTE_16
+        jr z, .nuzRoute16
         cp ROUTE_17
         jr z, .nuzRoute17
         cp ROUTE_18
@@ -590,38 +661,38 @@ checkNuzlockeStatus::
         jr z, .nuzRoute22
         cp ROUTE_23
         jr z, .nuzRoute23
-        cp ROUTE_24
-        jr z, .nuzRoute24
-
+       
+.nuzRoute16
+	bit ROUTE_16_NUZ, [hl]
+	ret
 .nuzRoute17
-        bit 0, [hl]
-        ret
+	bit ROUTE_17_NUZ, [hl]
+	ret
 .nuzRoute18
-        bit 1, [hl]
-        ret
+	bit ROUTE_18_NUZ, [hl]
+	ret
 .nuzRoute19
-        bit 2, [hl]
-        ret
+	bit ROUTE_19_NUZ, [hl]
+	ret
 .nuzRoute20
-        bit 3, [hl]
-        ret
+	bit ROUTE_20_NUZ, [hl]
+	ret
 .nuzRoute21
-        bit 4, [hl]
-        ret
+	bit ROUTE_21_NUZ, [hl]
+	ret
 .nuzRoute22
-        bit 5, [hl]
-        ret
+	bit ROUTE_22_NUZ, [hl]
+	ret
 .nuzRoute23
-        bit 6, [hl]
-        ret
-.nuzRoute24
-        bit 7, [hl]
-        ret
+	bit ROUTE_23_NUZ, [hl]
+	ret
 
 .routeRegion4
         inc hl
         cp MR_FUJIS_HOUSE
         jr nc, .finalRegion
+	cp ROUTE_24
+        jr z, .nuzRoute24
         cp ROUTE_25
         jr z, .nuzRoute25
         cp VIRIDIAN_FOREST
@@ -636,27 +707,30 @@ checkNuzlockeStatus::
         jr z, .nuzVictoryRoad
         jr .nuzPokemonTower  ; Last remaining option is Pokemon Tower
 
+.nuzRoute24
+	bit ROUTE_24_NUZ, [hl]
+	ret
 .nuzRoute25
-        bit 0, [hl]
-        ret
+	bit ROUTE_25_NUZ, [hl]
+	ret
 .nuzViridianForest
-        bit 1, [hl]
-        ret
+	bit VIRIDIAN_FOREST_NUZ, [hl]
+	ret
 .nuzMtMoon
-        bit 2, [hl]
-        ret
+	bit MT_MOON_NUZ, [hl]
+	ret
 .nuzRockTunnel
-        bit 3, [hl]
-        ret
+	bit ROCK_TUNNEL_NUZ, [hl]
+	ret
 .nuzPowerPlant
-        bit 4, [hl]
-        ret
+	bit POWER_PLANT_NUZ, [hl]
+	ret
 .nuzVictoryRoad
-        bit 5, [hl]
-        ret
+	bit VICTORY_ROAD_NUZ, [hl]
+	ret
 .nuzPokemonTower
-        bit 6, [hl]
-        ret
+	bit POKEMON_TOWER_NUZ, [hl]
+	ret
 
 .finalRegion
         inc hl
@@ -677,17 +751,17 @@ checkNuzlockeStatus::
         jr .nuzRockTunnel  ; Last remaining zone for nuzlocke is rock tunnel B1F
 
 .nuzSeafoamIslands
-        bit 0, [hl]
-        ret
+	bit SEAFOAM_ISLANDS_NUZ, [hl]
+	ret
 .nuzDiglettsCave
-        bit 1, [hl]
-        ret
+	bit DIGLETTS_CAVE_NUZ, [hl]
+	ret
 .nuzPokemonMansion
-        bit 2, [hl]
-        ret
+	bit POKEMON_MANSION_NUZ, [hl]
+	ret
 .nuzSafariZone
-        bit 3, [hl]
-        ret
+	bit SAFARI_ZONE_NUZ, [hl]
+	ret
 ```
 Since we are adding a new file, we also need to include it in `main.asm`. So head to
 [main.asm](https://github.com/pret/pokered/blob/master/main.asm#L39h) and add the line
@@ -728,12 +802,12 @@ Head to [engine/items/inventory.asm](https://github.com/pret/pokered/blob/master
 +
 +.startNuzlocke
 +       ld hl, wNuzlockeRegions
-+       bit 0, [hl] ; Check if we have already aquired pokeballs
++       bit RESET_ROUTES_NUZ, [hl] ; Check if we have already aquired pokeballs
 +       jr nz, .noNuzlockeReset
-+       set 0, [hl] ; Set the flag declaring the start of the Nuzlocke
++       set RESET_ROUTES_NUZ, [hl] ; Set the flag declaring the start of the Nuzlocke
 +       inc hl      ; Increment to the next byte which points to the routes
-+       res 0, [hl] ; Reset Route 1 Nuzlocke flag
-+       res 1, [hl] ; Reset Route 2 Nuzlocke flag
++       res ROUTE_1_NUZ, [hl] ; Reset Route 1 Nuzlocke flag
++       res ROUTE_2_NUZ, [hl] ; Reset Route 2 Nuzlocke flag
 +
 +.noNuzlockeReset
 +       pop hl
@@ -923,7 +997,7 @@ MagikarpSalesmanText:
 +       ; in checkNuzlockeStatus, we manually check the status.
 +       ld hl, wNuzlockeRegions
 +       inc hl
-+       bit 2, [hl] ; This bit corresponds to Route 3.
++       bit ROUTE_3_NUZ, [hl] 
 +       jr nz, .noPokemon
         ld hl, .Text1
         call PrintText
@@ -938,7 +1012,7 @@ and
 +       ; Hard set Route 3 when purchasing Pokemon.
 +       ld hl, wNuzlockeRegions
 +       inc hl
-+       set 2, [hl] ; Third bit in the second byte corresponds to Route  
++       set ROUTE_3_NUZ, [hl]   
         call GivePokemon
         jr nc, .done
 ...
