@@ -62,9 +62,34 @@ change for the enemy's move. Head down a bit farther to about line
 ```
 Damage will now be applied properly; however, if you try the move out,
 you'll find that the animation will play twice. Once for the damage 
-and once for the stat reduction. To correct this, open up
-[engine/battle/effects.asm](https://github.com/pret/pokered/blob/master/engine/battle/effects.asm#L682)
+and once for the stat reduction. There are two corrections that have 
+to be made for this. The first, is if the move increased the user's stat,
+e.g. Flame Charge. The second is if the move lowered the opponent's stat,
+e.g. Mud Slap. 
+To correct this, open up
+[engine/battle/effects.asm](https://github.com/pret/pokered/blob/master/engine/battle/effects.asm#L485)
 and make the following change,
+```diff
+...
+        call nz, Bankswitch
+        pop de
+.notMinimize
++       ldh a, [hWhoseTurn]
++       and a
++       ld a, [wPlayerMovePower]
++       jr z, .playersPower
++       ld a, [wEnemyMovePower]
++.playersPower
++       and a ; Skip animation if damage dealing move
++       jr nz, .skipAnimation
+        call PlayCurrentMoveAnimation
++.skipAnimation
+        ld a, [de]
+        cp MINIMIZE
+        jr nz, .applyBadgeBoostsAndStatusPenalties
+...
+```
+Go down a bit further and make the following changes,
 ```diff
 ...
 ld a, [de]
@@ -82,6 +107,6 @@ ld a, [de]
 .ApplyBadgeBoostsAndStatusPenalties
 ...
 ```
-That's it. Note that these changes should work for any move effect listed
+That's it. Note that these changes should work for any of the stat up or down effects listed
 in [data/battle/residual_effects_2.asm](https://github.com/pret/pokered/blob/master/data/battle/residual_effects_2.asm)
 
