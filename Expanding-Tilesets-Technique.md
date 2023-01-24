@@ -644,6 +644,20 @@ The last thing now.
 
 We need to use the function `call ReloadMapData` to some menus don't be load above the new tileset space.
 
+[engine/overworld/cut.asm](https://github.com/pret/pokered/blob/master/engine/overworld/cut.asm):
+
+``` diff
+...
+	call GBPalWhiteOutWithDelay3
+	call ClearSprites
+	call RestoreScreenTilesAndReloadTilePatterns
++	call ReloadMapData
+	ld a, SCREEN_HEIGHT_PX
+	ldh [hWY], a
+	call Delay3
+...
+```
+
 [engine/menus/start_sub_menus.asm](https://github.com/pret/pokered/blob/master/engine/menus/start_sub_menus.asm):
 
 ``` diff
