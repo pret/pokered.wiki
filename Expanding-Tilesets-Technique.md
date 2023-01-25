@@ -814,6 +814,32 @@ DrawPlayerOrBirdSprite:
 ...
 ```
 
+[scripts/NameRatersHouse.asm](https://github.com/pret/pokered/blob/master/scripts/NameRatersHouse.asm):
+
+``` diff
+...
+	jr c, .asm_1daae
+	call GetPartyMonName2
+	call NameRaterScript_1da20
+	ld hl, NameRaterText_1dad1
+	jr c, .asm_1daa8
++       call ReloadTilesetTilePatterns
+	ld hl, NameRaterText_1dabd
+	call NameRaterScript_1da15
+	jr nz, .asm_1daae
+	ld hl, NameRaterText_1dac2
+	call PrintText
+	farcall DisplayNameRaterScreen
++       call ReloadTilesetTilePatterns
+	jr c, .asm_1daae
+	ld hl, NameRaterText_1dac7
+.asm_1daa8
+	call PrintText
+	jp TextScriptEnd
+.asm_1daae
+...
+```
+
 ## Final Result
 
 You can have a arrangement like this:
