@@ -840,6 +840,28 @@ DrawPlayerOrBirdSprite:
 ...
 ```
 
+[scripts/Daycare.asm](https://github.com/pret/pokered/blob/master/scripts/Daycare.asm):
+
+``` diff
+...
+	ld hl, DayCareAllRightThenText
+	jp c, .done
+	callfar KnowsHMMove
++	call ReloadTilesetTilePatterns
+	ld hl, DayCareCantAcceptMonWithHMText
+	jp c, .done
+	xor a
+	ld [wPartyAndBillsPCSavedMenuItem], a
+	ld a, [wWhichPokemon]
+	ld hl, wPartyMonNicks
+	call GetPartyMonName
++	call ReloadTilesetTilePatterns
+	ld hl, DayCareWillLookAfterMonText
+	call PrintText
+	ld a, 1
+...
+```
+
 ## Final Result
 
 You can have a arrangement like this:
