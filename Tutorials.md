@@ -11,13 +11,14 @@ There's not too much stuff here right now, but more may be added soon.
 Here's all we have so far:
 ## Contents
 - [Assembly programming](#assembly-programming)
-- [Miscellaneous](#miscellaneous)
 - [How to add a new…](#how-to-add-a-new)
 - [How to edit the…](#how-to-edit-the)
+- [Battle engine changes](#battle-engine-changes)
 - [Upgrades to existing features](#upgrades-to-existing-features)
-- [Removing features](#removing-features)
 - [Features from different generations](#features-from-different-generations)
+- [Removing features](#removing-features)
 - [Restoring features](#restoring-features)
+- [Miscellaneous](#miscellaneous)
 - [To do](#to-do)
 
 ## Assembly programming
@@ -35,7 +36,7 @@ Here's all we have so far:
 - [Type (Dark)](Add-a-new-Type)
 - [Item (Big Nugget)](Add-a-new-item)
 - [Move (Heart Stamp)](Add-a-new-move)
-- [Move (Payback)](https://github.com/pret/pokered/wiki/Move-(Payback))
+- [(Advanced) Move](https://github.com/pret/pokered/wiki/(Advanced)-Move)
 - [Wild encounter slots](Wild-encounter-slots)
 - [Add a New Map to the Game](Add-a-New-Map-to-the-Game)
 - [Attack animation tiles](Attack-animation-tiles)
