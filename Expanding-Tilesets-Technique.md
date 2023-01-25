@@ -862,6 +862,24 @@ DrawPlayerOrBirdSprite:
 ...
 ```
 
+[engine/events/diploma.asm](https://github.com/pret/pokered/blob/master/engine/events/diploma.asm):
+
+``` diff
+...
+	call GBPalNormal
+	ld a, $90
+	ldh [rOBP0], a
+	call WaitForTextScrollButtonPress
+	ld hl, wd730
+	res 6, [hl]
+	call GBPalWhiteOutWithDelay3
+	call RestoreScreenTilesAndReloadTilePatterns
++	call ReloadTilesetTilePatterns
+	call Delay3
+	jp GBPalNormal
+...
+```
+
 ## Final Result
 
 You can have a arrangement like this:
