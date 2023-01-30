@@ -53,6 +53,7 @@ Here's all we have so far:
 - [Poison, burn, and leech seed does 1/8th damage](https://github.com/pret/pokered/wiki/Poison,-burn-and-leech-seed-do-an-8th-of-max-HP)
 - [Check base power before skipping damage calculation](https://github.com/pret/pokered/wiki/Check-base-power-before-skipping-damage-calculation)
 - [Remove 25% chance for enemy stat down moves to miss](https://github.com/pret/pokered/wiki/Remove-25%25-chance-for-enemy-stat-down-moves-to-miss)
+- [Implement move priority system](https://github.com/pret/pokered/wiki/Implement-move-priority-system)
 
 ## Upgrades to existing features
 - [Improve the Pokemon picture system](Improve-the-Pokemon-picture-system)
