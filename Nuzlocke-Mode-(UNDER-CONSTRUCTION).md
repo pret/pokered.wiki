@@ -27,11 +27,10 @@ Note, this tutorial will not cover the so-called "dupes clause".
    - [Cinnabar Island (Fossil Pokemon)](#cinnabar-island-fossil-pokemon)
 4. [Game over and delete save (UNDER CONSTRUCTION)](#4-game-over-and-delete-save-under-construction)
 5. [Balancing (UNDER CONSTRUCTION)](#5-balancing-under-construction)
-   - [Old rod catches Goldeens]()
+   - [Old rod catches Goldeens](#old-rod-catches-goldeens)
+   - [Make Snorlax to be Ditto](#make-snorlax-to-be-ditto)
    - [Remove legendary birds from world map](#remove-legendary-birds-from-world-map)
    - [Soft level cap](#soft-level-cap)
-
-
 
 ## 1. Handling Fainted Pokemon
 
@@ -443,6 +442,8 @@ setNuzlockeFlag::
 	jr z, .nuzViridianForestFlag
 	cp CERULEAN_TRASHED_HOUSE ; This will check all the Mt. Moon floors
 	jr c, .nuzMtMoonFlag
+        CERULEAN_GYM ; The gym counts for Cerulean city
+        jp z, .nuzCeruleanCityFlag
 	CP ROCK_TUNNEL_1F
 	jr z, .nuzRockTunnelFlag
 	cp POWER_PLANT
@@ -699,6 +700,8 @@ checkNuzlockeStatus::
         jr z, .nuzViridianForest
         cp CERULEAN_TRASHED_HOUSE ; This will check all the Mt. Moon floors
         jr c, .nuzMtMoon
+        CERULEAN_GYM ; The gym counts for Cerulean city
+        jp z, .nuzCeruleanCity
         CP ROCK_TUNNEL_1F
         jr z, .nuzRockTunnel
         cp POWER_PLANT
@@ -1047,6 +1050,20 @@ ItemUseOldRod:
 +       lb bc, 5, GOLDEEN
 	ld a, $1 ; set bite
 	jr RodResponse
+```
+### Make Snorlax to be Ditto
+
+Snorlax is another very powerful Pokemon which the player can (essentially) get for free in Routes 12 and 16. 
+A simple fix without hard removing the Snorlax's blocking the road is to simply replace the encounter with a Ditto.
+This fix keeps the theme of Pokemon intact (and trolls the player). Open up [scripts/Route12.asm](https://github.com/pret/pokered/blob/master/scripts/Route12.asm#L32) and [scripts/Route16.asm](https://github.com/pret/pokered/blob/master/scripts/Route16.asm#L32)
+ and change `SNORLAX` to `DITTO`.
+```diff
+...
+        call DisplayTextID
+-	ld a, SNORLAX
++       ld a, DITTO
+	ld [wCurOpponent], a
+...
 ```
 
 ### Remove legendary birds from world map
