@@ -17,7 +17,8 @@ Then insert them in these folders:
 (fishing sprites)
 ```
 
-Now we have to include the sprites. Open player.asm and add GreenPicFront:: INCBIN "gfx/player/green.pic" after RedPicFront. 
+Now we have to include the sprites. 
+Open gfx/player.asm and add `GreenPicFront:: INCBIN "gfx/player/green.pic"` after RedPicFront. 
 
 Then open gfx\pics.asm and modify it as follows:
 ```diff
