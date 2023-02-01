@@ -18,7 +18,9 @@ If you discover any bugs with these implementations, please let me know on the P
 
 # 1. Moves that conditionally double power
 These moves have a conditional effect of doubling the base power of the move. 
-We will begin by first implementing the move effect and then on how to handle each condition for the listed moves. 
+We will begin by first implementing the move effect and then on how to handle each condition for the listed moves. The structure of the following code assumes you will be implementing all of the moves
+that have a double power effect. You will need to modify your code accordingly if you only want some 
+of the new moves.
 
 ## Double power effect
 To start, we will define our new move effect as `DOUBLE_POWER_EFFECT`.
@@ -33,7 +35,10 @@ Open up [constants/move_effect_constants.asm](https://github.com/pret/pokered/bl
 	const HYPER_BEAM_EFFECT          ; $50
 ...
 ```
-You can use any available location with `const_skip`, but the order does matter in *some* cases. In our case, we keep in mind that the new move effect follows `TWINEEDLE_EFFECT`.
+You can use any available location with `const_skip`, but the order does matter in *some* cases. In our case, we keep in mind that the new move effect follows `TWINEEDLE_EFFECT`. All new moves in this tutorial will need to be added in following this tutorial: [Add a new
+move](https://github.com/pret/pokered/wiki/Add-a-new-move) and make sure to set the move effect to
+`DOUBLE_POWER_EFFECT`.
+
 Now we will add the pointer to the new move effect.
 Open up [data/moves/effects_pointers.asm](https://github.com/pret/pokered/blob/master/data/moves/effects_pointers.asm#L81)
 and make the change,
@@ -371,6 +376,33 @@ RecoilEffect_:
 And that covers all of the damaging effects. If you incorporated other new moves that would damage the Pokemon at the beginning of the turn, then you would also need to set the bit for Assurance.
 
 ## Venoshock
+This move has double the base power if the opponent is Poisoned. It is easier to implement than the other two moves. 
+Add the following additions to the subroutine `DoublePowerEffect`,
+```diff
+...
+.noAssurance
++       cp VENOSHOCK
++       jr nz, .noVenoshock
++       ld hl, wEnemyMonStatus
++       ldh a, [hWhoseTurn]
++       and a
++       jr z, .checkPoisonCondition
++       ld hl, wBattleMonStatus
++.checkPoisonCondition
++       ld a, [hl]
++       and (1 << PSN)
++       jr nz, .double
++       jr .noDouble
+
++.noVenoshock
+
+.noDouble
+        xor a ; if no doubling, make sure the 'z' flag is set to zero
+.double
+        ret
+...
+```
+This code loads in the opponents status and checks if they are poisoned. That's all for Venoshock.
 
 # 2. Fake out
 
