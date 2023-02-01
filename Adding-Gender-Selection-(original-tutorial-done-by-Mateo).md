@@ -502,7 +502,7 @@ Now, let's add her backsprite. Open engine\battle\core.asm and look for LoadPlay
 -	.next
 -               ld a, BANK(RedPicBack)
 -               ASSERT BANK(RedPicBack) == BANK(OldManPickBack)
-+		ld de, OldManPic       ; Load the old man back sprite preemptively
++		ld de, OldManPicBack   ; Load the old man back sprite preemptively
 +               ld a, BANK(RedPicBack) ; Default Red back sprite will be used as a means to load in the Old Man back sprite
 +    		jr z, .next
 +    		ld a, [wPlayerGender]
