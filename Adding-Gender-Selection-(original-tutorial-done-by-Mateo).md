@@ -1,10 +1,12 @@
 First, I want to say that this tutorial is not mine. This tutorial was originally done by Mateo, I just adapted it to modern Pokered.
 
+edit from DavidWhite-Vulpin: The tutorial was incomplete in some places, bugs that were present in the previous version have been fixed.
+
 First thing you have to do is to add the graphics for the other gender: the front sprite, the back sprite, the walking sprites,the cycling sprites and the fishing sprites.I decided to use the name "Green" for the sprites.
 Then insert them in these folders:
 ```diff
-/pic/player/green.png (front sprite)
-/pic/player/greenb.png(back sprite)
+/gfx/player/green.png  (front sprite)
+/gfx/player/greenb.png (back sprite)
 
 /gfx/sprites/green.png(walking sprites)
 /gfx/sprites/green_bike.png(cycling sprites)
@@ -15,8 +17,25 @@ Then insert them in these folders:
 (fishing sprites)
 ```
 
-Now we have to include the sprites.Open player.asm and add GreenPicFront:: INCBIN "gfx/player/green.pic" after RedPicFront. Then open gfx\pics.asm and add GreenPicBack::           INCBIN "gfx/player/greenb.pic" after VictreebelPicBack,
-in order to prevent a bank overflow.
+Now we have to include the sprites. Open player.asm and add GreenPicFront:: INCBIN "gfx/player/green.pic" after RedPicFront. 
+
+Then open gfx\pics.asm and modify it as follows:
+```diff
+	PidgeotPicBack::       INCBIN "gfx/pokemon/back/pidgeotb.pic"
+        StarmiePicFront::      INCBIN "gfx/pokemon/front/starmie.pic"
+-       StarmiePicBack::       INCBIN "gfx/pokemon/back/starmieb.pic"
+
+        RedPicBack::           INCBIN "gfx/player/redb.pic"
++       GreenPicBack::         INCBIN "gfx/player/greenb.pic"
+        OldManPicBack::        INCBIN "gfx/battle/oldmanb.pic"
+
+[...]
+
+        VictreebelPicFront::   INCBIN "gfx/pokemon/front/victreebel.pic"
+        VictreebelPicBack::    INCBIN "gfx/pokemon/back/victreebelb.pic"
++       StarmiePicBack::       INCBIN "gfx/pokemon/back/starmieb.pic"
+```
+We moved the StarmiePicBack sprite location to avoid a bank overflow, and to account for something later.
 
 Then, open sprites.asm and add these lines of code:
 ```diff
@@ -51,6 +70,7 @@ Open fishing.asm and add:
 +	GreenFishingTilesSide:  INCBIN "gfx/overworld/green_fish_side.2bpp"
 ```
 Sadly, bank 1E is too big now, so I moved "engine/items/tm_prices.asm" to bank 1C.
+This is in main.asm
 ```diff
 	INCLUDE "engine/gfx/palettes.asm"
 	INCLUDE "engine/menus/save.asm"
@@ -61,7 +81,7 @@ Sadly, bank 1E is too big now, so I moved "engine/items/tm_prices.asm" to bank 1
 -	INCLUDE "engine/items/tm_prices.asm"
 ```
 
-Alright! We included the graphics, but we need to make use of them, to add the option to be a girl.Open yes_no_menu_strings.asm . We'll make use of an unused menu for the Boy/Girl option.
+Alright! We included the graphics, but we need to make use of them, to add the option to be a girl. Open yes_no_menu_strings.asm . We'll make use of an unused menu for the Boy/Girl option.
 ```diff
 	two_option_menu 4, 3, FALSE, .YesNoMenu
 -	two_option_menu 6, 3, FALSE, .NorthWestMenu
@@ -130,7 +150,7 @@ Scroll up to the OakSpeech label and find these lines of code:
 
 Under these lines of code add these lines of code:
 ```diff
-	ld hl,BoyGirlText  ; added to the same file as the other oak text
+	ld hl, BoyGirlText  ; added to the same file as the other oak text
   	call PrintText     ; show this text
   	call BoyGirlChoice ; added routine at the end of this file
    	ld a, [wCurrentMenuItem]
@@ -153,13 +173,13 @@ Edit them:
 		call PrintText
     		call GBFadeOutToWhite
     		call ClearScreen
-    		ld de,RedPicFront
+    		ld de, RedPicFront
     		lb bc, Bank(RedPicFront), $00
 -		call IntroDisplayPicCenteredOrUpperRight
 +    		ld a, [wPlayerGender] ; check gender
 +    		and a      ; check gender
 +    		jr z, .NotGreen1
-+    		ld de,GreenPicFront
++    		ld de, GreenPicFront
 +    		lb bc, Bank(GreenPicFront), $00
 +	.NotGreen1:
 +    		call IntroDisplayPicCenteredOrUpperRight
@@ -179,13 +199,13 @@ Edit these too:
 	  .skipChoosingNames
 	 	call GBFadeOutToWhite
  	 	call ClearScreen
-  	  	ld de,RedPicFront
+  	  	ld de, RedPicFront
   	  	lb bc, Bank(RedPicFront), $00
 -		call IntroDisplayPicCenteredOrUpperRight
 +   	  	ld a, [wPlayerGender] ; check gender
 +   	  	and a      ; check gender
 +  	  	jr z, .NotGreen2
-+    	  	ld de,GreenPicFront
++    	  	ld de, GreenPicFront
 +          	lb bc, Bank(GreenPicFront), $00
 +	.NotGreen2:
 +    		call IntroDisplayPicCenteredOrUpperRight
@@ -217,7 +237,7 @@ And modify:
 +    		ld de,GreenSprite
 +    		lb bc, BANK(GreenSprite), $0C
 +	.NotGreen3:
-+   	 	ld hl,vSprites
++   	 	ld hl, vSprites
 +   		call CopyVideoData
 +    		ld de,ShrinkPic1
 +   		lb bc, BANK(ShrinkPic1), $00
@@ -238,6 +258,7 @@ We're done with the first oakspeech file. We move onto oakspeech2.asm. We will e
 -		call OakSpeechSlidePicRight
 -		ld de, DefaultNamesPlayer
 -		call DisplayIntroNameTextBox
++               ld a, [wPlayerGender]
 +		and a
 +    		jr nz, .AreGirl ; Skip to girl names if you are a girl instead
 +    		ld de, DefaultNamesPlayer
@@ -441,15 +462,16 @@ GreenFishingTiles:
 	fishing_gfx GreenFishingTilesSide,  2, $0a
 	fishing_gfx RedFishingRodTiles,   3, $fd
 ```
-We only added fishing tiles. Let's add walking and cycling tiles too.Open home/overworld.asm and look for LoadWalkingPlayerSpriteGraphics. Add these lines of code:
+We only added fishing tiles. Let's add walking and cycling tiles too. Open home/overworld.asm and look for LoadWalkingPlayerSpriteGraphics. Add these lines of code:
 ```diff
 	LoadWalkingPlayerSpriteGraphics::
 		ld de, RedSprite
 -		ld hl, vNPCSprites
 -		jr LoadPlayerSpriteGraphicsCommon
++               ld a, [wPlayerGender]
 +   		and a
 +    		jr z, .AreGuy1
-+    		ld de,GreenSprite
++    		ld de, GreenSprite
 +	.AreGuy1
 +    		ld hl,vNPCSprites
 +    		jr LoadPlayerSpriteGraphicsCommon
@@ -465,9 +487,9 @@ We only added fishing tiles. Let's add walking and cycling tiles too.Open home/o
 +	    	ld a, [wPlayerGender]
 +    		and a
 +    		jr z, .AreGuy2
-+    		ld de,GreenBikeSprite
++    		ld de, GreenBikeSprite
 +	.AreGuy2
-+`    		ld hl,vNPCSprites
++`    		ld hl, vNPCSprites
 ```
 Now, let's add her backsprite. Open engine\battle\core.asm and look for LoadPlayerBackPic so we can edit it.
 ```diff
@@ -478,16 +500,23 @@ Now, let's add her backsprite. Open engine\battle\core.asm and look for LoadPlay
 -		jr nz, .next
 -		ld de, OldManPicBack
 -	.next
-+		ld de, OldManPic
+-               ld a, BANK(RedPicBack)
+-               ASSERT BANK(RedPicBack) == BANK(OldManPickBack)
++		ld de, OldManPic       ; Load the old man back sprite preemptively
++               ld a, BANK(RedPicBack) ; Default Red back sprite will be used as a means to load in the Old Man back sprite
 +    		jr z, .next
 +    		ld a, [wPlayerGender]
 +    		and a
 +    		jr z, .RedBack
 +    		ld de, GreenPicBack
++               ld a, BANK(GreenPicBack) ; Load female back sprite
 +    		jr .next
 +	.RedBack
-+    		ld de, RedPicBack
++    		ld de, RedPicBack ; Load default Red back sprite
++               ld a, BANK(RedPicBack)
 +	.next
++               ASSERT BANK(GreenPicBack) == BANK(OldManPicBack) ; These two ASSERTs make sure to cover
++               ASSERT BANK(RedPicBack) == BANK(OldManPicBack)   ; both sprite cases
 ```
 Next, Hall of Fame! Open engine\movie\hall_of_fame.asm and go to HoFLoadPlayerPics so we can change some stuff:
 ```diff
