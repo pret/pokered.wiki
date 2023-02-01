@@ -17,10 +17,9 @@ Then insert them in these folders:
 (fishing sprites)
 ```
 
-Now we have to include the sprites. 
-Open gfx/player.asm and add `GreenPicFront:: INCBIN "gfx/player/green.pic"` after RedPicFront. 
+Now we have to include the sprites. Open gfx/player.asm and add `GreenPicFront:: INCBIN "gfx/player/green.pic"` after RedPicFront. 
 
-Then open gfx\pics.asm and modify it as follows:
+Then open gfx/pics.asm and modify it as follows:
 ```diff
 	PidgeotPicBack::       INCBIN "gfx/pokemon/back/pidgeotb.pic"
         StarmiePicFront::      INCBIN "gfx/pokemon/front/starmie.pic"
@@ -38,7 +37,7 @@ Then open gfx\pics.asm and modify it as follows:
 ```
 We moved the StarmiePicBack sprite location to avoid a bank overflow, and to account for something later.
 
-Then, open sprites.asm and add these lines of code:
+Then, open gfx/sprites.asm and add these lines of code:
 ```diff
 	RedBikeSprite::          INCBIN "gfx/sprites/red_bike.2bpp"
 	RedSprite::              INCBIN "gfx/sprites/red.2bpp"
@@ -46,6 +45,7 @@ Then, open sprites.asm and add these lines of code:
 +	GreenSprite::            INCBIN "gfx/sprites/green.2bpp"
 ```
 
+It is important that Red's and Green's sprites are in the same Section.
 This is done on a fresh install of Pokered so when attempting to compile all this the bank will overflow. Move 2 random sprites, for example, the last 2. So, we'll have this:
 
 ```diff
@@ -82,7 +82,7 @@ This is in main.asm
 -	INCLUDE "engine/items/tm_prices.asm"
 ```
 
-Alright! We included the graphics, but we need to make use of them, to add the option to be a girl. Open yes_no_menu_strings.asm . We'll make use of an unused menu for the Boy/Girl option.
+Alright! We included the graphics, but we need to make use of them, to add the option to be a girl. Open data/yes_no_menu_strings.asm . We'll make use of an unused menu for the Boy/Girl option.
 ```diff
 	two_option_menu 4, 3, FALSE, .YesNoMenu
 -	two_option_menu 6, 3, FALSE, .NorthWestMenu
@@ -117,7 +117,7 @@ Open wram.asm and edit:
 ```
 By adding these lines of code we make sure that the gender is stored in the save file.
 
-Open engine\movie\oak_speech\oak_speech.asm . Scroll to the bottom and add these lines of code:
+Open engine/movie/oak_speech/oak_speech.asm . Scroll to the bottom and add these lines of code:
 ```diff
 	; displays boy/girl choice
 	BoyGirlChoice::
@@ -180,7 +180,7 @@ Edit them:
 +    		ld a, [wPlayerGender] ; check gender
 +    		and a      ; check gender
 +    		jr z, .NotGreen1
-+    		ld de, GreenPicFront
++    		ld de, GreenPicFront ; !!! this substitutes Oak with Green in the opening. Needs to be fixed. I'll test and return here.
 +    		lb bc, Bank(GreenPicFront), $00
 +	.NotGreen1:
 +    		call IntroDisplayPicCenteredOrUpperRight
@@ -311,7 +311,7 @@ We're done with the first oakspeech file. We move onto oakspeech2.asm. We will e
 +    		ld hl, YourNameIsText
 +   		jp PrintText
 ```
-You can see what this is supposed to do. Load the other names. Now let's add some names to be loaded. Open data\player_names.asm and add:
+You can see what this is supposed to do. Load the other names. Now let's add some names to be loaded. Open data/player_names.asm and add:
 ```diff
 	IF DEF(_RED)
 	DefaultNamesPlayer:
@@ -402,14 +402,14 @@ We do pretty much the same thing on player_names_list.asm.
 		db "JACK@"
 	ENDC
 ```
-We go to data\text\text_2.asm and add these lines of code.
+We go to data/text/text_2.asm and add these lines of code.
 ```diff
 _BoyGirlText::
     text "Play as a boy, or"
     line "as a girl?"
     done
 ```
-Hurray! We added the option on the intro. Now let's add the girl sprites in the main game. Open engine\overworld\player_animations.asm and look for FishingAnim and add these lines of code.
+Hurray! We added the option on the intro. Now let's add the girl sprites in the main game. Open engine/overworld/player_animations.asm and look for FishingAnim and add these lines of code.
 ```diff
 	FishingAnim:
 		ld c, 10
@@ -493,7 +493,7 @@ We only added fishing tiles. Let's add walking and cycling tiles too. Open home/
 +	.AreGuy2
 +`    		ld hl, vNPCSprites
 ```
-Now, let's add her backsprite. Open engine\battle\core.asm and look for LoadPlayerBackPic so we can edit it.
+Now, let's add her backsprite. Open engine/battle/core.asm and look for LoadPlayerBackPic so we can edit it.
 ```diff
 	LoadPlayerBackPic:
 		ld a, [wBattleType]
@@ -520,7 +520,7 @@ Now, let's add her backsprite. Open engine\battle\core.asm and look for LoadPlay
 +               ASSERT BANK(GreenPicBack) == BANK(OldManPicBack) ; These two ASSERTs make sure to cover
 +               ASSERT BANK(RedPicBack) == BANK(OldManPicBack)   ; both sprite cases
 ```
-Next, Hall of Fame! Open engine\movie\hall_of_fame.asm and go to HoFLoadPlayerPics so we can change some stuff:
+Next, Hall of Fame! Open engine/movie/hall_of_fame.asm and go to HoFLoadPlayerPics so we can change some stuff:
 ```diff
 	HoFLoadPlayerPics:
 -		ld de, RedPicFront
@@ -564,7 +564,7 @@ Next, Hall of Fame! Open engine\movie\hall_of_fame.asm and go to HoFLoadPlayerPi
 +	.routine2 ; original routine
 +    		call UncompressSpriteFromDE
 ```
-The last thing we're gonna do is make sure that her sprite shows up on the Trainer Card. Open engine\menus\start_sub_menus.asm and go find DrawTrainerInfo so we can finish this.
+The last thing we're gonna do is make sure that her sprite shows up on the Trainer Card. Open engine/menus/start_sub_menus.asm and go find DrawTrainerInfo so we can finish this.
 ```diff
 	DrawTrainerInfo:
 		ld de, RedPicFront
