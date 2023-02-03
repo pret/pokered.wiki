@@ -90,4 +90,5 @@ Feel free to contribute one of these!
 - How to add a new trainer
 - How to add a new move effect (ex. attack and defense up)
 - Fix AI glitch of Sabrina's Alakazam only using Recover against other Psychic Pokemon
+- Implement the cut Prof. Oak battle
 - Effectively everything. We need to add tutorials.
