@@ -170,20 +170,18 @@ Search these lines of code, they're under.
 ```
 Edit them:
 ```diff
-		ld hl,OakSpeechText2
-		call PrintText
-    		call GBFadeOutToWhite
-    		call ClearScreen
-    		ld de, RedPicFront
-    		lb bc, Bank(RedPicFront), $00
+		call ClearScreen
+		ld de, RedPicFront
+		lb bc, BANK(RedPicFront), $00
 -		call IntroDisplayPicCenteredOrUpperRight
-+    		ld a, [wPlayerGender] ; check gender
-+    		and a      ; check gender
-+    		jr z, .NotGreen1
-+    		ld de, GreenPicFront ; !!! this substitutes Oak with Green in the opening. Needs to be fixed. I'll test and return here.
-+    		lb bc, Bank(GreenPicFront), $00
++		ld a, [wPlayerGender] 	; check gender
++		and a      				; check gender
++		jr z, .NotGreen1
++		ld de, GreenPicFront
++		lb bc, BANK(GreenPicFront), $00
 +	.NotGreen1:
-+    		call IntroDisplayPicCenteredOrUpperRight
++		call IntroDisplayPicCenteredOrUpperRight
+		call MovePicLeft
 ```
 
 Scroll down until you see:
