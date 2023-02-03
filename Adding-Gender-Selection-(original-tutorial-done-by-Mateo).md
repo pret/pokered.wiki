@@ -257,8 +257,7 @@ We're done with the first oakspeech file. We move onto oakspeech2.asm. We will e
 -		call OakSpeechSlidePicRight
 -		ld de, DefaultNamesPlayer
 -		call DisplayIntroNameTextBox
-+               ld a, [wPlayerGender] ; check gender
-+               ld a, [wPlayerGender]
++               ld a, [wPlayerGender] ; load gender
 +		and a
 +    		jr nz, .AreGirl ; Skip to girl names if you are a girl instead
 +    		ld de, DefaultNamesPlayer
