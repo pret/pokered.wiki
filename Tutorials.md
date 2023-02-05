@@ -54,6 +54,7 @@ Here's all we have so far:
 - [Check base power before skipping damage calculation](https://github.com/pret/pokered/wiki/Check-base-power-before-skipping-damage-calculation)
 - [Remove 25% chance for enemy stat down moves to miss](https://github.com/pret/pokered/wiki/Remove-25%25-chance-for-enemy-stat-down-moves-to-miss)
 - [Implement move priority system](https://github.com/pret/pokered/wiki/Implement-move-priority-system)
+- [Swift will not hit through fly or dig](https://github.com/pret/pokered/wiki/Swift-will-not-hit-through-fly-or-dig)
 
 ## Upgrades to existing features
 - [Improve the Pokemon picture system](Improve-the-Pokemon-picture-system)
