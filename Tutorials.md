@@ -58,6 +58,7 @@ Here's all we have so far:
 
 ## Upgrades to existing features
 - [Improve the Pokemon picture system](Improve-the-Pokemon-picture-system)
+- [Trainers are not Pokemon](https://github.com/pret/pokered/wiki/Trainers-are-not-Pokemon)
 
 ## Features from different generations
 - [Running Shoes](Running-Shoes)
