@@ -254,7 +254,7 @@ BoyGirlText: ; This is new so we had to add a reference to get it to compile
 We're done with the first oakspeech file. We move onto oakspeech2.asm. We will edit these lines of code at the top.
 ```diff
 	ChoosePlayerName:
--		call OakSpeechSlidePicRight
+		call OakSpeechSlidePicRight
 -		ld de, DefaultNamesPlayer
 -		call DisplayIntroNameTextBox
 +               ld a, [wPlayerGender] ; load gender
