@@ -78,9 +78,9 @@ Open up [engine/battle/effects.asm](https://github.com/pret/pokered/blob/master/
 +       ; Determine what move is being used
 +       ldh a, [hWhoseTurn]
 +       and a
-+       ld hl, wPlayerSelectedMove
++       ld hl, wPlayerMoveNum
 +       jr z, .gotTheMove
-+       ld hl, wEnemySelectedMove
++       ld hl, wEnemyMoveNum
 +.gotTheMove
 +       ld a, [hl]
 +
