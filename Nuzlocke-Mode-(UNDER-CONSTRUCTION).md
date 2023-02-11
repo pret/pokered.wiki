@@ -842,16 +842,17 @@ For the first case head to
 and set the Nuzlocke flag,
 ```diff
 ...
+EnemyRan:
+	call LoadScreenTilesFromBuffer1
++       callfar setNuzlockeFlag
+	ld a, [wLinkState]
+	cp LINK_STATE_BATTLING
+	ld hl, WildRanText
+	jr nz, .printText
 ; link battle
         xor a
         ld [wBattleResult], a
         ld hl, EnemyRanText
-.printText
-+       push hl
-+       callfar setNuzlockeFlag
-+       pop hl
-        call PrintText
-        ld a, SFX_RUN
 ...
 ```
 Note we needed to push and pop `hl` before calling `setNuzlockeFlag`
