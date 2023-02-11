@@ -65,6 +65,7 @@ Here's all we have so far:
 - [Turn to face enemy trainers when "Seen" by them](Turn-to-face-enemy-trainers-when-seen-by-them)
 - [Adding Gender Selection](Adding-Gender-Selection-(original-tutorial-done-by-Mateo))
 - [Item Descriptions](https://github.com/pret/pokered/wiki/Item-Descriptions)
+- [Physical/Special Split](https://github.com/pret/pokered/wiki/Physical-Special-Split)
 
 ## Removing features
 - [Remove Artificial Save Delay](Remove-Artificial-Save-Delay)
