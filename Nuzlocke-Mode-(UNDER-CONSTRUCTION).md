@@ -22,7 +22,7 @@ Note, this tutorial will not cover the so-called "dupes clause".
    - [Indicator for catchable Pokemon](#indicator-for-catchable-pokemon)
 3. [Edge cases (UNDER CONSTRUCTION)](#edge-cases-under-construction)
    - [Magikarp salesman at Mt. Moon](#magikarp-salesman-at-mt-moon)
-   - [Goldenrod City (Gamecorner)](#goldenrod-city-gamecorner)
+   - [Celadon City](#celadon-city)
    - [Saffron City](#saffron-city)
    - [Cinnabar Island (Fossil Pokemon)](#cinnabar-island-fossil-pokemon)
 4. [Game over and delete save (UNDER CONSTRUCTION)](#4-game-over-and-delete-save-under-construction)
@@ -978,11 +978,11 @@ been set. Make the following changes to
 ...
 +_MagikarpSalesmanNoPokemon::
 +	text "What do I look"
-+        line "like? A MAGIKARP"
-+        cont "salesman?"
++       line "like? A MAGIKARP"
++       cont "salesman?"
 +
-+        para "Get outa' here!"
-+        done
++       para "Get outa' here!"
++       done
 ...
 ```
 You're free to make him say whatever. Also this text can be added
@@ -1025,9 +1025,128 @@ I also recommend changing the Pokemon from `MAGIKARP` to something like
 `GOLDEEN` as Gyarados is often considered overpowered in Nuzlockes. But
 that's entirely up to you. 
 
-**UPCOMING CHANGES (UNDER CONSTRUCTION)**
+### Celadon City
+In Celadon City, one can aquire an Eevee at the top of the Celadon mansion or one can purchase a Pokemon from the Game Corner using coins. 
+We only want to allow the player one of these two options.
+Starting with the Game Corner, open up `engine/events/prize_menu.asm` and make the following change at the beginning,
+```diff
+CeladonPrizeMenu::
++       ld hl, wNuzlockeRegions
++       bit CELADON_CITY, [hl]
++       jr z, .nuzGameCornerOkay
++       ld hl, NuzlockeNoPrizeTextPtr
++       jp PrintText
++.nuzGameCornerOkay
+        ld b, COIN_CASE
+        call IsItemInBag
+        jr nz, .havingCoinCase
+...
+        cp 3 ; "NO,THANKS" choice
+        jr z, .noChoice
+        call HandlePrizeChoice
+.noChoice
+        ld hl, wd730
+        res 6, [hl]
+        ret
 
-### Goldenrod (Gamecorner)
++NuzlockeNoPrizeTextPtr:
++       text_far _NuzlockeNoPrizeText
++       text_waitbutton
++       text_end
+
+RequireCoinCaseTextPtr:
+        text_far _RequireCoinCaseText
+        text_waitbutton
+        text_end
+...
+```
+This change checks if we have already aquired a Pokemon in Celadon City, if we have, then we will print some text saying we can't purchase a Pokemon. The last thing to modify in the file, is to set the Nuzlocke flag once we have purchased a Pokemon. In the subroutine `HandlePrizeChocie` add the following,
+```diff
+...
+        call z, WaitForTextScrollButtonPress
+        pop af
+
+; If the mon couldn't be given to the player (because both the party and box
+; were full), return without subtracting coins.
+        ret nc
++       ld hl, wNuzlockeRegions
++       set CELADON_CITY, [hl]     
+
+.subtractCoins
+...
+```
+Next we need to add the text that is displayed at the Game Corner if the Nuzlocke flag has been set. Open `data/text/text_2.asm` and add the following,
+```diff
+...
+_MonWasReleasedText::
+        text_ram wStringBuffer
+        text " was" 
+        line "released outside."
+        cont "Bye @"
+        text_ram wStringBuffer
+        text "!"
+        prompt
+
++_NuzlockeNoPrizeText::
++       text "Sorry, prizes are" 
++       line "unavailable.@"
++       text_end
+
+_RequireCoinCaseText::
+        text "A COIN CASE is"
+        line "required!@"
+        text_end
+...
+```
+Now to handl the Eevee at the top of the Celadon Mansion. Open `scripts/CeladMansionRoofHouse.asm` and make the change,
+```diff
+...
+CeladonMansion5Text2:
+        text_asm
++       ld hl, wNuzlockeRegions
++       bit CELADON_CITY, [hl]
++       jr nz, .nuzNoGift
+        lb bc, EEVEE, 25
+        call GivePokemon
+        jr nc, .party_full
++       ld hl, wNuzlockeRegions
++       set CELADON_CITY, [hl]
+        ld a, HS_CELADON_MANSION_EEVEE_GIFT
+        ld [wMissableObjectIndex], a
+        predef HideObject
+.party_full
+        jp TextScriptEnd
++.nuzNoGift
++       ld hl, CeladonMansion5Text3
++       call PrintText
++       jp TextScriptEnd
+
++CeladonMansion5Text3:
++       text_far _CeladonMansion5Text3
++       text_end
+```
+Just as before, if the Nuzlocke flag for Celadon City has been set, they we display some text saying we can't take the Pokemon, otherwise, evertyhing follows normally. Lastly, we need to add the text that is displayed when we can't take the Eevee. Open `text/CeladonMansionRoofHouse.asm` and add the following,
+```diff
+_CeladonMansion5Text1::
+        text "I know everything"
+        line "about the world"
+        cont "of #MON in"
+        cont "your GAME BOY!"
+
+        para "Get together with"
+        line "your friends and"
+        cont "trade #MON!"
+        done
+
++_CeladonMansion5Text3::
++       text "One #MON is"
++       line "enough from this"
++       cont "city."
++       done
+```
+That does it for Celadon City. Feel free to change the text to whatever you'd like.
+
+**UPCOMING CHANGES (UNDER CONSTRUCTION)**
 
 ### Saffron City (Lapras, Hitmonlee, Hitmonchan)
 
@@ -1037,7 +1156,7 @@ that's entirely up to you.
 Delete the save if the player faints.
 
 ## 5. Balancing (UNDER CONSTRUCTION)
-In this section, I present a few ideas and solutions for balancing the Nuzlocke game mode.
+In this section, I present a few ideas and solutions for balancing the Nuzlocke game mode. 
 
 ### Old rod catches Goldeens
 
