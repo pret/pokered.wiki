@@ -1231,7 +1231,7 @@ Head to [engine/battle/core.asm](https://github.com/pret/pokered/blob/master/eng
 -	ld a, 50
 +	ld a, 43 ; Weezing's level
         jr nz, .next
-+	big BIT_THUNDERBADGE, [hl]
++	bit BIT_THUNDERBADGE, [hl]
 +	ld a, 29 ; Vileplume's level
 +	jr nz, .next
         bit BIT_CASCADEBADGE, [hl]
