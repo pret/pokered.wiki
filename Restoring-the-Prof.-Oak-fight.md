@@ -180,7 +180,7 @@ wSeafoamIslandsB3FCurScript:: db
 With this, you've now set Oak up for being shown and hidden as needed. Now, you'll want to have him switched on by some event. 
 
 In my case, I did it like the Cerulean Cave Guard, at the same time in fact. To do this, go to `scripts/HallOfFame.asm`...
-```
+```diff
 ld a, HS_CERULEAN_CAVE_GUY
 	ld [wMissableObjectIndex], a
 	predef HideObject
