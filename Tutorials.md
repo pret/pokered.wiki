@@ -30,6 +30,7 @@ Here's all we have so far:
 
 ## Bugs & Glitches
 - [Fixes for Bugs and Glitches](https://github.com/pret/pokered/wiki/Bugs-and-Glitches)
+- [Design Flaws](https://github.com/pret/pokered/wiki/Design-Flaws)
 
 ## How to add a new...
 - [Pokemon](Adding-a-New-Pokemon)
