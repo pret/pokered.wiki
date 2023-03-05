@@ -89,6 +89,7 @@ Here's all we have so far:
 - [Elite Four Members play Gym Leader Battle Theme](https://github.com/pret/pokered/wiki/Elite-Four-Members-play-Gym-Leader-Battle-Theme)
 - [Expanding Tilesets Technique](https://github.com/pret/pokered/wiki/Expanding-Tilesets-Technique)
 - [Metric System](https://github.com/pret/pokered/wiki/Metric-System)
+- [Scripted Losses](https://github.com/pret/pokered/wiki/Scripted-Losses)
 
 ## To do
 Feel free to contribute one of these!
