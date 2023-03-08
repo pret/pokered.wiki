@@ -1,4 +1,9 @@
-In the English releases, the Pokédex shows Height and Weight in the Imperial System (height in feet, inches; and weight in pounds). Lets replace to the Metric System (height in meters; and weight in kilograms).
+In the English releases, the Pokédex shows Height and Weight in the Imperial System (height in feet, inches; and weight in pounds). Let's replace to the Metric System (height in meters; and weight in kilograms).
+
+(the weight internally is stored as decipounds rather than pounds, even if it is displayed as pounds in the Pokédex, so the comment in the `dex_entries.asm` is wrong)
+
+At the end of the page you can find a simple python script that requires no libraries, which takes as input your `dex_entries.asm` and produces a new file called `dex_entries_properUnits.asm` where all values of weight and height are re-calculated from the values in feet, inches, and decipounds. 
+It is an useful tool to avoid having to copy-and-paste all 151 edits, and particularly if you have any Pokémon which is not amongst the original 151.
 
 Code from Japanese and European (French, German, Spanish and Italian) releases ([pokered-jp (luckytyphlosion)](https://github.com/luckytyphlosion/pokered-jp), [pokejp (Masaru2)](https://github.com/Masaru2/pokejp), [pokered-fr](https://github.com/einstein95/pokered-fr), [pokered-de](https://github.com/einstein95/pokered-de) and [pokered-es](https://github.com/einstein95/pokered-es))
 
@@ -120,7 +125,7 @@ PokedexDataDividerLine:
 -; height in feet, inches
 -; weight in pounds
 +; height in decimetres (1/10 of metre)
-+; weight in centigrams (1/10 of kilogram)
++; weight in hectograms (1/10 of kilogram)
 ; text entry
 
 RhydonDexEntry:
@@ -1515,3 +1520,44 @@ Now change the [gfx/pokedex/pokedex.png](https://github.com/pret/pokered/blob/ma
 For this:
 
 ![pokedex](https://user-images.githubusercontent.com/71769330/210151002-180324c0-1c56-4e1c-9782-3e6121d73c3d.png)
+
+Python script to automatically convert USAian unit into international units:
+
+```
+def convertUglyUnitsIntoDecimeters(foots, inches):
+    # height in dm, approximate to unit, as an int
+    return int(round((foots * 0.3048 + inches * 0.0254)*10))
+def convertUglyUnitsIntoHectograms(decipounds):
+    # weight in hg, approximate to unit, as an int
+    return int(round((decipounds * 0.453592)))
+
+# remember to change the paths below to the ones you actually care for
+fileInPath  = '/your/path/to/dex_entries.asm'
+fileOutPath = '/your/path/to/dex_entries_properUnits.asm'
+
+# probably it's ugly and there's better, but it's a working way of reading the original .asm file
+file_in = open(fileInPath, 'r')
+linesFromFile = []
+for y in file_in.readlines():
+    linesFromFile.append(y)
+    
+# change all the relevant lines
+linesFromFile_Edited = []
+for linehere in linesFromFile:
+    if ('\tdb ' in linehere) and not ('"' in linehere): # fix the height values
+        linesFromFile_Edited.append(changeUglyHeightLine(linehere))
+    elif ('\tdw ' in linehere) and not ('DexEntry' in linehere): # fix the weight values
+        linesFromFile_Edited.append(changeUglyWeightLine(linehere))
+    elif linehere=='; height in feet, inches\n': # change the comment about height units
+        linesFromFile_Edited.append('; height in decimeter\n')
+    elif linehere=='; weight in pounds\n': # change the comment about weight units
+        linesFromFile_Edited.append('; weight in hectograms\n')
+    else: # keep the rest as it is
+        linesFromFile_Edited.append(linehere)
+
+# write the new .asm file
+txtToWrite = open(fileOutPath, "w")
+for oneLine in linesFromFile_Edited:
+    txtToWrite.write(oneLine)
+txtToWrite.close()
+```
