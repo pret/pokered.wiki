@@ -96,98 +96,57 @@ StartMenu_Item::
 	ld [hli], a ; current menu item ID
 	inc hl
 -	inc a ; a = 1
--	ld [hli], a ; max menu item ID
--	ld a, A_BUTTON | B_BUTTON
--	ld [hli], a ; menu watched keys
--	xor a
--	ld [hl], a ; old menu item id
--	call HandleMenuInput
--	call PlaceUnfilledArrowMenuCursor
--	bit BIT_B_BUTTON, a
--	jr z, .useOrTossItem
--	jp ItemMenuLoop
--.useOrTossItem ; if the player made the choice to use or toss the item
++       ld a, 2
+	ld [hli], a ; max menu item ID
+	ld a, A_BUTTON | B_BUTTON
+	ld [hli], a ; menu watched keys
+	xor a
+	ld [hl], a ; old menu item id
+	call HandleMenuInput
+	call PlaceUnfilledArrowMenuCursor
+	bit BIT_B_BUTTON, a
+	jr z, .useOrTossItem
+	jp ItemMenuLoop
+.useOrTossItem ; if the player made the choice to use or toss the item
+	ld a, [wcf91]
+	ld [wd11e], a
+	call GetItemName
+	call CopyToStringBuffer
 -	ld a, [wcf91]
--	ld [wd11e], a
--	call GetItemName
--	call CopyToStringBuffer
--	ld a, [wcf91]
--	cp BICYCLE
--	jr nz, .notBicycle2
--	ld a, [wd732]
--	bit 5, a
--	jr z, .useItem_closeMenu
--	ld hl, CannotGetOffHereText
--	call PrintText
--	jp ItemMenuLoop
--.notBicycle2
--	ld a, [wCurrentMenuItem]
--	and a
--	jr nz, .tossItem
--; use item
--	ld [wPseudoItemID], a ; a must be 0 due to above conditional jump
--	ld a, [wcf91]
--	cp HM01
--	jr nc, .useItem_partyMenu
--	ld hl, UsableItems_CloseMenu
--	ld de, 1
--	call IsInArray
--	jr c, .useItem_closeMenu
--	ld a, [wcf91]
--	ld hl, UsableItems_PartyMenu
--	ld de, 1
--	call IsInArray
--	jr c, .useItem_partyMenu
--	call UseItem
--	jp ItemMenuLoop
-+	ld a, 2
-+	ld [hli], a ; max menu item ID
-+	ld a, A_BUTTON | B_BUTTON
-+	ld [hli], a ; menu watched keys
-+	xor a
-+	ld [hl], a ; old menu item id
-+	call HandleMenuInput
-+	call PlaceUnfilledArrowMenuCursor
-+	bit BIT_B_BUTTON, a
-+	jr z, .useOrTossItem
-+	jp ItemMenuLoop
-+.useOrTossItem ; if the player made the choice to use or toss the item
-+	ld a, [wcf91]
-+	ld [wd11e], a
-+	call GetItemName
-+	call CopyToStringBuffer
 +	ld a, [wCurrentMenuItem]
 +	cp a, 2
 +	jr z, .tossItem
 +	cp a, 1
 +	jp z, .infoItem
-+	; use item
-+	ld a, [wcf91]
-+	cp BICYCLE
+-; use item
+	ld a, [wcf91]
+        cp BICYCLE
+-       jr nz, .notBicycle2
 +	jr nz, .notBicycle
-+	ld a, [wd732]
-+	bit 5, a
-+	jr z, .useItem_closeMenu
-+	ld hl, CannotGetOffHereText
-+	call PrintText
-+	jp ItemMenuLoop
+ 	ld a, [wd732]
+ 	bit 5, a
+ 	jr z, .useItem_closeMenu
+ 	ld hl, CannotGetOffHereText
+ 	call PrintText
+ 	jp ItemMenuLoop
+-.notBicycle2
+-	ld a, [wCurrentMenuItem]
+-	and a
+-	jr nz, .tossItem
+-; use item
 +.notBicycle
 +	xor a
-+	ld [wPseudoItemID], a
-+	ld a, [wcf91]
-+	cp HM01
-+	jr nc, .useItem_partyMenu
-+	ld hl, UsableItems_CloseMenu
-+	ld de, 1
-+	call IsInArray
-+	jr c, .useItem_closeMenu
-+	ld a, [wcf91]
-+	ld hl, UsableItems_PartyMenu
-+	ld de, 1
-+	call IsInArray
-+	jr c, .useItem_partyMenu
-+	call UseItem
-+	jp ItemMenuLoop
+-       ld [wPseudoItemID], a ; a must be 0 due to above conditional jump
++       ld [wPseudoItemID], a
+        ld a, [wcf91]
+ 	cp HM01
+ 	jr nc, .useItem_partyMenu
+ 	ld hl, UsableItems_CloseMenu
+ 	ld de, 1
+ 	call IsInArray
+        jr c, .useItem_partyMenu
+ 	call UseItem
+ 	jp ItemMenuLoop
 .useItem_closeMenu
 	xor a
 	ld [wPseudoItemID], a
