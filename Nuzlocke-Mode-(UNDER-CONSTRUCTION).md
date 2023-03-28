@@ -1146,9 +1146,196 @@ _CeladonMansion5Text1::
 ```
 That does it for Celadon City. Feel free to change the text to whatever you'd like.
 
-**UPCOMING CHANGES (UNDER CONSTRUCTION)**
-
 ### Saffron City (Lapras, Hitmonlee, Hitmonchan)
+
+For Saffron City, the player can either receive Hitmonlee or
+Hitmonchan from the fighting dojo and they can also receive a free
+Lapras on the 7th floor of Silph Co. To keep with the rules they can
+either get the Lapras or Hitmonlee or Hitmonchan. Let's start with
+Silph Co. Open up
+[scripts/SilphCo7F.asm](https://github.com/pret/pokered/blob/master/scripts/SilphCo7F.asm#L294) and make the following changes,
+```diff
+...
+SilphCo7Text1:
+; lapras guy
+	text_asm
+	ld a, [wd72e]
+	bit 0, a ; got lapras?
+	jr z, .givelapras
++.noLapras
+	CheckEvent EVENT_BEAT_SILPH_CO_GIOVANNI
+	jr nz, .savedsilph
+	ld hl, .LaprasGuyText
+	call PrintText
+	jr .done
+.givelapras
++	ld hl, wNuzlockeRegions
++	inc hl ; Saffron City is in byte 2
++	bit SAFFRON_CITY_NUZ, [hl]
++	jr nz, .noLapras
+	ld hl, .MeetLaprasGuyText
+	call PrintText
+	lb bc, LAPRAS, 15
+	call GivePokemon
+	jr nc, .done
+	ld a, [wSimulatedJoypadStatesEnd]
+	and a
+	call z, WaitForTextScrollButtonPress
+	call EnableAutoTextBoxDrawing
++	ld hl, wNuzlockeRegions
++       inc hl ; Saffron city is in byte 2
++       set SAFFRON_CITY_NUZ, [hl]
+	ld hl, .HeresYourLaprasText
+	call PrintText
+	ld hl, wd72e
+	set 0, [hl]
+	jr .done
+.savedsilph
+	ld hl, .LaprasGuySavedText
+	call PrintText
+.done
+	jp TextScriptEnd
+...
+```
+As usual we check if the Nuzlocke flag has been set for this region
+and if so, we don't give the Pokemon otherwise, we do give the Pokemon
+and set the corresponding bit to be 1. Note, the text for talking to the Lapras
+guy after receiving the Lapras is the same text as if we had already
+received Hitmonlee or Hitmonchan. I've gone ahead and changed to the
+text to bit a more informative, you can find it in
+[text/SilphCo7F.asm](https://github.com/pret/pokered/blob/master/text/SilphCo7F.asm#L30)
+```diff
+...
+_LaprasGuyText::
+-	text "TEAM ROCKET's"
+-	line "BOSS went to the"
+-	cont "boardroom! Is our"
+-	cont "PRESIDENT OK?"
++	text "Sorry, I'm all"
++	line "out of #MON."
+	done
+...
+```
+
+Now for the Fighting Dojo. Open up [scripts/FightingDojo.asm](https://github.com/pret/pokered/blob/master/scripts/FightingDojo.asm#L225) and make the following modifications for choosing Hitmonlee:
+```diff
+...
+FightingDojoText6:
+; Hitmonlee Poké Ball
+	text_asm
++	ld hl, wNuzlockeRegions
++       inc hl
++       bit SAFFRON_CITY_NUZ, [hl]
++       jr z, .checkHitmonEvents
++       ld hl, NuzlockeDojoText
++       call PrintText
++       jr .done
++.checkHitmonEvents
+	CheckEitherEventSet EVENT_GOT_HITMONLEE, EVENT_GOT_HITMONCHAN
+	jr z, .GetMon
+	ld hl, OtherHitmonText
+	call PrintText
+	jr .done
+.GetMon
+	ld a, HITMONLEE
+	call DisplayPokedex
+	ld hl, WantHitmonleeText
+	call PrintText
+	call YesNoChoice
+	ld a, [wCurrentMenuItem]
+	and a
+	jr nz, .done
+	ld a, [wcf91]
+	ld b, a
+	ld c, 30
+	call GivePokemon
+	jr nc, .done
++	ld hl, wNuzlockeRegions
++       inc hl
++       set SAFFRON_CITY_NUZ, [hl]
+	; once Poké Ball is taken, hide sprite
+	ld a, HS_FIGHTING_DOJO_GIFT_1
+	ld [wMissableObjectIndex], a
+	predef HideObject
+	SetEvents EVENT_GOT_HITMONLEE, EVENT_DEFEATED_FIGHTING_DOJO
+.done
+	jp TextScriptEnd
+...
+```
+and same thing for Hitmonchan. We also add in the jump to the Nuzlocke text.
+```diff
+...
+FightingDojoText7:
+	; Hitmonchan Poké Ball
+	text_asm
++       ld hl, wNuzlockeRegions
++       inc hl
++       bit SAFFRON_CITY_NUZ, [hl]
++       jr z, .checkHitmonEvents
++       ld hl, NuzlockeDojoText
++       call PrintText
++       jr .done
++.checkHitmonEvents
+	CheckEitherEventSet EVENT_GOT_HITMONLEE, EVENT_GOT_HITMONCHAN
+	jr z, .GetMon
+	ld hl, OtherHitmonText
+	call PrintText
+	jr .done
+.GetMon
+	ld a, HITMONCHAN
+	call DisplayPokedex
+	ld hl, WantHitmonchanText
+	call PrintText
+	call YesNoChoice
+	ld a, [wCurrentMenuItem]
+	and a
+	jr nz, .done
+	ld a, [wcf91]
+	ld b, a
+	ld c, 30
+	call GivePokemon
+	jr nc, .done
++	ld hl, wNuzlockeRegions
++	inc hl
++	set SAFFRON_CITY_NUZ, [hl]
+	SetEvents EVENT_GOT_HITMONCHAN, EVENT_DEFEATED_FIGHTING_DOJO
+
+	; once Poké Ball is taken, hide sprite
+	ld a, HS_FIGHTING_DOJO_GIFT_2
+	ld [wMissableObjectIndex], a
+	predef HideObject
+.done
+	jp TextScriptEnd
+
+WantHitmonchanText:
+        text_far _WantHitmonchanText
+        text_end
+
+OtherHitmonText:
+        text_far _OtherHitmonText
+        text_end
+
++NuzlockeDojoText:
++       text_far _NuzlockeDojoText
++       text_end
+```
+Lastly, we need to write out the comment if we have already received the Lapras and can no longer get a new Pokemon.
+Open up [text/FightingDojo.asm](https://github.com/pret/pokered/blob/master/text/FightingDojo.asm#L130) and add the Nuzlocke text:
+```diff
+...
+_OtherHitmonText::
+        text "Better not get"
+        line "greedy..."
+        done
+
++_NuzlockeDojoText::
++       text "Sorry #MON"
++       line "prizes have been"
++       cont "suspended for the"
++       cont "time being."
++       done
+```
+I'd also suggest increasing the Lapras' level so you don't torture the player with grinding. Level 15 is just too low at this point in the game. That's it for Saffron City.
 
 ### Cinnabar Island (Fossil Pokemon)
 
