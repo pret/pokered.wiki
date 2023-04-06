@@ -533,6 +533,27 @@ SECTION "Battle Engine 7", ROMX
 
 Now you can delete [engine/movie/title2.asm](https://github.com/pret/pokered/blob/master/engine/movie/title2.asm)
 
+## [audio/sfx/shooting_star.asm](https://github.com/pret/pokered/blob/master/audio/sfx/shooting_star.asm)
+
+``` diff
+SFX_Shooting_Star_Ch5:
+-	duty_cycle_pattern 3, 2, 1, 0
+-	pitch_sweep 2, -7
++	duty_cycle 2
++	pitch_sweep 5, -7
+	square_note 4, 4, 0, 2016
+	square_note 4, 6, 0, 2016
+	square_note 4, 8, 0, 2016
+	square_note 8, 10, 0, 2016
+	square_note 8, 10, 0, 2016
+	square_note 8, 8, 0, 2016
+	square_note 8, 6, 0, 2016
+	square_note 8, 3, 0, 2016
+	square_note 15, 1, 2, 2016
+	pitch_sweep 0, 8
+	sound_ret
+```
+
 ## Change [gfx/title/player.png](https://github.com/pret/pokered/blob/master/gfx/title/player.png) from this:
 
 ![player](https://user-images.githubusercontent.com/71769330/210177283-2599a31f-c24f-4d02-91fe-d251a3c0f626.png)
