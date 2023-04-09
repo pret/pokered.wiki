@@ -38,6 +38,7 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
   - [Exp. All gives half of the EXP of one participant instead of all participants](#exp-all-gives-half-of-the-exp-of-one-participant-instead-of-all-participants)
   - [Status-curing items remove stat modifiers](#status-curing-items-remove-stat-modifiers)
   - [AI trainer HUD does not update when it uses healing items](#ai-trainer-hud-does-not-update-when-it-uses-healing-items)
+  - [Move swaps disallowed while transformed](#Move-swaps-disallowed-while-transformed)
 - [Game engine](#game-engine)
   - [Cinnabar Island's left-facing shore tiles point to invalid Pokémon](#cinnabar-islands-left-facing-shore-tiles-point-to-invalid-pok%C3%A9mon)
   - [Star grass tiles don't yield any Pokémon encounters](#star-grass-tiles-dont-yield-any-pok%C3%A9mon-encounters)
@@ -78,6 +79,7 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
   - [The player can escape from the Safari Zone by resetting the game or via poison damage](#the-player-can-escape-from-the-safari-zone-by-resetting-the-game-or-via-poison-damage)
   - [NPCs can receive the wrong movement byte and behave incorrectly](#NPCs-can-receive-the-wrong-movement-byte-and-behave-incorrectly)
   - [Tile collision detection while on certain tiles causes bad performance and strange behaviour if more tiles are added to collision arrays](#Tile-collision-detection-while-on-certain-tiles-causes-bad-performance-and-strange-behaviour-if-more-tiles-are-added-to-collision-arrays)
+  - [Fix Trainer Fly Glitch](#Fix-Trainer-Fly-Glitch)
 - [Graphics](#graphics)
   - [Sliding of trainer and Pokémon graphics can cause tearing](#sliding-of-trainer-and-pok%C3%A9mon-graphics-can-cause-tearing)
   - [The lower-right tile of Pokémon backsprites are deleted when sliding offscreen](#the-lower---right-tile-of-pok%C3%A9mon-backsprites-are-deleted-when-sliding-offscreen)
@@ -826,6 +828,25 @@ AIPrintItemUseAndUpdateHPBar:
 	jp DecrementAICount
 ```
 
+### Move swaps disallowed while transformed
+
+Never try to swap moves with SELECT while transformed... For some reason, strange things happen...
+
+engine/battle/core.asm:
+``` diff
+...
+	text_end
+
+SwapMovesInMenu:
++	ld a, [wPlayerBattleStatus3]
++	bit TRANSFORMED, a
++	jp nz, MoveSelectionMenu ; No move swapping while transformed
+
+	ld a, [wMenuItemToSwap]
+	and a
+	jr z, .noMenuItemSelected
+...
+```
 
 ## Game engine
 
@@ -2107,6 +2128,66 @@ There are a list of tiles in the game meant for preventing moving between elevat
 It correctly will detect if a collision should happen with that pair, but after that, the pair list stored in hl register is still pointing to second tile pair if a collision doesn't happen, making every subsequent loop not work correctly. Eventually, due to sheer luck, the loop will end, but often it will do over 100 loops of this collision checking code when you are standing on a tile that is in the list of collision pairs in one of the first tile positions, but doesn't need to generate a collision. The result is a performance hit (although rather unnoticeable) when walking on these tiles, and subsequent pairs in the array not being checked correctly. This luckily doesn't manifest in the vanilla game collision-detection-wise, but if you added more pairs, you might encounter some of them not being processed due to this oversight.
 
 The fix is very simple, change `ld a, [hl]` in `.currentTileMatchesFirstInPair` to `ld a, [hli]`. You can see this was done correctly in the branch of the loop called `.currentTileMatchesSecondInPair`. It's worth adding even if you don't experience any issues due to the performance improvement.
+
+### Fix Trainer Fly Glitch
+
+https://bulbapedia.bulbagarden.net/wiki/Mew_glitch
+
+DISCLAIMER: this fix make the Mew Glitch impossible to be done. In Vanilla, Mew is only obtained in this way.
+
+engine/overworld/clear_variables.asm:
+``` diff
+...
+	ld hl, wWhichTrade
+	ld bc, wStandingOnWarpPadOrHole - wWhichTrade
+	call FillMemory
++	; Clear a possible bad game state after a Trainer Fly
++	ld hl, wd730
++	set 3, [hl] ; Tells the trainer encounter script to cancel any pending encounters
++	ld hl, wFlags_0xcd60
++	res 0, [hl] ; Clear encountered trainer flag (avoid blocked buttons after a Trainer Fly)
+	ret
+```
+
+home/trainers.asm:
+``` diff
+...
+.trainerEngaging
+	ld hl, wFlags_D733
+	set 3, [hl]
++	ld hl, wd730
++	res 0, [hl] ; Clear NPC movement flag to avoid softlock if this trainer doesn't move
++	res 3, [hl] ; Clear Trainer encounter reset flag
+	ld [wEmotionBubbleSpriteIndex], a
+	xor a ; EXCLAMATION_BUBBLE
+	ld [wWhichEmotionBubble], a
+...
+...
+; display the before battle text after the enemy trainer has walked up to the player's sprite
+DisplayEnemyTrainerTextAndStartBattle::
++	ld a, [wd730]
++	and $8
++	jp nz, ResetButtonPressedAndMapScript ; Trainer Fly happened, abort this script
+	ld a, [wd730]
+	and $1
+	ret nz ; return if the enemy trainer hasn't finished walking to the player's sprite
+...
+...
+	ldh [hJoyHeld], a
+	ldh [hJoyPressed], a
+	ldh [hJoyReleased], a
+-	ld [wCurMapScript], a               ; reset battle status
++	ld [wCurMapScript], a        ; reset battle status
++	ld hl, wd730
++	res 0, [hl]                  ; Clear NPC movement flag to avoid potential softlocks
++	set 3, [hl]                  ; Set Trainer encounter reset flag to avoid Mew Glitch
++	ld hl, wFlags_0xcd60
++	res 0, [hl]                  ; player is no longer engaged by any trainer
+	ret
+
+; calls TrainerWalkUpToPlayer
+...
+```
 
 ## Graphics
 
