@@ -610,7 +610,7 @@ In a Ghost battle, the Pokémon behind the Ghost will be identified as seen in t
 	ld [wd11e], a
 	predef IndexToPokedex
 +	call IsGhostBattle
-+	jr nz, .noMarkSeen
++	jr z, .noMarkSeen
 	ld a, [wd11e]
 	dec a
 	ld c, a
