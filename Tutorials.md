@@ -42,6 +42,7 @@ Here's all we have so far:
 - [Add a New Map to the Game](Add-a-New-Map-to-the-Game)
 - [Attack animation tiles](Attack-animation-tiles)
 - [Map Sprite](Add-a-new-map-sprite)
+- [How to Add a New Trainer](https://github.com/pret/pokered/wiki/How-to-Add-a-New-Trainer)
 
 ## How to edit the...
 - [Town Map](Edit-the-Town-Map)
@@ -93,7 +94,6 @@ Here's all we have so far:
 
 ## To do
 Feel free to contribute one of these!
-- How to add a new trainer
 - How to add a new move effect (ex. attack and defense up)
 - Fix AI glitch of Sabrina's Alakazam only using Recover against other Psychic Pokemon
 - Effectively everything. We need to add tutorials.
