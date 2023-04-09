@@ -42,7 +42,7 @@ Here's all we have so far:
 - [Add a New Map to the Game](Add-a-New-Map-to-the-Game)
 - [Attack animation tiles](Attack-animation-tiles)
 - [Map Sprite](Add-a-new-map-sprite)
-- [How to Add a New Trainer](https://github.com/pret/pokered/wiki/How-to-Add-a-New-Trainer)
+- [Trainer](https://github.com/pret/pokered/wiki/How-to-Add-a-New-Trainer)
 
 ## How to edit the...
 - [Town Map](Edit-the-Town-Map)
