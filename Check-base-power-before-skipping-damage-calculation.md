@@ -77,9 +77,9 @@ and make the following change,
 +       ldh a, [hWhoseTurn]
 +       and a
 +       ld a, [wPlayerMovePower]
-+       jr z, .playersPower
++       jr z, .gotUsersPower1
 +       ld a, [wEnemyMovePower]
-+.playersPower
++.gotUsersPower1
 +       and a ; Skip animation if damage dealing move
 +       jr nz, .skipAnimation
         call PlayCurrentMoveAnimation
@@ -98,9 +98,9 @@ ld a, [de]
 +       ldh a, [hWhoseTurn] ; check who is using the move
 +       and a
 +	ld a, [wPlayerMovePower]
-+       jr z, .playersPower
++       jr z, .gotUsersPower2
 +       ld a, [wEnemyMovePower]
-+.playersPower
++.gotUsersPower2
 +	and a ; Skip animation if damage dealing move
 +	jr nz, .ApplyBadgeBoostsAndStatusPenalties
         call PlayCurrentMoveAnimation2
