@@ -168,9 +168,11 @@ The first thing we'll do is to allocate space for these Nuzlocke flags. In
 following line
 ```diff
 ...
-wIntimidateUsedFlag:: db
+wCurMapScript:: db
 
--        ds 6
+-        ds 7
++        ds 1
++
 +wNuzlockeRegions:: ds 6
 
 wPlayTimeHours:: db
