@@ -80,7 +80,7 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
   - [NPCs can receive the wrong movement byte and behave incorrectly](#NPCs-can-receive-the-wrong-movement-byte-and-behave-incorrectly)
   - [Tile collision detection while on certain tiles causes bad performance and strange behaviour if more tiles are added to collision arrays](#Tile-collision-detection-while-on-certain-tiles-causes-bad-performance-and-strange-behaviour-if-more-tiles-are-added-to-collision-arrays)
   - [Fix Trainer Fly Glitch](#Fix-Trainer-Fly-Glitch)
-  - [Disable fishing in statues](#Disable-fishing-in-statues)
+  - [Disable fishing and surfing in statues](#Disable-fishing-and-surfing-in-statues)
 - [Graphics](#graphics)
   - [Sliding of trainer and Pokémon graphics can cause tearing](#sliding-of-trainer-and-pok%C3%A9mon-graphics-can-cause-tearing)
   - [The lower-right tile of Pokémon backsprites are deleted when sliding offscreen](#the-lower---right-tile-of-pok%C3%A9mon-backsprites-are-deleted-when-sliding-offscreen)
@@ -2190,8 +2190,8 @@ DisplayEnemyTrainerTextAndStartBattle::
 ...
 ```
 
-### Disable fishing in statues
-In some places the player is able to fish in the statues. For example the statue in Vermillion gym. The fix presented here was taken from Jojobear's [ShinPokered](https://github.com/jojobear13/shinpokered). Make the following changes to [engine/items/item_effects.asm](https://github.com/pret/pokered/blob/master/engine/items/item_effects.asm#L2810),
+### Disable fishing and surfing in statues
+In some places the player is able to fish in the statues. This is because the statues in the `GYM` and `DOJO` tilesets are considered as shore tiles. The fix presented here was taken from Jojobear's [ShinPokered](https://github.com/jojobear13/shinpokered). Make the following changes to [engine/items/item_effects.asm](https://github.com/pret/pokered/blob/master/engine/items/item_effects.asm#L2810). 
 ```diff
 ...
 IsNextTileShoreOrWater:
@@ -2243,7 +2243,7 @@ IsNextTileShoreOrWater:
 -INCLUDE "data/tilesets/water_tilesets.asm"
 ...
 ```
-You can also get rid of the file `data/tilesets/water_tilesets.asm` as it is no longer necessary.
+The main idea for the fix is done by skipping the check for shore tiles if we are using the `GYM` or `DOJO` tileset. You can also get rid of the file `data/tilesets/water_tilesets.asm` as it is no longer necessary.
 
 ## Graphics
 
