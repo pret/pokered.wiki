@@ -168,11 +168,12 @@ The first thing we'll do is to allocate space for these Nuzlocke flags. In
 following line
 ```diff
 ...
-wDaycareMon:: box_struct wDayCareMon
+wIntimidateUsedFlag:: db
 
+-        ds 6
 +wNuzlockeRegions:: ds 6
 
-wMainDataEnd::
+wPlayTimeHours:: db
 ...
 ```
 We will need 6 bytes of data as as there are 43 locations for encountering Pokemon
@@ -263,6 +264,8 @@ setNuzlockeFlag::
 	jr z, .nuzCeruleanCityFlag
 	cp VERMILION_CITY
 	jr z, .nuzVermilionCityFlag
+        cp VERMILION_DOCK
+        jr z, .nuzVermilionCityFlag
 	cp CELADON_CITY
 	jr z, .nuzCeladonCityFlag
 	cp FUCHSIA_CITY
@@ -520,6 +523,8 @@ checkNuzlockeStatus::
         cp CERULEAN_CITY
         jr z, .nuzCeruleanCity
         cp VERMILION_CITY
+        jr z, .nuzVermilionCity
+        cp VERMILION_DOCK
         jr z, .nuzVermilionCity
         cp CELADON_CITY
         jr z, .nuzCeladonCity
