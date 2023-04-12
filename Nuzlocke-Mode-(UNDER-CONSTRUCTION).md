@@ -20,11 +20,12 @@ Note, this tutorial will not cover the so-called "dupes clause".
    - [Reset Route 1 and Route 2 for Nuzlocke mode](#reset-route-1-and-route-2-for-nuzlocke-mode)
    - [Handling Nuzlocke encounters](#handling-nuzlocke-encounters)
    - [Indicator for catchable Pokemon](#indicator-for-catchable-pokemon)
-3. [Edge cases (UNDER CONSTRUCTION)](#edge-cases-under-construction)
+3. [Edge Cases](#edge-cases-under-construction)
    - [Magikarp salesman at Mt. Moon](#magikarp-salesman-at-mt-moon)
    - [Celadon City](#celadon-city)
    - [Saffron City](#saffron-city)
    - [Cinnabar Island (Fossil Pokemon)](#cinnabar-island-fossil-pokemon)
+   - [Fishing in Statues](#fishing-in-statues)
 4. [Game over and delete save (UNDER CONSTRUCTION)](#4-game-over-and-delete-save-under-construction)
 5. [Balancing (UNDER CONSTRUCTION)](#5-balancing-under-construction)
    - [Old rod catches Goldeens](#old-rod-catches-goldeens)
@@ -963,7 +964,7 @@ some kind of Pokeball next to the Pokemon name or health bar for
 indicating the catchable status. But currently that is beyond my
 ability. Edit this wiki if you have a way to do that. 
 
-## 3. Edge cases (UNDER CONSTRUCTION)
+## 3. Edge Cases
 
 This section mainly concerns gifted Pokemon or Pokemon attained
 through the Gamecorner. Some people allow these Pokemon to be attained
@@ -1345,6 +1346,51 @@ _OtherHitmonText::
 I'd also suggest increasing the Lapras' level so you don't torture the player with grinding. Level 15 is just too low at this point in the game. That's it for Saffron City.
 
 ### Cinnabar Island (Fossil Pokemon)
+I'm not actually sure how others handle the fossil Pokemon for their Nuzlockes, but I'm going to treat it in this way.
+If the player catches a Pokemon in Cinnabar Island (by fishing/surfing) then they cannot get the fossil Pokemon and vice versa. 
+Go ahead and open up [scripts/CinnabarLabFossilRoom.asm](https://github.com/pret/pokered/blob/master/scripts/CinnabarLabFossilRoom.asm#L49) and make the following changes,
+```diff
+...
+Lab4Text1:
+        text_asm
++	ld hl, wNuzlockeRegions
++	bit CINNABAR_ISLAND_NUZ, [hl]
++	jr nz, .nuzlockeCinnabarText
+        CheckEvent EVENT_GAVE_FOSSIL_TO_LAB
+        jr nz, .asm_75d96
+...
+        call GivePokemon
+        jr nc, .asm_75d93
++	ld hl, wNuzlockeRegions
++	set CINNABAR_ISLAND_NUZ, [hl]
+	ResetEvents EVENT_GAVE_FOSSIL_TO_LAB, EVENT_LAB_STILL_REVIVING_FOSSIL, EVENT_LAB_HANDING_OVER_FOSSIL_MON
+        jr .asm_75d93
++.nuzlockeCinnabarText
++	ld hl, NuzlockeCinnabarLabText
++	call PrintText
++	jr .exitLab4Text1
+
++NuzlockeCinnabarLabText:
++       text_far _NuzlockeCinnabarLabText
++       text_end
+...
+```
+This is very similar to the other edge cases. 
+Note that, if the player gives the fossil and then trys to cheat by fishing up another Pokemon, they won't be able to get the fossil Pokemon.
+Lastly, we need to include the text that is displayed if we can't get the fossil Pokemon.
+Open up [text/CinnabarLabFossilRoom.asm](https://github.com/pret/pokered/blob/master/text/CinnabarLabFossilRoom.asm#L78) and add the following text,
+```diff
+...
++_NuzlockeCinnabarLabText::
++       text "Sorry, the"
++       line "Resurrection"
++       cont "machine is out of"
++       cont "order."
++       done
+```
+
+### Fishing in Statues
+There is a bug in the game where the player can fish inside some of the statues. This would allow the player to fish up an unlimited number of Pokemon in, say, Vermillion Gym. Check out [Disable fishing in statues](https://github.com/pret/pokered/wiki/Bugs-and-Glitches#Disable-fishing-in-statues) in the Bug Fixes tutorials.
 
 ## 4. Game over and delete save (UNDER CONSTRUCTION)
 Delete the save if the player faints.
