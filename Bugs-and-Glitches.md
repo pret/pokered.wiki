@@ -80,6 +80,7 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
   - [NPCs can receive the wrong movement byte and behave incorrectly](#NPCs-can-receive-the-wrong-movement-byte-and-behave-incorrectly)
   - [Tile collision detection while on certain tiles causes bad performance and strange behaviour if more tiles are added to collision arrays](#Tile-collision-detection-while-on-certain-tiles-causes-bad-performance-and-strange-behaviour-if-more-tiles-are-added-to-collision-arrays)
   - [Fix Trainer Fly Glitch](#Fix-Trainer-Fly-Glitch)
+  - [Disable fishing in statues](#Disable-fishing-in-statues)
 - [Graphics](#graphics)
   - [Sliding of trainer and Pokémon graphics can cause tearing](#sliding-of-trainer-and-pok%C3%A9mon-graphics-can-cause-tearing)
   - [The lower-right tile of Pokémon backsprites are deleted when sliding offscreen](#the-lower---right-tile-of-pok%C3%A9mon-backsprites-are-deleted-when-sliding-offscreen)
@@ -2188,6 +2189,61 @@ DisplayEnemyTrainerTextAndStartBattle::
 ; calls TrainerWalkUpToPlayer
 ...
 ```
+
+### Disable fishing in statues
+In some places the player is able to fish in the statues. For example the statue in Vermillion gym. The fix presented here was taken from Jojobear's [ShinPokered](https://github.com/jojobear13/shinpokered). Make the following changes to [engine/items/item_effects.asm](https://github.com/pret/pokered/blob/master/engine/items/item_effects.asm#L2810),
+```diff
+...
+IsNextTileShoreOrWater:
+       ld a, [wCurMapTileset]
+       ld hl, WaterTilesets
+       ld de, 1
+       call IsInArray
+       jr nc, .notShoreOrWater
++      ld hl, WaterTile
+       ld a, [wCurMapTileset]
+       cp SHIP_PORT ; Vermilion Dock tileset
+-      ld a, [wTileInFrontOfPlayer] ; tile in front of player
++      jr z, .skipShoreTiles ; if it's the Vermilion Dock tileset
++      cp GYM ; eastern shore tile in Safari Zone
++      jr z, .skipShoreTiles
++      cp DOJO ; usual eastern shore tile
+       jr z, .skipShoreTiles 
++      ld hl, ShoreTiles
+-      cp $48 ; eastern shore tile in Safari Zone
+-      jr z, .shoreOrWater
+-      cp $32 ; usual eastern shore tile
+-      jr z, .shoreOrWater
+.skipShoreTiles
++      ld a, [wTileInFrontOfPlayer]
++      ld de, $1
++      call IsInArray
++      jr c, .shoreOrWater
+-      cp $14 ; water tile
+-      jr z, .shoreOrWater
+.notShoreOrWater
+       scf
+       ret
+.shoreOrWater
+       and a
+       ret
+
++; shore tiles
++ShoreTiles:
++       db $48, $32
++WaterTile:
++       db $14
++       db $ff ; terminator
++
++; tilesets with water
++WaterTilesets:
++        db OVERWORLD, FOREST, DOJO, GYM, SHIP, SHIP_PORT, CAVERN, FACILITY, PLATEAU
++        db $ff ; terminator
++
+-INCLUDE "data/tilesets/water_tilesets.asm"
+...
+```
+You can also get rid of the file `data/tilesets/water_tilesets.asm` as it is no longer necessary.
 
 ## Graphics
 
