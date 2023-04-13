@@ -43,6 +43,7 @@ Here's all we have so far:
 - [Attack animation tiles](Attack-animation-tiles)
 - [Map Sprite](Add-a-new-map-sprite)
 - [Trainer](https://github.com/pret/pokered/wiki/How-to-Add-a-New-Trainer)
+- [In-Game Trade](https://github.com/pret/pokered/wiki/Adding-an-In-Game-Trade)
 
 ## How to edit the...
 - [Town Map](Edit-the-Town-Map)
