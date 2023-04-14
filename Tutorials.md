@@ -94,6 +94,7 @@ Here's all we have so far:
 - [Expanding Tilesets Technique](https://github.com/pret/pokered/wiki/Expanding-Tilesets-Technique)
 - [Metric System](https://github.com/pret/pokered/wiki/Metric-System)
 - [Scripted Losses](https://github.com/pret/pokered/wiki/Scripted-Losses)
+- [Out of Bounds don't Crash the Game](https://github.com/pret/pokered/wiki/Out-of-Bounds-don't-Crash-the-Game)
 
 ## To do
 Feel free to contribute one of these!
