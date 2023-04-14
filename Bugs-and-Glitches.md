@@ -81,6 +81,7 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
   - [Tile collision detection while on certain tiles causes bad performance and strange behaviour if more tiles are added to collision arrays](#Tile-collision-detection-while-on-certain-tiles-causes-bad-performance-and-strange-behaviour-if-more-tiles-are-added-to-collision-arrays)
   - [Fix Trainer Fly Glitch](#Fix-Trainer-Fly-Glitch)
   - [Disable fishing and surfing in statues](#Disable-fishing-and-surfing-in-statues)
+  - [Stuck in the wall when following Oak to his Lab](#Stuck-in-the-wall-when-following-Oak-to-his-Lab)
 - [Graphics](#graphics)
   - [Sliding of trainer and Pokémon graphics can cause tearing](#sliding-of-trainer-and-pok%C3%A9mon-graphics-can-cause-tearing)
   - [The lower-right tile of Pokémon backsprites are deleted when sliding offscreen](#the-lower---right-tile-of-pok%C3%A9mon-backsprites-are-deleted-when-sliding-offscreen)
@@ -2244,6 +2245,37 @@ IsNextTileShoreOrWater:
 ...
 ```
 The main idea for the fix is done by skipping the check for shore tiles if we are using the `GYM` or `DOJO` tileset. You can also get rid of the file `data/tilesets/water_tilesets.asm` as it is no longer necessary.
+
+### Stuck in the wall when following Oak to his Lab
+
+scripts\PalletTown.asm:
+
+``` diff
+...
+	and a ; is the movement script over?
+	ret nz
+
++	; Check and see if we didn't make it to Oak's Lab
++	CheckEvent EVENT_FOLLOWED_OAK_INTO_LAB
++	jr nz, .followed_oak
++	; move player one tile left
++	ld hl, wd736
++	set 1, [hl]
++	ld a, $1
++	ld [wSimulatedJoypadStatesIndex], a
++	ld a, D_LEFT
++	ld [wSimulatedJoypadStatesEnd], a
++	xor a
++	ld [wSpritePlayerStateData1ImageIndex], a
++	jp StartSimulatingJoypadStates
+
++.followed_oak
+
+	; trigger the next script
+	ld a, 5
+	ld [wPalletTownCurScript], a
+...
+```
 
 ## Graphics
 
