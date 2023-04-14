@@ -37,7 +37,6 @@ Here's all we have so far:
 - [Type (Dark)](Add-a-new-Type)
 - [Item (Big Nugget)](Add-a-new-item)
 - [Move (Heart Stamp)](Add-a-new-move)
-- [(Advanced) Move](https://github.com/pret/pokered/wiki/(Advanced)-Move)
 - [Wild encounter slots](Wild-encounter-slots)
 - [Add a New Map to the Game](Add-a-New-Map-to-the-Game)
 - [Attack animation tiles](Attack-animation-tiles)
@@ -59,6 +58,7 @@ Here's all we have so far:
 - [Remove 25% chance for enemy stat down moves to miss](https://github.com/pret/pokered/wiki/Remove-25%25-chance-for-enemy-stat-down-moves-to-miss)
 - [Implement move priority system](https://github.com/pret/pokered/wiki/Implement-move-priority-system)
 - [Swift will not hit through fly or dig](https://github.com/pret/pokered/wiki/Swift-will-not-hit-through-fly-or-dig)
+- [Moves which conditionally double the base power](https://github.com/pret/pokered/wiki/Moves-which-conditionally-double-the-base-power)
 
 ## Upgrades to existing features
 - [Improve the Pokemon picture system](Improve-the-Pokemon-picture-system)
@@ -100,3 +100,8 @@ Feel free to contribute one of these!
 - How to add a new move effect (ex. attack and defense up)
 - Fix AI glitch of Sabrina's Alakazam only using Recover against other Psychic Pokemon
 - Effectively everything. We need to add tutorials.
+- Improvements to the AI (make it smarter).
+- Add weather effect moves. E.g. Sandstorm, Rain Dance, etc...
+- Held items
+- New Pokeballs. E.g. Fast ball, Heavy ball, Net ball, etc...
+- Make inventory larger?
