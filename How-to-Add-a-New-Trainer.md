@@ -1,4 +1,5 @@
-[constants\event_constants](https://github.com/pret/pokered/blob/master/constants/event_constants.asm):
+In this tutorial we will add a new trainer to the map. Specifically, we will add a Youngster to Route 1. We start by defining the event for when we beat this trainer so that we cannot fight him again. Make the following change to
+[constants\event_constants.asm](https://github.com/pret/pokered/blob/master/constants/event_constants.asm):
 ``` diff
 ...
 ; Pallet Town events
@@ -12,21 +13,21 @@
 	const EVENT_PALLET_AFTER_GETTING_POKEBALLS
 ...
 ```
-`OPP_<trainer class>` determines the trainer class.
-
-The number after `OPP_<trainer class>` is from [data\trainers\parties.asm](https://github.com/pret/pokered/blob/master/data/trainers/parties.asm) and determines the trainer's mon party.
-
-[data\maps\objects\Route1.asm](https://github.com/pret/pokered/blob/master/data/maps/objects/Route1.asm):
+We now would like to place the character into the game map. We do this by modifying [data\maps\objects\Route1.asm](https://github.com/pret/pokered/blob/master/data/maps/objects/Route1.asm) in the following way,
 ``` diff
 ...
 	def_object_events
 	object_event  5, 24, SPRITE_YOUNGSTER, WALK, UP_DOWN, 1 ; person
 	object_event 15, 13, SPRITE_YOUNGSTER, WALK, LEFT_RIGHT, 2 ; person
-+	object_event 10, 20, SPRITE_YOUNGSTER, STAY, RIGHT, 4, OPP_YOUNGSTER, 1
++	object_event 10, 20, SPRITE_YOUNGSTER, STAY, RIGHT, 3, OPP_YOUNGSTER, 1
 
 	def_warps_to ROUTE_1
 ...
 ```
+The first two numbers after `object_event` are the `x` and `y` coordinates where the trainer will appear. We count tiles from the top left tile of the map. That is, the top left tile of the map is represented by `0, 0`. So this new trainer will appear `10` tiles to the right and `20` tiles down. `SPRITE_YOUNGSTER` indicates that the Youngster overworld sprite is used. The overworld sprites are found in [gfx\sprites](https://github.com/pret/pokered/tree/master/gfx/sprites). `STAY` indicates that the NPC character will not move and `RIGHT` indicates the direction the trainer faces. The `3` after `RIGHT` indicates that this is the third object defined. 
+`OPP_<trainer class>` determines the trainer class, so we use `OPP_YOUNGSTER` for adding the Youngster. Lastly,
+the number after `OPP_YOUNGSTER` indicates which team this trainer will use and can be found in [data\trainers\parties.asm](https://github.com/pret/pokered/blob/master/data/trainers/parties.asm). Specifically, this will be the team of the first Youngster in that file.
+
 [ram\wram.asm](https://github.com/pret/pokered/blob/master/ram/wram.asm):
 ``` diff
 ...
