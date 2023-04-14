@@ -1,29 +1,23 @@
-This tutorial offers a collection of tutorials for implementing a variety of moves which have more complicated effects than those given in Pokemon Red/Blue.
-If you haven't done so already, make sure you understand the basics of how to add new move to the game by following [Add a new (basic)
-move](https://github.com/pret/pokered/wiki/Add-a-new-move). 
-This is largely a work in progress, and if you've already implemented a more advanced move, feel free to add it to this tutorial.
+In this tutorial, we implement several different moves all which have a conditional effect of doubling the base power of the move. Each of these moves have different conditions, but the code presented has been written as if we are implementing all of these moves.
+If you haven't done so already, make sure you understand the basics of how to add new move to the game by following the tutorial, [Move (Heart Stamp)](https://github.com/pret/pokered/wiki/Add-a-new-move). 
 
-**DISCLAIMER**: Keep in mind that modifcations to the battle engine could have unintended side effects.
+**DISCLAIMER**: Keep in mind that modifications to the battle engine could have unintended side effects.
 Debugging attempts have been made, but there could always be oversights. 
 If you discover any bugs with these implementations, please let me know on the Pret Discord channel (@Xillicis).
 
 # Contents
 
-1. [Moves that conditionally double power](#1-handling-fainted-pokemon)
-   - [Double power effect](#double-power-effect)
+1. [Double power effect](#double-power-effect)
    - [Payback](#payback)
    - [Assurance](#assurance)
    - [Venoshock](#venoshock)
-2. [Fake out](#2-fake-out)
 
-# 1. Moves that conditionally double power
+# 1. Double Power Effect
 These moves have a conditional effect of doubling the base power of the move. 
-We will begin by first implementing the move effect and then on how to handle each condition for the listed moves. The structure of the following code assumes you will be implementing all of the moves
-that have a double power effect. You will need to modify your code accordingly if you only want some 
+We begin by first implementing the move effect and then move on to how to handle each condition for the listed moves. The structure of the following code assumes you will be implementing all of the moves. You will need to modify your code accordingly if you only want some 
 of the new moves.
-
-## Double power effect
-To start, we will define our new move effect as `DOUBLE_POWER_EFFECT`.
+ 
+To start, we define our new move effect as `DOUBLE_POWER_EFFECT`.
 Open up [constants/move_effect_constants.asm](https://github.com/pret/pokered/blob/master/constants/move_effect_constants.asm#L85) and add the new effect towards the bottom,
 ```diff
 ...
@@ -35,11 +29,9 @@ Open up [constants/move_effect_constants.asm](https://github.com/pret/pokered/bl
 	const HYPER_BEAM_EFFECT          ; $50
 ...
 ```
-You can use any available location with `const_skip`, but the order does matter in *some* cases. In our case, we keep in mind that the new move effect follows `TWINEEDLE_EFFECT`. All new moves in this tutorial will need to be added in following this tutorial: [Add a new
-move](https://github.com/pret/pokered/wiki/Add-a-new-move) and make sure to set the move effect to
-`DOUBLE_POWER_EFFECT`.
+You can use any available location with `const_skip`, but the order does matter in *some* cases. In our case, we keep in mind that the new move effect follows `TWINEEDLE_EFFECT`. All of the new moves in this tutorial must be added by following the above mentioned tutorial; make sure to set the new move's effect to be `DOUBLE_POWER_EFFECT`.
 
-Now we will add the pointer to the new move effect.
+Now we add the pointer to the new move effect.
 Open up [data/moves/effects_pointers.asm](https://github.com/pret/pokered/blob/master/data/moves/effects_pointers.asm#L81)
 and make the change,
 ```diff
@@ -67,7 +59,7 @@ SpecialEffectsCont:
 ...
 ```
 This new move effect must come at the end.
-Lastly, we'll create an empty subroutine `DoublePowerEffect`, which will be filled depending on the moves you want to add.
+Lastly, we'll create an empty subroutine `DoublePowerEffect`, which is filled with the corresponding moves that you want to add.
 Open up [engine/battle/effects.asm](https://github.com/pret/pokered/blob/master/engine/battle/effects.asm#L968)
 ```diff
 ...
@@ -107,27 +99,23 @@ This doubling also applies if the opponent uses an item or switches Pokemon.
 
 If you haven't done so already, go ahead and add the `DARK` type to the
 game by following this tutorial: [Add a new type](https://github.com/pret/pokered/wiki/Add-a-new-Type).
-Then go ahead add the move `PAYBACK` by following this tutorial: [Add a new
-move](https://github.com/pret/pokered/wiki/Add-a-new-move) but give it
-the move effect, `DOUBLE_POWER_EFFECT`. 
 
-In order to track who used a move first, we will define a new variable in [ram/wram.asm](https://github.com/pret/pokered/blob/master/ram/wram.asm#L1277) called `wBattleInformation`,
+In order to track who used a move first, we will define a new variable in [ram/wram.asm](https://github.com/pret/pokered/blob/master/ram/wram.asm#L1197) called `wBattleInformation`,
 ```diff
 ...
-; bit 0 - toxic
-; bit 1 - light screen
-; bit 2 - reflect
-; bit 3 - transformed
-wPlayerBattleStatus3:: db
 
-+; bit 0 - Player went first
+; money received after battle = base money × level of last enemy mon
+wTrainerBaseMoney:: dw ; BCD
+
+wMissableObjectCounter:: db
+
+-	ds 1
+
++; bit 0 - If bit is zero then enemy went first, otherwise, player went first.
 +wBattleInformation:: db
-
-; always 0
-wEnemyStatsToDouble:: db
 ...
 ```
-This variable can be used for other moves in the future.
+This variable can be used for other moves in the future as well since there are 7 bits of information remaining.
 
 Next define the following constant in [constants/battle_constants.asm](https://github.com/pret/pokered/blob/master/constants/battle_constants.asm#L100)
 ```diff
@@ -403,6 +391,4 @@ Add the following additions to the subroutine `DoublePowerEffect`,
 ...
 ```
 This code loads in the opponents status and checks if they are poisoned. That's all for Venoshock.
-
-# 2. Fake out
 
