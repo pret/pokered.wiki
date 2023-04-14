@@ -70,6 +70,7 @@ Here's all we have so far:
 - [Adding Gender Selection](Adding-Gender-Selection-(original-tutorial-done-by-Mateo))
 - [Item Descriptions](https://github.com/pret/pokered/wiki/Item-Descriptions)
 - [Physical/Special Split](https://github.com/pret/pokered/wiki/Physical-Special-Split)
+- [Back Sprites 48x48](https://github.com/pret/pokered/wiki/Back-Sprites-48x48-(Like-GEN-2))
 
 ## Removing features
 - [Remove Artificial Save Delay](Remove-Artificial-Save-Delay)
