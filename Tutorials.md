@@ -38,12 +38,13 @@ Here's all we have so far:
 - [Item (Big Nugget)](Add-a-new-item)
 - [Move (Heart Stamp)](Add-a-new-move)
 - [Wild encounter slots](Wild-encounter-slots)
-- [Add a New Map to the Game](Add-a-New-Map-to-the-Game)
 - [Attack animation tiles](Attack-animation-tiles)
+- [Add a New Map to the Game](Add-a-New-Map-to-the-Game)
 - [Map Sprite](Add-a-new-map-sprite)
+- [Tileset](https://github.com/pret/pokered/wiki/Adding-a-new-Tileset)
 - [Trainer (Overworld)](https://github.com/pret/pokered/wiki/How-to-Add-a-New-Trainer)
-- [In-Game Trade](https://github.com/pret/pokered/wiki/Adding-an-In-Game-Trade)
 - [Trainer Class](https://github.com/pret/pokered/wiki/Trainer-Class)
+- [In-Game Trade](https://github.com/pret/pokered/wiki/Adding-an-In-Game-Trade)
 
 ## How to edit the...
 - [Town Map](Edit-the-Town-Map)
