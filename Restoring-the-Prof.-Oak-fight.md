@@ -25,12 +25,24 @@ Route1_TextPointers:
 +	dw Route1OakText
 ```
 
-Now to add the actual script! Put this at the end of `scripts/Route 1.asm`.
+Now to add the actual script! Put this at the end of `scripts/Route 1.asm`. There's also a neat Yes/No function so the player can prepare.
 ```diff
 +Route1OakText:
 +	text_asm
 +	ld hl, OakBeforeBattleText
 +	call PrintText
+
++	call YesNoChoice ; this whole bit doesn't work for some reason
++	ld a, [wCurrentMenuItem]
++	and a
++	jr nz, .refused
++	
++	ld hl, OakYes
++	call PrintText
++	ld c, BANK(Music_MeetMaleTrainer)
++	ld a, MUSIC_MEET_MALE_TRAINER
++	call PlayMusic
+
 +	ld hl, wd72d
 +	set 6, [hl]
 +	set 7, [hl]
@@ -137,7 +149,10 @@ def_warps_to ROUTE_1
 
 And that's it! You now have Prof. Oak restored.
 
-## Extra: Making Oak a post-game fight
+# Extras
+There's a lot you can do with Oak, so let's go over a few more bits.
+
+## Making Oak a post-game fight
 With how strong Oak's team is, it's commonly theorised that Oak was to be a post-game boss fight. In my implementation, I had it so his Route 1 appearance was hidden until you beat the Rival, so you could see and talk to him in the post-game. Here's how that works!
 
 In `constants/hide_show_constants.asm`...
@@ -193,12 +208,29 @@ ld a, HS_CERULEAN_CAVE_GUY
 ```
 This'll have Oak show himself right after you beat the Rival and see the end credits.
 
+# Make Oak play the Champion theme
+Bit awkward having just a trainer battle theme, innit? 
+
+In audio/play_battle_audio.asm`...
+```diff
+.notGymLeaderBattle
+	ld a, [wCurOpponent]
+	cp OPP_ID_OFFSET
+	jr c, .wildBattle
+	cp OPP_LORELEI ; elite four now play the gym leader battle theme
+	jr z, .Elite4Battle
+	cp OPP_BRUNO
+	jr z, .Elite4Battle
+	cp OPP_AGATHA
+	jr z, .Elite4Battle
++	cp OPP_PROF_OAK ; may as well, right?
++	jr z, .finalBattle 
+```
+This is amongst a ton of silly cp functions, as long as it's something like that you're fine.
+
 ## Conclusion
 And that's that! There is definitely a few other things you could do, such as;
-* Making my implementation have a Yes-or-No menu.
-* Improving Oak's team. You'll be looking for `data/trainers/parties.asm`. 
-** You could also implement the special moves function that pokeyellow uses if you're crazy.
-* Giving Oak the Gym Battle or Rival themes himself. You'll be looking for `audio/play_battle_music.asm`. 
+* Improving Oak's team. You'll be looking for `data/trainers/parties.asm`. You could also implement the special moves function that pokeyellow uses if you're crazy.
 * Giving him dedicated AI using items; you'll be looking for using `engine/battle/trainer_ai.asm`.
 
 Hope this helps!
