@@ -193,6 +193,7 @@ The game gives you five possible texts, which you replace TEXTTHINGHERE with;
 * BookOrSculptureText
 * ElevatorText
 * PokemonStuffText
+
 The text can be edited in `text_2.asm` - note that each line has a 17-character limit. You can add more text and define it in `text_predefpointers.asm` if that strikes your fancy. 
 
 ## Ledges
