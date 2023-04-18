@@ -58,6 +58,29 @@ Two additional notes on grass tiles:
 * If you're working with grass blocks, while you may be scared as there is only space for one tile, **you only need to note the bottom-right one**. The game checks that, and will then assume everything is fine. It doesn't even need to be symmetrical on the part that goes over Red, so you can make the grass more detailed if you want.
 * If you want multiple grass tiles, you're likely going to need to either hardcode how that tileset will work somewhere else, or cry as you change how every tileset works, likely editing the macro or something.
 
+If you have issues getting encounters on elaborate grass blocks, you can always hardcode it to work in `engine/battle/wild_encounters.asm`! This also works for water, if you just swap `wGrassRate` to `wWaterRate`.
+```diff
+; determine if wild pokemon can appear in the half-block we're standing in
+; is the bottom right tile (9,9) of the half-block we're standing in a grass/water tile?
+	hlcoord 9, 9
+	ld c, [hl]
+	ld a, [wGrassTile]
+	cp c
+	ld a, [wGrassRate]
+	jr z, .CanEncounter
++	
++	cp NAMEHERE
++	ld a, $?? ; Bottom-right tile ID
++	cp c
++	ld a, [wGrassRate]
++	jr z, .CanEncounter
++	
+	ld a, $14 ; in all tilesets with a water tile, this is its id
+	cp c
+	ld a, [wWaterRate]
+	jr z, .CanEncounter
+```
+
 Oh, and if your tileset has water, define it in `water_tilesets.asm`. Just do it.
 ```diff
 ; tilesets with water
