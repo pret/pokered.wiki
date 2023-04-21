@@ -79,6 +79,7 @@ Here's all we have so far:
 - [Remove SHIFT Mode](Remove-SHIFT-Mode)
 - [Remove Redundant TrainerNamePointers](https://github.com/pret/pokered/wiki/Remove-Redundant-TrainerNamePointers)
 - [Remove Redundant Card Key Function](https://github.com/pret/pokered/wiki/Remove-Redundant-Card-Key-Function)
+- [Remove Some Japanese Text Grammar Functions(data\moves\grammar.asm)](https://github.com/pret/pokered/wiki/Remove-Some-Japanese-Text-Grammar-Functions)
 - [Remove Unused Tile in gfx/overworld/fishing_rod.png](https://github.com/pret/pokered/wiki/Remove-Unused-Tile-in-gfx-overworld-fishing_rod.png)
 - [Remove Dakutens and Handakutens feature](https://github.com/pret/pokered/wiki/Remove-Dakutens-and-Handakutens-feature)
 - [Remove Japanese Opening Quote and put BOLD P in gfx/font/font_battle_extra.png](https://github.com/pret/pokered/wiki/Remove-Japanese-Opening-Quote-and-put-BOLD-P-in-gfx-font-font_battle_extra.png)
