@@ -45,6 +45,7 @@ Here's all we have so far:
 - [Trainer (Overworld)](https://github.com/pret/pokered/wiki/How-to-Add-a-New-Trainer)
 - [Trainer Class](https://github.com/pret/pokered/wiki/Trainer-Class)
 - [In-Game Trade](https://github.com/pret/pokered/wiki/Adding-an-In-Game-Trade)
+- [Add a new party menu icon](https://github.com/pret/pokered/wiki/Add-a-new-party-menu-icon)
 
 ## How to edit the...
 - [Town Map](Edit-the-Town-Map)
