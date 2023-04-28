@@ -1,8 +1,6 @@
 In the japanese versions, the Trainer Card display the names of Gym Leaders above face. Instead removing relevant code, the name graphics were erased.
 
-Delete [gfx/trainer_card/blank_leader_names.png](https://github.com/pret/pokered/blob/master/gfx/trainer_card/blank_leader_names.png) and `blank_leader_names.2bpp`.
-
-[gfx/trainer_card.asm](https://github.com/pret/pokered/blob/master/gfx/trainer_card.asm):
+## [gfx\trainer_card.asm](https://github.com/pret/pokered/blob/master/gfx/trainer_card.asm)
 
 ``` diff
 TrainerInfoTextBoxTileGraphics:  INCBIN "gfx/trainer_card/trainer_info.2bpp"
@@ -15,7 +13,9 @@ CircleTile: INCBIN "gfx/trainer_card/circle_tile.2bpp"
 BadgeNumbersTileGraphics: INCBIN "gfx/trainer_card/badge_numbers.2bpp"
 ```
 
-[engine/menus/draw_badges.asm](https://github.com/pret/pokered/blob/master/engine/menus/draw_badges.asm):
+Delete [gfx\trainer_card\blank_leader_names.png](https://github.com/pret/pokered/blob/master/gfx/trainer_card/blank_leader_names.png).
+
+## [engine\menus\draw_badges.asm](https://github.com/pret/pokered/blob/master/engine/menus/draw_badges.asm)
 
 ``` diff
 DrawBadges:
@@ -82,7 +82,7 @@ DrawBadges:
 ...
 ```
 
-[engine/menus/start_sub_menus.asm](https://github.com/pret/pokered/blob/master/engine/menus/start_sub_menus.asm):
+## DrawTrainerInfo in [engine\menus\start_sub_menus.asm](https://github.com/pret/pokered/blob/master/engine/menus/start_sub_menus.asm)
 
 ``` diff
 ...
