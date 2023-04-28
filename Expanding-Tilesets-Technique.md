@@ -1,8 +1,8 @@
 First, this code not has development for me. This code is from Dannye, Rangi42 (in Red Star/Blue Star) and I think others persons from iimarckus, but I don't remenber who.
 
-At a first moment, let see the tiles in vChars2 who are used in vanilla RGBY and move they to [gfx/font/font.png](https://github.com/pret/pokered/blob/master/gfx/font/font.png).
+At a first moment, let see the tiles in `vChars2` who are used in vanilla RGBY and move they to [gfx\font\font.png](https://github.com/pret/pokered/blob/master/gfx/font/font.png).
 
-Obs.: in [gfx/font/font.png](https://github.com/pret/pokered/blob/master/gfx/font/font.png) you don't need to let a empty space for space between words. This space is the last tile in [gfx/font/font_extra.png](https://github.com/pret/pokered/blob/master/gfx/font/font_extra.png).
+Obs.: in [gfx\font\font.png](https://github.com/pret/pokered/blob/master/gfx/font/font.png) you don't need to let a empty space for space between words. This space is the last tile in [gfx\font\font_extra.png](https://github.com/pret/pokered/blob/master/gfx/font/font_extra.png).
 
 Use [charmap.asm](https://github.com/pret/pokered/blob/master/charmap.asm) to know tile's number in the VRAM.
 
@@ -16,13 +16,15 @@ A 8x8 tile complete unused in vanilla.
 ![opcion](https://user-images.githubusercontent.com/71769330/210027116-cff97a5d-0553-48a0-9c1c-9317674e3639.png)
 A 8x8 tile with limited use, you choose if want to remove.
 
-## [gfx/font/font.png](https://github.com/pret/pokered/blob/master/gfx/font/font.png)
+## [gfx\font\font.png](https://github.com/pret/pokered/blob/master/gfx/font/font.png)
 
 ![font](https://user-images.githubusercontent.com/71769330/210029781-35e6328b-f760-4181-ba3d-e99539a20a63.png)
 
-Limited use: `[` and `]` are only used in the Naming Screen ([data/text/alphabets.asm](https://github.com/pret/pokered/blob/master/data/text/alphabets.asm)).
+## Limited use: 
 
-`(` and `)` only are used in [data/text/alphabets.asm](https://github.com/pret/pokered/blob/master/data/text/alphabets.asm) and `_Museum2FText7` in [text/Museum2F.asm](https://github.com/pret/pokered/blob/master/text/Museum2F.asm):
+`[` and `]` are only used in the Naming Screen ([data\text\alphabets.asm](https://github.com/pret/pokered/blob/master/data/text/alphabets.asm)).
+
+`(` and `)` only are used in [data\text\alphabets.asm](https://github.com/pret/pokered/blob/master/data/text/alphabets.asm) and `_Museum2FText7` in [tex\Museum2F.asm](https://github.com/pret/pokered/blob/master/text/Museum2F.asm):
 
 ``` diff
 ...
@@ -33,7 +35,7 @@ _Museum2FText7::
 	done
 ```
 
-`;` only used in [data/text/alphabets.asm](https://github.com/pret/pokered/blob/master/data/text/alphabets.asm) and `_Mansion4Text7` in [text/PokemonMansionB1F.asm](https://github.com/pret/pokered/blob/master/text/PokemonMansionB1F.asm), one diary in Cinnabar's Mansion. This is odd, because the others diarys use `:` (typo?):
+`;` only used in [data\text\alphabets.asm](https://github.com/pret/pokered/blob/master/data/text/alphabets.asm) and `_Mansion4Text7` in [text\PokemonMansionB1F.asm](https://github.com/pret/pokered/blob/master/text/PokemonMansionB1F.asm), one diary in Cinnabar's Mansion. This is odd, because the others diarys use `:` (typo?):
 
 ``` diff
 ...
@@ -48,7 +50,7 @@ _Mansion4Text7::
 	cont "tendencies..."
 	done
 ```
-That second `.` (next to `/`, known in [charmap.asm](https://github.com/pret/pokered/blob/master/charmap.asm) as `<DOT>`) is used in [data/text/alphabets.asm](https://github.com/pret/pokered/blob/master/data/text/alphabets.asm), beyond [engine/movies/trade2.asm](https://github.com/pret/pokered/blob/master/engine/movie/trade2.asm):
+That second `.` (next to `/`, known in [charmap.asm](https://github.com/pret/pokered/blob/master/charmap.asm) as `<DOT>`) is used in [data\text\alphabets.asm](https://github.com/pret/pokered/blob/master/data/text/alphabets.asm), beyond [engine\movies\trade2.asm](https://github.com/pret/pokered/blob/master/engine/movie/trade2.asm):
 
 ``` diff
 ...
@@ -60,7 +62,7 @@ Trade_MonInfoText:
 -	next "<ID>№<DOT>@"
 +       next "<ID>№.@"
 ```
-in [engine/menus/pokedex.asm](https://github.com/pret/pokered/blob/master/engine/menus/pokedex.asm):
+in [engine\menus\pokedex.asm](https://github.com/pret/pokered/blob/master/engine/menus/pokedex.asm):
 
 ``` diff
 ...
@@ -101,7 +103,7 @@ ShowPokedexDataInternal:
 	call TextCommandProcessor ; print pokedex description text
 ...
 ```
-and finally in  [engine/pokemon/status_screen.asm](https://github.com/pret/pokered/blob/master/engine/pokemon/status_screen.asm):
+and finally in  [engine\pokemon\status_screen.asm](https://github.com/pret/pokered/blob/master/engine/pokemon/status_screen.asm):
 
 ``` diff
 ...
@@ -122,9 +124,11 @@ StatusScreen:
 
 The diference between the `<DOT>` to the default final point `.` next to `ァ` (katakana small "a") is one pixel to the right.
 
-Unused tiles: `ァ` (katakana small "a"), `ゥ` (katakana small "u"), `ェ` (katakana small "e").
+## Unused tiles: 
 
-The empty space below `z` is `の` in the japanese version (hiragana "no") and it remains in the nickname screen, as you can see in PrintNamingText in [engine/menus/naming_screen.asm](https://github.com/pret/pokered/blob/master/engine/menus/naming_screen.asm): 
+`ァ` (katakana small "a"), `ゥ` (katakana small "u"), `ェ` (katakana small "e").
+
+The empty space below `z` is `の` in the japanese version (hiragana "no") and it remains in the nickname screen, as you can see in `PrintNamingText` in [engine\menus\naming_screen.asm](https://github.com/pret/pokered/blob/master/engine/menus/naming_screen.asm): 
 
 ![i](https://user-images.githubusercontent.com/71769330/210029763-7057161b-0870-48e1-9bf3-be0daa428e18.png)
 
@@ -180,17 +184,21 @@ PrintNamingText:
 
 ![bezetaczio](https://user-images.githubusercontent.com/71769330/210101182-f4992e5d-9a72-4219-add1-a7ecd0a69aaa.png)
 
-## [gfx/font/font_battle_extra.png](https://github.com/pret/pokered/blob/master/gfx/font/font_battle_extra.png)
+## [gfx\font\font_battle_extra.png](https://github.com/pret/pokered/blob/master/gfx/font/font_battle_extra.png)
 
 This font is load in Battle Scene, Pokémon Party, Mon's Status Screens, when you Startup the PC and Naming Screen.
 
 ![font_battle_extra](https://user-images.githubusercontent.com/71769330/210029917-981e0130-98f9-45f7-b3fe-fbf2b96f76b0.png)
 
-Limited use: `『` (japanese opening quote) this tile itself is unused, but when you see the 2nd page in Status Screen the BOLD P to print `PP` is load above this one. You can make [this tutorial](https://github.com/pret/pokered/wiki/Remove-Japanese-Opening-Quote-and-put-BOLD-P-in-gfx-font-font_battle_extra.png) to remove [gfx/font/P.png](https://github.com/pret/pokered/blob/master/gfx/font/P.png) and move his to [gfx/font/font_battle_extra.png](https://github.com/pret/pokered/blob/master/gfx/font/font_battle_extra.png).
+## Limited use: 
 
-`┌`, `─`, `┐`, `│`, `└`, `┘` and ` ` (tiles for Text Box and the empty space) that ones are complete desnecessary since they are load above the ones from [gfx/font/font_extra.png](https://github.com/pret/pokered/blob/master/gfx/font/font_extra.png).
+`『` (japanese opening quote) this tile itself is unused, but when you see the 2nd page in Status Screen the BOLD P to print `PP` is load above this one. You can make [this tutorial](https://github.com/pret/pokered/wiki/Remove-Japanese-Opening-Quote-and-put-BOLD-P-in-gfx-font-font_battle_extra.png) to remove [gfx\font\P.png](https://github.com/pret/pokered/blob/master/gfx/font/P.png) and move his to [gfx\font\font_battle_extra.png](https://github.com/pret/pokered/blob/master/gfx/font/font_battle_extra.png).
 
-Unused tiles: `…` (japanese ellipsis). This is mencioned in [home/text.asm](https://github.com/pret/pokered/blob/master/home/text.asm), but I don't known what this means, I just replace with another random character:
+`┌`, `─`, `┐`, `│`, `└`, `┘` and ` ` (tiles for Text Box and the empty space) that ones are complete desnecessary since they are load above the ones from [gfx\font\font_extra.png](https://github.com/pret/pokered/blob/master/gfx/font/font_extra.png).
+
+## Unused tiles: 
+
+`…` (japanese ellipsis). This is mencioned in [home\text.asm](https://github.com/pret/pokered/blob/master/home/text.asm), but I don't known what this means, I just replace with another random character:
 
 ``` diff
 ...
@@ -250,11 +258,13 @@ TextCommand_WAIT_BUTTON::
 ...
 ```
 
-The two others indent/hyphen are underscore tiles used in [engine/menus/naming_screen.asm](https://github.com/pret/pokered/blob/master/engine/menus/naming_screen.asm). There's no charmap for they.
+The two others indent/hyphen are underscore tiles used in [engine\menus\naming_screen.asm](https://github.com/pret/pokered/blob/master/engine/menus/naming_screen.asm). There's no charmap for they.
+
+## Edited [gfx\font\font_battle_extra.png](https://github.com/pret/pokered/blob/master/gfx/font/font_battle_extra.png)
 
 ![ii](https://user-images.githubusercontent.com/71769330/210035034-704df74a-bc7f-47cf-bba5-26ac6361debe.png)
 
-If your [gfx/font/font_extra.png](https://github.com/pret/pokered/blob/master/gfx/font/font_extra.png) become like above, your [engine/menus/naming_screen.asm](https://github.com/pret/pokered/blob/master/engine/menus/naming_screen.asm) need to be supposed like this:
+If your [gfx\font\font_extra.png](https://github.com/pret/pokered/blob/master/gfx/font/font_extra.png) become like above, your [engine\menus\naming_screen.asm](https://github.com/pret/pokered/blob/master/engine/menus/naming_screen.asm) need to be supposed like this:
 
 ``` diff
 ...
@@ -305,17 +315,19 @@ CalcStringLength:
 ...
 ```
 
-## [gfx/font/font_extra.png](https://github.com/pret/pokered/blob/master/gfx/font/font_extra.png)
+## [gfx\font\font_extra.png](https://github.com/pret/pokered/blob/master/gfx/font/font_extra.png)
 
 This font is load in Overworld.
 
 ![font_extra](https://user-images.githubusercontent.com/71769330/210024806-2067036c-d7d9-4bd9-9a0f-df4f9e7f96e3.png)
 
-Unused tiles: the BOLD incomplete alphabet `A`, `B`, `C`, `D`, `E`, `F`, `G`, `H`, `I`, `L`, `M`. Probably this has come from Yoshi no Tamago (JP)/Yoshi (US)/Mario & Yoshi (EU), who too has developt earlier by Game Freak, as seen [here](https://tcrf.net/Development:Pok%C3%A9mon_Red_and_Blue/Sprites#Miscellaneous_Graphics). 
+## Unused tiles: 
+
+The BOLD incomplete alphabet `A`, `B`, `C`, `D`, `E`, `F`, `G`, `H`, `I`, `L`, `M`. Probably this has come from Yoshi no Tamago (JP)/Yoshi (US)/Mario & Yoshi (EU), who too has developt earlier by Game Freak, as seen [here](https://tcrf.net/Development:Pok%C3%A9mon_Red_and_Blue/Sprites#Miscellaneous_Graphics). 
 
 `ぃ` (hiragana small "i"), `ぅ` (hiragana small "u"), `‘`, `’`, `“`, `”`, `·`, `…`, `ぁ` (hiragana small "a"), `ぇ` (hiragana small "e") and `ぉ` (hiragana small "o").
 
-The Bold `V` and `S` has used in the Link Battle Screen ([engine/battle/link_battle_versus_text.asm](https://github.com/pret/pokered/blob/master/engine/battle/link_battle_versus_text.asm)):
+The BOLD `V` and `S` has used in the Link Battle Screen ([engine\battle\link_battle_versus_text.asm](https://github.com/pret/pokered/blob/master/engine/battle/link_battle_versus_text.asm)):
 
 ``` diff
 ; display "[player] VS [enemy]" text box with pokeballs representing their parties next to the names
@@ -345,7 +357,7 @@ DisplayLinkBattleVersusTextBox:
 	jp DelayFrames
 ```
 
-The alternative : (known in [charmap.asm](https://github.com/pret/pokered/blob/master/charmap.asm) as `<COLON>`) is used to print Time in [engine/movie/hall_of_fame.asm](https://github.com/pret/pokered/blob/master/engine/movie/hall_of_fame.asm):
+The alternative `:` (known in [charmap.asm](https://github.com/pret/pokered/blob/master/charmap.asm) as `<COLON>`) is used in `PrintPlayTime` in [engine\movie\hall_of_fame.asm](https://github.com/pret/pokered/blob/master/engine/movie/hall_of_fame.asm):
 
 ``` diff
 ...
@@ -377,7 +389,7 @@ HoFDisplayPlayerStats:
 ...
 ```
 
-in [engine/menus/main_menu.asm](https://github.com/pret/pokered/blob/master/engine/menus/main_menu.asm):
+in [engine\menus\main_menu.asm](https://github.com/pret/pokered/blob/master/engine/menus/main_menu.asm):
 
 ``` diff
 ...
@@ -394,7 +406,7 @@ PrintPlayTime:
 ...
 ```
 
-in [engine/menus/start_sub_menus.asm](https://github.com/pret/pokered/blob/master/engine/menus/start_sub_menus.asm):
+in [engine\menus\start_sub_menus.asm](https://github.com/pret/pokered/blob/master/engine/menus/start_sub_menus.asm):
 
 ``` diff
 ...
@@ -424,7 +436,7 @@ TrainerInfo_FarCopyData:
 ...
 ```
 
-and in `_DexRatingText` in [data/text/text_2.asm](https://github.com/pret/pokered/blob/master/data/text/text_2.asm):
+and in `_DexRatingText` in [data\text\text_2.asm](https://github.com/pret/pokered/blob/master/data/text/text_2.asm):
 
 ``` diff
 ...
@@ -479,7 +491,7 @@ Now delete unused staff in [charmap.asm](https://github.com/pret/pokered/blob/ma
 ...
 ```
 
-## [gfx/battle/battle_hud_2.png](https://github.com/pret/pokered/blob/master/gfx/battle/battle_hud_2.png)
+## [gfx\battle\battle_hud_2.png](https://github.com/pret/pokered/blob/master/gfx/battle/battle_hud_2.png)
 
 This is one of three Battle Huds who obviously load in Battle Scene.
 
@@ -489,7 +501,7 @@ Unused tiles: `…` (japanese ellipsis).
 
 ![okami-san](https://user-images.githubusercontent.com/71769330/210099400-e8d6a8fd-9e6d-4aa9-bda6-34c2c6f5abfa.png)
 
-Making the above alternance, now go to [engine/battle/draw_hud_pokeball_gfx.asm](https://github.com/pret/pokered/blob/master/engine/battle/draw_hud_pokeball_gfx.asm) and make that edit:
+Making the above alternance, now go to [engine\battle\draw_hud_pokeball_gfx.asm](https://github.com/pret/pokered/blob/master/engine/battle/draw_hud_pokeball_gfx.asm) and make that edit:
 
 ``` diff
 ...
@@ -527,15 +539,15 @@ PlaceHUDTiles:
 	ret
 ...
 ```
-## [gfx/battle/battle_hud_1.png](https://github.com/pret/pokered/blob/master/gfx/battle/battle_hud_1.png) and [gfx/battle/battle_hud_3.png](https://github.com/pret/pokered/blob/master/gfx/battle/battle_hud_3.png)
+## [gfx\battle\battle_hud_1.png](https://github.com/pret/pokered/blob/master/gfx/battle/battle_hud_1.png) and [gfx\battle\battle_hud_3.png](https://github.com/pret/pokered/blob/master/gfx/battle/battle_hud_3.png)
 
 ![battle_hud_1](https://user-images.githubusercontent.com/71769330/210099065-1e47c423-b2ef-4a2a-b803-dd5c2e49b84c.png)
 
 ![battle_hud_3](https://user-images.githubusercontent.com/71769330/210099069-3dc836e5-b27c-4bc0-aca8-a105cae04b11.png)
 
-Limited use: `<LV>` (level symbol), lower-left triangle tile of the HUD (no charmap) and lower-right triangle tile of the HUD (no charmap) are complete desnecessary since they are load above the ones from [gfx/font/font_battle_extra.png](https://github.com/pret/pokered/blob/master/gfx/font/font_battle_extra.png).
+Limited use: `<LV>` (level symbol), lower-left triangle tile of the HUD (no charmap) and lower-right triangle tile of the HUD (no charmap) are complete desnecessary since they are load above the ones from [gfx\font\font_battle_extra.png](https://github.com/pret/pokered/blob/master/gfx/font/font_battle_extra.png).
 
-You only need to edit [engine/pokemon/status_screen.asm](https://github.com/pret/pokered/blob/master/engine/pokemon/status_screen.asm):
+You only need to edit [engine\pokemon\status_screen.asm](https://github.com/pret/pokered/blob/master/engine/pokemon/status_screen.asm):
 
 ``` diff
 ...
@@ -581,7 +593,7 @@ StatusScreen:
 
 ## Expanding Tileset
 
-Determine tileset's maximum tile number in [home/overworld.asm](https://github.com/pret/pokered/blob/master/home/overworld.asm):
+Determine tileset's maximum tile number in [home\overworld.asm](https://github.com/pret/pokered/blob/master/home/overworld.asm):
 
 ``` diff
 ...
@@ -603,9 +615,9 @@ LoadTilesetTilePatternData::
 ...
 ```
 
-Now determine where [gfx/font/font_extra.png](https://github.com/pret/pokered/blob/master/gfx/font/font_extra.png) is loaded in VRAM. 
+Now determine where [gfx\font\font_extra.png](https://github.com/pret/pokered/blob/master/gfx/font/font_extra.png) is loaded in VRAM. 
 
-Go to [home/load_font.asm](https://github.com/pret/pokered/blob/master/home/load_font.asm):
+Go to [home\load_font.asm](https://github.com/pret/pokered/blob/master/home/load_font.asm):
 
 ``` diff
 ...
@@ -631,7 +643,7 @@ LoadHpBarAndStatusTilePatterns::
 ...
 ```
 
-If you don't edit [engine/overworld/movement.asm](https://github.com/pret/pokered/blob/master/engine/overworld/movement.asm), characters above the new tiles will dissapears:
+If you don't edit [engine\overworld\movement.asm](https://github.com/pret/pokered/blob/master/engine/overworld/movement.asm), characters above the new tiles will dissapears:
 
 ``` diff
 -DEF MAP_TILESET_SIZE EQU $60
@@ -642,9 +654,9 @@ UpdatePlayerSprite:
 ```
 The last thing now.
 
-We need to use the function `call ReloadMapData` to some menus don't be load above the new tileset space.
+We need to use the functions `call ReloadMapData` or `call ReloadTilesetTilePatterns` to some menus don't be load above the new tileset space.
 
-[engine/overworld/cut.asm](https://github.com/pret/pokered/blob/master/engine/overworld/cut.asm):
+[engine\overworld\cut.asm](https://github.com/pret/pokered/blob/master/engine/overworld/cut.asm):
 
 ``` diff
 ...
@@ -658,7 +670,7 @@ We need to use the function `call ReloadMapData` to some menus don't be load abo
 ...
 ```
 
-[engine/menus/start_sub_menus.asm](https://github.com/pret/pokered/blob/master/engine/menus/start_sub_menus.asm):
+[engine\menus\start_sub_menus.asm](https://github.com/pret/pokered/blob/master/engine/menus/start_sub_menus.asm):
 
 ``` diff
 ...
@@ -745,7 +757,7 @@ ErasePartyMenuCursors::
 	pop af
 ```
 
-[engine/menus/naming_screen.asm](https://github.com/pret/pokered/blob/master/engine/menus/naming_screen.asm):
+[engine\menus\naming_screen.asm](https://github.com/pret/pokered/blob/master/engine/menus/naming_screen.asm):
 
 ``` diff
 AskName:
@@ -789,7 +801,7 @@ AskName:
 ...
 ```
 
-[engine/items/town_map.asm](https://github.com/pret/pokered/blob/master/engine/items/town_map.asm):
+[engine\items\town_map.asm](https://github.com/pret/pokered/blob/master/engine/items/town_map.asm):
 
 ``` diff
 ...
@@ -814,7 +826,7 @@ DrawPlayerOrBirdSprite:
 ...
 ```
 
-[scripts/NameRatersHouse.asm](https://github.com/pret/pokered/blob/master/scripts/NameRatersHouse.asm):
+[scripts\NameRatersHouse.asm](https://github.com/pret/pokered/blob/master/scripts/NameRatersHouse.asm):
 
 ``` diff
 ...
@@ -840,7 +852,7 @@ DrawPlayerOrBirdSprite:
 ...
 ```
 
-[scripts/Daycare.asm](https://github.com/pret/pokered/blob/master/scripts/Daycare.asm):
+[scripts\Daycare.asm](https://github.com/pret/pokered/blob/master/scripts/Daycare.asm):
 
 ``` diff
 ...
@@ -866,7 +878,7 @@ DrawPlayerOrBirdSprite:
 ...
 ```
 
-[engine/events/diploma.asm](https://github.com/pret/pokered/blob/master/engine/events/diploma.asm):
+[engine\events\diploma.asm](https://github.com/pret/pokered/blob/master/engine/events/diploma.asm):
 
 ``` diff
 ...
@@ -943,7 +955,7 @@ note who I have centered the `.`, diffent from vanilla, and I removed the `<DOT>
 
 The last square tile represent the last tile who you can use.
 
-When you let bigger the [gfx/tilesets/overworld.png](https://github.com/pret/pokered/blob/master/gfx/tilesets/overworld.png) like above, will pass the ROMX limit. You can move to a new SECTION in [gfx/tilesets.asm](https://github.com/pret/pokered/blob/master/gfx/tilesets.asm):
+When you let bigger the [gfx\tilesets\overworld.png](https://github.com/pret/pokered/blob/master/gfx/tilesets/overworld.png) like above, will pass the `ROMX` limit. You can move to a new `SECTION` in [gfx\tilesets.asm](https://github.com/pret/pokered/blob/master/gfx/tilesets.asm):
 
 ``` diff
 SECTION "Tilesets 1", ROMX
