@@ -1,5 +1,6 @@
-This code made the Elite Four members (Lorelei, Bruno, Agatha and Lance) play the Battle! Vs. Gym Leader instead Normal Trainer Battle.
-## go to PlayBattleMusic.notGymLeaderBattle in [audio/play_battle_music.asm](https://github.com/pret/pokered/blob/master/audio/play_battle_music.asm)
+This code made the Elite Four members (Lorelei, Bruno, Agatha and Lance) play the MUSIC_GYM_LEADER_BATTLE instead MUSIC_TRAINER_BATTLE.
+
+## PlayBattleMusic.notGymLeaderBattle in [audio/play_battle_music.asm](https://github.com/pret/pokered/blob/master/audio/play_battle_music.asm)
 ``` diff
 .notGymLeaderBattle
 	ld a, [wCurOpponent]
@@ -46,22 +47,21 @@ For edit Defeated Music:
 	cp RIVAL3 ; final battle against rival
 -	jr nz, .notrival
 +	jr z, .special1998
-+	cp ELITE_FOUR1
++	cp LORELEI
 +	jr z, .special1998
-+	cp ELITE_FOUR2
++	cp BRUNO
 +	jr z, .special1998
-+	cp ELITE_FOUR3
++	cp AGATHA
 +	jr z, .special1998
-+	cp ELITE_FOUR4
-+	jr nz, .nadaespecial
++	cp LANCE
++	jr nz, .notrival
 .special1998
 	ld b, MUSIC_DEFEATED_GYM_LEADER
 +	cp RIVAL3 ; final battle against rival
-+	jr nz, .nadaespecial
++	jr nz, .notrival
 	ld hl, wFlags_D733
 	set 1, [hl]
--.notrival
-+.nadaespecial
+.notrival
 	ld a, [wLinkState]
 	cp LINK_STATE_BATTLING
 	ld a, b
