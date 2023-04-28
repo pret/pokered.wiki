@@ -6,6 +6,10 @@ When you exit from map's limit, it will be infinitily repeated.
 
 ``` diff
 ...
+; if no matching warp was found
+CheckMapConnections::
+.checkWestMap
+	ld a, [wXCoord]
 	cp $ff
 	jr nz, .checkEastMap
 	ld a, [wWestConnectedMap]
