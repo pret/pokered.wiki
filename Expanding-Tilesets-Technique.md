@@ -4,7 +4,7 @@ At a first moment, let see the tiles in `vChars2` who are used in vanilla RGBY a
 
 Obs.: in [gfx\font\font.png](https://github.com/pret/pokered/blob/master/gfx/font/font.png) you don't need to let a empty space for space between words. This space is the last tile in [gfx\font\font_extra.png](https://github.com/pret/pokered/blob/master/gfx/font/font_extra.png).
 
-Use [charmap.asm](https://github.com/pret/pokered/blob/master/charmap.asm) to know tile's number in the VRAM.
+Use [charmap.asm](https://github.com/pret/pokered/blob/master/charmap.asm) to know tile's number in the `VRAM`.
 
 Here some tiles than can be replaced:
 
@@ -50,7 +50,15 @@ _Mansion4Text7::
 	cont "tendencies..."
 	done
 ```
-That second `.` (next to `/`, known in [charmap.asm](https://github.com/pret/pokered/blob/master/charmap.asm) as `<DOT>`) is used in [data\text\alphabets.asm](https://github.com/pret/pokered/blob/master/data/text/alphabets.asm), beyond [engine\movies\trade2.asm](https://github.com/pret/pokered/blob/master/engine/movie/trade2.asm):
+That second `.` (next to `/`, known in [charmap.asm](https://github.com/pret/pokered/blob/master/charmap.asm) as `<DOT>`) is used in [data\text\alphabets.asm](https://github.com/pret/pokered/blob/master/data/text/alphabets.asm).
+
+The diference between the `<DOT>` to the default final point `.` next to `ァ` (katakana small "a") is one pixel to the right.
+
+In the japanese version, the standard final point `。` is the equivalent to `.` in the international versions. The `<DOT>` is used to the others menus.
+
+![.oilesbi](https://user-images.githubusercontent.com/71769330/235185977-4dc3a498-fd3d-409a-9258-333c715a606e.png)
+
+[engine\movies\trade2.asm](https://github.com/pret/pokered/blob/master/engine/movie/trade2.asm):
 
 ``` diff
 ...
@@ -62,7 +70,7 @@ Trade_MonInfoText:
 -	next "<ID>№<DOT>@"
 +       next "<ID>№.@"
 ```
-in [engine\menus\pokedex.asm](https://github.com/pret/pokered/blob/master/engine/menus/pokedex.asm):
+[engine\menus\pokedex.asm](https://github.com/pret/pokered/blob/master/engine/menus/pokedex.asm):
 
 ``` diff
 ...
@@ -121,8 +129,6 @@ StatusScreen:
 	ld [hl], "№"
 ...
 ```
-
-The diference between the `<DOT>` to the default final point `.` next to `ァ` (katakana small "a") is one pixel to the right.
 
 ## Unused tiles: 
 
@@ -357,7 +363,7 @@ DisplayLinkBattleVersusTextBox:
 	jp DelayFrames
 ```
 
-The alternative `:` (known in [charmap.asm](https://github.com/pret/pokered/blob/master/charmap.asm) as `<COLON>`) is used in `PrintPlayTime` in [engine\movie\hall_of_fame.asm](https://github.com/pret/pokered/blob/master/engine/movie/hall_of_fame.asm):
+The alternative `:` (known in [charmap.asm](https://github.com/pret/pokered/blob/master/charmap.asm) as `<COLON>`) is used to print Play Time in [engine\movie\hall_of_fame.asm](https://github.com/pret/pokered/blob/master/engine/movie/hall_of_fame.asm):
 
 ``` diff
 ...
@@ -652,7 +658,7 @@ If you don't edit [engine\overworld\movement.asm](https://github.com/pret/pokere
 UpdatePlayerSprite:
 ...
 ```
-The last thing now.
+## The last thing now.
 
 We need to use the functions `call ReloadMapData` or `call ReloadTilesetTilePatterns` to some menus don't be load above the new tileset space.
 
