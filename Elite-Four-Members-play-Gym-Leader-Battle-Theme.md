@@ -3,6 +3,8 @@ This code made the Elite Four members (Lorelei, Bruno, Agatha and Lance) play th
 ## PlayBattleMusic.notGymLeaderBattle in [audio\play_battle_music.asm](https://github.com/pret/pokered/blob/master/audio/play_battle_music.asm)
 
 ``` diff
+PlayBattleMusic::
+...
 .notGymLeaderBattle
 	ld a, [wCurOpponent]
 	cp OPP_ID_OFFSET
@@ -36,14 +38,21 @@ This code made the Elite Four members (Lorelei, Bruno, Agatha and Lance) play th
 	ld a, MUSIC_WILD_BATTLE
 .playSong
 	jp PlayMusic
-
 ```
+
 For edit Defeated Music:
 
 ## TrainerBattleVictory.gymleader in [engine\battle\core.asm](https://github.com/pret/pokered/blob/master/engine/battle/core.asm)
 
 ``` diff
 ...
+TrainerBattleVictory:
+	call EndLowHealthAlarm
+	ld b, MUSIC_DEFEATED_GYM_LEADER
+	ld a, [wGymLeaderNo]
+	and a
+	jr nz, .gymleader
+	ld b, MUSIC_DEFEATED_TRAINER
 .gymleader
 	ld a, [wTrainerClass]
 	cp RIVAL3 ; final battle against rival
