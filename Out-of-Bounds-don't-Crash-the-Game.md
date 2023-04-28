@@ -2,7 +2,7 @@ Awesome for Debugging.
 
 When you exit from map's limit, it will be infinitily repeated.
 
-[home\overworld.asm](https://github.com/pret/pokered/blob/master/home/overworld.asm):
+## CheckMapConnections in [home\overworld.asm](https://github.com/pret/pokered/blob/master/home/overworld.asm)
 
 ``` diff
 ...
