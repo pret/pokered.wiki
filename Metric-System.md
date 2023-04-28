@@ -7,7 +7,7 @@ It is an useful tool to avoid having to copy-and-paste all 151 edits, and partic
 
 Code from Japanese and European (French, German, Spanish and Italian) releases ([pokered-jp (luckytyphlosion)](https://github.com/luckytyphlosion/pokered-jp), [pokejp (Masaru2)](https://github.com/Masaru2/pokejp), [pokered-fr](https://github.com/einstein95/pokered-fr), [pokered-de](https://github.com/einstein95/pokered-de) and [pokered-es](https://github.com/einstein95/pokered-es))
 
-## ShowPokedexDataInternal in [engine/menus/pokedex.asm](https://github.com/pret/pokered/blob/master/engine/menus/pokedex.asm)
+## ShowPokedexDataInternal in [engine\menus\pokedex.asm](https://github.com/pret/pokered/blob/master/engine/menus/pokedex.asm)
 
 ``` diff
 ...
@@ -113,7 +113,7 @@ PokedexDataDividerLine:
 ...
 ```
 
-## Each Pokémon DexEntry in [data/pokemon/dex_entries.asm](https://github.com/pret/pokered/blob/master/data/pokemon/dex_entries.asm)
+## Each Pokémon DexEntry in [data\pokemon\dex_entries.asm](https://github.com/pret/pokered/blob/master/data/pokemon/dex_entries.asm)
 
 ``` diff
 PokedexEntryPointers:
@@ -1516,7 +1516,7 @@ Now the last thing:
 +	charmap "<G>",       $62 ; gfx/pokedex/pokedex.png
 ...
 ```
-## Now change the [gfx/pokedex/pokedex.png](https://github.com/pret/pokered/blob/master/gfx/pokedex/pokedex.png)
+## Now change the [gfx\pokedex\pokedex.png](https://github.com/pret/pokered/blob/master/gfx/pokedex/pokedex.png)
 
 ![pokedex](https://user-images.githubusercontent.com/71769330/210150994-d68aafe7-c767-4d53-bc66-82a4ef5b4ec7.png)
 
