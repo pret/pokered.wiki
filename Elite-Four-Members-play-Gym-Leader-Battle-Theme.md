@@ -1,6 +1,7 @@
-This code made the Elite Four members (Lorelei, Bruno, Agatha and Lance) play the MUSIC_GYM_LEADER_BATTLE instead MUSIC_TRAINER_BATTLE.
+This code made the Elite Four members (Lorelei, Bruno, Agatha and Lance) play the `MUSIC_GYM_LEADER_BATTLE` instead `MUSIC_TRAINER_BATTLE`.
 
 ## PlayBattleMusic.notGymLeaderBattle in [audio/play_battle_music.asm](https://github.com/pret/pokered/blob/master/audio/play_battle_music.asm)
+
 ``` diff
 .notGymLeaderBattle
 	ld a, [wCurOpponent]
@@ -40,6 +41,7 @@ This code made the Elite Four members (Lorelei, Bruno, Agatha and Lance) play th
 For edit Defeated Music:
 
 ## TrainerBattleVictory.gymleader in [engine/battle/core.asm](https://github.com/pret/pokered/blob/master/engine/battle/core.asm)
+
 ``` diff
 ...
 .gymleader
@@ -67,6 +69,3 @@ For edit Defeated Music:
 	ld a, b
 ...
 ```
-
-
-
