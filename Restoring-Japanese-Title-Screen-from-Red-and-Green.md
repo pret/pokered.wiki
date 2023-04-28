@@ -5,29 +5,7 @@ Code from [pokered-jp (luckytyphlosion)](https://github.com/luckytyphlosion/poke
 ## [engine/movie/title.asm](https://github.com/pret/pokered/blob/master/engine/movie/title.asm)
 
 ``` diff
-; copy text of fixed length NAME_LENGTH (like player name, rival name, mon names, ...)
-CopyFixedLengthText:
-	ld bc, NAME_LENGTH
-	jp CopyData
-
-SetDefaultNamesBeforeTitlescreen::
-	ld hl, NintenText
-	ld de, wPlayerName
-	call CopyFixedLengthText
-	ld hl, SonyText
-	ld de, wRivalName
-	call CopyFixedLengthText
-	xor a
-	ldh [hWY], a
-	ld [wLetterPrintingDelayFlags], a
-	ld hl, wd732
-	ld [hli], a
-	ld [hli], a
-	ld [hl], a
-	ld a, BANK(Music_TitleScreen)
-	ld [wAudioROMBank], a
-	ld [wAudioSavedROMBank], a
-
+...
 DisplayTitleScreen:
 	call GBPalWhiteOut
 	ld a, $1
@@ -59,41 +37,8 @@ DisplayTitleScreen:
 	ld de, vTitleLogo
 	ld bc, $60 tiles
 	ld a, BANK(PokemonLogoGraphics)
-	call FarCopyData2          ; first chunk
-	ld hl, PokemonLogoGraphics tile $60
-	ld de, vTitleLogo2
-	ld bc, $10 tiles
-	ld a, BANK(PokemonLogoGraphics)
-	call FarCopyData2          ; second chunk
-	ld hl, Version_GFX
-	ld de, vChars2 tile $60 + (10 tiles - (Version_GFXEnd - Version_GFX) * 2) / 2
-	ld bc, Version_GFXEnd - Version_GFX
-	ld a, BANK(Version_GFX)
-	call FarCopyDataDouble
-	call ClearBothBGMaps
-
-; place tiles for pokemon logo (except for the last row)
-	hlcoord 2, 1
-	ld a, $80
-	ld de, SCREEN_WIDTH
-	ld c, 6
-.pokemonLogoTileLoop
-	ld b, $10
-	push hl
-.pokemonLogoTileRowLoop ; place tiles for one row
-	ld [hli], a
-	inc a
-	dec b
-	jr nz, .pokemonLogoTileRowLoop
-	pop hl
-	add hl, de
-	dec c
-	jr nz, .pokemonLogoTileLoop
-
-; place tiles for the last row of the pokemon logo
-	hlcoord 2, 7
-	ld a, $31
-	ld b, $10
+...
+...
 .pokemonLogoLastTileRowLoop
 	ld [hli], a
 	inc a
@@ -283,46 +228,8 @@ ENDC
 	ldh [hAutoBGTransferEnabled], a
 	call ClearScreen
 	ld a, HIGH(vBGMap0)
-	call TitleScreenCopyTileMapToVRAM
-	ld a, HIGH(vBGMap1)
-	call TitleScreenCopyTileMapToVRAM
-	call Delay3
-	call LoadGBPal
-	ldh a, [hJoyHeld]
-	ld b, a
-	and D_UP | SELECT | B_BUTTON
-	cp D_UP | SELECT | B_BUTTON
-	jp z, .doClearSaveDialogue
-IF DEF(_DEBUG)
-	ld a, b
-	bit BIT_SELECT, a
-	jp nz, DebugMenu
-ENDC
-	jp MainMenu
-
-.doClearSaveDialogue
-	farjp DoClearSaveDialogue
-
-TitleScreenPickNewMon:
-	ld a, HIGH(vBGMap0)
-	call TitleScreenCopyTileMapToVRAM
-
-.loop
-; Keep looping until a mon different from the current one is picked.
-	call Random
-	and $f
-	ld c, a
-	ld b, 0
-	ld hl, TitleMons
-	add hl, bc
-	ld a, [hl]
-	ld hl, wTitleMonSpecies
-
-; Can't be the same as before.
-	cp [hl]
-	jr z, .loop
-
-	ld [hl], a
+...
+...
 	call LoadTitleMonSprite
 
 	ld a, $90
@@ -387,34 +294,8 @@ DrawPlayerCharacter:
 	ld b, 7
 .loop
 	push de
-	ld c, 5
-.innerLoop
-	ld a, d
-	ld [hli], a ; Y
-	ld a, e
-	ld [hli], a ; X
-	add 8
-	ld e, a
-	ld a, [wPlayerCharacterOAMTile]
-	ld [hli], a ; tile
-	inc a
-	ld [wPlayerCharacterOAMTile], a
-	inc hl
-	dec c
-	jr nz, .innerLoop
-	pop de
-	ld a, 8
-	add d
-	ld d, a
-	dec b
-	jr nz, .loop
-	ret
-
-ClearBothBGMaps:
-	ld hl, vBGMap0
-	ld bc, $400 * 2
-	ld a, " "
-	jp FillMemory
+...
+...
 
 LoadTitleMonSprite:
 	ld [wcf91], a
@@ -453,46 +334,13 @@ CopyrightTextString:
 +	next $60,$61,$62,$63,$73,$74,$75,$76,$77,$78,$6B,$6C     ; ©1995 Creatures inc.
 +	next $60,$61,$62,$63,$64,$65,$66,$67,$68,$69,$6A,$6B,$6C ; ©1995 GAME FREAK inc.
 	db   "@"
-
-INCLUDE "data/pokemon/title_mons.asm"
-
-; prints version text (red, blue)
-PrintGameVersionOnTitleScreen:
-	hlcoord 7, 8
-	ld de, VersionOnTitleScreenText
-	jp PlaceString
-
-; these point to special tiles specifically loaded for that purpose and are not usual text
-VersionOnTitleScreenText:
-IF DEF(_RED)
-	db $60,$61,$7F,$65,$66,$67,$68,$69,"@" ; "Red Version"
-ENDC
-IF DEF(_BLUE)
-	db $61,$62,$63,$64,$65,$66,$67,$68,"@" ; "Blue Version"
-ENDC
-
-NintenText: db "NINTEN@"
-SonyText:   db "SONY@"
+...
 ```
 
-## [gfx/font.asm](https://github.com/pret/pokered/blob/master/gfx/font.asm):
+## [gfx/font.asm](https://github.com/pret/pokered/blob/master/gfx/font.asm)
 
 ``` diff
-PokemonLogoGraphics: INCBIN "gfx/title/pokemon_logo.2bpp"
-FontGraphics:: INCBIN "gfx/font/font.1bpp"
-FontGraphicsEnd::
-
-ABTiles: INCBIN "gfx/font/AB.2bpp"
-
-HpBarAndStatusGraphics:: INCBIN "gfx/font/font_battle_extra.2bpp"
-HpBarAndStatusGraphicsEnd::
-
-BattleHudTiles1: INCBIN "gfx/battle/battle_hud_1.1bpp"
-BattleHudTiles1End:
-BattleHudTiles2: INCBIN "gfx/battle/battle_hud_2.1bpp"
-BattleHudTiles3: INCBIN "gfx/battle/battle_hud_3.1bpp"
-BattleHudTiles3End:
-
+...
 NintendoCopyrightLogoGraphics: INCBIN "gfx/splash/copyright.2bpp"
 +NintendoCopyrightLogoGraphicsEnd:
 
@@ -505,18 +353,10 @@ TextBoxGraphicsEnd::
 ```
 Now you can delete [gfx/title/gamefreak_inc.png](https://github.com/pret/pokered/blob/master/gfx/title/gamefreak_inc.png)
 
-![gamefreak_inc](https://user-images.githubusercontent.com/71769330/210181712-6fd2ad34-2297-446f-b3f3-1e3406455d72.png)
-
 ## [main.asm](https://github.com/pret/pokered/blob/master/main.asm)
 
 ``` diff
 ...
-SECTION "Battle Engine 6", ROMX
-
-INCLUDE "engine/battle/move_effects/mist.asm"
-INCLUDE "engine/battle/move_effects/one_hit_ko.asm"
-
-
 SECTION "Slot Machines", ROMX
 
 -INCLUDE "engine/movie/title2.asm"
@@ -532,6 +372,24 @@ SECTION "Battle Engine 7", ROMX
 ```
 
 Now you can delete [engine/movie/title2.asm](https://github.com/pret/pokered/blob/master/engine/movie/title2.asm)
+
+## Change [gfx/title/player.png](https://github.com/pret/pokered/blob/master/gfx/title/player.png) from this
+
+![player](https://user-images.githubusercontent.com/71769330/210177283-2599a31f-c24f-4d02-91fe-d251a3c0f626.png)
+
+## For this
+
+![player](https://user-images.githubusercontent.com/71769330/210176555-d370b8b6-2f93-4c62-b3d8-c5b22f9f5a12.png)
+
+## The copyright [gfx/splash/copyright.png](https://github.com/pret/pokered/blob/master/gfx/splash/copyright.png) from this
+
+![copyright](https://user-images.githubusercontent.com/71769330/210177337-d1ba297b-ff98-46c3-8841-ba9b415b95ff.png)
+
+## For this
+
+![copyright](https://user-images.githubusercontent.com/71769330/210176558-b1a002ff-2804-4efc-8b4b-47a399fd4574.png)
+
+To restore the original SFX_SHOOTING_STAR:
 
 ## [audio/sfx/shooting_star.asm](https://github.com/pret/pokered/blob/master/audio/sfx/shooting_star.asm)
 
@@ -554,18 +412,3 @@ SFX_Shooting_Star_Ch5:
 	sound_ret
 ```
 
-## Change [gfx/title/player.png](https://github.com/pret/pokered/blob/master/gfx/title/player.png) from this:
-
-![player](https://user-images.githubusercontent.com/71769330/210177283-2599a31f-c24f-4d02-91fe-d251a3c0f626.png)
-
-## For this:
-
-![player](https://user-images.githubusercontent.com/71769330/210176555-d370b8b6-2f93-4c62-b3d8-c5b22f9f5a12.png)
-
-## The copyright [gfx/splash/copyright.png](https://github.com/pret/pokered/blob/master/gfx/splash/copyright.png) from this:
-
-![copyright](https://user-images.githubusercontent.com/71769330/210177337-d1ba297b-ff98-46c3-8841-ba9b415b95ff.png)
-
-## For this:
-
-![copyright](https://user-images.githubusercontent.com/71769330/210176558-b1a002ff-2804-4efc-8b4b-47a399fd4574.png)
