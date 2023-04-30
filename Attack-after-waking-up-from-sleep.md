@@ -60,8 +60,9 @@ and make the following change.
 ; set target's sleep counter to a random number between 1 and 7
         call BattleRandom
         and $7
-+       cp $7
         jr z, .setSleepCounter
++       cp $7
++       jr z, .setSleepCounter
         ld [de], a
         call PlayCurrentMoveAnimation2
         ld hl, FellAsleepText
@@ -69,9 +70,9 @@ and make the following change.
 ...
 ```
 Its a little tricky to modify the number of turns since we are working
-with the bits. Register `a` contains the number of turns between 0 and
-7 after `and $7` has been called. The `cp $7` call sets the `z` flag
-to zero if register `a` contains 7, hence we jump back to
-`.setSleepCounter` to generate a new random number if `a` is either 0
-or 7.
+with the bits. `call BattleRandom` generates a random number between 0 and 255
+in register `a`. The instruction `and $7` forces the value stored in `a` to be
+between 0 and 7. If `a` contains 0, then we jump back and generate a new random number.
+The `cp $7` call sets the `z` flag if register `a` contains 7, hence we jump back to
+`.setSleepCounter` to generate a new random number.
       
