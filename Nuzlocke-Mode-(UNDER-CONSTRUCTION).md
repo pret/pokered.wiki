@@ -36,6 +36,7 @@ Note, this tutorial will not cover the so-called "dupes clause".
 ## 1. Handling Fainted Pokemon
 
 ### Remove revive and max revive effects 
+We start by removing the effects of revive and max revive. The plan is to simply make these items unusable. You could do more work by completely removing them, but that is beyond the scope of this tutorial.
 Open the file [engine/items/item_effects.asm](https://github.com/pret/pokered/blob/master/engine/items/item_effects.asm#L860) and make the following modification.
 ```diff
 ...
