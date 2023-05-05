@@ -47,12 +47,12 @@ Keep the rest the same (use your map's name in place of TestMap1 of course).
 TestMap1_Object:
 	db $0 ; border block
 
-	def_warps
+	def_warp_events
 	warp  4, 11, 0, REDS_HOUSE_2F
 
-	def_signs
+	def_bg_events
 
-	def_objects
+	def_object_events
 
 	def_warps_to TEST_MAP_1
 ```
