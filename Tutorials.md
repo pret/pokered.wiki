@@ -74,6 +74,7 @@ Here's all we have so far:
 - [Physical/Special Split](https://github.com/pret/pokered/wiki/Physical-Special-Split)
 - [Back Sprites 48x48](https://github.com/pret/pokered/wiki/Back-Sprites-48x48-(Like-GEN-2))
 - [Move Deleter & Move Relearner](https://github.com/pret/pokered/wiki/Adding-a-Move-Relearner-&-Move-Deleter)
+- [Hyper Training](https://github.com/pret/pokered/wiki/Hyper-Training)
 
 ## Removing features
 - [Remove Artificial Save Delay](Remove-Artificial-Save-Delay)
