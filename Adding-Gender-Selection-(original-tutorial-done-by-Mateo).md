@@ -46,19 +46,21 @@ Then, open gfx/sprites.asm and add these lines of code:
 ```
 
 It is important that Red's and Green's sprites are in the same Section.
-This is done on a fresh install of Pokered so when attempting to compile all this the bank will overflow. Move 2 random sprites, for example, the last 2. So, we'll have this:
+This is done on a fresh install of Pokered so when attempting to compile all this the bank will overflow. Move 2 random sprites; for example, let's move Lorelei. So, we'll have this:
 
 ```diff
 	OldAmberSprite::         INCBIN "gfx/sprites/old_amber.2bpp"
 	GamblerAsleepSprite::    INCBIN "gfx/sprites/gambler_asleep.2bpp"
 +	LoreleiSprite::          INCBIN "gfx/sprites/lorelei.2bpp"
-+	SeelSprite::             INCBIN "gfx/sprites/seel.2bpp"
+	SeelSprite::             INCBIN "gfx/sprites/seel.2bpp"
 [...]
 	AgathaSprite::           INCBIN "gfx/sprites/agatha.2bpp"
 	BrunoSprite::            INCBIN "gfx/sprites/bruno.2bpp"
 -	LoreleiSprite::          INCBIN "gfx/sprites/lorelei.2bpp"
--	SeelSprite::             INCBIN "gfx/sprites/seel.2bpp"
+	SeelSprite::             INCBIN "gfx/sprites/seel.2bpp"
 ```
+You shouldn't move Seel, as it is necessary for the Surf graphic to display properly. Same principle as keeping all of Red and Green's sprites in the same section.
+
 Open fishing.asm and add:
 ```diff
 
