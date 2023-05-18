@@ -96,27 +96,32 @@ Finding the last `REVIVE` and `MAX_REVIVE`, we make the changes.
 This does it for revive type items. Next we need to stop the Pokemon centers (or other locations) from fully reviving fainted Pokemon.
 
 ### Disable revive effect from PokeCenters and other locations
-This can all be done in the file [engine/events/heal_party.asm](https://github.com/pret/pokered/blob/master/engine/events/heal_party.asm#L68)
-Make the following changes:
+Next we need to make sure the heal events will not heal a fainted Pokemon. We do this by first checking if the Pokemon has zero HP, if it does, then we skip the healing process. This is all be done in the file [engine/events/heal_party.asm](https://github.com/pret/pokered/blob/master/engine/events/heal_party.asm#L68). We need to modify the `HealParty:` subroutine for this. The `HealParty:` subroutine is a bit complicated, as it needs to loop through each Pokemon and apply the healing affects. However, we just need to modify a small part of this subroutine. Make the following changes to `HealParty:`,
 ```diff
 ...
+.nextmove
+        dec b
+        jr nz, .pp 
+        pop de
+
+        ld hl, wPartyMon1MaxHP - wPartyMon1HP
+        add hl, de
++       ; Check if current mon is fainted
++       push hl     ; need to work on the hl register 
++       ld h, d
++       ld l, e
++       ld a, [hli] ; load current HP
++       or a, [hl]  ; check if zero HP
++       pop hl
++       jr z, .noHealIfFainted     
++       ; heal current mon if not fainted
 	ld a, [hli]
 	ld [de], a
 	inc de
--	ld a, [hl]
--	ld [de], a
-+	
-+	push hl
-+	ld h, d
-+	ld l, e
-+	ld a, [hli]
-+	or a, [hl]
-+	pop hl
-+	jr z, .hasFainted
-+	ld a, [hl]
-+
-+.hasFainted
-+	ld [de], a
+        ld a, [hl]
+	ld [de], a
+
++.noHealIfFainted
 
 	pop de
 	pop hl
@@ -126,6 +131,7 @@ Make the following changes:
 	ld h, d
 ...
 ```
+There is a small trick to check if the value stored across 2-bytes (pointed to by `hl` in this case), is zero. That is, the instructions, `ld a, [hli]` and `or a, [hl]`. These two instructions first load the most significant byte of data pointed to by `hl` into `a`, increments `hl` to the least significant byte, and finally executes a binary `OR` operation. The result of the `OR` operation is zero if and only if those two bytes of data are both zero. Hence the Pokemon would have fainted.
 
 ### First Rival Fight Doesn't Count
 A common rule adopted by Nuzlocke players, is that losing the first
