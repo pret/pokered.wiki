@@ -12,7 +12,7 @@ You'll also need a Blockset. Personally, I just copy `overworld.bst` from `gfx/b
 So to be clear:
 * Tiles are 8x8px building pieces to make a block.
 * Blocks are 4x4 blobs of 16 tiles that are used to make your map. These comprise of 4 walking tiles for Red.
-* As a general rule, whenever you need to add a tile ID, you're looking for the bottom right tile of what's used on a block.
+* As a general rule, whenever you need to add a tile ID, you're looking for the bottom left tile of what's used on a block.
 * To find your tile IDs, I like to use [Polished Map](https://github.com/Rangi42/polished-map) for this, which makes using and editing these easy. In Polished Map, you can go to Tools -> Edit Tileset and click on the tile you want, which will spit out the ID you need. It should be a $ sign followed by 2 numbers, such as $00. 
 
 It's not as complicated as it sounds, I'm just verbose.
@@ -208,7 +208,7 @@ If you have bookshelf blocks and want common quotes without having to add events
 	bookshelf_tile TILESETHERE,		 $??, TEXTTHINGHERE
 	db -1 ; end
 ```
-This uses the tile ID, which should be the bottom-right tile on your block.
+This uses the tile ID, which should be the bottom-left tile on your block.
 
 The game gives you five possible texts, which you replace TEXTTHINGHERE with;
 * IndigoPlateauStatues
@@ -270,7 +270,7 @@ WarpPadAndHoleData:
 +	db NAMEHERE,   $??, X ; hole
 	db -1 ; end
 ```
-If you want a warp pad, change X to 1, and if you want a hole, change X to 2. Again, remember that the bottom-right tile is what you're after.
+If you want a warp pad, change X to 1, and if you want a hole, change X to 2. Again, remember that the bottom-left tile is what you're after.
 
 # Things I haven't noted
 * You can add spinners with `spinner_tiles.asm`, but it's a little more involved and I've never done it before.
