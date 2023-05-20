@@ -157,7 +157,7 @@ Next is [home/trainers.asm](https://github.com/pret/pokered/blob/master/home/tra
 -
 -ResetButtonPressedAndMapScript::
 +EndTrainerBattleWhiteout::
-+	xor a
+	xor a
 +	ld [wIsTrainerBattle], a
 +	ld [wWasTrainerBattle], a
  	ld [wJoyIgnore], a
