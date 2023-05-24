@@ -13,13 +13,13 @@ Our first step is to define the constants for our new pokemon. For this tutorial
 
 ```diff
 ...
-	const PINSIR             ; $1D
-	const TANGELA            ; $1E
+ 	const PINSIR             ; $1D
+ 	const TANGELA            ; $1E
 -	const_skip               ; $1F
 +	const CROBAT             ; $1F
-	const_skip               ; $20
-	const GROWLITHE          ; $21
-	const ONIX               ; $22
+ 	const_skip               ; $20
+ 	const GROWLITHE          ; $21
+ 	const ONIX               ; $22
 ...
 ```
 
@@ -27,12 +27,12 @@ Next add a pokedex constant in [constants/pokedex_constants.asm](../blob/master/
 
 ```diff
 ...
-	const DEX_DRAGONITE  ; 149
-	const DEX_MEWTWO     ; 150
-	const DEX_MEW        ; 151
+ 	const DEX_DRAGONITE  ; 149
+ 	const DEX_MEWTWO     ; 150
+ 	const DEX_MEW        ; 151
 +	const DEX_CROBAT     ; 152
 
-NUM_POKEMON EQU const_value - 1
+ NUM_POKEMON EQU const_value - 1
 ```
 
 Make sure to remember where you placed these constants. We will need to follow the same order later in the tutorial.
@@ -90,9 +90,9 @@ We will then have to add this to [data/pokemon/base_stats.asm](../blob/master/da
 
 ```diff
 ...
-INCLUDE "data/pokemon/base_stats/dragonair.asm"
-INCLUDE "data/pokemon/base_stats/dragonite.asm"
-INCLUDE "data/pokemon/base_stats/mewtwo.asm"
+ INCLUDE "data/pokemon/base_stats/dragonair.asm"
+ INCLUDE "data/pokemon/base_stats/dragonite.asm"
+ INCLUDE "data/pokemon/base_stats/mewtwo.asm"
 +INCLUDE "data/pokemon/base_stats/mew.asm"
 +INCLUDE "data/pokemon/base_stats/crobat.asm"
 -	assert_table_length NUM_POKEMON - 1 ; discount Mew 
@@ -103,13 +103,13 @@ You will notice we also had to include the base data for mew here. This is becau
 
 ```diff
 ...
-SECTION "bank1", ROMX
+ SECTION "bank1", ROMX
 
-INCLUDE "data/sprites/facings.asm"
-INCLUDE "engine/events/black_out.asm"
+ INCLUDE "data/sprites/facings.asm"
+ INCLUDE "engine/events/black_out.asm"
 -INCLUDE "data/pokemon/mew.asm"
-INCLUDE "engine/battle/safari_zone.asm"
-INCLUDE "engine/movie/title.asm"
+ INCLUDE "engine/battle/safari_zone.asm"
+ INCLUDE "engine/movie/title.asm"
 ...
 ```
 
@@ -148,13 +148,13 @@ Next we will add moveset and evolution data in [data/pokemon/evos_moves.asm](../
 
 ```diff
 ...
-	dw PinsirEvosMoves
-	dw TangelaEvosMoves
+ 	dw PinsirEvosMoves
+ 	dw TangelaEvosMoves
 -	dw MissingNo1FEvosMoves
 +	dw CrobatEvosMoves
-	dw MissingNo20EvosMoves
-	dw GrowlitheEvosMoves
-	dw OnixEvosMoves
+ 	dw MissingNo20EvosMoves
+ 	dw GrowlitheEvosMoves
+ 	dw OnixEvosMoves
 ...
 ```
 
@@ -165,16 +165,16 @@ Then, we add the moveset data. The number is the level at which the pokemon lear
 
 -MissingNo1FEvosMoves:
 +CrobatEvosMoves:
-; Evolutions
-	db 0
-; Learnset
+ ; Evolutions
+ 	db 0
+ ; Learnset
 +	db 10, SUPERSONIC
 +	db 15, BITE
 +	db 21, CONFUSE_RAY
 +	db 33, WING_ATTACK
 +	db 44, HAZE
 +	db 55, SLUDGE
-	db 0
+ 	db 0
 ...
 ```
 
@@ -182,10 +182,10 @@ Since crobat evolves from golbat, we will need to add its evolution data under g
 
 ```diff
 ...
-GolbatEvosMoves:
-; Evolutions
+ GolbatEvosMoves:
+ ; Evolutions
 +	db EV_LEVEL, 32, CROBAT
-	db 0
+ 	db 0
 ...
 ```
 
@@ -193,10 +193,10 @@ Next, item evolution. If you'd like to add a new evolution item, the method desc
 
 ```diff
 ...
-GolbatEvosMoves:
-; Evolutions
+ GolbatEvosMoves:
+ ; Evolutions
 +	db EV_ITEM, MOON_STONE, 1, CROBAT
-	db 0
+ 	db 0
 ...
 ```
 
@@ -204,10 +204,10 @@ The last evolution method in gen 1 is by trade.
 
 ```diff
 ...
-GolbatEvosMoves:
-; Evolutions
+ GolbatEvosMoves:
+ ; Evolutions
 +	db EV_TRADE, 1, CROBAT
-	db 0
+ 	db 0
 ...
 ```
 
@@ -217,12 +217,12 @@ This next step is pretty easy. There are a few data tables that will need an ent
 
 ```diff
 ...
-	db "PINSIR@@@@"
-	db "TANGELA@@@"
+ 	db "PINSIR@@@@"
+ 	db "TANGELA@@@"
 -	db "MISSINGNO."
 +	db "CROBAT@@@@"
-	db "MISSINGNO."
-	db "GROWLITHE@"
+ 	db "MISSINGNO."
+ 	db "GROWLITHE@"
 ...
 ```
 
@@ -230,36 +230,36 @@ Next we will add data for our pokemon's cry in [data/pokemon/cries.asm](../blob/
 
 ```diff
 ...
-	mon_cry SFX_CRY_14, $00, $80 ; Pinsir
-	mon_cry SFX_CRY_12, $00, $80 ; Tangela
+ 	mon_cry SFX_CRY_14, $00, $80 ; Pinsir
+ 	mon_cry SFX_CRY_12, $00, $80 ; Tangela
 -	mon_cry SFX_CRY_00, $00, $00 ; MissingNo.
 +	mon_cry SFX_CRY_1D, $00, $C0 ; Crobat
-	mon_cry SFX_CRY_00, $00, $00 ; MissingNo.
-	mon_cry SFX_CRY_1F, $20, $40 ; Growlithe
+ 	mon_cry SFX_CRY_00, $00, $00 ; MissingNo.
+ 	mon_cry SFX_CRY_1F, $20, $40 ; Growlithe
 ...
 ```
 Note that both of these tables followed the index order. However the next two tables will be in pokedex order. First is the party icon in [data/pokemon/menu_icons.asm](../blob/master/data/pokemon/menu_icons.asm).
 
 ```diff
 ...
-	nybble ICON_SNAKE     ; Dragonair
-	nybble ICON_SNAKE     ; Dragonite
-	nybble ICON_MON       ; Mewtwo
-	nybble ICON_MON       ; Mew
+ 	nybble ICON_SNAKE     ; Dragonair
+ 	nybble ICON_SNAKE     ; Dragonite
+ 	nybble ICON_MON       ; Mewtwo
+ 	nybble ICON_MON       ; Mew
 +	nybble ICON_MON       ; Crobat
-	end_nybble_array NUM_POKEMON
+ 	end_nybble_array NUM_POKEMON
 ```
 
 Finally we choose a color palette in [data/pokemon/palettes.asm](../blob/master/data/pokemon/palettes.asm). These color palettes are defined in [data/sgb/sgb_palettes.asm](../blob/master/data/sgb/sgb_palettes.asm) if you want to change them, but that won't be covered in this tutorial.
 
 ```diff
 ...
-	db PAL_BLUEMON   ; DRAGONAIR
-	db PAL_BROWNMON  ; DRAGONITE
-	db PAL_MEWMON    ; MEWTWO
-	db PAL_MEWMON    ; MEW
+ 	db PAL_BLUEMON   ; DRAGONAIR
+ 	db PAL_BROWNMON  ; DRAGONITE
+ 	db PAL_MEWMON    ; MEWTWO
+ 	db PAL_MEWMON    ; MEW
 +	db PAL_PURPLEMON ; CROBAT
-	assert_table_length NUM_POKEMON + 1
+ 	assert_table_length NUM_POKEMON + 1
 ```
 
 
@@ -269,13 +269,13 @@ Now we need to handle our new pokemon's page in the pokedex. We'll start with ad
 
 ```diff
 ...
-	db DEX_PINSIR
-	db DEX_TANGELA
+ 	db DEX_PINSIR
+ 	db DEX_TANGELA
 -	db 0 ; MISSINGNO.
 +	db DEX_CROBAT
-	db 0 ; MISSINGNO.
-	db DEX_GROWLITHE
-	db DEX_ONIX
+ 	db 0 ; MISSINGNO.
+ 	db DEX_GROWLITHE
+ 	db DEX_ONIX
 ...
 ```
 
@@ -283,13 +283,13 @@ Next we add the pokedex entry data in [data/pokemon/dex_entries.asm](../blob/mas
 
 ```diff
 ...
-	dw PinsirDexEntry
-	dw TangelaDexEntry
+ 	dw PinsirDexEntry
+ 	dw TangelaDexEntry
 -	dw MissingNoDexEntry
 +	dw CrobatDexEntry
-	dw MissingNoDexEntry
+ 	dw MissingNoDexEntry
 	dw GrowlitheDexEntry
-	dw OnixDexEntry
+ 	dw OnixDexEntry
 ...
 ```
 
@@ -328,14 +328,14 @@ For our last step, we will add the front and back sprites of our new pokemon. Th
 
 ```diff
 ...
-SECTION "Pics 2", ROMX
+ SECTION "Pics 2", ROMX
 
-+CrobatPicFront::     INCBIN "gfx/pokemon/front/crobat.pic"
-+CrobatPicFront::     INCBIN "gfx/pokemon/back/crobatb.pic"
-GrowlithePicFront::   INCBIN "gfx/pokemon/front/growlithe.pic"
-GrowlithePicBack::    INCBIN "gfx/pokemon/back/growlitheb.pic"
-OnixPicFront::        INCBIN "gfx/pokemon/front/onix.pic"
-OnixPicBack::         INCBIN "gfx/pokemon/back/onixb.pic"
++CrobatPicFront::      INCBIN "gfx/pokemon/front/crobat.pic"
++CrobatPicFront::      INCBIN "gfx/pokemon/back/crobatb.pic"
+ GrowlithePicFront::   INCBIN "gfx/pokemon/front/growlithe.pic"
+ GrowlithePicBack::    INCBIN "gfx/pokemon/back/growlitheb.pic"
+ OnixPicFront::        INCBIN "gfx/pokemon/front/onix.pic"
+ OnixPicBack::         INCBIN "gfx/pokemon/back/onixb.pic"
 ...
 ```
 
@@ -343,44 +343,44 @@ Because these banks are very full, we will likely have to shift some pokemon dow
 
 ```diff
 ...
-JynxPicFront::        INCBIN "gfx/pokemon/front/jynx.pic"
-JynxPicBack::         INCBIN "gfx/pokemon/back/jynxb.pic"
+ JynxPicFront::        INCBIN "gfx/pokemon/front/jynx.pic"
+ JynxPicBack::         INCBIN "gfx/pokemon/back/jynxb.pic"
 -MoltresPicFront::     INCBIN "gfx/pokemon/front/moltres.pic"
 -MoltresPicBack::      INCBIN "gfx/pokemon/back/moltresb.pic"
 
 
-SECTION "Pics 3", ROMX
+ SECTION "Pics 3", ROMX
 
 +MoltresPicFront::     INCBIN "gfx/pokemon/front/moltres.pic"
 +MoltresPicBack::      INCBIN "gfx/pokemon/back/moltresb.pic"
-ArticunoPicFront::    INCBIN "gfx/pokemon/front/articuno.pic"
-ArticunoPicBack::     INCBIN "gfx/pokemon/back/articunob.pic"
+ ArticunoPicFront::    INCBIN "gfx/pokemon/front/articuno.pic"
+ ArticunoPicBack::     INCBIN "gfx/pokemon/back/articunob.pic"
 ...
 ```
 
-If you recieve an error saying that a pic section grew too big or that sections would extend past the end of ROMX, you likely need to move more pokemon to the next bank. This may take a few tries, so it helps to get this resolved before moving on to the next step, which is to adjust the code that uncompresses the images. This is located in [home/pics.asm](../blob/master/home/pics.asm). The code uses the last pokemon in each bank, so because we have shifted the banks we will need to update this code to reflect that. That will look something like this, but the specifcs will depend on how many pokemon you add and the size of their image files. 
+If you recieve an error saying that a pic section grew too big or that sections would extend past the end of ROMX, you likely need to move more pokemon to the next bank. This may take a few tries, so it helps to get this resolved before moving on to the next step, which is to adjust the code that uncompresses the images. This is located in [home/pics.asm](../blob/master/home/pics.asm). The code uses the last pokemon in each bank, so because we have shifted the banks we will need to update this code to reflect that. That will look something like this, but the specifics will depend on how many pokemon you add and the size of their image files. 
 
 ```diff
 ...
-	cp TANGELA + 1
-	ld a, BANK("Pics 1")
-	jr c, .GotBank
-	ld a, b
+ 	cp TANGELA + 1
+ 	ld a, BANK("Pics 1")
+ 	jr c, .GotBank
+ 	ld a, b
 -	cp MOLTRES + 1
 +	cp JYNX + 1
-	ld a, BANK("Pics 2")
-	jr c, .GotBank
-	ld a, b
+ 	ld a, BANK("Pics 2")
+ 	jr c, .GotBank
+ 	ld a, b
 -	cp BEEDRILL + 2
 +	cp KAKUNA + 1
-	ld a, BANK("Pics 3")
-	jr c, .GotBank
-	ld a, b
+ 	ld a, BANK("Pics 3")
+ 	jr c, .GotBank
+ 	ld a, b
 -	cp STARMIE + 1
 +	cp PIDGEOT + 1
-	ld a, BANK("Pics 4")
-	jr c, .GotBank
-	ld a, BANK("Pics 5")
+ 	ld a, BANK("Pics 4")
+ 	jr c, .GotBank
+ 	ld a, BANK("Pics 5")
 ...
 ```
 
