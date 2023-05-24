@@ -288,7 +288,7 @@ Next we add the pokedex entry data in [data/pokemon/dex_entries.asm](../blob/mas
 -	dw MissingNoDexEntry
 +	dw CrobatDexEntry
  	dw MissingNoDexEntry
-	dw GrowlitheDexEntry
+ 	dw GrowlitheDexEntry
  	dw OnixDexEntry
 ...
 ```
