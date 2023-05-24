@@ -113,6 +113,37 @@ INCLUDE "engine/movie/title.asm"
 ...
 ```
 
+Since mew's base stats have been moved to be alongside all the other base stats and is no longer a "special case", the `GetMonHeader::` routine in home/pokemon.asm no longer needs the "special case" code for mew.
+So the following lines from that routine can be deleted:
+```diff
+...
+ 	cp FOSSIL_AERODACTYL ; Aerodactyl fossil
+ 	jr z, .specialID
+-	cp MEW
+-	jr z, .mew
+ 	predef IndexToPokedex   ; convert pokemon ID in [wd11e] to pokedex number
+...
+```
+```diff
+...
+-	jr .done
+-.mew
+-	ld hl, MewBaseStats
+-	ld de, wMonHeader
+-	ld bc, BASE_DATA_SIZE
+-	ld a, BANK(MewBaseStats)
+-	call FarCopyData
+ .done
+...
+```
+
+Additionally, when we removed `INCLUDE "data/pokemon/mew.asm"` from main.asm, that also removed the front and back pic for mew.
+These two lines can be re-added anywhere that they fit in gfx/pics.asm (or main.asm if you really want):
+```
+MewPicFront:: INCBIN "gfx/pokemon/front/mew.pic"
+MewPicBack::  INCBIN "gfx/pokemon/back/mewb.pic"
+```
+
 Next we will add moveset and evolution data in [data/pokemon/evos_moves.asm](../blob/master/data/pokemon/evos_moves.asm). First add its pointer in the pointer table. Keep in mind this must follow the index order from [constants/pokemon_constants.asm](../blob/master/constants/pokemon_constants.asm).
 
 ```diff
