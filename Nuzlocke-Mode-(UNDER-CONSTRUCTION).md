@@ -20,14 +20,15 @@ Note, this tutorial will not cover the so-called "dupes clause".
    - [Reset Route 1 and Route 2 for Nuzlocke mode](#reset-route-1-and-route-2-for-nuzlocke-mode)
    - [Handling Nuzlocke encounters](#handling-nuzlocke-encounters)
    - [Indicator for catchable Pokemon](#indicator-for-catchable-pokemon)
-3. [Edge Cases](#edge-cases-under-construction)
+3. [Cannot Trade Dead Pokemon](#3-cannot-trade-dead-pokemon)
+4. [Edge Cases](#4-edge-cases)
    - [Magikarp salesman at Mt. Moon](#magikarp-salesman-at-mt-moon)
    - [Celadon City](#celadon-city)
    - [Saffron City](#saffron-city)
    - [Cinnabar Island (Fossil Pokemon)](#cinnabar-island-fossil-pokemon)
    - [Fishing in Statues](#fishing-in-statues)
-4. [Game over and delete save (UNDER CONSTRUCTION)](#4-game-over-and-delete-save-under-construction)
-5. [Balancing (UNDER CONSTRUCTION)](#5-balancing-under-construction)
+5. [Game over and delete save (UNDER CONSTRUCTION)](#5-game-over-and-delete-save-under-construction)
+6. [Balancing (UNDER CONSTRUCTION)](#6-balancing-under-construction)
    - [Old rod catches Goldeens](#old-rod-catches-goldeens)
    - [Make Snorlax to be Ditto](#make-snorlax-to-be-ditto)
    - [Remove legendary birds from world map](#remove-legendary-birds-from-world-map)
@@ -971,7 +972,127 @@ some kind of Pokeball next to the Pokemon name or health bar for
 indicating the catchable status. But currently that is beyond my
 ability. Edit this wiki if you have a way to do that. 
 
-## 3. Edge Cases
+## 3. Cannot Trade Dead Pokemon
+We now need to account for the in-game trades. Without making any modifications, the player would be able to trade dead Pokemon and receive a new fully healed Pokemon. We will modify the in-game trades to check that the Pokemon is not dead, if it is, then we will display some appropriate text. The modifications must be made in [engine/events/in_game_trades.asm](https://github.com/pret/pokered/blob/master/engine/events/in_game_trades.asm#L105). Make the following change to the subroutine `InGameTrade_DoTrade:`,
+```
+InGameTrade_DoTrade:
+        xor a ; NORMAL_PARTY_MENU
+        ld [wPartyMenuTypeOrMessageID], a
+        dec a
+        ld [wUpdateSpritesEnabled], a
+        call DisplayPartyMenu
+        push af
+        call InGameTrade_RestoreScreen
+        pop af
+        ld a, $1
+        jp c, .tradeFailed ; jump if the player didn't select a pokemon
+        ld a, [wInGameTradeGiveMonSpecies]
+        ld b, a
+        ld a, [wcf91]
+        cp b
+        ld a, $2
+        jp nz, .tradeFailed ; jump if the selected mon's species is not the required one
++       ; check for dead mon
++       ld a, [wWhichPokemon]
++       ld hl, wPartyMon1HP
++       ld bc, wPartyMon2 - wPartyMon1
++       call AddNTimes ; iterate to the selected mon
++       ld a, [hli]    ; load current HP
++       or a, [hl]     ; check if zero HP
++       ld a, $5       ; load indicator for dead mon dialog
++       jr z, .tradeFailed
+        ld a, [wWhichPokemon]
+        ld hl, wPartyMon1Level
+        ld bc, wPartyMon2 - wPartyMon1
+        call AddNTimes
+...
+```
+The variable `wWhichPokemon` stores a number between 0 and 5 and indicates which of the 6 Pokemon we are considering. Because of the data structure for Pokemon's stats, we start by loading the first Pokemon's HP, `wPartyMon1HP` and then adding `wPartyMon2 - wPartyMon1` to `wPartyMon1HP`, `wWhichPokemon` times. Doing this allows `hl` to point to the HP of the selected Pokemon, whether it's the first Pokemon in our part or the last. For checking the HP, we repeat the same process just like when we modified the healing event. We check if the current Pokemon is fainted by the instructions, `ld a, [hli]` and `or a, [hl]`. Lastly, we load `$5` into `a` which is used to load the dialog for trying to trade a dead Pokemon. 
+
+Head down a bit further and we will add the text pointers for the dead Pokemon dialog,
+```
+...
+TradeTextPointers1:
+        dw WannaTrade1Text
+        dw NoTrade1Text
+        dw WrongMon1Text
+        dw Thanks1Text
+        dw AfterTrade1Text
++       dw DeadMon1Text
+
+TradeTextPointers2:
+        dw WannaTrade2Text
+        dw NoTrade2Text
+        dw WrongMon2Text
+        dw Thanks2Text
+        dw AfterTrade2Text
++       dw DeadMon2Text
+
+TradeTextPointers3:
+        dw WannaTrade3Text
+        dw NoTrade3Text
+        dw WrongMon3Text
+        dw Thanks3Text
+        dw AfterTrade3Text
++       dw DeadMon3Text
+...
+```
+and also add the `text_far`'s for loading the dialog,
+```
+...
+AfterTrade1Text:
+        text_far _AfterTrade1Text
+        text_end
+
++DeadMon1Text:
++       text_far _DeadMon1Text
++       text_end
+
++DeadMon2Text:
++       text_far _DeadMon2Text
++       text_end
+
++DeadMon3Text:
++       text_far _DeadMon3Text
++       text_end
+
+WannaTrade2Text:
+        text_far _WannaTrade2Text
+        text_end
+...
+```
+Finally, we can add the dialog in [data/text/text_7.asm](https://github.com/pret/pokered/blob/master/data/text/text_7.asm)
+```
+...
++_DeadMon1Text::
++       text "Come on man."
+    
++       para "Trying to trade"
++       line "a dead #MON?"
++       done
+
++_DeadMon2Text::
++       text "Wow. You don't"
++       line "have any shame!"
+
++       para "Trading dead"
++       line "#MON!"
++       done
+
++_DeadMon3Text::
++       text "I can't believe"
++       line "you would try to"
++       cont "trade a dead"
++       cont "#MON!"
+
++       para "You don't deserve"
++       line "those badges!"
++       done
+...
+```
+You can add these dialogs at the bottom of the file if you wish. The reason there are three different dialogs is because, out of all the in-game trades you can make, they only have 3 different sets of dialog. You can see these three different dialog types in [data/events/trades.asm](https://github.com/pret/pokered/blob/master/data/events/trades.asm).  
+
+## 4. Edge Cases
 
 This section mainly concerns gifted Pokemon or Pokemon attained
 through the Gamecorner. Some people allow these Pokemon to be attained
@@ -1399,10 +1520,10 @@ Open up [text/CinnabarLabFossilRoom.asm](https://github.com/pret/pokered/blob/ma
 ### Fishing in Statues
 There is a bug in the game where the player can fish inside some of the statues. This would allow the player to fish up an unlimited number of Pokemon in, say, Vermillion Gym. Check out [Disable fishing in statues](https://github.com/pret/pokered/wiki/Bugs-and-Glitches#Disable-fishing-in-statues) in the Bug Fixes tutorials.
 
-## 4. Game over and delete save (UNDER CONSTRUCTION)
+## 5. Game over and delete save (UNDER CONSTRUCTION)
 Delete the save if the player faints.
 
-## 5. Balancing (UNDER CONSTRUCTION)
+## 6. Balancing (UNDER CONSTRUCTION)
 In this section, I present a few ideas and solutions for balancing the Nuzlocke game mode. 
 
 ### Old rod catches Goldeens
