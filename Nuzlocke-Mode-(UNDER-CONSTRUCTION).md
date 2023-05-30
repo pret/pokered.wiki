@@ -974,7 +974,7 @@ ability. Edit this wiki if you have a way to do that.
 
 ## 3. Cannot Trade Dead Pokemon
 We now need to account for the in-game trades. Without making any modifications, the player would be able to trade dead Pokemon and receive a new fully healed Pokemon. We will modify the in-game trades to check that the Pokemon is not dead, if it is, then we will display some appropriate text. The modifications must be made in [engine/events/in_game_trades.asm](https://github.com/pret/pokered/blob/master/engine/events/in_game_trades.asm#L105). Make the following change to the subroutine `InGameTrade_DoTrade:`,
-```
+```diff
 InGameTrade_DoTrade:
         xor a ; NORMAL_PARTY_MENU
         ld [wPartyMenuTypeOrMessageID], a
@@ -1010,7 +1010,7 @@ InGameTrade_DoTrade:
 The variable `wWhichPokemon` stores a number between 0 and 5 and indicates which of the 6 Pokemon we are considering. Because of the data structure for Pokemon's stats, we start by loading the first Pokemon's HP, `wPartyMon1HP` and then adding `wPartyMon2 - wPartyMon1` to `wPartyMon1HP`, `wWhichPokemon` times. Doing this allows `hl` to point to the HP of the selected Pokemon, whether it's the first Pokemon in our part or the last. For checking the HP, we repeat the same process just like when we modified the healing event. We check if the current Pokemon is fainted by the instructions, `ld a, [hli]` and `or a, [hl]`. Lastly, we load `$5` into `a` which is used to load the dialog for trying to trade a dead Pokemon. 
 
 Head down a bit further and we will add the text pointers for the dead Pokemon dialog,
-```
+```diff
 ...
 TradeTextPointers1:
         dw WannaTrade1Text
@@ -1038,7 +1038,7 @@ TradeTextPointers3:
 ...
 ```
 and also add the `text_far`'s for loading the dialog,
-```
+```diff
 ...
 AfterTrade1Text:
         text_far _AfterTrade1Text
@@ -1062,7 +1062,7 @@ WannaTrade2Text:
 ...
 ```
 Finally, we can add the dialog in [data/text/text_7.asm](https://github.com/pret/pokered/blob/master/data/text/text_7.asm)
-```
+```diff
 ...
 +_DeadMon1Text::
 +       text "Come on man."
