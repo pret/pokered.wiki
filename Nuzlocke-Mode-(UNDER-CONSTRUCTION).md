@@ -871,9 +871,8 @@ EnemyRan:
         ld hl, EnemyRanText
 ...
 ```
-Note we needed to push and pop `hl` before calling `setNuzlockeFlag`
-as this subroutine modifies `hl`.  Head down a bit to about line 792
-and add the set the Nuzlocke flag defeating the wild Pokemon,
+Head down a little bit further
+and add the "set Nuzlocke flag" for defeating the wild Pokemon in the subroutine `FaintEnemyPokemon:`,
 ```diff
 ...
 .wild_win
@@ -884,7 +883,7 @@ and add the set the Nuzlocke flag defeating the wild Pokemon,
 ...
 ```
 For the third case, in the same
-file, head down to about line 1583 and make the following change,
+file, head down to the subroutine `TryRunningFromBattle:` and make the following change,
 ```diff
 ...
 	and a ; reset carry
@@ -898,10 +897,10 @@ file, head down to about line 1583 and make the following change,
 This handles the case for fleeing from battle.  Finally, we need to
 account for the case when roar, whirlwind, or teleport is used. We
 make the following change in
-[engine/battle/effects.asm](https://github.com/pret/pokered/blob/master/engine/battle/effects.asm#L908h),
+[engine/battle/effects.asm](https://github.com/pret/pokered/blob/master/engine/battle/effects.asm#L908h), to the subroutine `SwitchAndTeleportEffect:`,
 ```diff
 ...
-cp ROAR
+        cp ROAR
         jr z, .printText
         ld hl, WasBlownAwayText
 .printText
@@ -911,6 +910,7 @@ cp ROAR
         jp PrintText
 ...
 ```
+Note we `push hl` and `pop hl` since the `callfar` instruction modifies the `hl` register and we need that for printing the text.
 
 ### Indicator for catchable Pokemon
 We need to let the player know that a Pokemon is or is not catchable,
