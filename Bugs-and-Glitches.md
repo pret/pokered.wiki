@@ -35,6 +35,7 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
   - [Transformed Pokémon are assumed to be Dittos](#transformed-pok%C3%A9mon-are-assumed-to-be-dittos)
   - [The Pokémon behind the Ghost is identified as seen in the Pokédex even if you didn't use the Silph Scope on it](#the-pok%C3%A9mon-behind-the-ghost-is-identified-as-seen-in-the-pok%C3%A9dex-even-if-you-didnt-use-the-silph-scope-on-it)
   - [Ghost Pokémon can be identified without the Silph Scope](#ghost-pok%C3%A9mon-can-be-identified-without-the-silph-scope)
+  - [Move swap sound is played in the wrong bank](#move-swap-sound-is-played-in-the-wrong-bank)
   - [Exp. All gives half of the EXP of one participant instead of all participants](#exp-all-gives-half-of-the-exp-of-one-participant-instead-of-all-participants)
   - [Status-curing items remove stat modifiers](#status-curing-items-remove-stat-modifiers)
   - [AI trainer HUD does not update when it uses healing items](#ai-trainer-hud-does-not-update-when-it-uses-healing-items)
