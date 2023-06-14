@@ -223,15 +223,12 @@ SuperRodData:
 
 You can make your own fishing groups by simply making them like this;
 ```diff
-.Group8:	; Sea Routes, Route 23, Seafoam Islands
-	db 7
-	db 30, STARYU
-	db 30, HORSEA
-	db 30, SHELLDER
-	db 30, PENDRAKEN
-	db 30, JAGG
-	db 30, BLASTYKE
-	db 30, GOLDEEN
+.Group8:
+	db 4
+	db 15, STARYU
+	db 15, HORSEA
+	db 15, SHELLDER
+	db 15, GOLDEEN
 ```
 
 You will also want to add an entry to `songs.asm`, like so;
