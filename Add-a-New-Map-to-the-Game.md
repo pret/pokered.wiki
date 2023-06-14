@@ -1,4 +1,5 @@
 *Date created: 2020-12-01*
+*Updated 14th June 2023*
 
 This tutorial is for adding a new map to the game. This is NOT a map making tutorial--this tutorial shows the exact files that need edited to add a map into the game. Therefore it is assumed that you have already created your own custom map. I'll be using the name 'TestMap1' for the tutorial, but you should swap in your own map name.
 
@@ -48,7 +49,7 @@ TestMap1_Object:
 	db $0 ; border block
 
 	def_warp_events
-	warp  4, 11, 0, REDS_HOUSE_2F
+	warp_event  4, 11, 0, REDS_HOUSE_2F
 
 	def_bg_events
 
@@ -147,3 +148,104 @@ Later in the file, delete the following lines:
 That's all the required steps to add a new map. All you need to do is set up a warp to your map from another map.
 
 At this point you'll probably want to add trainers, NPCs, text etc. There should already be some tutorials out there for those, but I may make my own tutorials later if need be.
+
+# If it's a new map
+If you're adding a new map, all the above applies, only you just need to add to the end of a file instead of replace.
+
+However, you will also need to edit `data\wild\grass_water.asm` like so:
+```diff
+WildDataPointers:
+	table_width 2, WildDataPointers
+	dw NothingWildMons         ; PALLET_TOWN
+...
+	dw CeruleanCave1FWildMons
+	dw NothingWildMons
+	dw NothingWildMons
++	dw NothingWildMons ; Or whatever is equivalent
+```
+
+If your map needs wild data, use `dw NamehereWildMons`, where "Namehere" is the name of your map, and then add this to the bottom of the file:
+```diff
+; wild pokemon data is divided into two parts.
+; first part:  pokemon found in grass
+; second part: pokemon found while surfing
+; each part goes as follows:
+    ; if first byte == 0, then
+        ; no wild pokemon on this map
+    ; if first byte != 0, then
+        ; first byte is encounter rate
+        ; followed by 20 bytes:
+        ; level, species (ten times)
+
+INCLUDE "data/wild/maps/nothing.asm"
+
+INCLUDE "data/wild/maps/PowerPlant.asm"
+INCLUDE "data/wild/maps/Route23.asm"
+INCLUDE "data/wild/maps/VictoryRoad2F.asm"
+INCLUDE "data/wild/maps/VictoryRoad3F.asm"
+INCLUDE "data/wild/maps/VictoryRoad1F.asm"
++INCLUDE "data/wild/maps/Namehere.asm"
+```
+
+If you are doing this, make a wild data file in the `maps` folder you'll see in the same area. Here's an example;
+```diff
+CeruleanCave1FWildMons:
+	def_grass_wildmons 10 ; encounter rate
+	db 46, GOLBAT
+	db 46, HYPNO
+	db 46, MAGNETON
+	db 49, DODRIO
+	db 49, VENOMOTH
+	db 52, ARBOK
+	db 49, KADABRA
+	db 52, PARASECT
+	db 53, RAICHU
+	db 53, CLEFAIRY
+	end_grass_wildmons
+
+	def_water_wildmons 0 ; encounter rate
+	end_water_wildmons
+```
+Switch `def_water_wildmons` to 10 to enable water encounters.
+
+If your map has water and you want to make it have Rod encounters, go to `super_rod.asm` and edit like so:
+```diff
+; super rod encounters
+SuperRodData:
+	; map, fishing group
+	dbw PALLET_TOWN,                    .Group1
+	dbw VIRIDIAN_CITY,                  .Group1
+	dbw CERULEAN_CITY,                  .Group2
+...
+	dbw CERULEAN_CAVE_1F,               .Group9
++	dbw NAME_HERE,                      .GroupHere
+```
+
+You can make your own fishing groups by simply making them like this;
+```diff
+.Group8:	; Sea Routes, Route 23, Seafoam Islands
+	db 7
+	db 30, STARYU
+	db 30, HORSEA
+	db 30, SHELLDER
+	db 30, PENDRAKEN
+	db 30, JAGG
+	db 30, BLASTYKE
+	db 30, GOLDEEN
+```
+
+You will also want to add an entry to `songs.asm`, like so;
+```diff
+MapSongBanks::
+	table_width 2, MapSongBanks
+	db MUSIC_PALLET_TOWN, 0 ; PALLET_TOWN
+...
+	db MUSIC_DUNGEON1, 0 ; CERULEAN_CAVE_2F
+	db MUSIC_DUNGEON1, 0 ; CERULEAN_CAVE_B1F
+	db MUSIC_DUNGEON1, 0 ; CERULEAN_CAVE_1F
+	db MUSIC_CITIES2, 0 ; NAME_RATERS_HOUSE
+	db MUSIC_CITIES1, 0 ; CERULEAN_BADGE_HOUSE
++	db MUSIC_NAMEHERE, 0 ; NAME_HERE (it's helpful trust me)
+```
+
+This is the minimum necessary to ensure an entirely new map can build, but it's worth poking around to see where you can get the most out of your new map. For example, `dungeon_maps.asm` can change the wild encounter animations, `badge_maps.asm` has gym leader associations, and there are various town map associations as well. Experimentation is encouraged - there's a lot you can do here!
