@@ -1,6 +1,6 @@
 If you tried to implement more than 200 Pokémon, then you probably encountered some weird bugs with trainers being loaded in instead of the new Pokémon. The reason for this is that the ID which identifies the Pokémon species is also used for the trainers if that ID is larger than 200. The purpose of this tutorial is to provide a workaround to avoid these weird glitches.
 
-This tutorial has been modified from [this commit](https://github.com/Rangi42/redstarbluestar/commit/48c0b4fe41064fc1456226654b682c4328e288c6) by JustRegularLuna.
+This tutorial is a modification of work done in [this commit](https://github.com/Rangi42/redstarbluestar/commit/48c0b4fe41064fc1456226654b682c4328e288c6) by JustRegularLuna. I take no credit for the fix itself.
 
 ## Define new bytes in WRAM
 Open up [ram/wram.asm](https://github.com/pret/pokered/blob/master/ram/wram.asm) and define the following new variables in RAM, replacing the free space already there (marked by `ds 2`):
