@@ -49,7 +49,7 @@ TestMap1_Object:
 	db $0 ; border block
 
 	def_warp_events
-	warp_event  4, 11, 0, REDS_HOUSE_2F
+	warp_event  4, 11, REDS_HOUSE_2F, 0
 
 	def_bg_events
 
@@ -59,19 +59,19 @@ TestMap1_Object:
 ```
 
 - The first line, '*db $0*' sets the block used for the outside border of the map
-- The next section, 'def_warps' is for setting up warps
-    - The word 'warp' is required at the beginning of each warp
+- The next section, 'def_warp_events' is for setting up warps
+    - The word 'warp_event' is required at the beginning of each warp
 	- The first and second numbers are coordinates of where the warp is on the map
 		- Use a map editor like Polished Map to find map coordinates
-    - The third number is a 'warp ID' that indicates which warp to go to on the following map
+    - The fourth number is a 'warp ID' that indicates which warp to go to on the following map
 		- Warps are counted in the order they are listed in the file, starting from 0
         - So the first warp in a file has an ID of 0, the second has an ID of 1, etc.
         - In my example, I'm warping from my TestMap1 to REDS_HOUSE_2F. If you open data/maps/objects/RedsHouse2F.asm and look at the list of warps, you'll only see one warp (the stairway going downstairs). This is the first (and only) warp on that map, so it's ID is 0
 		- The name after the warp ID is the name of the map you are warping to
 			- Notice the capitalization and underscores, this is required
-- The next section, 'def_signs' is for setting up signs that display text
+- The next section, 'def_bg_events' is for setting up signs that display text
     - This is not required and isn't covered in this tutorial
-- The next section, 'def_objects' is for setting up objects (NPCs, trainers, etc)
+- The next section, 'def_object_eventss' is for setting up objects (NPCs, trainers, etc)
     - This is not required and isn't covered in this tutorial
 - At the end of the file you need the 'def_warps_to' line
     - I believe this sets up any maps that warp to your map, but I'm not sure
