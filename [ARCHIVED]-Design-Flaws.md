@@ -1,6 +1,9 @@
+**NOTICE:** This document has _not_ been vetted by the maintainers of the project and will be deleted in the future.
+***
+
 # Design Flaws
 
-These are parts of the code that do not work *incorrectly*, like [bugs and glitches](https://github.com/pret/pokered/wiki/Bugs-and-Glitches), but that clearly exist just to work around a problem. In other words, with a slightly different design, the code would not need to exist at all. Design flaws may be exceptions to a usual rule, or an inefficient way to do something the standard does 'better'. These usually are subjective improvements.
+These are parts of the code that do not work *incorrectly*, like [bugs and glitches](https://github.com/pret/pokered/wiki/%5BARCHIVED%5D-Bugs-and-Glitches), but that clearly exist just to work around a problem. In other words, with a slightly different design, the code would not need to exist at all. Design flaws may be exceptions to a usual rule, or an inefficient way to do something the standard does 'better'. These usually are subjective improvements.
 
 ## Contents
 
