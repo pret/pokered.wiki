@@ -1,3 +1,6 @@
+**NOTICE:** This document has _not_ been vetted by the maintainers of the project and will be deleted in the future.
+***
+
 # Bugs and Glitches
 
 These are known bugs and glitches in the original Pokémon Red and Blue games: code that clearly does not work as intended, or that only works in limited circumstances but has the possibility to fail or crash.
@@ -6,8 +9,8 @@ Fixes are written in the `diff` format. If you've used Git before, this should l
 
 ```diff
  this is some code
--delete red - lines
-+add green + lines
+-delete - lines
++add + lines
 ```
 Fixes in the [multi-player battle engine](#multi-player-battle-engine) category will break compatibility with standard Pokémon Red/Blue/Yellow for link battles, unless otherwise noted.
 
