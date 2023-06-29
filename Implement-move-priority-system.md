@@ -54,7 +54,6 @@ call CheckNumAttacksLeft
 jp MainInBattleLoop
 
 +HandleMovePriority:
-+; Warning! number of moves must be less than 0xFF = 255
 +; This subroutine modifies registers a, hl, bc, and de
 +; The player's priority value will be stored in register c and 
 +; the enemy's priority value will be stored in register e.
@@ -101,7 +100,7 @@ jp MainInBattleLoop
 HandlePoisonBurnLeechSeed:
 ...
 ```
-I've proved some comments in the code to help explain what's happening. 
+I've provided some comments in the code to help explain what's happening. 
 Next, let's perform the comparison in `MainInBattleLoop`. Go back up a 
 little bit and make the following changes,
 ```diff
