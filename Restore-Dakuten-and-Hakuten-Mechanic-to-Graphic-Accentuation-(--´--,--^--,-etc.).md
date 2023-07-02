@@ -89,6 +89,15 @@ _OakSpeechText1::
 +	cont "de L*2ing¨u*2iça!"
 	prompt
 ...
+_DoYouWantToNicknameText::
+	text "Do you want to"
+-       line "give a nickname"
++	line "g*2ive a n*2ickname"
+	cont "to @"
+	text_ram wcd6d
+	text "?"
+	done
+...
 ```
 
 ## [data\yes_no_menu_strings.asm](https://github.com/pret/pokered/blob/master/data/yes_no_menu_strings.asm)
