@@ -113,3 +113,5 @@ _OakSpeechText1::
 	next "WEST@"
 ...
 ```
+![bgb00001](https://github.com/pret/pokered/assets/71769330/27e4335c-902e-4fbc-b42e-f02b080803f8)
+
