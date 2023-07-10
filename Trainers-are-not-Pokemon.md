@@ -385,8 +385,34 @@ And finally [scripts/ChampionsRoom.asm](https://github.com/pret/pokered/blob/mas
 ...
 ```
 
+## Handle Overworld Pokemon
+We first define the constant `OW_POKEMON` in [constants/map_object_constants.asm](https://github.com/pret/pokered/blob/master/constants/map_object_constants.asm#L58)
+```diff
+...
+DEF RIGHT      EQU $D3
+DEF NONE       EQU $FF
+
++DEF OW_POKEMON EQU $80
+
+DEF BOULDER_MOVEMENT_BYTE_2 EQU $10
+```
+Note that the hexadecimal number, `$80`, is `%10000000` in binary. Now we are going to append `| OW_POKEMON` in the object files for the overworld Pokemon: Voltorb, Electrode, Zapdos, Articuno, Moltres, and Mewtwo. So say for Articuno, open up, [data/maps/objects/SeafoamIslandsB4F.asm](https://github.com/pret/pokered/blob/master/data/maps/objects/SeafoamIslandsB4F.asm#L17) and make the change,
+```diff
+...
+
+	def_object_events
+	object_event  4, 15, SPRITE_BOULDER, STAY, NONE, 1 ; person
+	object_event  5, 15, SPRITE_BOULDER, STAY, NONE, 2 ; person
+-       object_event  6,  1, SPRITE_BIRD, STAY, DOWN, 3, ARTICUNO, 50
++       object_event  6,  1, SPRITE_BIRD, STAY, DOWN, 3, ARTICUNO, 50 | OW_POKEMON
+	def_warps_to SEAFOAM_ISLANDS_B4F
+```
+Do this for all the other overworld Pokemon **except** for Snorlax. You can find these overworld Pokemon in: [data/maps/objects/PowerPlant.asm](https://github.com/pret/pokered/blob/master/data/maps/objects/PowerPlant.asm), [data/maps/objects/VictoryRoad2F.asm](https://github.com/pret/pokered/blob/master/data/maps/objects/VictoryRoad2F.asm), and [data/maps/objects/CeruleanCaveB1F.asm](https://github.com/pret/pokered/blob/master/data/maps/objects/CeruleanCaveB1F.asm).
+
+To understand what is happening, the `50` that is appearing after `ARTICUNO` is the level of the Pokemon. We've replaced it with `50 | OW_POKEMON` which is a binary OR operation. Note that `50` is equal to `%00110010` in binary. Thus we have that `%00110010 | %10000000 = %10110010`. This would mean that the Pokemon's level is `178`. This is okay, because `OW_POKEMON` is just used as a flag to signify a Pokemon battle rather than a trainer battle. In particular, see the changes made to `EngageMapTrainer` in `home/trainers.asm`. We check if the last bit is flagged, if it is we know it's a Pokemon fight and perform a bitwise AND operation with `$7F` which is `%01111111` in binary. This results in the level of the Pokemon being set back to the original value, `50` in our example.
+
 ## Modify the Scripts for Snorlax
-Lastly, we need to change the scripts for the Snorlax encounters. Make these changes to [scripts/Route12.asm](https://github.com/pret/pokered/blob/master/scripts/Route12.asm#L35):
+Lastly, we need to change the scripts for the Snorlax encounters. Snorlax is an overworld Pokemon but it is not treated the same way as say Voltorb in the script files. Make these changes to [scripts/Route12.asm](https://github.com/pret/pokered/blob/master/scripts/Route12.asm#L35):
 ```diff
 ...
 	ld [wCurOpponent], a
