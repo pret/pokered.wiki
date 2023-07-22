@@ -344,20 +344,20 @@ And down a bit further:
 And also [scripts/SilphCo7F.asm](https://github.com/pret/pokered/blob/master/scripts/SilphCo7F.asm#L200):
 ```diff
 ...
-.asm_51cc0
+.set_trainer_no
  	ld [wTrainerNo], a
 +	ld a, 1
 +	ld [wIsTrainerBattle], a
- 	ld a, $4
- 	jp SilphCo7Text_51c10
+ 	ld a, SCRIPT_SILPHCO7F_RIVAL_AFTER_BATTLE
+ 	jp SilphCo7FSetCurScript
  
- SilphCo7Script4:
+ SilphCo7FRivalAfterBattleScript:
  	ld a, [wIsInBattle]
  	cp $ff
- 	jp z, SilphCo7Text_51c0c
+ 	jp z, SilphCo7FSetDefaultScript
 +	xor a
 +	ld [wIsTrainerBattle], a
- 	ld a, $f0
+ 	ld a, D_RIGHT | D_LEFT | D_UP | D_DOWN
 ...
 ```
 
