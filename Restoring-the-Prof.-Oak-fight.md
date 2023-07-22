@@ -211,7 +211,7 @@ This'll have Oak show himself right after you beat the Rival and see the end cre
 # Make Oak play the Champion theme
 Bit awkward having just a trainer battle theme, innit? 
 
-In audio/play_battle_audio.asm`...
+In `audio/play_battle_audio.asm`...
 ```diff
 .notGymLeaderBattle
 	ld a, [wCurOpponent]
