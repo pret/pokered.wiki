@@ -276,18 +276,18 @@ Afterwards, modify [scripts/CeruleanCity.asm](https://github.com/pret/pokered/bl
  	xor a
  	ldh [hJoyHeld], a
 	call CeruleanCityScript_1955d
- 	ld a, $2
+ 	ld a, SCRIPT_CERULEANCITY_RIVAL_DEFEATED
  	ld [wCeruleanCityCurScript], a
  	ret
  
- CeruleanCityScript2:
+ CeruleanCityRivalDefeatedScript:
  	ld a, [wIsInBattle]
  	cp $ff
  	jp z, CeruleanCityScript_1948c
 +	xor a
 +	ld [wIsTrainerBattle], a
  	call CeruleanCityScript_1955d
- 	ld a, $f0
+ 	ld a, D_RIGHT | D_LEFT | D_UP | D_DOWN
 ...
 ```
 And [scripts/SSAnne2F.asm](https://github.com/pret/pokered/blob/master/scripts/SSAnne2F.asm#L115):
@@ -317,13 +317,13 @@ And [scripts/SSAnne2F.asm](https://github.com/pret/pokered/blob/master/scripts/S
 And then [scripts/PokemonTower2F.asm](https://github.com/pret/pokered/blob/master/scripts/PokemonTower2F.asm#L65):
 ```diff
 ...
-PokemonTower2Script1:
+PokemonTower2FDefeatedRivalScript:
  	ld a, [wIsInBattle]
  	cp $ff
- 	jp z, PokemonTower2Script_604fe
+ 	jp z, PokemonTower2FResetRivalEncounter
 +	xor a
 +	ld [wIsTrainerBattle], a
- 	ld a, $f0
+ 	ld a, D_RIGHT | D_LEFT | D_UP | D_DOWN
  	ld [wJoyIgnore], a
 ...
 ```
@@ -335,8 +335,9 @@ And down a bit further:
  .done
  	ld [wTrainerNo], a
  
- 	ld a, $1
++       ld a, 1
 +	ld [wIsTrainerBattle], a
+        ld a, SCRIPT_POKEMONTOWER2F_DEFEATED_RIVAL
  	ld [wPokemonTower2FCurScript], a
 ...
 ```
