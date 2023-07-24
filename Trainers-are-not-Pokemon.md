@@ -300,18 +300,18 @@ And [scripts/SSAnne2F.asm](https://github.com/pret/pokered/blob/master/scripts/S
 +	ld a, 1
 +	ld [wIsTrainerBattle], a
  
- 	call SSAnne2Script_61416
- 	ld a, $2
+ 	call SSAnne2FSetFacingDirectionScript
+ 	ld a, SCRIPT_SSANNE2F_RIVAL_AFTER_BATTLE
  	ld [wSSAnne2FCurScript], a
  	ret
  
- SSAnne2Script2:
+ SSAnne2FRivalAfterBattleScript:
  	ld a, [wIsInBattle]
  	cp $ff
- 	jp z, SSAnne2Script_613ab
+ 	jp z, SSAnne2FResetScripts
 +	xor a
 +	ld [wIsTrainerBattle], a
- 	call SSAnne2Script_61416
+ 	call SSAnne2FSetFacingDirectionScript
 ...
 ```
 And then [scripts/PokemonTower2F.asm](https://github.com/pret/pokered/blob/master/scripts/PokemonTower2F.asm#L65):
