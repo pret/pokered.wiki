@@ -66,6 +66,7 @@ Here's all we have so far:
 - [Improve the Pokemon picture system](Improve-the-Pokemon-picture-system)
 - [Trainers are not Pokemon](https://github.com/pret/pokered/wiki/Trainers-are-not-Pokemon)
 - [Making the Debug Fight Function use moves other than Pound](https://github.com/pret/pokered/wiki/Making-the-Debug-Fight-Function-use-moves-other-than-Pound)
+- [Experience System & Exp. All Enhancements](https://github.com/pret/pokered/wiki/Experience-System-&-Exp.-All-Enhancements-(Single-message,-etc))
 
 ## Features from different generations
 - [Running Shoes](Running-Shoes)
