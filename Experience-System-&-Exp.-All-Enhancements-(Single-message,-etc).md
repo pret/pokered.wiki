@@ -88,7 +88,7 @@ GainExperience:
 +	and a ;check wBoostExpByExpAll value
 +	jr z, .skipExpAll ; if wBoostExpByExpAll is zero, we are not using it, so we don't show anything and keep going on
 +	call PrintText ; if the code reaches this point it means we have the Exp.All, so show the message
-.skipExpAll
++.skipExpAll
 	ld hl, wPartyMon1
 	xor a
 -	ld [wWhichPokemon], a
@@ -113,7 +113,7 @@ Now go to `GainExperience.next2`. Ctrl+F ".next2" gets you there.
 +   jr nz, .skipExpText ; if there's EXP. all, skip showing any text
 +   ld hl, GainedText ;there's no EXP. all, load the text to show
     call PrintText
-.skipExpText
++.skipExpText
     xor a ; PLAYER_PARTY_DATA
     ld [wMonDataLocation], a
 ```
@@ -142,25 +142,3 @@ Now your Exp gains will look like this:
 "xxxx EXP. Points!"
 
 However, you will notice a couple of seconds of lag after that last message has been put out. This is pretty much unavoidable: What's happening there, is the game is calculating the stat gains from the experience given. It does still end up being faster than the original Exp. All, but it's still quite jarring.
-
-# Fixing the Rounding
-If you remove the division function, you'll end up 1 Exp. Point short of what you want, because it rounds Exp gains down, not up. Let's fix that up so no exp vanishes into the aether. Go to `engine\battle\core.asm`, to this spot:
-
-```diff
-; the player has exp all
-; first, we halve the values that determine exp gain
-; the enemy mon base stats are added to stat exp, so they are halved
-; the base exp (which determines normal exp) is also halved
-	ld hl, wEnemyMonBaseStats ;that's where in wRam the stats for exp calculations from the enemy pokémon are stored
-	ld b, $7 ;this is a counter for the stats, will decrease once for each stat until we are done
-.halveExpDataLoop
-+	ld a, [hl] ;--> load the stat value to a
-+	and a, $01 ;--> with this we are clearing all bits but the last one (which will be zero if the stat was an even number, one if it was odd)
-	srl [hl] ; this is shifting the stat value right, essentially halving its value, but discarding the last bit (the even/odd bit)
-+	add a, [hl] ;--> we are restoring the discarded bit we stored earlier
-+	ld [hl], a ;-->store the halved stat + rounding up it in wRam
-	inc hl ;go to next stat
-	dec b ; decrease the counter
-	jr nz, .halveExpDataLoop ;if the counter isn't zero, go to next stat and repeat the process
-```
-And this should ensure all your precious exp stays put.
