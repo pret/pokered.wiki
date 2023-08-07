@@ -19,9 +19,9 @@ That in mind edit [data/maps/objects/CeladonMart1F.asm](../blob/master/data/maps
 	sign 11,  4, 2 ; CeladonMart1Text2
 	sign 14,  1, 3 ; CeladonMart1Text3
 
-	def_objects
-	object SPRITE_LINK_RECEPTIONIST, 8, 3, STAY, DOWN, 1 ; person
-+	object SPRITE_MOM,  3,  2, STAY, DOWN, 4 ; person
+	def_object_events
+	object_event  8,  3, SPRITE_LINK_RECEPTIONIST, STAY, DOWN, 1 ; person
++	object_event  3,  2, SPRITE_MOM,               STAY, DOWN, 4 ; person
 
 	def_warps_to CELADON_MART_1F
 ```
@@ -33,8 +33,8 @@ I've used your Mom as the sprite just to be cheeky, you can obviously use a diff
 	sign 14,  1, 3 ; CeladonMart1Text3
 
 	def_objects
-	object SPRITE_LINK_RECEPTIONIST, 8, 3, STAY, DOWN, 1 ; person
-+	object SPRITE_COOLTRAINER_M, 3, 2, STAY, DOWN, 4 ; person
+	object_event  8,  3, SPRITE_LINK_RECEPTIONIST, STAY, DOWN, 1 ; person
++	object_event  3,  2, SPRITE_COOLTRAINER_M,     STAY, DOWN, 4 ; person
 
 	def_warps_to CELADON_MART_1F
 ```
@@ -313,6 +313,14 @@ InGameTrade_PrepareTradeData:
 
 Here is where we tie in the text for our new dialog set, it ultimately farcalls the actual text, I'm pretty sure this isn't necessary and that you could just put the text here, but for consistency's sake we'll do it the way the files are structured. Note that the wrong mon text and the after trade text are copied from a different set, this is because those scenarios aren't possible with the changes we've made and therefore would never be used.
 ```diff
+...
+InGameTradeTextPointers:
+; entries correspond to TRADE_DIALOGSET_* constants
+	dw TradeTextPointers1
+	dw TradeTextPointers2
+	dw TradeTextPointers3
++	dw TradeTextPointers4
+...
 ...
 TradeTextPointers3:
 	dw WannaTrade3Text
