@@ -1,6 +1,6 @@
-If you tried to implement more than 200 Pokémon, then you probably encountered some weird bugs with trainers being loaded in instead of the new Pokémon. The reason for this is that the ID which identifies the Pokémon species is also used for the trainers if that ID is larger than 200. The purpose of this tutorial is to provide a workaround to avoid these weird glitches.
+If you tried to implement more than 200 Pokémon, then you probably encountered some weird bugs with trainers being loaded in instead of the new Pokémon. The reason for this is that the ID which identifies the Pokémon species is also used to identify the trainers. The purpose of this tutorial is to provide a workaround to allow for the implementation of more than 200 Pokemon.
 
-This tutorial is a modification of work done in [this commit](https://github.com/Rangi42/redstarbluestar/commit/48c0b4fe41064fc1456226654b682c4328e288c6) by JustRegularLuna. I take no credit for the fix itself.
+This tutorial is a modification of work done in [this commit](https://github.com/Rangi42/redstarbluestar/commit/48c0b4fe41064fc1456226654b682c4328e288c6) by JustRegularLuna. I, Xillicis, take no credit for the fix itself.
 
 ## Define new bytes in WRAM
 Open up [ram/wram.asm](https://github.com/pret/pokered/blob/master/ram/wram.asm) and define the following new variables in RAM, replacing the free space already there (marked by `ds 2`):
@@ -211,10 +211,12 @@ And now to `EngageMapTrainer` and make these changes:
 ```
 
 ## Modify the Scripts for Rival
-Finally, we need to modify all the scripts which handle the Rival fights. We'll just go down the list. Start with [scripts/OaksLab.asm](https://github.com/pret/pokered/blob/master/scripts/OaksLab.asm#L378):
+Finally, we need to modify all the scripts which handle the Rival fights. This is necessary as all of the Rival fights are manually handled by the script files. We'll just go down the list.
+
+### Oak's Lab
+Start with [scripts/OaksLab.asm](https://github.com/pret/pokered/blob/master/scripts/OaksLab.asm#L378) and modify `OaksLabRivalStartBattleScript:` and `OaksLabRivalEndBattleScript:`
 ```diff
-...
-OaksLabScript11:
+OaksLabRivalStartBattleScript:
  	ld a, [wd730]
  	bit 0, a
  	ret nz
@@ -225,44 +227,79 @@ OaksLabScript11:
  	ld a, OPP_RIVAL1
  	ld [wCurOpponent], a
 ...
+
+...
+OaksLabRivalEndBattleScript:
++       xor a
++       ld [wIsTrainerBattle], a
+        ld a, D_RIGHT | D_LEFT | D_UP | D_DOWN
+        ld [wJoyIgnore], a
+...
 ```
+
+### Route 22
 Then, [scripts/Route22.asm](https://github.com/pret/pokered/blob/master/scripts/Route22.asm#L32):
 ```diff
-...
-	jr .asm_50eda
- .asm_50ee1
- 	ld a, [hl]
- 	ld [wTrainerNo], a
-+	ld a, 1
-+	ld [wIsTrainerBattle], a
- 	ret
-...
+Route22GetRivalTrainerNoByStarterScript:
+        ld a, [wRivalStarter]
+        ld b, a
+.next_trainer_no
+        ld a, [hli]
+        cp b
+        jr z, .got_trainer_no
+        inc hl
+        jr .next_trainer_no
+.got_trainer_no
+        ld a, [hl]
+        ld [wTrainerNo], a
++       ld a, 1
++       ld [wIsTrainerBattle], a
+        ret
 ```
 Head down a bit further and add:
 ```diff
-...
-Route22Script2:
- 	ld a, [wIsInBattle]
- 	cp $ff
- 	jp z, Route22Script_50ece
-+	xor a
-+	ld [wIsTrainerBattle], a
- 	ld a, [wSpritePlayerStateData1FacingDirection]
+Route22Rival1AfterBattleScript:
+        ld a, [wIsInBattle]
+        cp $ff
+        jp z, Route22SetDefaultScript
++       xor a
++       ld [wIsTrainerBattle], a
+        ld a, [wSpritePlayerStateData1FacingDirection]
+        and a ; cp SPRITE_FACING_DOWN
 ...
 ```
 and further down to add:
 ```diff
-...
-Route22Script5:
- 	ld a, [wIsInBattle]
- 	cp $ff
- 	jp z, Route22Script_50ece
-+	xor a
-+	ld [wIsTrainerBattle], a
- 	ld a, $2
+Route22Rival2AfterBattleScript:
+        ld a, [wIsInBattle]
+        cp $ff
+        jp z, Route22SetDefaultScript
++       xor a
++       ld [wIsTrainerBattle], a
+        ld a, ROUTE22_RIVAL2
+        ldh [hSpriteIndex], a
 ...
 ```
+And lastly for Route 22,
+```diff
+Route22GetRivalTrainerNoByStarterScript:
+        ld a, [wRivalStarter]
+        ld b, a
+.next_trainer_no
+        ld a, [hli]
+        cp b
+        jr z, .got_trainer_no
+        inc hl
+        jr .next_trainer_no
+.got_trainer_no
+        ld a, [hl]
+        ld [wTrainerNo], a
++       ld a, 1
++       ld [wIsTrainerBattle], a
+        ret
+```
 
+### Cerulean City
 Afterwards, modify [scripts/CeruleanCity.asm](https://github.com/pret/pokered/blob/master/scripts/CeruleanCity.asm#L157):
 ```diff
 ...
@@ -290,6 +327,8 @@ Afterwards, modify [scripts/CeruleanCity.asm](https://github.com/pret/pokered/bl
  	ld a, D_RIGHT | D_LEFT | D_UP | D_DOWN
 ...
 ```
+
+### S.S. Anne
 And [scripts/SSAnne2F.asm](https://github.com/pret/pokered/blob/master/scripts/SSAnne2F.asm#L115):
 ```diff
 ...
@@ -314,6 +353,8 @@ And [scripts/SSAnne2F.asm](https://github.com/pret/pokered/blob/master/scripts/S
  	call SSAnne2FSetFacingDirectionScript
 ...
 ```
+
+### Pokemon Tower
 And then [scripts/PokemonTower2F.asm](https://github.com/pret/pokered/blob/master/scripts/PokemonTower2F.asm#L65):
 ```diff
 ...
@@ -342,6 +383,7 @@ And down a bit further:
 ...
 ```
 
+### Silph Co.
 And also [scripts/SilphCo7F.asm](https://github.com/pret/pokered/blob/master/scripts/SilphCo7F.asm#L200):
 ```diff
 ...
@@ -362,6 +404,7 @@ And also [scripts/SilphCo7F.asm](https://github.com/pret/pokered/blob/master/scr
 ...
 ```
 
+### Champion's Room
 And finally [scripts/ChampionsRoom.asm](https://github.com/pret/pokered/blob/master/scripts/ChampionsRoom.asm#L85):
 ```diff
 ...
