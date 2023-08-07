@@ -12,14 +12,8 @@ Here are the lines you gotta add in [home/overworld.asm](https://github.com/pret
 	ld a, [wd736]
 	bit 6, a ; jumping a ledge?
 	jr nz, .normalPlayerSpriteAdvancement
-+	; Bike is normally 2x walking speed
-+	; Holding B makes the bike even faster
-+	ld a, [hJoyHeld]
-+	and B_BUTTON
-+	jr z, .notMachBike
-+	call DoBikeSpeedup
 	call DoBikeSpeedup
-+.notMachBike
++	call DoBikeSpeedup
 +	call DoBikeSpeedup
 +	jr .notRunning
  .normalPlayerSpriteAdvancement
