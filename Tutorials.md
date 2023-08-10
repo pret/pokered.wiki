@@ -78,6 +78,7 @@ Here's all we have so far:
 - [Back Sprites 48x48](https://github.com/pret/pokered/wiki/Back-Sprites-48x48-(Like-GEN-2))
 - [Move Deleter & Move Relearner](https://github.com/pret/pokered/wiki/Adding-a-Move-Relearner-&-Move-Deleter)
 - [Hyper Training](https://github.com/pret/pokered/wiki/Hyper-Training)
+- [Already Caught Icon on Battle Hud](https://github.com/pret/pokered/wiki/Add-caught-icon-to-already-in-pok%C3%A9dex-mons)
 
 ## Removing features
 - [Remove Artificial Save Delay](Remove-Artificial-Save-Delay)
