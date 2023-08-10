@@ -1,5 +1,5 @@
 At \engine\battle\core.asm
-`DrawEnemyHUDAndHPBar:
+```DrawEnemyHUDAndHPBar:
 	xor a
 	ldh [hAutoBGTransferEnabled], a
 	hlcoord 0, 0
@@ -41,4 +41,4 @@ At \engine\battle\core.asm
 	jr nz, .skipPrintLevel ; if the mon has a status condition, skip printing the level
 	ld a, [wEnemyMonLevel]
 	ld [wLoadedMonLevel], a
-	call PrintLevel`
+	call PrintLevel```
