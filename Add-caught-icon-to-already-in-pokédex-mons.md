@@ -1,5 +1,7 @@
 Just add this piece into \engine\battle\core.asm
+
 I set it here for the unused japanese opening quote (you can edit it on gfx\font\font_battle_extra.png)
+
 I took this piece from Red++
 
 ```diff
@@ -29,7 +31,7 @@ I took this piece from Red++
 +	and a
 +	jr z, .notOwned
 +	coord hl, 1, 1;horizontal/vertical
-+	ld [hl], 72;replace this with your Poké Ball icon or other character
++	ld [hl], $72;replace this with your Poké Ball icon or other character
 +	.notOwned
 +	pop hl
 +	;==============================end
