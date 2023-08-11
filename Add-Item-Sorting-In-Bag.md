@@ -1,7 +1,8 @@
 By devolov
 
 **Goal:** Allow sorting items in the bag by pressing Start button.  
-![sort](https://github.com/pret/pokered/assets/36523934/fed305e3-2b17-469d-adc7-fb4c566479cc)
+![sorting](https://github.com/pret/pokered/assets/36523934/dd243722-6471-44e5-b678-7a3e4b2c9bfd)
+
 
 ```diff
 ------------------------------ home/list_menu.asm ------------------------------
@@ -114,7 +115,7 @@ index 2d506ce2..64e4acb6 100644
 +	ld c, 0 ; Relative to wBagItems, this is where we'd like to begin swapping
 +.loopCurrItemInBag
 +	ld a, [hl] ; Load the value of hl to a (which is an item number) and Increments to the quantity
-+	cp $ff ; See if the item number is $ff, which is 'cancel'
++	cp -1 ; See if the item number is $ff, which is 'cancel'
 +	jr z, .findNextItem ; If it is cancel, then move onto the next item
 +	cp b
 +	jr z, .hasItem ; If it's not b, then go to the next item in the bag
@@ -129,7 +130,7 @@ index 2d506ce2..64e4acb6 100644
 +	ld b, [hl]
 +	ld hl, wBagItems ; Resets hl to start at the beginning of the bag
 +	ld a, b
-+	cp $ff ; Check if we got through all of the items, to the last one
++	cp -1 ; Check if we got through all of the items, to the last one
 +	jr z, .finishedSwapping
 +	jr .loopCurrItemInBag
 +.hasItem ; c contains where to swap to relative to the start of wBagItems
@@ -273,63 +274,63 @@ index 2d506ce2..64e4acb6 100644
 +	db LIFT_KEY
 +	db SILPH_SCOPE
 +	; TMs
-+	db TM01_MOVE
-+	db TM02_MOVE
-+	db TM03_MOVE
-+	db TM04_MOVE
-+	db TM05_MOVE
-+	db TM06_MOVE
-+	db TM07_MOVE
-+	db TM08_MOVE
-+	db TM09_MOVE
-+	db TM10_MOVE
-+	db TM11_MOVE
-+	db TM12_MOVE
-+	db TM13_MOVE
-+	db TM14_MOVE
-+	db TM15_MOVE
-+	db TM16_MOVE
-+	db TM17_MOVE
-+	db TM18_MOVE
-+	db TM19_MOVE
-+	db TM20_MOVE
-+	db TM21_MOVE
-+	db TM22_MOVE
-+	db TM23_MOVE
-+	db TM24_MOVE
-+	db TM25_MOVE
-+	db TM26_MOVE
-+	db TM27_MOVE
-+	db TM28_MOVE
-+	db TM29_MOVE
-+	db TM30_MOVE
-+	db TM31_MOVE
-+	db TM32_MOVE
-+	db TM33_MOVE
-+	db TM34_MOVE
-+	db TM35_MOVE
-+	db TM36_MOVE
-+	db TM37_MOVE
-+	db TM38_MOVE
-+	db TM39_MOVE
-+	db TM40_MOVE
-+	db TM41_MOVE
-+	db TM42_MOVE
-+	db TM43_MOVE
-+	db TM44_MOVE
-+	db TM45_MOVE
-+	db TM46_MOVE
-+	db TM47_MOVE
-+	db TM48_MOVE
-+	db TM49_MOVE
-+	db TM50_MOVE
++	db TM_MEGA_PUNCH
++	db TM_RAZOR_WIND
++	db TM_SWORDS_DANCE
++	db TM_WHIRLWIND
++	db TM_MEGA_KICK
++	db TM_TOXIC
++	db TM_HORN_DRILL
++	db TM_BODY_SLAM
++	db TM_TAKE_DOWN
++	db TM_DOUBLE_EDGE
++	db TM_BUBBLEBEAM
++	db TM_WATER_GUN
++	db TM_ICE_BEAM
++	db TM_BLIZZARD
++	db TM_HYPER_BEAM
++	db TM_PAY_DAY
++	db TM_SUBMISSION
++	db TM_COUNTER
++	db TM_SEISMIC_TOSS
++	db TM_RAGE
++	db TM_MEGA_DRAIN
++	db TM_SOLARBEAM
++	db TM_DRAGON_RAGE
++	db TM_THUNDERBOLT
++	db TM_THUNDER
++	db TM_EARTHQUAKE
++	db TM_FISSURE
++	db TM_DIG
++	db TM_PSYCHIC_M
++	db TM_TELEPORT
++	db TM_MIMIC
++	db TM_DOUBLE_TEAM
++	db TM_REFLECT
++	db TM_BIDE
++	db TM_METRONOME
++	db TM_SELFDESTRUCT
++	db TM_EGG_BOMB
++	db TM_FIRE_BLAST
++	db TM_SWIFT
++	db TM_SKULL_BASH
++	db TM_SOFTBOILED
++	db TM_DREAM_EATER
++	db TM_SKY_ATTACK
++	db TM_REST
++	db TM_THUNDER_WAVE
++	db TM_PSYWAVE
++	db TM_EXPLOSION
++	db TM_ROCK_SLIDE
++	db TM_TRI_ATTACK
++	db TM_SUBSTITUTE
 +	; HMs
-+	db HM01_MOVE
-+	db HM02_MOVE
-+	db HM03_MOVE
-+	db HM04_MOVE
-+	db HM05_MOVE
-+	db $ff
++	db HM_CUT
++	db HM_FLY
++	db HM_SURF
++	db HM_STRENGTH
++	db HM_FLASH
++	db -1
 ```
 
 ```diff
