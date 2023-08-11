@@ -274,63 +274,63 @@ index 2d506ce2..64e4acb6 100644
 +	db LIFT_KEY
 +	db SILPH_SCOPE
 +	; TMs
-+	db TM_MEGA_PUNCH
-+	db TM_RAZOR_WIND
-+	db TM_SWORDS_DANCE
-+	db TM_WHIRLWIND
-+	db TM_MEGA_KICK
-+	db TM_TOXIC
-+	db TM_HORN_DRILL
-+	db TM_BODY_SLAM
-+	db TM_TAKE_DOWN
-+	db TM_DOUBLE_EDGE
-+	db TM_BUBBLEBEAM
-+	db TM_WATER_GUN
-+	db TM_ICE_BEAM
-+	db TM_BLIZZARD
-+	db TM_HYPER_BEAM
-+	db TM_PAY_DAY
-+	db TM_SUBMISSION
-+	db TM_COUNTER
-+	db TM_SEISMIC_TOSS
-+	db TM_RAGE
-+	db TM_MEGA_DRAIN
-+	db TM_SOLARBEAM
-+	db TM_DRAGON_RAGE
-+	db TM_THUNDERBOLT
-+	db TM_THUNDER
-+	db TM_EARTHQUAKE
-+	db TM_FISSURE
-+	db TM_DIG
-+	db TM_PSYCHIC_M
-+	db TM_TELEPORT
-+	db TM_MIMIC
-+	db TM_DOUBLE_TEAM
-+	db TM_REFLECT
-+	db TM_BIDE
-+	db TM_METRONOME
-+	db TM_SELFDESTRUCT
-+	db TM_EGG_BOMB
-+	db TM_FIRE_BLAST
-+	db TM_SWIFT
-+	db TM_SKULL_BASH
-+	db TM_SOFTBOILED
-+	db TM_DREAM_EATER
-+	db TM_SKY_ATTACK
-+	db TM_REST
-+	db TM_THUNDER_WAVE
-+	db TM_PSYWAVE
-+	db TM_EXPLOSION
-+	db TM_ROCK_SLIDE
-+	db TM_TRI_ATTACK
-+	db TM_SUBSTITUTE
++	db TM01
++	db TM01 + 1
++	db TM01 + 2
++	db TM01 + 3
++	db TM01 + 4
++	db TM01 + 5
++	db TM01 + 6
++	db TM01 + 7
++	db TM01 + 8
++	db TM01 + 9
++	db TM01 + 10
++	db TM01 + 11
++	db TM01 + 12
++	db TM01 + 13
++	db TM01 + 14
++	db TM01 + 15
++	db TM01 + 16
++	db TM01 + 17
++	db TM01 + 18
++	db TM01 + 19
++	db TM01 + 20
++	db TM01 + 21
++	db TM01 + 22
++	db TM01 + 23
++	db TM01 + 24
++	db TM01 + 25
++	db TM01 + 26
++	db TM01 + 27
++	db TM01 + 28
++	db TM01 + 29
++	db TM01 + 30
++	db TM01 + 31
++	db TM01 + 32
++	db TM01 + 33
++	db TM01 + 34
++	db TM01 + 35
++	db TM01 + 36
++	db TM01 + 37
++	db TM01 + 38
++	db TM01 + 39
++	db TM01 + 40
++	db TM01 + 41
++	db TM01 + 42
++	db TM01 + 43
++	db TM01 + 44
++	db TM01 + 45
++	db TM01 + 46
++	db TM01 + 47
++	db TM01 + 48
++	db TM01 + 49
 +	; HMs
-+	db HM_CUT
-+	db HM_FLY
-+	db HM_SURF
-+	db HM_STRENGTH
-+	db HM_FLASH
-+	db -1
++	db HM01
++	db HM01 + 1
++	db HM01 + 2
++	db HM01 + 3
++	db HM01 + 4
++	db -1 ; end
 ```
 
 ```diff
