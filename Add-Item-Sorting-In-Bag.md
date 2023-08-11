@@ -107,7 +107,7 @@ index 2d506ce2..64e4acb6 100644
 +	ret
 +.beginSorting
 +	xor a
-+	ld [hMultiplier], a ; 1 if something in the bag got sorted
++	ld [hSwapTemp], a ; 1 if something in the bag got sorted
 +	ld de, 0
 +	ld hl, ItemSortList
 +	ld b, [hl] ; This is the first item to check for
@@ -148,7 +148,7 @@ index 2d506ce2..64e4acb6 100644
 +	cp [hl]
 +	jr z, .cont ; If they're the same item
 +	ld a, 1
-+	ld [hMultiplier], a
++	ld [hSwapTemp], a
 +	ld a, [hl]
 +	ld [hSwapItemID],a ; [hSwapItemID] = second item ID
 +	inc hl
