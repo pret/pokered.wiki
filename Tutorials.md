@@ -68,6 +68,7 @@ Here's all we have so far:
 - [Making the Debug Fight Function use moves other than Pound](https://github.com/pret/pokered/wiki/Making-the-Debug-Fight-Function-use-moves-other-than-Pound)
 - [Experience System & Exp. All Enhancements](https://github.com/pret/pokered/wiki/Experience-System-&-Exp.-All-Enhancements-(Single-message,-etc))
 - [Free some space in the Home BANK](https://github.com/pret/pokered/wiki/Free-MORE-some-space-in-the-Home-BANK)
+- [Add Item Sorting In Bag](https://github.com/pret/pokered/wiki/Add-Item-Sorting-In-Bag)
 
 ## Features from different generations
 - [Running Shoes](Running-Shoes)
