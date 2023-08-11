@@ -88,7 +88,8 @@ index 2d506ce2..64e4acb6 100644
 +	ld a, [wCurrentMenuItem]
 +	and a
 +	jp z, .beginSorting ; If yes
-+.done
++	jr .done
++.finishedSwapping
 +	ld a, [hSwapTemp] ; If not 0, then a swap of items did occur
 +	cp 0
 +	jr z, .nothingSorted
@@ -98,6 +99,7 @@ index 2d506ce2..64e4acb6 100644
 +	ld hl, NothingToSort
 +.printResultText
 +	call PrintText
++.done
 +	xor a ; Zeroes a
 +	pop bc
 +	pop hl
@@ -128,7 +130,7 @@ index 2d506ce2..64e4acb6 100644
 +	ld hl, wBagItems ; Resets hl to start at the beginning of the bag
 +	ld a, b
 +	cp $ff ; Check if we got through all of the items, to the last one
-+	jr z, .done
++	jr z, .finishedSwapping
 +	jr .loopCurrItemInBag
 +.hasItem ; c contains where to swap to relative to the start of wBagItems
 +		 ; hl contains where the item to swap is absolute.
