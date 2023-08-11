@@ -56,28 +56,6 @@ index 7dfb7dc3..1565c9c3 100644
  	ld [wBagSavedMenuItem], a
  	jr nc, .choseItem
  .exitMenu
-@@ -353,17 +354,18 @@ StartMenu_Item::
- 	ld [hli], a ; current menu item ID
- 	inc hl
- 	inc a ; a = 1
- 	ld [hli], a ; max menu item ID
--	ld a, A_BUTTON | B_BUTTON
-+	ld a, A_BUTTON | B_BUTTON | START
- 	ld [hli], a ; menu watched keys
- 	xor a
- 	ld [hl], a ; old menu item id
- 	call HandleMenuInput
- 	call PlaceUnfilledArrowMenuCursor
- 	bit BIT_B_BUTTON, a
--	jr z, .useOrTossItem
--	jp ItemMenuLoop
-+	jp nz, ItemMenuLoop
-+	bit 3,a ; was the start button pressed?
-+	jp nz,.sortItems ; if so, allow the player to swap menu entries
- .useOrTossItem ; if the player made the choice to use or toss the item
- 	ld a, [wcf91]
- 	ld [wd11e], a
- 	call GetItemName
 @@ -436,8 +438,11 @@ StartMenu_Item::
  	ld hl, wNumBagItems
  	call TossItem
