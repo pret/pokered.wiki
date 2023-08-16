@@ -119,7 +119,8 @@ Now go to `GainExperience.next2`. Ctrl+F ".next2" gets you there.
 ```
 This checks if the Exp. All is active, and sets up the usual "gained xxxx Exp!" message in the usual way.
 
-We're going to repurpose some text here.
+We're going to repurpose some text here. Go to `data\text\text_2.asm` and make the following changes;
+
 ```
 _WithExpAllText::
 	text "with EXP.ALL,"
