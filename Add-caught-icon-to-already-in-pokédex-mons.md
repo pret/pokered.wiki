@@ -24,7 +24,7 @@ I took this piece from Red++
 +	ld a, [wd11e]
 +	dec a
 +	ld c, a
-+	ld b, 
++	ld b, FLAG_TEST
 +	ld hl, wPokedexOwned
 +	predef FlagActionPredef
 +	ld a, c
