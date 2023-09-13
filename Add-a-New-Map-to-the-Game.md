@@ -127,12 +127,9 @@ AgathasRoom_Blocks: INCBIN "maps/AgathasRoom.blk"
 
 ### 9. Edit [/data/maps/hide_show_data.asm](../blob/master/data/maps/hide_show_data.asm)
 
-This step is a little complicated, and I honestly don't fully understand what this file does.
+For this step, we need to say if there will be any "hideable" or "showable" objects on our map. For example, all the Rockets in Saffron City are hideable, since after you defeat Giovanni in the Silph Co. all of the Rockets will disappear (become hidden). This is accomplished through the use of the function `HideObject` (or conversely `ShowObject`). 
 
-You'll need to find and replace any references to the map you've been replacing.
-
-For example, I've been replacing 'UNUSED_MAP_F4', so I need to edit the following lines:
-
+For simplicity, we will not have any hideable/showable objects in our new map. So make the following change in regards to our map `UNUSED_MAP_F4`:
 ```diff
 -	dw UnusedMapF4HS
 +	dw NoHS
@@ -144,6 +141,7 @@ Later in the file, delete the following lines:
 -UnusedMapF4HS:
 -	db UNUSED_MAP_F4, $02, SHOW
 ```
+If we did want hideable/showable objects, then we would need to keep this part of the code and use `dw UnusedMapF4HS` instead of `dw NoHS`; although, we should use `TestMap1HS` for the name to stay consistent. In the assembly instruction, `db UNUSED_MAP_F4, $02, SHOW`, the first byte `UNUSED_MAP_F4` is the map where the hideable/showable objects will be. The second byte `$02$` indicates that the second object in `data/maps/objects/TestMap1.asm` under `def_object_events` will be the hideable/showable object. And lastly, `SHOW` indicates that the object will be shown. If you wanted the object to start out hidden, then we would instead use, `HIDE`. 
 
 That's all the required steps to add a new map. All you need to do is set up a warp to your map from another map.
 
