@@ -1,7 +1,7 @@
 By devolov
 
 Pushing B will now make the cursor move to Run in wild encounters.
-![B_To_Run](https://github.com/pret/pokered/assets/36523934/33d7f2d9-5bb4-462e-9c82-8ffc8d914028)
+![B_To_Run](https://github.com/pret/pokered/assets/36523934/43582894-9080-485c-a871-923f0d3246a5)
 
 
 ```diff
