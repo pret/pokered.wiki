@@ -199,7 +199,7 @@ SlowbroDexEntry:
 -	db 5,3
 -	dw 1730
 +       db 16
-+       db 785
++       dw 785
 	text_far _SlowbroDexEntry
 	text_end
 
