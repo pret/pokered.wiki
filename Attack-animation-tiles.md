@@ -16,7 +16,7 @@ Now the interesting thing is that many tiles in the attack tilesets (22 in total
 
 ## **2. Change the tile IDs in frameblocks**  
 From this point, it's a bit complicated to explain but I will do my best, the example in the third part should make it clear anyway.  
-So, after moving your tiles, change the tile IDs in the frameblocks so that the animations find the new location of the moved tiles. Otherwise, the attacks using these tiles will not find them (they would use the new replaced tiles and that's not what we want). Just change data/battle_anims/frame_blocks.asm.  
+So, after moving your tiles, change the tile IDs in the frameblocks so that the animations find the new location of the moved tiles. Otherwise, the attacks using these tiles will not find them (they would use the new replaced tiles and that's not what we want). Just change [data/battle_anims/frame_blocks.asm](../blob/master/data/battle_anims/frame_blocks.asm).  
 You need to do a little bit of investigation for that, I mean you need to find which specific frameblock(s) use the tile. Make sure the tile ID in the frameblock matches the place of the tile in the tileset, and make sure that the animation using the frameblock uses the good tileset too. Then set the tile ID in the frameblock to the new ID (in the font tileset).  
 Important to know: the font tileset can be used along with attack_anim_1 or attack_anim_2 (and even attack_anim_3 if you add a 3rd tileset).  
 The tile IDs in the free slots of the font tileset go from 0x8F to 0xAE.
