@@ -88,4 +88,4 @@ It loops in searchSpecialEffectTableLoop and it obviously doesn't find any match
 ## **End note**  
 I hope that I was clear in the explanations, I did my best to make this tutorial enjoyable to read but I might improve it in the future.  
 I made many tests and didn't find any bug with both methods, you can be quiet. I didn't make a full playthrough however, you're welcome to report any bug or detail that I should mention on this page.  
-By the way I thank 33dannye for providing me some information about the source code in pokered.
+By the way I thank 33dannye for providing me some information about the source code in pokered. 
