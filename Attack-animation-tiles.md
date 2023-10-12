@@ -10,7 +10,7 @@ You can use both methods to have a total of 54 new tiles. Before starting the tu
 This is the best way if you only need few tiles. Don't worry, you will not need to replace any existing tile, you will understand what this is about in a second.
 
 ## **1. Move your tiles**  
-First you need to know that the font tileset (in gfx/font/font.png) is used in battle just like the 2 attack animation tilesets.  
+First you need to know that the font tileset (in [gfx/font/font.png]((../blob/master/gfx/font/font.png))) is used in battle just like the 2 attack animation tilesets.  
 If you look at this font tileset, you will notice a white empty space (enough for 32 tiles) right after the 64 characters, BUT this space can't be used for the tiles that use 4 colors. The font tileset is coded in 1 bit per pixel (1bpp), which means that it only uses black (and white for the transparency of course). No gray.  
 Now the interesting thing is that many tiles in the attack tilesets (22 in total) only use black. So, as you probably want to add 4-color tiles, you can just move the black tiles from the attack tilesets to the unused space in the font tileset, and then replace these black tiles by your custom tiles.
 
