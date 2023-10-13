@@ -32,46 +32,142 @@ That's it, you just replaced the question mark tiles without messing with Amnesi
 
 
 # **B/ Method 2 : Adding a new tileset**  
-You will be able to add only one tileset of 32 tiles, choose a size of 128*16 preferently but any size should be fine, and of course the tileset must be indexed in 4 colors (black, white, light grey and dark grey). A few limits to this method:  
-*You might be restricted to 16 tiles if you add many attack animations (subanimations, frameblocks...).  
+Using this method, you will be able to add only one tileset of 32 tiles. When creating the tileset image, choose a size that can fit 32 8 by 8 tiles. This tutorial uses a 128*16 image. Of course, the tileset must be indexed in 4 colors (black, white, light grey and dark grey). 
+
+A few limits to this method:  
+* You might be restricted to 16 tiles if you add many attack animations (subanimations, frameblocks...).  
 Indeed the tilesets and files using them must be in the same bank, which puts some limits in terms of rom space.  
-If you manage to keep a bank with few data in it, you can think of adding more tiles but you really need to know exactly what you do and what you move from the bank. Anyway, 32 tiles is the recommended quantity for this tutorial.  
-*Another limit of adding a tileset is that you will have to remove 5 special effect animations. 3 are unused by the game though, only 2 need to be removed, you'll understand why later.  
+If you manage to keep a bank with few data in it, you can think of adding more tiles but this requires further modification and knowledge not included in this tutorial. Anyway, 32 tiles is the recommended quantity for this tutorial.  
+* Another limit of adding a tileset is that you will have to remove 5 special effect animations. There are 3 already unused in the code so you'll need to choose 2 more to remove, you'll understand why later.  
+
 This method can be improved, you are welcome to share anything useful.
 
 ## **1. Adding the gfx pointer to the engine routine**  
-In [engine/battle/animations.asm](../blob/master/engine/battle/animations.asm), add these lines under the AnimationTileset2 pointer:  
-`AnimationTileset3:`  
-  `INCBIN "gfx/battle/attack_anim_3.2bpp"   ; the path must match the name of your directory and tileset of course`
-Then add this under the 3 anim_tileset lines: anim_tileset x, AnimationTileset3  
-Replace the "x" by the number of tiles you have in your tileset (32 if you stick to this number).
+In [engine/battle/animations.asm](../blob/master/engine/battle/animations.asm), 
+add these lines under the tileset declarations:  
+```diff
+...
+MoveAnimationTiles0:
+ MoveAnimationTiles2:
+ 	INCBIN "gfx/battle/move_anim_0.2bpp"
+
+ MoveAnimationTiles1:
+ 	INCBIN "gfx/battle/move_anim_1.2bpp"
+
++MoveAnimationTiles3:
++	INCBIN "gfx/battle/move_anim_2.2bpp" ; the path must match the name of your directory and tileset of course
+...
+```
+Then add this line under the 3 anim_tileset lines:
+```diff
+... 
+MoveAnimationTilesPointers:
+	; number of tiles, gfx pointer
+	anim_tileset 79, MoveAnimationTiles0
+	anim_tileset 79, MoveAnimationTiles1
+	anim_tileset 64, MoveAnimationTiles2
++	anim_tileset  x, MoveAnimationTiles3
+...
+```
+
+Replace the "x" with the number of tiles you have in your tileset. As mentioned before, this tutorial will be adding 32.
 
 
 ## **2. Restructure the banks**
 
-Adding a tileset will probably make the bank space overflow. This bank should be bank1E normally. You need to move some data in this bank to another bank. For this, create a new bank and a new section for it in layout.link (the file name may change depending on the updates of the pokered repository). Type in something like:  
-`ROMX d`
-	`"bank2D"  ;   you can put these lines under ROMX C for example`
+Adding a tileset will probably make the bank space overflow. By default, these scripts are kept in bank1E. You need to move some data from this bank to another bank. To do this, move some scripts from bank1E to a more open bank, such as Itemfinder 2. To do this, make these changes in [main.asm](../blob/master/main.asm):
+```diff
+...
+SECTION "Itemfinder 2", ROMX
 
-Then you can move the data from bank1E in main.asm to your new bank, but make sure to keep these includes in the same bank: [engine/battle/animations.asm](../blob/master/engine/battle/animations.asm), [data/moves/animations.asm](../blob/master/data/moves/animations.asm), [data/battle_anims/subanimations.asm](../blob/master/data/battle_anims/subanimations.asm), [data/battle_anims/frame_blocks.asm](../blob/master/data/battle_anims/frame_blocks.asm), [engine/overworld/cut2.asm](../blob/master/engine/overworld/cut2.asm) and [engine/overworld/dust_smoke.asm](../blob/master/engine/overworld/dust_smoke.asmb).  
+INCLUDE "engine/menus/league_pc.asm"
+INCLUDE "engine/events/hidden_items.asm"
++INCLUDE "engine/movie/evolution.asm"
++INCLUDE "engine/overworld/elevator.asm"
++INCLUDE "engine/items/tm_prices.asm"
++INCLUDE "gfx/fishing.asm"
+
+
+SECTION "bank1E", ROMX
+
+INCLUDE "engine/battle/animations.asm"
+INCLUDE "engine/overworld/cut2.asm"
+INCLUDE "engine/overworld/dust_smoke.asm"
+-INCLUDE "gfx/fishing.asm"
+INCLUDE "data/moves/animations.asm"
+INCLUDE "data/battle_anims/subanimations.asm"
+INCLUDE "data/battle_anims/frame_blocks.asm"
+-INCLUDE "engine/movie/evolution.asm"
+-INCLUDE "engine/overworld/elevator.asm"
+-INCLUDE "engine/items/tm_prices.asm"
+...
+```
+You could, of course, move these scripts to any bank that they will fit. I chose Itemfinder 2 since it is very empty.
+
+When you are moving scripts, make sure to keep these scripts in the same bank: 
+
+* [engine/battle/animations.asm](../blob/master/engine/battle/animations.asm)
+* [data/moves/animations.asm](../blob/master/data/moves/animations.asm)
+* [data/battle_anims/subanimations.asm](../blob/master/data/battle_anims/subanimations.asm)
+* [data/battle_anims/frame_blocks.asm](../blob/master/data/battle_anims/frame_blocks.asm)
+* [engine/overworld/cut2.asm](../blob/master/engine/overworld/cut2.asm)
+* [engine/overworld/dust_smoke.asm](../blob/master/engine/overworld/dust_smoke.asmb)
+
 These files need each other in some way, don't put them in separate banks.
 
 
-## **3. Affect the tileset to an animation**  
-In [data/moves/animations.asm](../blob/master/data/moves/animations.asm), set the 3rd parameter of the animation you want to 3. This tells the compiler that the animation uses the tileset 3. We do count tilesets from 0 but 0, 1 and 2 are for tilesets 1 and 2, and 3 is for tileset 3.
-
+## **3. Apply the tileset to an animation**  
+In [data/moves/animations.asm](../blob/master/data/moves/animations.asm), set the 3rd parameter of the animation you want to 3. This tells the compiler that the animation uses tileset 3. We do count tilesets from 0 but 0, 1, and 2 are for tilesets 1 and 2. So, 3 is for tileset 3.
 
 ## **4. Change the FIRST_SE_ID constant**  
-In [constants/move_animation_constants.asm](../blob/master/constants/move_animation_constants.asm), set this constant to 0xC5 (replace $C0 by $C5).  
-Then remove 5 constants among the special effect animations (the ones beginning by "SE").  
-3 animations are already unused: SE_FLASH_ENEMY_MON_PIC, SE_SHAKE_ENEMY_HUD_2 et SE_SHOOT_MANY_BALLS_UPWARD.  
-See the difference between special effects and normal animations (subanims) in [data/moves/animations.asm](../blob/master/data/moves/animations.asm).  
-By "remove" I mean delete the whole line of the constant.  
-There are 2 anims left to delete, you can choose SE_BOUNCE_UP_AND_DOWN for example because it's exclusive to Splash which can be replaced, and it's not essential in my opinion. For the last one, you can choose one that is exclusive to one animation, like the one for Whirlwind, Minimize... I'm not sure how you can replace them though, the attack might become unusable, I didn't work much on this point.  
-You can try to make a generic animation to gather 2 into one (in [engine/battle/animations.asm](../blob/master/engine/battle/animations.asm)) but that sounds pretty hard. I hope this tutorial will be updated with more information.  
+In [constants/move_animation_constants.asm](../blob/master/constants/move_animation_constants.asm), replace $C0 with $C5.  
 
-After that, remove the references to the deleted constants in [data/moves/animations.asm](../blob/master/data/moves/animations.asm). You can either remove the full line containing the constant or modify the whole animation by using subanimations for example. The point is to delete any reference to the constants.  
-Same thing in [data/battle_anims/special_effect_pointers.asm](../blob/master/data/battle_anims/special_effect_pointers.asm), you have to remove the whole lines here.  
+```diff
+; special effects that are part of move animations
+; SpecialEffectPointers associates them with effect routines (see data/battle_anims/special_effect_pointers.asm)
+-	const_def $C0
++	const_def $C5
+DEF FIRST_SE_ID EQU const_value
+	const_skip $18
+	const SE_WAVY_SCREEN               ; $D8 used in Psywave/Night Shade/Psychic etc.
+	const SE_SUBSTITUTE_MON            ; $D9 used in Substitute (turns the pokemon into a mini sprite)
+	const SE_SHAKE_BACK_AND_FORTH      ; $DA used in Double Team
+	const SE_SLIDE_ENEMY_MON_OFF       ; $DB used in Whirlwind
+...
+```
+The ones beginning with "SE" are special effect animations. We have to remove 5 of them total.
+By "remove" I mean delete the whole line of the constant. 
+
+since 3 of the animations are already unused, we can remove them first: 
+* SE_FLASH_ENEMY_MON_PIC 
+* SE_SHAKE_ENEMY_HUD_2
+* SE_SHOOT_MANY_BALLS_UPWARD
+
+From there, you have 2 more animations left to remove. <br />
+Some suggestions include:
+* SE_BOUNCE_UP_AND_DOWN since this is exclusive to Splash
+* SE_LEAVES_FALLING since it is very similar to SE_PETALS_FALLING
+* SE_SLIDE_MON_DOWN_AND_HIDE since it is only used in Acid Armor and can be replicated using a combination of SE_SLIDE_MON_DOWN and SE_SLIDE_MON_UP
+
+any other single move animation would be a good removal as well, like SE_MINIMIZE_MON or SE_SLIDE_ENEMY_MON_OFF (which are only used by Minimize and Whirlwind respectively).
+
+You can try to make a generic animation to combine 2 animations into one (in [engine/battle/animations.asm](../blob/master/engine/battle/animations.asm)) but that sounds pretty hard. I hope this tutorial will be updated with more information in the future. 
+
+After you removed those 5 constants, remove the references to them in [data/battle_anims/special_effect_pointers.asm](../blob/master/data/battle_anims/special_effect_pointers.asm) and [data/moves/animations.asm](../blob/master/data/moves/animations.asm). 
+
+In [data/moves/animations.asm](../blob/master/data/moves/animations.asm), after removing a reference to a removed constant, you may want to replace it with an equivalent special effect animations or subanimation. <br />
+
+**Example:** if you chose to remove SE_LEAVES_FALLING to replace it with SE_PETALS_FALLING, you may want to do the following under RazorLeafAnim
+```diff
+...
+RazorLeafAnim:
+-	battle_anim RAZOR_LEAF, SE_LEAVES_FALLING
++	battle_anim NO_MOVE, SE_PETALS_FALLING
+	battle_anim SWIFT, SUBANIM_1_LEAVES_TOSS, 1, 1
+	battle_anim RAZOR_WIND, SUBANIM_0_SLICE, 0, 1
+	db -1 ; end
+...
+```
 
 Now you can use your new tileset.
 
