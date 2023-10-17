@@ -111,7 +111,7 @@ When you are moving scripts, make sure to keep these scripts in the same bank:
 * [data/battle_anims/subanimations.asm](../blob/master/data/battle_anims/subanimations.asm)
 * [data/battle_anims/frame_blocks.asm](../blob/master/data/battle_anims/frame_blocks.asm)
 * [engine/overworld/cut2.asm](../blob/master/engine/overworld/cut2.asm)
-* [engine/overworld/dust_smoke.asm](../blob/master/engine/overworld/dust_smoke.asmb)
+* [engine/overworld/dust_smoke.asm](../blob/master/engine/overworld/dust_smoke.asm)
 
 These files need each other in some way, don't put them in separate banks.
 
