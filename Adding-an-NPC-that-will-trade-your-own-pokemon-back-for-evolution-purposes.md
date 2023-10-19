@@ -15,26 +15,26 @@ object SPRITE constant, Coord1, Coord2, Movement Type, Movement Direction, Map S
 That in mind edit [data/maps/objects/CeladonMart1F.asm](../blob/master/data/maps/objects/CeladonMart1F.asm):
 ```diff
 	...
-	def_signs
-	sign 11,  4, 2 ; CeladonMart1Text2
-	sign 14,  1, 3 ; CeladonMart1Text3
+	def_bg_events
+	bg_event 11,  4, TEXT_CELADONMART1F_DIRECTORY_SIGN
+	bg_event 14,  1, TEXT_CELADONMART1F_CURRENT_FLOOR_SIGN
 
 	def_object_events
-	object_event  8,  3, SPRITE_LINK_RECEPTIONIST, STAY, DOWN, 1 ; person
-+	object_event  3,  2, SPRITE_MOM,               STAY, DOWN, 4 ; person
+	object_event  8,  3, SPRITE_LINK_RECEPTIONIST, STAY, DOWN, TEXT_CELADONMART1F_RECEPTIONIST
++	object_event  3,  2, SPRITE_MOM,               STAY, DOWN, TEXT_CELADONMART1F_TRADER
 
 	def_warps_to CELADON_MART_1F
 ```
 I've used your Mom as the sprite just to be cheeky, you can obviously use a different sprite, like the male CoolTrainer sprite:
 ```diff
 	...
-	def_signs
-	sign 11,  4, 2 ; CeladonMart1Text2
-	sign 14,  1, 3 ; CeladonMart1Text3
+	def_bg_events
+	bg_event 11,  4, TEXT_CELADONMART1F_DIRECTORY_SIGN
+	bg_event 14,  1, TEXT_CELADONMART1F_CURRENT_FLOOR_SIGN
 
-	def_objects
-	object_event  8,  3, SPRITE_LINK_RECEPTIONIST, STAY, DOWN, 1 ; person
-+	object_event  3,  2, SPRITE_COOLTRAINER_M,     STAY, DOWN, 4 ; person
+	def_object_events
+	object_event  8,  3, SPRITE_LINK_RECEPTIONIST, STAY, DOWN, TEXT_CELADONMART1F_RECEPTIONIST
++	object_event  3,  2, SPRITE_COOLTRAINER_M,     STAY, DOWN, TEXT_CELADONMART1F_TRADER
 
 	def_warps_to CELADON_MART_1F
 ```
@@ -47,24 +47,24 @@ CeladonMart1F_Script:
 	jp EnableAutoTextBoxDrawing
 
 CeladonMart1F_TextPointers:
-	dw CeladonMart1Text1
-	dw CeladonMart1Text2
-	dw CeladonMart1Text3
-+	dw CeladonMartTrader
+	dw_const CeladonMart1FReceptionistText,     TEXT_CELADONMART1F_RECEPTIONIST
++	dw_const CeladonMart1FTraderText,	    TEXT_CELADONMART1F_TRADER
+	dw_const CeladonMart1FDirectorySignText,    TEXT_CELADONMART1F_DIRECTORY_SIGN
+	dw_const CeladonMart1FCurrentFloorSignText, TEXT_CELADONMART1F_CURRENT_FLOOR_SIGN
 
-CeladonMart1Text1:
-	text_far _CeladonMart1Text1
+CeladonMart1FReceptionistText:
+	text_far _CeladonMart1FReceptionistText
 	text_end
 
-CeladonMart1Text2:
-	text_far _CeladonMart1Text2
+CeladonMart1FDirectorySignText:
+	text_far _CeladonMart1FDirectorySignText
 	text_end
 
-CeladonMart1Text3:
-	text_far _CeladonMart1Text3
+CeladonMart1FCurrentFloorSignText:
+	text_far _CeladonMart1FCurrentFloorSignText
 	text_end
 
-+CeladonMartTrader:
++CeladonMart1FTraderText:
 +	text_asm
 +	ld a, TRADE_WITH_SELF
 +	ld [wWhichTrade], a
@@ -366,10 +366,11 @@ _UsedCutText::
 	prompt
 +
 +_WannaTrade4Text::
-+	text "I'm the TRADER, I"
-+	line "can trade your own"
-+	para "#mon back to"
-+	line "you. Wanna trade?"
++	text "I'm the TRADER! I"
++	line "can trade your"
++	para "own #MON back"
++	para "to you."
++	para "Wanna trade?"
 +	done
 +	
 +_NoTrade4Text::
