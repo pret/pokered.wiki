@@ -253,10 +253,10 @@ TitleScreenScrollInMon:
 +TitleScroll:
 +	ld h, d
 +	ld l, $48
-+	call .Scroll
++	call .ScrollTitleScreenGameVersion
 +	ld h, 0
 +	ld l, $88
-+	call .Scroll
++	call .ScrollTitleScreenGameVersion
 +	ld a, d
 +	add 8
 +	ld d, a
@@ -264,7 +264,7 @@ TitleScreenScrollInMon:
 +	jr nz, TitleScroll
 +	ret
 
-+.Scroll
++ScrollTitleScreenGameVersion
 .wait
 	ldh a, [rLY]
 	cp l
