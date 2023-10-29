@@ -331,7 +331,7 @@ For our last step, we will add the front and back sprites of our new pokemon. Th
  SECTION "Pics 2", ROMX
 
 +CrobatPicFront::      INCBIN "gfx/pokemon/front/crobat.pic"
-+CrobatPicFront::      INCBIN "gfx/pokemon/back/crobatb.pic"
++CrobatPicBack::       INCBIN "gfx/pokemon/back/crobatb.pic"
  GrowlithePicFront::   INCBIN "gfx/pokemon/front/growlithe.pic"
  GrowlithePicBack::    INCBIN "gfx/pokemon/back/growlitheb.pic"
  OnixPicFront::        INCBIN "gfx/pokemon/front/onix.pic"
