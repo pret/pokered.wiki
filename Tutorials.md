@@ -29,8 +29,8 @@ Here's all we have so far:
 - [more gbdev resources](https://gbdev.io/resources.html#asm)
 
 ## Bugs & Glitches
-- [Fixes for Bugs and Glitches](https://github.com/pret/pokered/wiki/Bugs-and-Glitches)
-- [Design Flaws](https://github.com/pret/pokered/wiki/Design-Flaws)
+- [Fixes for Bugs and Glitches](https://github.com/pret/pokered/wiki/%5BARCHIVED%5D-Bugs-and-Glitches)
+- [Design Flaws](https://github.com/pret/pokered/wiki/%5BARCHIVED%5D-Design-Flaws)
 - [Pokémon Yellow Tutorials](https://github.com/pret/pokeyellow/wiki/Tutorials)
 
 ## How to add a new...
