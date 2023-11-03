@@ -31,6 +31,7 @@ Here's all we have so far:
 ## Bugs & Glitches
 - [Fixes for Bugs and Glitches](https://github.com/pret/pokered/wiki/Bugs-and-Glitches)
 - [Design Flaws](https://github.com/pret/pokered/wiki/Design-Flaws)
+- [Pokémon Yellow Tutorials](https://github.com/pret/pokeyellow/wiki/Tutorials)
 
 ## How to add a new...
 - [Pokemon](Adding-a-New-Pokemon)
@@ -109,6 +110,7 @@ Here's all we have so far:
 - [Scripted Losses](https://github.com/pret/pokered/wiki/Scripted-Losses)
 - [Out of Bounds don't Crash the Game](https://github.com/pret/pokered/wiki/Out-of-Bounds-don't-Crash-the-Game)
 - [Fix No-Mon Scenarios Softlock](https://github.com/pret/pokered/wiki/Fix-No-Mon-Scenarios-Softlock)
+- [Collision check when Jumping a Ledge](https://github.com/pret/pokered/wiki/Collision-check-when-Jumping-a-Ledge)
 
 ## To do
 Feel free to contribute one of these!
