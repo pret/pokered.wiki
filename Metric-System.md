@@ -3,6 +3,9 @@ In the English releases, the Pokédex shows Height and Weight in the Imperial Sy
 (the weight internally is stored as decipounds rather than pounds, even if it is displayed as pounds in the Pokédex, so the comment in the `dex_entries.asm` is wrong)
 
 At the end of the page you can find a simple python script that requires no libraries, which takes as input your `dex_entries.asm` and produces a new file called `dex_entries_properUnits.asm` where all values of weight and height are re-calculated from the values in feet, inches, and decipounds. 
+
+You can copy-paste the entire edited file for all 151 pokemon at once from pocketrgb-en here: https://github.com/Dracrius/pocketrgb-en/blob/5ca726479830da61dc03b86513f7b4411756d848/data/pokemon/dex_entries.asm#L3
+
 It is an useful tool to avoid having to copy-and-paste all 151 edits, and particularly if you have any Pokémon which is not amongst the original 151.
 
 Code from Japanese and European (French, German, Spanish and Italian) releases ([pokered-jp (luckytyphlosion)](https://github.com/luckytyphlosion/pokered-jp), [pokejp (Masaru2)](https://github.com/Masaru2/pokejp), [pokered-fr](https://github.com/einstein95/pokered-fr), [pokered-de](https://github.com/einstein95/pokered-de) and [pokered-es](https://github.com/einstein95/pokered-es))
