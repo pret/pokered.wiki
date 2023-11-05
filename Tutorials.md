@@ -17,7 +17,8 @@ Here's all we have so far:
 - [Upgrades to existing features](#upgrades-to-existing-features)
 - [Features from different generations](#features-from-different-generations)
 - [Removing features](#removing-features)
-- [Restoring features](#restoring-features)
+- [Restoring planned, cut, or coded but unused features](#restoring-features)
+- [Restoring to Japanese features or layouts](#japanese-features)
 - [Miscellaneous](#miscellaneous)
 - [To do](#to-do)
 
@@ -94,24 +95,28 @@ Here's all we have so far:
 - [Remove Blank Leader Name](https://github.com/pret/pokered/wiki/Remove-Blank-Leader-Names)
 
 ## Restoring features
+- [Restoring the Prof. Oak fight](https://github.com/pret/pokered/wiki/Restoring-the-Prof.-Oak-fight)
+- [Restoring/adding PC tiles to the Celadon Hotel invisible PC](Restore-the-invisible-PC-in-the-Celadon-Hotel)
+
+## Japanese features
 - [Restore the `PRESENTS` text under the Game Freak logo in the title animation](Restore-the-PRESENTS-subtitle-under-the-Game-Freak-logo-in-the-intro-animation)
 - [Restore Japanese Title Screen (Red and Green)](https://github.com/pret/pokered/wiki/Restoring-Japanese-Title-Screen-from-Red-and-Green)
-- [Restoring the Prof. Oak fight](https://github.com/pret/pokered/wiki/Restoring-the-Prof.-Oak-fight)
-- [Restore Dakuten and Hakuten Mechanic (to Graphic Accentuation)](https://github.com/pret/pokered/wiki/Restore-Dakuten-and-Hakuten-Mechanic-to-Graphic-Accentuation-(--%C2%B4--,--%5E--,-etc.))
+- [Restore Dakuten and Hakuten Mechanic (add marks to the tops of letters without compromising letter size, graphic accentuation)](https://github.com/pret/pokered/wiki/Restore-Dakuten-and-Hakuten-Mechanic-to-Graphic-Accentuation-(--%C2%B4--,--%5E--,-etc.))
+- [Restore "feet, pounds" to the Metric System](https://github.com/pret/pokered/wiki/Metric-System)
 - [Restore the Japanese monetary (yen) sign to after money sums](https://github.com/pret/pokered/wiki/Tutorial:-Restore-Yen-(Monetary)-Sign-to-After-Money-Sum)
+- [Restore the Japanese town map layout (without compromising town name length)](https://github.com/pret/pokered/wiki/Restore-Japanese-Town-Map)
 
 ## Miscellaneous
 - [Build pokered with BLUEMONS.gb's debugging features (a REDMONS.gb of sorts)](Add-debug-mode-to-red)
 - [Adding an NPC that will trade your own pokemon back for evolution purposes](Adding-an-NPC-that-will-trade-your-own-pokemon-back-for-evolution-purposes)
-- [Restoring/adding PC tiles to the Celadon Hotel invisible PC](Restore-the-invisible-PC-in-the-Celadon-Hotel)
 - [Nuzlocke Mode](Nuzlocke-Mode-(UNDER-CONSTRUCTION))
 - [Elite Four Members play Gym Leader Battle Theme](https://github.com/pret/pokered/wiki/Elite-Four-Members-play-Gym-Leader-Battle-Theme)
 - [Expanding Tilesets Technique](https://github.com/pret/pokered/wiki/Expanding-Tilesets-Technique)
-- [Metric System](https://github.com/pret/pokered/wiki/Metric-System)
 - [Scripted Losses](https://github.com/pret/pokered/wiki/Scripted-Losses)
 - [Out of Bounds don't Crash the Game](https://github.com/pret/pokered/wiki/Out-of-Bounds-don't-Crash-the-Game)
 - [Fix No-Mon Scenarios Softlock](https://github.com/pret/pokered/wiki/Fix-No-Mon-Scenarios-Softlock)
 - [Collision check when Jumping a Ledge](https://github.com/pret/pokered/wiki/Collision-check-when-Jumping-a-Ledge)
+
 
 ## To do
 Feel free to contribute one of these!
