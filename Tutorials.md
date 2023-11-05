@@ -105,6 +105,7 @@ Here's all we have so far:
 - [Restore "feet, pounds" to the Metric System](https://github.com/pret/pokered/wiki/Metric-System)
 - [Restore the Japanese monetary (yen) sign to after money sums](https://github.com/pret/pokered/wiki/Tutorial:-Restore-Yen-(Monetary)-Sign-to-After-Money-Sum)
 - [Restore the Japanese town map layout (without compromising town name length)](https://github.com/pret/pokered/wiki/Restore-Japanese-Town-Map)
+- [Restore the Japanese main pokedex layout (without compromising pokemon name length)](https://github.com/pret/pokered/wiki/Restoring-to-the-Japanese-Pokedex-Screen)
 
 ## Miscellaneous
 - [Build pokered with BLUEMONS.gb's debugging features (a REDMONS.gb of sorts)](Add-debug-mode-to-red)
