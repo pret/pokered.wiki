@@ -149,6 +149,6 @@ Copy-paste the dialog borders from the pokered-jp image into the correct spots i
 ![image](https://github.com/pret/pokered/assets/149900376/5c2a4032-b582-4abd-b34b-053955071975)
 
 …..Or you can steal the finished images from pocketrgb-en > gfx > font
- > font_battle_extra_RG.png.
+ > font_battle_extra_RG.png
 
 Good job! Your town map screen should now be finished!
