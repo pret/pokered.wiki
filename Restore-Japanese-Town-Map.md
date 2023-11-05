@@ -15,7 +15,6 @@ What we’ll get after this section is a Japanese-looking map where town name te
 
 The code for the map name part was taken from the pocketrgb-en github, thanks!
 
-------------
 GRAPHIC CHANGES
 
 First we need to change the border graphics, which is a map redrawing job as the missing border is actually still in the town map tiles in the English game. As of December 2023 when this tutorial was written, Polished Map (https://github.com/Rangi42/polished-map) which works for individual towns etc does not work with the overworld Town Map. Follow this other tutorial to edit the town map graphics and learn more about how the Town Map itself works: https://github.com/pret/pokered/wiki/Edit-the-Town-Map
@@ -51,7 +50,6 @@ So you have a few options here:
 9) Make a code that automatically splits lines of text that get over a certain character length into a new line.
 
 The rest of this tutorial is assuming you want to option one which is to split the lines manually.
-----------
 
 We can create new rules for where text is supposed to go in a new line in dialog or on-screen. There is one extra line worth of white space between each line of text. If you erased that white line, 3 or 4 lines of text would fit in a dialog box at once instead of just 2 as we have in the original game. The code was for line feeds was taken from the pocketrgb-en github.
 
@@ -148,7 +146,6 @@ Copy-paste the dialog borders from the pokered-jp image into the correct spots i
 
 ![image](https://github.com/pret/pokered/assets/149900376/5c2a4032-b582-4abd-b34b-053955071975)
 
-…..Or you can steal the finished images from pocketrgb-en > gfx > font
- > font_battle_extra_RG.png
+Or you can steal the finished images from pocketrgb-en's font_battle_extra_RG.png
 
 Good job! Your town map screen should now be finished!
