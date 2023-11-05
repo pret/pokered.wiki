@@ -98,6 +98,7 @@ Here's all we have so far:
 - [Restore Japanese Title Screen (Red and Green)](https://github.com/pret/pokered/wiki/Restoring-Japanese-Title-Screen-from-Red-and-Green)
 - [Restoring the Prof. Oak fight](https://github.com/pret/pokered/wiki/Restoring-the-Prof.-Oak-fight)
 - [Restore Dakuten and Hakuten Mechanic (to Graphic Accentuation)](https://github.com/pret/pokered/wiki/Restore-Dakuten-and-Hakuten-Mechanic-to-Graphic-Accentuation-(--%C2%B4--,--%5E--,-etc.))
+- [Restore the Japanese monetary (yen) sign to after money sums](https://github.com/pret/pokered/wiki/Tutorial:-Restore-Yen-(Monetary)-Sign-to-After-Money-Sum)
 
 ## Miscellaneous
 - [Build pokered with BLUEMONS.gb's debugging features (a REDMONS.gb of sorts)](Add-debug-mode-to-red)
