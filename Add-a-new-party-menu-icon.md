@@ -1,4 +1,4 @@
-Obs.: this only read one SECTION, limited to 1024 tiles (127 pokémons icons + 1 null). So, Pinsir is the last pokémon with icon load corretyly. Pokémon aheads have icons garbage, but dont crash the game.
+Observe: this only reads one SECTION, limited to 1024 tiles (127 pokémon icons + 1 null). So, Pinsir is the last pokémon whose icon will load correctly. Pokémon after that have garbage icons, but dont crash the game.
 
 [constants\icon_constants.asm](https://github.com/pret/pokered/blob/master/constants/icon_constants.asm):
 
