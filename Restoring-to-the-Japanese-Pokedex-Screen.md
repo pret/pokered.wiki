@@ -4,28 +4,28 @@ Japanese versus English:
 
 ![image](https://github.com/pret/pokered/assets/149900376/36572e54-7c50-4625-bc84-ecddfc04ffc7)
 
-By the end of this section your pokedex page can look something like this, in order to keep the same layout without sacrificing name length (if you want it 100% matching to the Japanese, you can do that too by simply moving the x coordinates used in the tutorial to the left by 1):
+By the end of this tutorial your pokedex page can look something like this, in order to keep the same layout without sacrificing name length (if you want it 100% matching to the Japanese, you can do that too by simply moving the x coordinates used in the tutorial to the left by 1):
 
 ![image](https://github.com/pret/pokered/assets/149900376/bd3714e5-22f6-4381-976e-e7d782825964)
 
 We have all the same 16x16 pixel tiles in the English and Japanese, things have just moved location. Notice that the line above DATA CRY etc is actually only the top line of a text box, we will redraw that with a full text box as in the Japanese original.
 
-The pokedex tiles are not normal tiles and we can’t view their onscreen coordinates using a VRAM viewer in a GBC emulator debug tool, although it is helpful to know their Hex codes to help you find the correct spot in the relevant code, and you can see the hex codes with the VRAM viewer. 
-
-Anyways the easiest way to find the coordinates (positions of where things go) is to just look at the screen and manually count the 16x16 pixel tiles (remember, one alphabet letter = 1 tile). If you have a hard time counting just open up a screenshot in an image editor and draw lines or a grid like this.
+The easiest way to find the coordinates is to just look at the screen and manually count the 16x16 pixel tiles (one alphabet letter = 1 tile). If you have a hard time counting just open up a screenshot in an image editor and draw lines or a grid like this.
 
 ![image](https://github.com/pret/pokered/assets/149900376/923c3668-faa9-4a43-9d26-d5f6996922ef)
 
 For example:
 English spiral-bound notebook line position: 15 on the x-axis
+
 Japanese: 11 on the x-axis
+
 English “DATA” text: 17 on x-axis
+
 Japanese: 14 on x-axis
 
 Etc. Now we go change the positions of these things in the code. The following instructions are in order of top-bottom in the code file, not actually in order of what is most useful for learning. Note that MY code has the bookbinding one tile to the right compared to the Japanese original, which you should change if you want a 100% authentic remake.
 
-Go to:
-pokered > engine > menus > pokedex.asm
+Go to: pokered (main folder) > engine > menus > pokedex.asm
 
 As we are moving the DATA TEXT CRY etc text to the left by 2, we also need to move the cursor for that to the left by 2. Change:
 
@@ -148,23 +148,21 @@ The Japanese pokedex only shows 5 letters per pokemon name. This is not enough f
 
 1) Replace showing the Pokemon names with showing a unique image (sprite or headshot) like in this pokecrystal tutorial: https://github.com/pret/pokecrystal/wiki/Add-a-new-party-menu-icon
 
-2) Permanently rename and shorten all the Pokemon names so they fit into 5 characters, as with the original pre-release translated names: https://tcrf.net/Prerelease:Pok%C3%A9mon_Red_and_Blue/International_Localization#Localized_Pok.C3.A9mon_Names
+2) Permanently rename and shorten all the Pokemon names so they fit into 5 characters, like with these pre-release translated pokemon names: https://tcrf.net/Prerelease:Pok%C3%A9mon_Red_and_Blue/International_Localization#Localized_Pok.C3.A9mon_Names
+
 3) Create a new list of shortened pokemon names that ONLY appear on the main pokedex page. Meaning, It will say “Pikac” and when you click on it to view the pokemon’s file, the full “Pikachu” will appear.
 
-4) Using <LF> (line feed) as on the Town Map Tutorial (https://github.com/pret/pokered/wiki/Restore-Japanese-Town-Map), create a special new list of pokemon names, again for ONLY the pokedex main page, which are the full names split into two lines. For example “Pikachu” could become:
-“Pika
-chu”
+4) Using `<LF>` (line feed) as on the Town Map Tutorial (https://github.com/pret/pokered/wiki/Restore-Japanese-Town-Map) to create a special new list of pokemon names ONLY the pokedex main page, which are the full names split into two lines. For example “Pikachu” could become:
+`Pika`
+`chu`
 
-This guide assumes you are doing 3 or 4. As we want this special list of shortened or split pokemon names to ONLY appear on the pokedex main page and nowhere else (for example, not in the computer or pokedex entries), we need to create a copy of the list of pokemon names and tell the computer to refer to that list ONLY when looking at the pokedex. So we change the variable names to refer to our special list.
+This guide assumes you are doing #3 or #4. We need to create a copy of the list of pokemon names, edit the names, and tell the computer to refer to that list ONLY when looking at the pokedex.
 
-GetMonName and getPokemonName are the references in the code that pull the actual full-length pokemon name and prints it onto the screen. All we have to do is change this so it refers to a special list of pokemon names only used for the pokedex menu, so we don’t mess up anything else in the game. First we should create a unique variable (special term to give to the computer to refer to something) to replace these parts of the code with so we don’t accidentally mess something up elsewhere in the code.
+GetMonName and getPokemonName are the references in the code that pull the actual full-length pokemon name and prints it onto the screen. All we have to do is change this so it refers to a different list of pokemon names that we create. I already did this for you in the code above, we are just lacking the new pokemon names.
 
-I already named the new variables for you (which don’t yet exist in the game) above. Now we need to create the list of pokemon names used with them.
+Go to: pokered MF > constants > text_constants.asm
 
-Go to:
-pokered MF > constants > text_constants.asm
-
-When we create the new list of names specially for the pokedex screen, it will check them against a number to see if the length is correct. The computer sees <LF> as 1 bit, so even if you want to keep the names exactly the same and just insert line breaks on the long ones, you will still need to set the max length of pokemon names to 1 greater than what it currently is at NAME_LENGTH. The buffer length will supposedly help make the names not appear in the pokedex if you make them any longer, so we should add a new buffer length specifically for the pokedex entries that is the original + however much as increased the name character limit by.
+The code will check the pokemon names against a number to see if the length is correct, as well as if it is going over a certain length. We can increase those below in order to be able to include `<LF>` (which the code sees as 1 bit).
 
 Change:
 
@@ -176,9 +174,9 @@ DEF NAME_LENGTH EQU 11
 +	DEF POKEDEX_NAME_BUFFER_LENGTH EQU 22
 ```
 
-If you want to go the route of shortening names instead of putting them on two lines in the pokedex, you either need to use something like 5 or 6 instead of 13 for the pokemon name length, or keep what i have but just manually count and make sure you are only using 5 letters per name (the rest will be filled with blank spots invisible to the user).
+If you want to go the route of shortening names instead of putting them on two lines in the pokedex, you don't have to change the above code.
 
-13 in our case means pokemon names in the pokedex page can be up to 12 16x16 pixel squares from font.png + one extra space for a <LF>. I couldn’t figure out how to enable 14 characters or more, I kept getting compile errors. I hope someone else can edit this tutorial to post the solution to that, as then we could fit 2 lines of 6 visible letters each per pokemon name, or even more.
+Increasing to 13 means pokemon names in the pokedex page can be up to 12 16x16 pixel squares from font.png + one extra space for a `<LF>`. I couldn’t figure out how to enable 14 characters or more, I kept getting compile errors. I hope someone else can edit this tutorial to post the solution to that, as then we could fit 2 lines of 6 visible letters each per pokemon name, or even more.
 
 The game already treats pokemon names differently from item and TM names. Now we should tell it to additionally treat Pokemon Pokedex Index names differently.
 
@@ -215,8 +213,7 @@ The original code checks to see if it’s a pokemon name or something else. Now 
     add hl, de
     ld e, l
 ```
-
-Now we need to create the actual specialized list of pokemon names. Go to:
+Now we need to create the actual list of names. Go to:
 
 pokered MF > data > pokemon > names.asm
 
@@ -235,25 +232,23 @@ Copy-paste to duplicate the whole code. In your new second list, if you changed 
 	assert_table_length NUM_POKEMON_INDEXES
 ```
 
-I have no idea why, but if I change POKEDEX_NAME_LENGTH - 1 to just POKEDEX_NAME_LENGTH and try to fit one extra character into each name, the ROM won’t compile. Hopefully someone else can update this tutorial to fix or explain that.
+If I change POKEDEX_NAME_LENGTH - 1 to just POKEDEX_NAME_LENGTH and try to fit one extra character into each name, the ROM won’t compile. Hopefully someone else can update this tutorial to fix or explain that.
 
-If you want an artificially short pokemon name without doing any work in replacing the maximum name lengths, just replace any letter past 5 or 6 letters (depending on where you placed the x coordinates of the bookbinding line in the pokedex) with @. It will be invisible in the game. For example:
+If you want a shorter pokemon name to 100% replicate the Japanese original, just replace any letter past 5 or 6 letters (depending on where you placed the x coordinates of the bookbinding line in the pokedex) with @. It will be invisible in the game. For example:
 
 ```
 	db "CHARM@@@@@@@"
 	db "SQUIR@@@@@@@"
 ```
 
-If you want pokemon names on two lines, first create the <LF> (line feed - go to a new line without creating white space in between lines, unlike in normal dialog) command from the Town Map Tutorial (https://github.com/pret/pokered/wiki/Restore-Japanese-Town-Map).
-
-<LF> counts as one letter. If you want to break up a long pokemon name onto two lines on the main pokedex page, you need to remove one @ and add <LF> somewhere (If you add a - (hyphen), like in my example below, remove two @). In the following screenshot Charmander and Squirtle are written like this in the specialized pokedex index name list:
+If you want pokemon names on two lines like in my code, first create the `<LF>` command from the Town Map Tutorial (https://github.com/pret/pokered/wiki/Restore-Japanese-Town-Map). Remove one @ and add <LF> somewhere. In the following screenshot Charmander and Squirtle are written like this in the pokedex name list:
 
 ```
 	db "CHARM-<LF>ANDER"
 	db "SQUIR-<LF>TLE@@@@"
 ```
-Not including a line break will cause a bug where the text overflows onto the rest of the pokedex screen. The above names using <LF> appear like this, but ONLY on the main pokedex page:
+Which appear like this in-game:
 
 ![image](https://github.com/pret/pokered/assets/149900376/bd3714e5-22f6-4381-976e-e7d782825964)
 
-Good job! Your pokedex is now complete!
+Your pokedex is now complete!
