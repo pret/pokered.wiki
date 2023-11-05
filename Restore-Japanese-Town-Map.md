@@ -79,13 +79,17 @@ This means if we type `<LF>` into dialog or item names etc it will create a “l
 
 Now since we changed the map, a town name or string of words that appears on it (such as “CHARMANDER’S NEST”) can’t be longer than 10 or 11 characters without it overflowing onto the map, so add an `<LF>`. For example, change:
 
-`PalletTownName:      db "PALLET TOWN@"`
-`PalletTownName:      db "GREENSBURG@"`
+```
+PalletTownName:      db "PALLET TOWN@"
+PalletTownName:      db "GREENSBURG@"
+```
 
 To:
 
-`PalletTownName:      db "PALLET<LF>TOWN@"`
-`PalletTownName:      db "GREENS<LF>BURG@"`
+```
+PalletTownName:      db "PALLET<LF>TOWN@"
+PalletTownName:      db "GREENS<LF>BURG@"
+```
 
 4) Adding “‘S NEST” to pokemon names such as CHARMANDER will now make them too long, they will overflow onto the map. 
 
@@ -107,15 +111,19 @@ call GetMonName
 
 Change:
 
-`MonsNestText:`
-	`db "'s NEST@"`
+```
+MonsNestText:
+	db "'s NEST@"
+```
 
 To anything suitable to be broken up into a second line, for example, the following:
 `	db "NEST@"`
 
 Which will end up in-game as:
-`CHARMANDER`
-`NEST`
+```
+CHARMANDER
+NEST
+```
 
 If you need to switch things around and say, for example, “NEST OF CHARMANDER” due to grammatical rules in your language, change the y coordinates so NEST (MonsNestText) appears above the pokemon name (GetMonName), as noted in the code above.
 
@@ -133,8 +141,10 @@ If you need to more heavily edit the actual Pokemon or town name when you attach
 Finally we need to change the dialog box text away from the “pokeball corners” and to the Japanese version.
 
 Go to, and open up in an image editor: 
-`pokered > gfx > font > font_extra.png`
-`pokered > gfx > font > font_battle_extra.png`
+
+pokered > gfx > font > font_extra.png
+
+pokered > gfx > font > font_battle_extra.png
 
 You can redraw the Japanese border yourself, or copy-paste it in from here:
 
