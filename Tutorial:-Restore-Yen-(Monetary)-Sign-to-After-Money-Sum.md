@@ -4,16 +4,11 @@ The original Japanese games put the 円 sign AFTER money sums, the English relea
 
 Optional: 1) Go to: pokered (main folder) > gfx > font > font.png
 
-Edit your font.png to replace ₽ with 円 if you want. You can redraw it in an image editor, or grab the original Japanese one directly from one of these places (in general, it's handy to use the searchbar on other people's Github pages):
+Edit your font.png to replace ₽ with 円 if you want. You can redraw it in an image editor, or grab the original Japanese one from my file here:
 
-- https://github.com/luckytyphlosion/pokered-jp/blob/master/gfx/font.png
-- https://github.com/kafujo/pokered-inuktitut/blob/master/gfx/font/font.png
+![image](https://github.com/pret/pokered/assets/149900376/bb4a3663-eb18-4000-a4be-d432474e9c2c)
 
-NOTE! The 円 in the original Japanese font file needs to be moved UP ONE PIXEL in the font.png if you are using it with the Latin (English) alphabet, as the English leaves one line of whitespace under most letters but the Japanese doesn’t (including in the number row). Otherwise the yen sign will hang past the monetary numbers one pixel (as seen in the English screenshot below) and you may think it’s a code glitch but it’s not. 
-
-Also some emulators change the 円 sign in pokered-jp to look THICKER than it really is (as seen in the Japanese screenshot below) and you may think there is a font.png difference but there isn’t:
-
-![image](https://i.ibb.co/tQ1Z5fY/tutorial-yen1.png)
+NOTE! Some emulators change the 円 sign in pokered-jp to look THICKER than it really is, and you may think there is a font problem but there isn’t.
 
 2) Go to: pokered (main folder) > engines > menus > start_sub_menus.asm
 
@@ -46,10 +41,6 @@ Remove (or comment out by putting ; at the start of the line) the lines in red b
 	ld hl, wd730
 	res 6, [hl]
 	ret
-
-CurrencyString:
--	db "      ¥@"
-+	db "      ¥@" ; currency string but pokered-jp contains same thing, so we don't remove the yen symbol
 ```
 
 4) pokered main folder > home > list_menu.asm
@@ -88,7 +79,7 @@ CurrencyString:
 
 All the other ones are just plain text, or text with code in front. As defined in pokered (main folder) > charmap.asm by default, the money symbol is typed as ¥ in game text (but not all ¥s in the files are money symbols! the \ sign also turns into ¥ in some files). 
 
-In dialog boxes ¥ often comes before @ (to look like "¥@") where @ can marks the result of the "how much money (did you get or give)" calculation. The easiest way is to search the pret/pokered github or your own github for ¥@. Here are the changes:
+In dialog boxes ¥ often comes before @ (to look like "¥@") where @ can mark the code pointing to the next line under it, which is a calculation or some other event. The easiest way anything in your files is to set up a github for your project and use it to search. Here are the changes:
 
 5)　pokered (main folder) > text > Daycare.asm
 
@@ -159,7 +150,7 @@ _PickUpPayDayMoneyText::
 
 9) pokered main folder > scripts > BikeShop.asm
 
-It's easy to get tricked by this last one because it has an @. It's just plain text, the @ is not a monetary calculation, it is a button waiting for the player to press on it (to buy it or not)
+It's easy to get tricked by this last one because it has an @. It's just plain text, the @ is not a monetary calculation.
 
 ``` diff
 BikeShopMenuPrice:
@@ -167,4 +158,4 @@ BikeShopMenuPrice:
 +	db "1000000¥@"
 ```
 
-Great job! You should now have all prices and money in the game, showing with the currency symbol behind the money sum instead of before it.
+You should now have all prices and money in the game, showing with the currency symbol behind the money sum instead of before it.
