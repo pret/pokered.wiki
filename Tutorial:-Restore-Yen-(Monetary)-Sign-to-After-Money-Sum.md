@@ -17,7 +17,7 @@ Also some emulators change the 円 sign in pokered-jp to look THICKER than it re
 
 2) Go to: pokered (main folder) > engines > menus > start_sub_menus.asm
 
-Remove (or comment out by putting ; at the start of the line) the lines in red below that start with -, and copy-paste into your code the lines in green that start with + below. Delete the - and + lines or the code will give errors.
+Remove (or comment out by putting ; at the start of the line) the lines in red below that start with -, and copy-paste into your code the lines in green that start with + below. Delete the - and + symbols themselves or the code will give errors (this type of code uses the blank space at the front of the line as a place to put code labels, but - and + are not code labels so they will cause errors).
 
 ``` diff
 	ld de, wPlayerMoney
