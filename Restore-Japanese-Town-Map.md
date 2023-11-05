@@ -4,6 +4,15 @@ Japanese town map vs English version:
 
 ![image](https://github.com/pret/pokered/assets/149900376/888d7d82-bef0-4c57-9f4d-e80de1282999)
 
+## Contents
+
+1. [Introduction](#1-introduction)
+2. [Graphic changes](#2-graphic-changes)
+3. [Root word changes](#3-root-word-changes)
+4. [Dialogue box borders](#4-dialogue-box-borders)
+
+## 1. Introduction
+
 We have 3 problems here:
 - We need to add the town map border, and change the dialog box border
 - If the English text is longer than 10 tiles, it will overflow and cover up part of the map. We need to split the English text into 2 lines, (unlike in dialog boxes) without white space in between.
@@ -15,7 +24,8 @@ What we’ll get after this section is a Japanese-looking map where town name te
 
 The code for the map name part was taken from the pocketrgb-en github, thanks!
 
-GRAPHIC CHANGES
+
+## 2. Graphic changes
 
 First we need to change the border graphics, which is a map redrawing job as the missing border is actually still in the town map tiles in the English game. As of December 2023 when this tutorial was written, Polished Map (https://github.com/Rangi42/polished-map) which works for individual towns etc does not work with the overworld Town Map. Follow this other tutorial to edit the town map graphics and learn more about how the Town Map itself works: https://github.com/pret/pokered/wiki/Edit-the-Town-Map
 
@@ -129,11 +139,12 @@ Here is the difference in coordinates. The Japanese original sets the x-coordina
 
 ![image](https://github.com/pret/pokered/assets/149900376/fde65c59-3170-4b26-9855-de2c9e41e2dd)
 
-ROOT WORD CHANGES
+
+## 3. Root word changes
 
 If you need to more heavily edit the actual Pokemon or town name when you attach a grammatical suffix or something in your language (for example, “foot” to “feet”), in which a difference in the root word is required depending on if you are saying "CHARMANDER'S NEST" or just "CHARMANDER", you need to copy-paste the list of pokemon (or town) names to create a duplicate. Rename that list. Edit it to what you need. Then tell the code to reference that list instead of the main pokemon or town name list when it is calling the town map.
 
-DIALOG BOX BORDERS
+## 4. Dialogue box borders
 
 Finally we need to change the dialog box text away from the “pokeball corners” and to the Japanese version.
 
