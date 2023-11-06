@@ -1069,6 +1069,9 @@ SeelSprite::             INCBIN "gfx/sprites/seel.2bpp"
 +INCBIN "gfx/icons/mew.2bpp"
 ```
 
+ZIP file of all the 151 (+ null) pokemon icons shown below, named and separated: https://file.io/qz7NLK72ACl3
+
+
 ![null](https://user-images.githubusercontent.com/71769330/233809887-150caf18-6016-4181-9a46-4b48c211eece.png)
 ![abra](https://user-images.githubusercontent.com/71769330/233808821-639a2cdd-f80c-4dfd-8cd6-a993b38a4093.png)
 ![aerodactyl](https://user-images.githubusercontent.com/71769330/233808872-44b19b87-ea4a-4d10-b464-a96b0cae2afd.png)
