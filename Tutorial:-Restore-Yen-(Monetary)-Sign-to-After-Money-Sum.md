@@ -19,7 +19,7 @@ Remove (or comment out by putting ; at the start of the line) the lines in red b
 +; start code to put yen sign after money on trainer cards screen
 -	ld c, $e3 deleting this line WITHOUT replacing it with c3 below causes numbers to run on after the money amount and overflow onto other graphics!
 +	ld c, $c3 ; hides money sign in front of sum on trainer card, seemingly without breaking anything - taken from pokered-jp
-+	call PrintBCDNumber ; prints sum of money on the trainer card
+	call PrintBCDNumber ; prints sum of money on the trainer card
 +	ld a, $f0 ; Loads the tile ID number for yen ("f0", viewable via right-clicking on an open rom, options > VRAM viewer in GBG emulator, also appears in charmap.asm)
 +	ld [hl], a ; places (prints) the tile for yen directly after the printed BCD number, so we see it onscreen
 +; end code to put yen after money in trainer card screen
