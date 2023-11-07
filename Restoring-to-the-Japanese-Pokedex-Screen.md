@@ -201,14 +201,14 @@ The original code checks to see if it’s a pokemon name or something else. Now 
     jr nz, .otherEntries
     ; 1 = MONSTER_NAME
     call GetMonName
-+    ; Check if we are getting a Pokedex monster name vs normal pokemon name
++    ; Check if getting pokemon name vs pokedex index pokemon name
 +    ld a, [wNameListType]
 +    cp 8 ; PokedexMonsterNames is 8 in list, check if we want that
 +    jr z, .usePokedexLength ; use special routine involving special length for pokedex names
     ld hl, NAME_LENGTH ; Original code for normal names
 +    jr .continue
 +.usePokedexLength
- +   ld hl, POKEDEX_NAME_LENGTH ; New code for Pokedex name length
++    ld hl, POKEDEX_NAME_LENGTH ; New code for Pokedex name length
 +.continue
     add hl, de
     ld e, l
@@ -226,7 +226,7 @@ Copy-paste to duplicate the whole code. In your new second list, if you changed 
 +	table_width POKEDEX_NAME_LENGTH - 1, PokedexMonsterNames
 -	db "RHYDON@@@@"
 +	db "RHYDON@@@@@@"
-….
+......
 -	db "VICTREEBEL"
 +	db "VICTREEBEL@@"
 	assert_table_length NUM_POKEMON_INDEXES
