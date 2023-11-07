@@ -2,7 +2,7 @@ The original Japanese games put the 円 sign AFTER money sums, the English relea
 
 ![image](https://github.com/pret/pokered/assets/149900376/8ea97dc8-03fc-413c-967f-88815992c75a)
 
-Optional: 1) Go to: pokered (main folder) > gfx > font > font.png
+Optional: 1) Go to: pokered (main folder) /gfx/font/font.png
 
 Edit your font.png to replace ₽ with 円 if you want. You can redraw it in an image editor, or grab the original Japanese one from my file here:
 
@@ -10,7 +10,9 @@ Edit your font.png to replace ₽ with 円 if you want. You can redraw it in an 
 
 NOTE! Some emulators change the 円 sign in pokered-jp to look THICKER than it really is, and you may think there is a font problem but there isn’t.
 
-2) Go to: pokered (main folder) > engines > menus > start_sub_menus.asm
+2) Go to: pokered (main folder) /engines/menu/start_sub_menus.asm
+
+This is the amount of money you own on the trainer card.
 
 Remove (or comment out by putting ; at the start of the line) the lines in red below that start with -, and copy-paste into your code the lines in green that start with + below. Delete the - and + symbols themselves or the code will give errors (this type of code uses the blank space at the front of the line as a place to put code labels, but - and + are not code labels so they will cause errors).
 
@@ -27,7 +29,10 @@ Remove (or comment out by putting ; at the start of the line) the lines in red b
 	ld de, wPlayTimeHours ; hours
 ```
 
-3) 
+3) Go to: /engine/menus/text_box.asm
+
+This is the "money box" that shows how much money you currently own, on the top-right of shop screens.
+
 ``` diff
 	call ClearScreenArea
 	hlcoord 12, 1
@@ -43,7 +48,9 @@ Remove (or comment out by putting ; at the start of the line) the lines in red b
 	ret
 ```
 
-4) pokered main folder > home > list_menu.asm
+4) pokered main folder/home/list_menu.asm
+
+This is the prices put on items in shops.
 
 ``` diff
 .printItemPrice
@@ -81,7 +88,7 @@ All the other ones are just plain text, or text with code in front. As defined i
 
 In dialog boxes ¥ often comes before @ (to look like "¥@") where @ can mark the code pointing to the next line under it, which is a calculation or some other event. The easiest way anything in your files is to set up a github for your project and use it to search. Here are the changes:
 
-5)　pokered (main folder) > text > Daycare.asm
+5)　pokered (main folder)/text/Daycare.asm
 
 ``` diff
 _DaycareGentlemanOweMoneyText::
@@ -93,7 +100,7 @@ _DaycareGentlemanOweMoneyText::
 	line "for the return"
 ```
 
-6) (pokered main folder) > data > text > text_4.asm
+6) (pokered main folder) /data/text/text_4.asm
 
 ``` diff
 _PokemartTellBuyPriceText::
@@ -117,7 +124,7 @@ _PokemartTellSellPriceText::
 	done
 ```
 
-7) pokered main folder > data > text > text_2.asm
+7) pokered main folder /data/text/text_2.asm
 
 ``` diff
 _MoneyForWinningText::
@@ -148,7 +155,7 @@ _PickUpPayDayMoneyText::
 - text/GameCorner.asm
 
 
-9) pokered main folder > scripts > BikeShop.asm
+9) pokered main folder /scripts/BikeShop.asm
 
 It's easy to get tricked by this last one because it has an @. It's just plain text, the @ is not a monetary calculation.
 
