@@ -84,11 +84,28 @@ This is the prices put on items in shops.
 .printQuantity
 ```
 
+5) Go to: pokered (home folder) /scripts/GameCorner.asm
+
+This is the money & coin box in the game corner (this code is untested, feel free to test and correct it):
+
+``` diff
+call PlaceString
+	hlcoord 12, 3
+	ld de, wPlayerMoney
+-	ld c, 3 | MONEY_SIGN | LEADING_ZEROES
++	ld c, 3 | LEADING_ZEROES
+	call PrintBCDNumber
++	ld a, $f0
+	hlcoord 12, 4
+	ld de, GameCornerCoinText
+	call PlaceString
+``` 
+
 All the other ones are just plain text, or text with code in front. As defined in pokered (main folder) > charmap.asm by default, the money symbol is typed as ¥ in game text (but not all ¥s in the files are money symbols! the \ sign also turns into ¥ in some files). 
 
 In dialog boxes ¥ often comes before @ (to look like "¥@") where @ can mark the code pointing to the next line under it, which is a calculation or some other event. The easiest way anything in your files is to set up a github for your project and use it to search. Here are the changes:
 
-5)　pokered (main folder)/text/Daycare.asm
+6)　pokered (main folder)/text/Daycare.asm
 
 ``` diff
 _DaycareGentlemanOweMoneyText::
@@ -100,7 +117,7 @@ _DaycareGentlemanOweMoneyText::
 	line "for the return"
 ```
 
-6) (pokered main folder) /data/text/text_4.asm
+7) (pokered main folder) /data/text/text_4.asm
 
 ``` diff
 _PokemartTellBuyPriceText::
@@ -124,7 +141,7 @@ _PokemartTellSellPriceText::
 	done
 ```
 
-7) pokered main folder /data/text/text_2.asm
+8) pokered main folder /data/text/text_2.asm
 
 ``` diff
 _MoneyForWinningText::
@@ -144,7 +161,7 @@ _PickUpPayDayMoneyText::
 +	text "¥!"
 ```
 
-8) The remaining files to search for and change the location of ¥ in are literally just text:
+9) The remaining files to search for and change the location of ¥ in are literally just text:
 - text/Museum1F.asm
 - text/PewterMart.asm
 - text/LavenderMart.asm
@@ -155,7 +172,7 @@ _PickUpPayDayMoneyText::
 - text/GameCorner.asm
 
 
-9) pokered main folder /scripts/BikeShop.asm
+10) pokered main folder /scripts/BikeShop.asm
 
 It's easy to get tricked by this last one because it has an @. It's just plain text, the @ is not a monetary calculation.
 
