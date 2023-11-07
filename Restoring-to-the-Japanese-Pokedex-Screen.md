@@ -160,6 +160,8 @@ This guide assumes you are doing #3 or #4. We need to create a copy of the list 
 
 GetMonName and getPokemonName are the references in the code that pull the actual full-length pokemon name and prints it onto the screen. All we have to do is change this so it refers to a different list of pokemon names that we create. I already did this for you in the code above, we are just lacking the new pokemon names.
 
+
+
 Go to: pokered MF > constants > text_constants.asm
 
 The code will check the pokemon names against a number to see if the length is correct, as well as if it is going over a certain length. We can increase those below in order to be able to include `<LF>` (which the code sees as 1 bit).
@@ -213,6 +215,40 @@ The original code checks to see if it’s a pokemon name or something else. Now 
     add hl, de
     ld e, l
 ```
+
+Go to: home/names.asm
+
+Copy-paste to duplicate the "GetMonName::" section, and replace GetMonName and MonsterNames with what we named the stuff above. Or just copy-paste the following in under GetMonName:: .... ret:
+
+```diff
+GetPokedexMonName::
+	push hl
+	ldh a, [hLoadedROMBank]
+	push af
+	ld a, BANK(PokedexMonsterNames)
+	ldh [hLoadedROMBank], a
+	ld [MBC1RomBank], a
+	ld a, [wd11e]
+	dec a
+	ld hl, PokedexMonsterNames
+	ld c, 10
+	ld b, 0
+	call AddNTimes
+	ld de, wcd6d
+	push de
+	ld bc, 10
+	call CopyData
+	ld hl, wcd6d + 10
+	ld [hl], "@"
+	pop de
+	pop af
+	ldh [hLoadedROMBank], a
+	ld [MBC1RomBank], a
+	pop hl
+	ret
+```
+
+
 Now we need to create the actual list of names. Go to:
 
 pokered MF > data > pokemon > names.asm
