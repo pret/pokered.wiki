@@ -167,7 +167,7 @@ The code will check the pokemon names against a number to see if the length is c
 Change:
 
 ```diff
-DEF NAME_LENGTH EQU 11
+	DEF NAME_LENGTH EQU 11
 +	DEF POKEDEX_NAME_LENGTH EQU 13
 	DEF ITEM_NAME_LENGTH EQU 13
 	DEF NAME_BUFFER_LENGTH EQU 20
