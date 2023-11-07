@@ -8,7 +8,15 @@ Edit your font.png to replace ₽ with 円 if you want. You can redraw it in an 
 
 ![image](https://github.com/pret/pokered/assets/149900376/bb4a3663-eb18-4000-a4be-d432474e9c2c)
 
-NOTE! Some emulators change the 円 sign to look THICKER than it really is, and you may think there is a font problem but there isn’t.
+NOTE!
+
+- Some emulators change the 円 sign to look THICKER than it really is, and you may think there is a font problem but there isn’t.
+
+- The entire Japanese alphabet, including numbers and yen sign, are on the very BOTTOM row. The entire English alphabet, including numbers and money sign, are ONE PIXEL up from the bottom. If you copy-paste the yen sign from the Japanese alphabet without moving it up one pixel it'll look weird. 
+
+Example of the above 2 problems:
+
+![image](https://github.com/pret/pokered/assets/149900376/eb6754fa-588e-46c6-a734-98262b840f0c)
 
 2) Go to: pokered (main folder) /engines/menu/start_sub_menus.asm
 
