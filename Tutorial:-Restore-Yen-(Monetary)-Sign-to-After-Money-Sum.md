@@ -96,6 +96,7 @@ call PlaceString
 +	ld c, 3 | LEADING_ZEROES
 	call PrintBCDNumber
 +	ld a, $f0
++	ld [hl], a
 	hlcoord 12, 4
 	ld de, GameCornerCoinText
 	call PlaceString
