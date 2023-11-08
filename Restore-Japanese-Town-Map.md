@@ -31,9 +31,7 @@ Download Tilemap Studio. Open the Town Map tilemap which is at gfx > town_map > 
 
 ![image](https://github.com/pret/pokered/assets/149900376/e6d37c3e-d7a0-4443-bab7-1fd89fa10a9f)
 
-We have now have 2 rows of white space. The Japanese text is all on the bottom line, with 1 white space before the text starts. The English text is too long and will overflow onto the map both with town names and pokemon nest phrases like “charmander’s nest”. If you have a map term more than 9 or 10 characters long, the game will insert a white line across the entire top line of the map.
-
-So you have a few easy sample options here for more space: 
+We have now have 2 shorter rows of white space. You have a few easy sample options here for more space:
 
 1) Move where the text appears so long names like “cinnabar island” which would overflow, are broken up into 2 lines.
 
