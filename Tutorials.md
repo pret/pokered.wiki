@@ -111,7 +111,7 @@ Here's all we have so far:
 ## Miscellaneous
 - [Build pokered with BLUEMONS.gb's debugging features (a REDMONS.gb of sorts)](Add-debug-mode-to-red)
 - [Adding an NPC that will trade your own pokemon back for evolution purposes](Adding-an-NPC-that-will-trade-your-own-pokemon-back-for-evolution-purposes)
-- [Nuzlocke Mode](Nuzlocke-Mode-(UNDER-CONSTRUCTION))
+- [Nuzlocke Mode](Nuzlocke-Mode)
 - [Elite Four Members play Gym Leader Battle Theme](https://github.com/pret/pokered/wiki/Elite-Four-Members-play-Gym-Leader-Battle-Theme)
 - [Expanding Tilesets Technique](https://github.com/pret/pokered/wiki/Expanding-Tilesets-Technique)
 - [Scripted Losses](https://github.com/pret/pokered/wiki/Scripted-Losses)
