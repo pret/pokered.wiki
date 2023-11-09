@@ -71,6 +71,7 @@ Here's all we have so far:
 - [Free some space in the Home BANK](https://github.com/pret/pokered/wiki/Free-MORE-some-space-in-the-Home-BANK)
 - [Add Item Sorting In Bag](https://github.com/pret/pokered/wiki/Add-Item-Sorting-In-Bag)
 - [Push B in Wild Battle Moves to Run](https://github.com/pret/pokered/wiki/Push-B-in-wild-battle-moves-to-Run)
+- [Separate Move Animations from Other Battle Animations](https://github.com/pret/pokered/wiki/Separate-Move-Animations-from-Other-Battle-Animations)
 
 ## Features from different generations
 - [Running Shoes](Running-Shoes)
