@@ -27,8 +27,8 @@ Note, this tutorial will not cover the so-called "dupes clause".
    - [Saffron City](#saffron-city)
    - [Cinnabar Island (Fossil Pokemon)](#cinnabar-island-fossil-pokemon)
    - [Fishing in Statues](#fishing-in-statues)
-5. [Game over and delete save (UNDER CONSTRUCTION)](#5-game-over-and-delete-save-under-construction)
-6. [Balancing (UNDER CONSTRUCTION)](#6-balancing-under-construction)
+5. [Game over](#5-game-over)
+6. [Balancing](#6-balancing-under-construction)
    - [Old rod catches Goldeens](#old-rod-catches-goldeens)
    - [Make Snorlax to be Ditto](#make-snorlax-to-be-ditto)
    - [Remove legendary birds from world map](#remove-legendary-birds-from-world-map)
@@ -1520,10 +1520,12 @@ Open up [text/CinnabarLabFossilRoom.asm](https://github.com/pret/pokered/blob/ma
 ### Fishing in Statues
 There is a bug in the game where the player can fish inside some of the statues. This would allow the player to fish up an unlimited number of Pokemon in, say, Vermillion Gym. Check out [Disable fishing in statues](https://github.com/pret/pokered/wiki/Bugs-and-Glitches#Disable-fishing-in-statues) in the Bug Fixes tutorials.
 
-## 5. Game over and delete save (UNDER CONSTRUCTION)
-Delete the save if the player faints.
+## 5. Game over
+There are many possible ways that you could end the game when the player blacks out. I won't go into any specific way of doing this. 
+For my own personal ROM hack, it is set up so when you lose the game, you're teleported to a graveyard that you can't escape from. 
+You can read tombstones there and look at the PC to see all your Pokemon. Another possible option would be to just role the credits when you lose.
 
-## 6. Balancing (UNDER CONSTRUCTION)
+## 6. Balancing
 In this section, I present a few ideas and solutions for balancing the Nuzlocke game mode. 
 
 ### Old rod catches Goldeens
@@ -1555,7 +1557,17 @@ This fix keeps the theme of Pokemon intact (and trolls the player). Open up [scr
 ```
 
 ### Remove legendary birds from world map
-`TBD`
+Open up [data/maps/hide_show_data.asm](https://github.com/pret/pokered/blob/master/data/maps/hide_show_data.asm) and switch Zapdos, Moltres, and Articuno from `SHOW` to `HIDE`. For example,
+```diff
+...
+SeafoamIslandsB4FHS:
+        db SEAFOAM_ISLANDS_B4F, SEAFOAMISLANDSB4F_BOULDER1, HIDE
+        db SEAFOAM_ISLANDS_B4F, SEAFOAMISLANDSB4F_BOULDER2, HIDE
+-       db SEAFOAM_ISLANDS_B4F, SEAFOAMISLANDSB4F_ARTICUNO, SHOW
++       db SEAFOAM_ISLANDS_B4F, SEAFOAMISLANDSB4F_ARTICUNO, HIDE
+        db $FF, $01, SHOW ; end
+...
+```
 
 ### Soft level cap
 
