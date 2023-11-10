@@ -1,4 +1,4 @@
-First, this code has not been developed by me. This code is from Dannye, Rangi42 (in Red Star/Blue Star) and I think other people from iimarckus, but I don't remember who.
+First, this code has not been developed by me. This code is from Dannye, Rangi42 (in Red Star/Blue Star) and I think other people from iimarckus, but I don't remember who. As of November 2023 it works with pokeyellow as well as pokered.
 
 First, let's look at the tiles in `vChars2` which are used in vanilla RGBY and move them to [gfx\font\font.png](https://github.com/pret/pokered/blob/master/gfx/font/font.png).
 
