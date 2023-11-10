@@ -131,7 +131,7 @@ If you need to have just the 's of "CHARMANDER's" on the top line, but NEST on t
 +	hlcoord 0, 0  ; places pokemon name with 0 whitespace. edit to (1, 0) if want 1 blank space before pokemon name starts, as in English translation. 
 	call PlaceString
 +	ld de, MonsNestPossessiveText ; places 's in CHARMANDERS NEST directly after pokemon name
-+    call PlaceString
++	call PlaceString
 	ld h, b
 	ld l, c
 +	hlcoord 0, 1 ; move "'s NEST" text down one line, versus pokemon name which is at (0,0)
