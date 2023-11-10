@@ -415,7 +415,7 @@ Subroutine `FreezeBurnParalyzeEffect:`
  	call QuarterSpeedDueToParalysis ; quarter speed of affected mon
  	ld a, ENEMY_HUD_SHAKE_ANIM
 -	call PlayBattleAnimation
-+	call PlayAlternativeAnimation2
++	call PlayAlternativeAnimation
  	jp PrintMayNotAttackText ; print paralysis text
  .burn1
  	ld a, 1 << BRN
@@ -423,7 +423,7 @@ Subroutine `FreezeBurnParalyzeEffect:`
  	call HalveAttackDueToBurn ; halve attack of affected mon
  	ld a, ENEMY_HUD_SHAKE_ANIM
 -	call PlayBattleAnimation
-+	call PlayAlternativeAnimation2
++	call PlayAlternativeAnimation
  	ld hl, BurnedText
  	jp PrintText
  .freeze1
@@ -432,7 +432,7 @@ Subroutine `FreezeBurnParalyzeEffect:`
  	ld [wEnemyMonStatus], a
  	ld a, ENEMY_HUD_SHAKE_ANIM
 -	call PlayBattleAnimation
-+	call PlayAlternativeAnimation2
++	call PlayAlternativeAnimation
  	ld hl, FrozenText
  	jp PrintText
  .opponentAttacker
