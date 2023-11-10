@@ -125,14 +125,31 @@ NEST
 
 If you need to switch things around and say, for example, “NEST OF CHARMANDER” due to grammatical rules in your language, change the y coordinates so NEST (MonsNestText) appears above the pokemon name (GetMonName), as noted in the code above.
 
+If you need to have just the 's of "CHARMANDER's" on the top line, but NEST on the bottom line, or something like that, all you have to is assign the coordinates then use "call placestring". If it is coming directly after another line of text with coordinates already declared, such as in the below where 's comes directly after the pokemon name, all you nee to do is write "call (text string name)" then "call placestring". You can do this to print several strings of text, for example to accommodate for languages with extremely different word order or grammatical rules:
+
+```diff
++	hlcoord 0, 0  ; places pokemon name with 0 whitespace. edit to (1, 0) if want 1 blank space before pokemon name starts, as in English translation. 
+	call PlaceString
++	ld de, MonsNestPossessiveText ; places 's in CHARMANDERS NEST directly after pokemon name
++    call PlaceString
+	ld h, b
+	ld l, c
++	hlcoord 0, 1 ; move "'s NEST" text down one line, versus pokemon name which is at (0,0)
++	ld de, MonsNestText ; places NEST on line below the pokemon name
+...
++MonsNestPossessiveText:
++	db "'s" ; 's for CHARMANDER's NEST. will appear on same line as charmander
+MonsNestText:
+	db "NEST@" ; will appear on line below charmander + 's
+```
+
 Here is the difference in coordinates. The Japanese original sets the x-coordinate to 0 as in “NEST” (shown at 0,1), the English sets it to 1 as in “CHARMANDER” (shown at 0,0):
 
 ![image](https://github.com/pret/pokered/assets/149900376/fde65c59-3170-4b26-9855-de2c9e41e2dd)
 
-
 ## 3. Root word changes
 
-If you need to more heavily edit the actual Pokemon or town name when you attach a grammatical suffix or something in your language (for example, “foot” to “feet”), in which a difference in the root word is required depending on if you are saying "CHARMANDER'S NEST" or just "CHARMANDER", you need to copy-paste the list of pokemon (or town) names to create a duplicate. Rename that list. Edit it to what you need. Then tell the code to reference that list instead of the main pokemon or town name list when it is calling the town map. An example of this is in the tutorial for restoring to the Japanese pokedex: https://github.com/pret/pokered/wiki/Restoring-to-the-Japanese-Pokedex-Screen
+If you need to more heavily edit the actual Pokemon or town name when you attach a grammatical suffix or something in your language (for example, “foot” to “feet”), in which a difference in the root word is required depending on if you are saying "CHARMANDER'S NEST" or just "CHARMANDER", you need to copy-paste the list of pokemon (or town) names to create a duplicate. Rename that list, editing the pokemon names to what you need. Then tell the code to reference that list instead of the main pokemon or town name list when it is calling the town map. An example of this is in the tutorial for restoring to the Japanese pokedex: https://github.com/pret/pokered/wiki/Restoring-to-the-Japanese-Pokedex-Screen
 
 ## 4. Dialogue box borders
 
