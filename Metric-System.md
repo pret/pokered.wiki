@@ -1527,7 +1527,7 @@ Now the last thing:
 
 ![pokedex](https://user-images.githubusercontent.com/71769330/210151002-180324c0-1c56-4e1c-9782-3e6121d73c3d.png)
 
-## Python script to automatically convert USAian unit into international units:
+## Python script to automatically convert imperial measuring system (feet, pounds) into metric system units (metres, kilograms):
 
 ```
 def convertUglyUnitsIntoDecimeters(foots, inches):
