@@ -136,10 +136,11 @@ Search for “handles the list of pokemon on the left of the pokedex screen“ o
 -	db "----------@" dashed line for the original english layout (10 letters 1 line)
 +;	db "-----<LF>     @" ; 100% authentic japanese layout (5 letters 2 lines)
 +	db "------<LF>      @" ; japanese layout that fits full english pokemon names. blank spaces are necessary, otherwise it won't clear away the entire pokemon name when you scroll in the pokedex
-.getPokemonPokedexIndexName
+-.getPokemonName 
++.getPokemonPokedexIndexName
 	call PokedexToIndex
 -	call GetMonName loads normal pokemon name into the pokedex main page
-+	call GetPokedexIndexMonName ; loads specialized list of pokemon names meant only for use in japanese pokedex layout
++	call GetPokedexMonName ; loads specialized list of pokemon names meant only for use in japanese pokedex layout
 .skipGettingName
 	pop 
 ```
@@ -162,7 +163,7 @@ GetMonName and getPokemonName are the references in the code that pull the actua
 
 
 
-Go to: pokered MF > constants > text_constants.asm
+Go to: pokered (Main Folder) > constants > text_constants.asm
 
 The code will check the pokemon names against a number to see if the length is correct, as well as if it is going over a certain length. We can increase those below in order to be able to include `<LF>` (which the code sees as 1 bit).
 
