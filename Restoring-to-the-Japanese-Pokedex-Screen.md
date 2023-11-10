@@ -27,6 +27,8 @@ Etc. Now we go change the positions of these things in the code. The following i
 
 Go to: pokered (main folder) > engine > menus > pokedex.asm
 
+Note that if you're doing this for Pokeyellow, this file looks slightly different and you will have to make a few additional changes because Yellow version has one more item in this section: "DATA CRY AREA PRINT EXIT". Pokered does not have the PRINT function. This tutorial is based off pokered.
+
 As we are moving the DATA TEXT CRY etc text to the left by 2, we also need to move the cursor for that to the left by 2. Change:
 
 ```diff
