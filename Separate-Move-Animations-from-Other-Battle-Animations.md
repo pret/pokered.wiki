@@ -375,11 +375,11 @@ PlayCurrentMoveAnimation:
 .notEnemyTurn
         and a
         ret z
-;;; check for which type of animation to play
-        ld a, [wAltAnimationID]
-        and a
-        jr nz, PlayAlternativeAnimation
-;;; fallthrough
++;;; check for which type of animation to play
++       ld a, [wAltAnimationID]
++       and a
++       jr nz, PlayAlternativeAnimation
++;;; fallthrough
 
 PlayBattleAnimation:
  ; play animation ID at a and predefined animation type
