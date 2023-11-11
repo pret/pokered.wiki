@@ -33,6 +33,7 @@ If we edit these, we edit the town colors in the game. Which one actually shows 
 1 palette in is a group of 4 colors, each color is split into 2-digits each, where 0 means pure black and 31 means pure white (you can't go over 31 or under 0). In RGBDS which is how Pokered is coded, they will be in Red Green Blue (RGB) order, organized from left to right. Example:
 
 (pure white - 31,31,31), (light color), (dark color), (pure black - 00,00,00)
+
 Where “0, 0, 31” (R,G,B) would be “pure blue”.
 
 Modern color picker tools use either Hexadecimal (0-15, where 0-9 is 0-9, but 10-15 is A-F) to show colors, or use RGB where colors are out of 0-255 instead of how the SGB/GBC has them, out of 0-31. This means even if you know what color you want to change a town to, you can't simply copy-paste it from your image editing program. There are plenty of online translators for Hex to RGB-225 but practically none for Hex or RGB-225 to RGB-31. 
@@ -43,6 +44,7 @@ All pokemon town maps start with white (31,31,30) and end with black (06,06,06),
 
 For example, using a color picker on the screenshot above, then doing the math from RGB-255 to RGB-31 for each quadrant, we get:
 
+```diff
 1:
 Yellow: (hex) FCE17A, rgb(252, 225, 122), gbc(31, 27, 15)
 Brown: C1A451, rgb(193, 164, 81), gbc(23, 20, 10)
@@ -55,13 +57,16 @@ Blue: A8D5EE, rgb(168,213,238), gbc(20, 26, 29)
 4:
 Light Blue: 9CA4D9, rgb(156,164,217), gbc(19, 20, 26)
 Dark Blue: 637ABB, rgb(99,122,187), gbc(12, 15, 23)
+```
 
 However if you can, it is better to just relate them to the closest palettes that already exist in-game, which would mean that instead of the above, we could use:
+
+```diff
 Quadrant 1: Yellowmon: 31,31,19, / 28,23,09
 2: Redmon: 31,24,11, / 26,09,06,
 3: Viridian City: 26,31,21, / 23,27,31
 4: Bluemon: 21,22,31, / 09,10,20
-
+```
 
 INPUTTING COLORS
 
@@ -116,6 +121,7 @@ We already have an example of one area using multiple palettes, which is the Rai
 
 According to this info: https://gbdev.gg8.se/wiki/articles/SGB_Functions#SGB_Command_04h_-_ATTR_BLK
 
+```diff
 ATTR_BLK = assigns colors to either the inside or outside of an area of the SGB screen.
 ATTR_BLK 4 = 4 is the number of palettes the screen will be split into
 ATTR_BLK_DATA = assigns a palette to a rectangular section of the SGB screen.
@@ -127,6 +133,7 @@ ATTR_BLK_DATA = assigns a palette to a rectangular section of the SGB screen.
 0,0,0 = assign this info to the first palette listed in PalPacket_(NAME)
 1,1,0 = assign to the second palette... etc
 0,0,0 00,00 04,17 = assign the 1st palette, starting at x-y coordinates (00,00), ending at coordinates (04,17). In other words, a 4th of the screen vertically, as there are 20 tiles on the screen.
+```
 
 Here is the Celadon code to input anywhere in the file, that splits the screen into 4 equal vertical sections:
 
