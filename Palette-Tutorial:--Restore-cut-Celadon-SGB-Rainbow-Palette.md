@@ -1,3 +1,5 @@
+![celadon-tutorial1](https://github.com/pret/pokered/assets/149900376/6ef93ab8-8baf-4276-b8c1-50bfcdc7d2be)
+
 The code in this tutorial comes from Vortyne, thanks! It teaches:
 
 - How palettes and palette blocks work
@@ -9,9 +11,7 @@ Pokemon Red, Blue, Green and Yellow are not GBC-exclusive games. This means that
 
 The original source code of Pokemon Blue/Red by Gamefreak, contains a "rainbow" palette which splits the screen vertically into 4 different palettes (yellow, orange, green, blue). This was originally planned for Celadon City (which still has a motto, and badge, relating to rainbows in the final version of the game). It explains why Celadon is the only city to not have its own unique palette in the final game, instead sharing one with Viridian's. You can read more about it as well as watch a video here on TCRF: https://tcrf.net/Development:Pok%C3%A9mon_Red_and_Blue/Unused_Code#Overworld_Palette
 
-This tutorial restores a working version of that palette in Super Gameboy mode, which ends up looking like the below:
-
-![celadon-tutorial1](https://github.com/pret/pokered/assets/149900376/6ef93ab8-8baf-4276-b8c1-50bfcdc7d2be)
+This tutorial restores a working version of that palette in Super Gameboy mode, which ends up looking like the screenshot above.
 
 The SGB can automatically refresh palette color dynamically as you walk, which is how this works. The GBC however, loads all the palettes used in a map at once as you enter the map, so the same code won't work for both - SGB mode will have a rainbow, while GBC mode has one single palette for the whole town (as in pokemon yellow). 
 
