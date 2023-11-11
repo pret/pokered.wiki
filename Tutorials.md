@@ -98,7 +98,7 @@ Here's all we have so far:
 ## Restoring features
 - [Restoring the Prof. Oak fight](https://github.com/pret/pokered/wiki/Restoring-the-Prof.-Oak-fight)
 - [Restoring/adding PC tiles to the Celadon Hotel invisible PC](Restore-the-invisible-PC-in-the-Celadon-Hotel)
-- [Palette Tutorial: Restore cut Celadon SGB Rainbow Palette]\(https://github.com/pret/pokered/wiki/Palette-Tutorial:--Restore-cut-Celadon-SGB-Rainbow-Palette)
+- [Palette Tutorial: Restore Cut Celadon SGB Rainbow Palette](https://github.com/pret/pokered/wiki/Palette-Tutorial:--Restore-cut-Celadon-SGB-Rainbow-Palette)
 
 ## Japanese features
 - [Restore the `PRESENTS` text under the Game Freak logo in the title animation](Restore-the-PRESENTS-subtitle-under-the-Game-Freak-logo-in-the-intro-animation)
