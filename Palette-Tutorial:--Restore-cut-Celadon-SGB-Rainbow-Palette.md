@@ -7,6 +7,8 @@ The code in this tutorial comes from Vortyne, thanks! It teaches:
 - How to assign a certain palette to a certain part of the screen
 - How to make a special palette block work for only one specific town in the game
 
+This tutorial works for Pokeyellow as well as Pokered.
+
 Pokemon Red, Blue, Green and Yellow are not GBC-exclusive games. This means that unlike Pokemon Gold, Silver and Crystal, they only have the capacity to load up to 4 palettes per screen, and can't assign one palette per tile (unless you make extensive changes to the code, such as in pokered-gbc).
 
 The original source code of Pokemon Blue/Red by Gamefreak, contains a "rainbow" palette which splits the screen vertically into 4 different palettes (yellow, orange, green, blue). This was originally planned for Celadon City (which still has a motto, and badge, relating to rainbows in the final version of the game). It explains why Celadon is the only city to not have its own unique palette in the final game, instead sharing one with Viridian's. You can read more about it as well as watch a video here on TCRF: https://tcrf.net/Development:Pok%C3%A9mon_Red_and_Blue/Unused_Code#Overworld_Palette
