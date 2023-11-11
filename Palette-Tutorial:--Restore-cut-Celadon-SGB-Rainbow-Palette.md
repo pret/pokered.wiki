@@ -7,7 +7,7 @@ The code in this tutorial comes from Vortyne, thanks! It teaches:
 - How to assign a certain palette to a certain part of the screen
 - How to make a special palette block work for only one specific town in the game
 
-This tutorial works for Pokeyellow as well as Pokered.
+This tutorial works for Pokeyellow as well as Pokered. If you find any errors or mistakes in this tutorial, feel free to correct them.
 
 Pokemon Red, Blue, Green and Yellow are not GBC-exclusive games. This means that unlike Pokemon Gold, Silver and Crystal, they only have the capacity to load up to 4 palettes per screen, and can't assign one palette per tile (unless you make extensive changes to the code, such as in pokered-gbc).
 
@@ -30,7 +30,7 @@ The second section is GBCBasePalettes for Game Boy Color, which show up on any G
 
 If we edit these, we edit the town colors in the game. Which one actually shows up depends on if you’re on a GBC or SGB.
 
-1 palette in is a group of 4 colors, each color is split into 2-digits each, where 0 means pure black and 31 means pure white (you can't go over 31 or under 0). In RGBDS which is how Pokered is coded, they will be in Red Green Blue (RGB) order, organized from left to right. Example:
+1 palette is a group of 4 colors, each color is split into 2-digits each, where 0 means pure black and 31 means pure white (you can't go over 31 or under 0). Opposite to in other styles of coding which would be Green Blue Red, in Pokered these are in Red Green Blue (RGB) order, organized from left to right. Example:
 
 (pure white - 31,31,31), (light color), (dark color), (pure black - 00,00,00)
 
@@ -62,10 +62,10 @@ Dark Blue: 637ABB, rgb(99,122,187), gbc(12, 15, 23)
 However if you can, it is better to just relate them to the closest palettes that already exist in-game, which would mean that instead of the above, we could use:
 
 ```diff
-Quadrant 1: Yellowmon: 31,31,19, / 28,23,09
-2: Redmon: 31,24,11, / 26,09,06,
-3: Viridian City: 26,31,21, / 23,27,31
-4: Bluemon: 21,22,31, / 09,10,20
+Quadrant 1: Yellowmon: (white) (31,31,19), (28,23,09) (black)
+2: Redmon: (31,24,11), (26,09,06)
+3: Viridian City: (26,31,21), (23,27,31)
+4: Bluemon: (21,22,31), (09,10,20)
 ```
 
 INPUTTING COLORS
@@ -86,9 +86,9 @@ You can preview palettes through Polished Map. Maps are loaded as blk files loca
 
 PALETTE PACKETS
 
-If you want multiple palettes (up to 4) per town or screen, you need to create and use a "palette packet". This assigns x-y coordinates to the start and end of each palette, and assigns a series of palettes (defined by a "palette packet") to be read in order. For example, palette packets are used in the battle screen to give a different color to the HP bar than to the pokemon and menu, and are also used for the slot machine screens.
+If you want multiple palettes per town or screen, you need to create and use a "palette packet" and "block" of palettes. This assigns x-y coordinates to the start and end of each palette, and assigns a series of palettes to be read in order. For example, palette packets are used in the battle screen to give a different color to the HP bar than to the pokemon and menu, and are also used for the slot machine screens.
 
-A Palette packet only lists which palettes are going to be used, and does not say WHERE on the screen they will be used. The format is this:
+A palette packet only lists which palettes are going to be used, and does not say WHERE on the screen they will be used. The format is this:
 
 ```diff
 PalPacket_(Name):        PAL_SET PAL_(name of palette loaded 1st), PAL_(2nd), PAL_(3rd), PAL_(4th)
@@ -107,7 +107,7 @@ Here is an example of one way for setting up the Celadon Rainbow code:
 
 PACKET BLOCKS
 
-Now we need to assign where on the screen each palette appears, by telling the computer x-y coordinates to create rectangles.
+Now we need to assign where on the screen each of the 4 palettes assigned to PalPacket_Celadon appear, by telling the computer x-y coordinates to create rectangles.
 
 Go to: pokered (main folder) /data/sgb/sgb_packets.asm:
 
@@ -126,13 +126,20 @@ ATTR_BLK = assigns colors to either the inside or outside of an area of the SGB 
 ATTR_BLK 4 = 4 is the number of palettes the screen will be split into
 ATTR_BLK_DATA = assigns a palette to a rectangular section of the SGB screen.
 
-(this info might be wrong)
-%011 = 0 is a "control code", 11 is "yes, change colors both inside and outside the line"
-%010 = 10 is "change colors inside but not outside the line"
+The number with % is the "control code" controlling which aspects get painted a color. After that is a binary digit. According to the document linked above:
 
+```diff
+ Data Set #1
+         Byte 0 - Control Code (0-7)
+           Bit 0 - Change Colors inside of surrounded area     (1=Yes)
+           Bit 1 - Change Colors of surrounding character line (1=Yes)
+           Bit 2 - Change Colors outside of surrounded area    (1=Yes)
+```
+
+```diff
 0,0,0 = assign this info to the first palette listed in PalPacket_(NAME)
 1,1,0 = assign to the second palette... etc
-0,0,0 00,00 04,17 = assign the 1st palette, starting at x-y coordinates (00,00), ending at coordinates (04,17). In other words, a 4th of the screen vertically, as there are 20 tiles on the screen.
+0,0,0 00,00 04,17 = assign the 1st palette, starting at x-y coordinates (00,00), ending at coordinates (04,17). In other words, roughly a 4th of the screen vertically, as there are 20 tiles per the screen.
 ```
 
 Here is the Celadon code to input anywhere in the file, that splits the screen into 4 equal vertical sections:
@@ -147,11 +154,13 @@ Here is the Celadon code to input anywhere in the file, that splits the screen i
 +	ds 2, 0
 ```
 
-ds 2, 0 = "pads out" or sets unused bytes at the end of the last packet to zero, as per SGB recommendations?
+ds 2, 0 = "pads out" or sets unused bytes at the end of the last packet to zero, as per SGB recommendations.
 
 Now we need to tell the game which town to apply these palette changes to.
 
 Go to: engine/gfx/palettes.asm
+
+The following code may only work properly in pokered. Separate code proven to work in pokeyellow is below.
 
 ```diff
 SetPal_Overworld:
@@ -183,7 +192,7 @@ SetPal_Overworld:
 +; celadon test
 ```
 
-If the above code doesn't work because it makes ALL towns have the rainbow layout instead of just Celadon, put the following code at the top instead:
+In yellow, the above code may make ALL towns and routes have the rainbow layout instead of just Celadon. The following code is proven to work in Pokeyellow::
 
 ```diff
 SetPal_Overworld:
