@@ -117,7 +117,7 @@ We already have an example of one area using multiple palettes, which is the Rai
 	ATTR_BLK_DATA %010, 2,2,0, 16,11, 17,12 ; Rainbow Badge color 1
 	ATTR_BLK_DATA %010, 1,1,0, 14,13, 15,13 ; Rainbow Badge color 2
 	ATTR_BLK_DATA %010, 3,3,0, 16,13, 17,13 ; Rainbow Badge color 3
-```diff
+```
 
 According to this info: https://gbdev.gg8.se/wiki/articles/SGB_Functions#SGB_Command_04h_-_ATTR_BLK
 
@@ -145,7 +145,7 @@ Here is the Celadon code to input anywhere in the file, that splits the screen i
 +	ATTR_BLK_DATA %011, 2,2,0, 10,00, 14,17 ; center right: pal 3
 +	ATTR_BLK_DATA %011, 3,3,0, 15,00, 19,17 ; right: pal 4
 +	ds 2, 0
-…
+```
 
 ds 2, 0 = "pads out" or sets unused bytes at the end of the last packet to zero, as per SGB recommendations?
 
