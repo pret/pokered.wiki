@@ -227,23 +227,22 @@ Go to: home/names.asm
     push hl                   ; Save the current memory address we're looking at in a safe place
     ldh a, [hLoadedROMBank]   ; Load the current ROM bank number into register A (a small storage space in the CPU, used for math and data transfer)
     push af                   ; Save the contents of register A and some CPU flags for later use (CPU flags = used by the Central Processing Unit to store the results of operations or the state of the processor)
-
--	ld a, BANK(MonsterNames) ; Find out which ROM bank (labelled part of sectioned-off storage in another file) is called MonsterNames (it holds the normal Pokémon names) and put that number in register A to prepare for calculations or data transfer
-+	ld a, BANK(PokedexMonsterNames) ; gets the list named "PokedexMonsterNames"
+-    ld a, BANK(MonsterNames) ; Find out which ROM bank (labelled part of sectioned-off storage in another file) is called MonsterNames (it holds the normal Pokémon names) and put that number in register A to prepare for calculations or data transfer
++    ld a, BANK(PokedexMonsterNames) ; gets the list named "PokedexMonsterNames"
     ldh [hLoadedROMBank], a   ; Tell the system to switch to the ROM bank where Pokémon names are stored
     ld [MBC1RomBank], a       ; Make a note in a special memory area about this ROM bank switch
     ld a, [wd11e]             ; Load the number that indicates which Pokémon's name we want into register A
     dec a                     ; Decrease this number by 1 because a list in a computer starts from 0, not 1
--	ld hl, MonsterNames                 ; Load the starting address of the MonsterNames list into register pair H & L
+-    ld hl, MonsterNames                 ; Load the starting address of the MonsterNames list into register pair H & L
 +    ld hl, PokedexMonsterNames
--	ld c, 10                 ; tell the computer that each pokemon name is 10 characters, by setting C to 10
-+	ld c, 12                  ; Set C to 12 (enlarged size of the pokedex pokemon name to copy)
+-    ld c, 10                 ; tell the computer that each pokemon name is 10 characters, by setting C to 10
++    ld c, 12                  ; Set C to 12 (enlarged size of the pokedex pokemon name to copy)
     ld b, 0                   ; Clear register B; registers B & C together as a pair now hold the length 12
     call AddNTimes            ; Calculate the exact memory address of the Pokémon's name
     ld de, wcd6d              ; Load a specific memory address into register pair DE, where we'll copy the name
     push de                   ; Save this address on the stack (another safe place)
 -    ld bc, 10                 ; Put the number 10 into B & C, indicating how many characters to copy
-+	ld bc, 12 ; change 10 to 12 again, to reflect longer pokedex names
++    ld bc, 12 ; change 10 to 12 again, to reflect longer pokedex names
     call CopyData             ; Copy the Pokémon's name from its original place to the new one
 -    ld hl, wcd6d + 10         ; Knowing a name is 10 characters, move to the end of where we just copied the name
 +    ld hl, wcd6d + 12         ; enlarge 10 to 12 again
@@ -255,7 +254,6 @@ Go to: home/names.asm
     pop hl                    ; Go back to the original memory address we were looking at before all this
     ret                       ; Finish this operation and return to what we were doing before this piece of code all started
 ```
-
 
 Now we need to create the actual list of names that PokedexMonsterNames refers to. Go to:
 
