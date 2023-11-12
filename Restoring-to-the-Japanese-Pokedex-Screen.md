@@ -263,7 +263,7 @@ pokered MF > data > pokemon > names.asm
 
 Copy-paste to duplicate the whole code. In your new second list, if you changed the maximum name length by 2 like I did, you also need to add 2 @ marks to the end of each pokemon name. You can ask chatgpt to do this for you much faster than doing it manually:
 
-```
+```diff
 -MonsterNames::
 +PokedexMonsterNames::
 -	table_width NAME_LENGTH - 1, MonsterNames
