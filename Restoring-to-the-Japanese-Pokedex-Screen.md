@@ -131,7 +131,7 @@ Search for “handles the list of pokemon on the left of the pokedex screen“ o
 	ld hl, wPokedexSeen
 	call IsPokemonBitSet
 -	jr nz, .getPokemonName ; if the player has seen the pokemon - original list of pokemon names
-+	jr nz, .getPokemonPokedexIndexName ; specialized list of names only appearing in pokedex main page, so we don't mess up any other part of the game
++	jr nz, .getPokedexPokemonName ; specialized list of names only appearing in pokedex main page, so we don't mess up any other part of the game
 	ld de, .dashedLine ; print a dashed line (defined below) in place of the name if the player hasn't seen the pokemon
 	jr .skipGettingName
 .dashedLine ; show this for unseen pokemon in the list
@@ -139,7 +139,7 @@ Search for “handles the list of pokemon on the left of the pokedex screen“ o
 +;	db "-----<LF>     @" ; 100% authentic japanese layout (5 letters 2 lines)
 +	db "------<LF>      @" ; japanese layout that fits full english pokemon names. blank spaces are necessary, otherwise it won't clear away the entire pokemon name when you scroll in the pokedex
 -.getPokemonName 
-+.getPokemonPokedexIndexName
++.getPokedexPokemonName
 	call PokedexToIndex
 -	call GetMonName loads normal pokemon name into the pokedex main page
 +	call GetPokedexMonName ; loads specialized list of pokemon names meant only for use in japanese pokedex layout
