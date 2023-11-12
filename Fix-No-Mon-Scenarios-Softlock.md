@@ -1,4 +1,4 @@
-1. No spawn Pokémon if the player not have any mon.
+1. Don't start wild Pokémon battles, if the player doesn't have any Pokémon:
 
 ## TryDoWildEncounter in [engine\battle\wild_encounter.asm](https://github.com/pret/pokered/blob/master/engine/battle/wild_encounters.asm)
 
@@ -15,7 +15,7 @@ TryDoWildEncounter:
 ...
 ```
 
-2. Can't heal party if the player not have any mon.
+2. Don't heal Pokémon in Pokémon Centres if the player doesn't have any Pokémon:
 
 ## DisplayPokemonCenterDialogue_ in [engine\events\pokecenter.asm](https://github.com/pret/pokered/blob/master/engine/events/pokecenter.asm)
 
@@ -67,7 +67,7 @@ _PokemonFightingFitText::
 	line "Your #MON are"
 ...
 ```
-3.1. Trainers: don't engage a trainer when not have mon.
+3.1. Don't start trainer battles if the player doesn't have any Pokémon:
 
 ## CheckFightingMapTrainers in [home\trainers.asm](https://github.com/pret/pokered/blob/master/home/trainers.asm)
 
@@ -88,7 +88,7 @@ ENDC
 ...
 ```
 
-3.2 When talk to a trainer, display your `AfterBattleText` instead start battle
+3.2 When you talk to a trainer, they'll display their `AfterBattleText` instead of starting a battle if you don't have Pokémon:
 
 ``` diff
 TalkToTrainer::
