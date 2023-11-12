@@ -84,7 +84,7 @@ This is in main.asm
 -	INCLUDE "engine/items/tm_prices.asm"
 ```
 
-Alright! We included the graphics, but we need to make use of them, to add the option to be a girl. Open data/yes_no_menu_strings.asm . We'll make use of an unused menu for the Boy/Girl option.
+Alright! We included the graphics, but we need to make use of them, to add the option to be a girl. Open data/yes_no_menu_strings.asm . We'll replace an unused menu with the Boy/Girl option.
 ```diff
 	two_option_menu 4, 3, FALSE, .YesNoMenu
 -	two_option_menu 6, 3, FALSE, .NorthWestMenu
