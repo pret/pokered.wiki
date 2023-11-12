@@ -221,6 +221,8 @@ The original code checks to see if it’s a pokemon name or something else. Now 
 
 Go to: home/names.asm
 
+Copy-paste the code from "GetMonName::" to "ret". We are creating a duplicate so we end up referring to the new pokedex names only on the pokedex screen.
+
 ```diff
 -GetMonName:: ; label this piece of code so we can tell the computer to find and run it when we're in another file or another area of this file
 +GetPokedexMonName::
