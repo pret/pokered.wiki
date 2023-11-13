@@ -99,6 +99,7 @@ Here's all we have so far:
 - [Restoring the Prof. Oak fight](https://github.com/pret/pokered/wiki/Restoring-the-Prof.-Oak-fight)
 - [Restoring/adding PC tiles to the Celadon Hotel invisible PC](Restore-the-invisible-PC-in-the-Celadon-Hotel)
 - [Palette Tutorial: Restore Cut Celadon SGB Rainbow Palette](https://github.com/pret/pokered/wiki/Palette-Tutorial:--Restore-cut-Celadon-SGB-Rainbow-Palette)
+- [Restore text that shows when RIVAL beats you](https://github.com/pret/pokered/wiki/Restore-Rival-Victory-Speeches)
 
 ## Japanese features
 - [Restore the `PRESENTS` text under the Game Freak logo in the title animation](Restore-the-PRESENTS-subtitle-under-the-Game-Freak-logo-in-the-intro-animation)
@@ -107,7 +108,7 @@ Here's all we have so far:
 - [Restore "feet, pounds" to the Metric System](https://github.com/pret/pokered/wiki/Metric-System)
 - [Restore the Japanese monetary (yen) sign to after money sums](https://github.com/pret/pokered/wiki/Tutorial:-Restore-Yen-(Monetary)-Sign-to-After-Money-Sum)
 - [Restore the Japanese town map layout (without compromising town name length)](https://github.com/pret/pokered/wiki/Restore-Japanese-Town-Map)
-- [Restore the Japanese main pokedex layout (without compromising pokemon name length)](https://github.com/pret/pokered/wiki/Restoring-to-the-Japanese-Pokedex-Screen)
+- [Restore the Japanese main pokedex layout](https://github.com/pret/pokered/wiki/Restoring-to-the-Japanese-Pokedex-Screen)
 
 ## Miscellaneous
 - [Build pokered with BLUEMONS.gb's debugging features (a REDMONS.gb of sorts)](Add-debug-mode-to-red)
