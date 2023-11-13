@@ -68,3 +68,27 @@ Go to: home/trainers.asm
 ```
 
 That's everything! All that's left, if you want to make all trainers print lose quotes instead of just the rival, is to edit all the scripts and trainer headers to have lose quotes instead of two win quotes (due to limitations, the win and lose quote pointers have to be in the same place. But you can TX_FAR to the actual text that is located anywhere).
+
+TX_FAR is a macro in pokered for the text command that looks up text in any bank. just search for it in the pokered codebase and you can see how it is used. But, here is an example:
+```diff
+ViridianGymBattleLoseText:
+    TX_FAR _ViridianGymBattleLoseText
+    db "@"
+
+ViridianGymBattleWinText:
+    TX_FAR _ViridianGymBattleWinText
+    db "@"
+```
+
+For win / lose quotes, ViridianGymBattleLoseText and ViridianGymBattleWinText have to be in the same bank (and they are the pointers you reference in the trainer's header.) But _ViridianGymBattleLoseText and _ViridianGymBattleWinText can be anywhere they'll fit. The text engine can look them up (because you told it to with TX_FAR.)
+
+Q) Which of the four pointer spots from the top would the "lose" text go, in relation to the "challenge" text, the "win" text, and the "post-battle" text?
+
+A) These lines are the answer:
+```
+;    4 -> before battle text (into hl)
+;    6 -> after battle text (into hl)
+;    8 -> end battle text (into hl)
+```
+
+It appears to be in the order before, after, win, lose. But, try it and see!
