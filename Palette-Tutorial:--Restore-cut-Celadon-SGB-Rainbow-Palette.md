@@ -126,14 +126,12 @@ ATTR_BLK = assigns colors to either the inside or outside of an area of the SGB 
 ATTR_BLK 4 = 4 is the number of palettes the screen will be split into
 ATTR_BLK_DATA = assigns a palette to a rectangular section of the SGB screen.
 
-The number with % is the "control code" controlling which aspects get painted a color. After that is a binary digit. According to the document linked above:
+The number with % is the "control code" controlling which aspects get painted a color, written in binary digits. I didn't understand this part from the GB documentation files above, but the following is what I was told in the pokered discord. Feel free to edit this if you understand it:
 
 ```diff
- Data Set #1
-         Byte 0 - Control Code (0-7)
-           Bit 0 - Change Colors inside of surrounded area     (1=Yes)
-           Bit 1 - Change Colors of surrounding character line (1=Yes)
-           Bit 2 - Change Colors outside of surrounded area    (1=Yes)
+Bit 0 > %001 - Change colors inside of surrounded area (1=yes, 0=no)
+Bit 1 > %010 - Change colors of surrounding character line (1=yes, 0=no)
+Bit 2 > %011 - Change colors outside of surrounding area (1=yes, 0=no)
 ```
 
 ```diff
