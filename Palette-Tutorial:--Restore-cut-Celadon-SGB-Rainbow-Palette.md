@@ -190,7 +190,7 @@ SetPal_Overworld:
 +; celadon test
 ```
 
-In yellow, the above code may make ALL towns and routes have the rainbow layout instead of just Celadon. The following code is proven to work in Pokeyellow::
+In yellow, the above code may make ALL towns and routes have the rainbow layout instead of just Celadon. The following code is proven to work in Pokeyellow, and sets only the main town (not the buildings inside it, which will use the usual palette assigned to that town) to a rainbow color:
 
 ```diff
 SetPal_Overworld:
