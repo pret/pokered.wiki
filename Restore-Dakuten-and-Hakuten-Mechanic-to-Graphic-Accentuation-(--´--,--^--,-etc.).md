@@ -1,6 +1,6 @@
 To do: Nickname Screen support.
 
-Code edited from Japanese release ([pokered-jp (luckytyphlosion)](https://github.com/luckytyphlosion/pokered-jp))
+Code edited from Japanese release ([pokered-jp (luckytyphlosion)](https://github.com/luckytyphlosion/pokered-jp)).
 
 ## [home\text.asm](https://github.com/pret/pokered/blob/master/home/text.asm)
 
