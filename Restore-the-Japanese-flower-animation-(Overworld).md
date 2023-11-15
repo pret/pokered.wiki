@@ -1,4 +1,4 @@
-Code by Rangi42 (in [Red Star/Blue Star](https://github.com/Rangi42/redstarbluestar)).
+Code from Japanese release ([pokered-jp (luckytyphlosion)](https://github.com/luckytyphlosion/pokered-jp)) and Rangi42 (in [Red Star/Blue Star](https://github.com/Rangi42/redstarbluestar)).
 
 [home\vcopy.asm](https://github.com/pret/pokered/blob/master/home/vcopy.asm):
 
