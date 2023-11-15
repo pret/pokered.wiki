@@ -109,6 +109,7 @@ Here's all we have so far:
 - [Restore the Japanese monetary (yen) sign to after money sums](https://github.com/pret/pokered/wiki/Tutorial:-Restore-Yen-(Monetary)-Sign-to-After-Money-Sum)
 - [Restore the Japanese town map layout (without compromising town name length)](https://github.com/pret/pokered/wiki/Restore-Japanese-Town-Map)
 - [Restore the Japanese main pokedex layout](https://github.com/pret/pokered/wiki/Restoring-to-the-Japanese-Pokedex-Screen)
+- [Restore the Japanese flower animation (Overworld)](https://github.com/pret/pokered/wiki/Restore-the-Japanese-flower-animation-(Overworld))
 
 ## Miscellaneous
 - [Build pokered with BLUEMONS.gb's debugging features (a REDMONS.gb of sorts)](Add-debug-mode-to-red)
