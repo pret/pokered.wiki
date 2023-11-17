@@ -367,6 +367,11 @@ PlayCurrentMoveAnimation:
 ; resets wAnimationType
         xor a
         ld [wAnimationType], a
++;;; check for which type of animation to play
++       ld a, [wAltAnimationID]
++       and a
++       jr nz, PlayAlternativeAnimation
+
         ldh a, [hWhoseTurn]
         and a
         ld a, [wPlayerMoveNum]
@@ -375,10 +380,6 @@ PlayCurrentMoveAnimation:
 .notEnemyTurn
         and a
         ret z
-+;;; check for which type of animation to play
-+       ld a, [wAltAnimationID]
-+       and a
-+       jr nz, PlayAlternativeAnimation
 +;;; fallthrough
 
 PlayBattleAnimation:
