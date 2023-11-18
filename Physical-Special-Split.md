@@ -9,12 +9,12 @@ Create the file `physical_special_split.asm` in `data/battle/`, and add the foll
 PhysicalToSpecialMoves:
 ; Flying
         db GUST
-        db RAZOR_WIND
 ; Poison
         db ACID
         db SLUDGE
 ; Normal
         db HYPER_BEAM
+        db RAZOR_WIND
         db SWIFT
         db TRI_ATTACK
         db -1 ; end
@@ -33,8 +33,6 @@ SpecialToPhysicalMoves:
         db THUNDERPUNCH
 ; Ice
         db ICE_PUNCH
-; Ghost 
-        db LICK
         db -1 ; end
 ```
 These should be all the moves in generation I that flipped damage type. If you add in a new move,
