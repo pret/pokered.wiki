@@ -121,6 +121,7 @@ Here's all we have so far:
 - [Out of Bounds don't Crash the Game](https://github.com/pret/pokered/wiki/Out-of-Bounds-don't-Crash-the-Game)
 - [Fix No-Mon Scenarios Softlock](https://github.com/pret/pokered/wiki/Fix-No-Mon-Scenarios-Softlock)
 - [Collision check when Jumping a Ledge](https://github.com/pret/pokered/wiki/Collision-check-when-Jumping-a-Ledge)
+- [Sound Test in Debug Menu](https://github.com/pret/pokered/wiki/Sound-Test-in-Debug-Menu)
 
 
 ## To do
