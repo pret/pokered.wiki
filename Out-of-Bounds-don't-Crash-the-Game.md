@@ -1,4 +1,4 @@
-Awesome for Debugging.
+Code by Rangi42 (in [Red Star/Blue Star](https://github.com/Rangi42/redstarbluestar)).
 
 When you exit from map's limit, it will be infinitily repeated.
 
