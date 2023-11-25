@@ -109,7 +109,7 @@ PrintStartMenuItem:
 
 Finally, edit `home/start_menu.asm`, as it follows:
 
-```
+```diff
 [...]
 
 ; if the player pressed tried to go past the top item, wrap around to the bottom
