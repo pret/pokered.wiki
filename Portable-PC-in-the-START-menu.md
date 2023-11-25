@@ -50,7 +50,7 @@ _CantUsePCHere:: ; new, for portablePC
 
 # Edit the graphic of the START menu to include the new voice
 
-`engine/menus/draw_start_menu.asm` is the file that needs the most edits (like, 15 :P).
+We need to edit `engine/menus/draw_start_menu.asm` in the following ways:
 
 ```diff
 DrawStartMenu::
@@ -163,6 +163,3 @@ Finally, edit `home/start_menu.asm`, as it follows:
 
 And we're done!
 Enjoy your portable PC! :)
-
-
-
