@@ -1,5 +1,7 @@
 Follow this tutorial too: [Free some space in the Home BANK](https://github.com/pret/pokeyellow/wiki/Free-some-space-in-the-Home-BANK)
 
+Code by Rangi42 (in [Red Star/Blue Star](https://github.com/Rangi42/redstarbluestar)).
+
 [home.asm](https://github.com/pret/pokered/blob/master/home.asm):
 ``` diff
 ...
