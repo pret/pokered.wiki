@@ -419,3 +419,39 @@ TestBattle: ; unreferenced except in _DEBUG
 +	call PrintText
 +	jp TextScriptEnd
 ```
+
+## Number of Musics
+
+Any ``ITEM_LIST`` is handheld by ``wItemList``, included that music list.
+
+[ram\wram.asm](https://github.com/pret/pokered/blob/master/ram/wram.asm):
+
+``` diff
+...
+wGymCityName:: ds 17
+
+wGymLeaderName:: ds NAME_LENGTH
+
+-wItemList:: ds 16
+
+wListPointer:: dw
+
+; used to store pointers, but never read
+wUnusedCF8D:: dw
+
+wItemPrices:: dw
+
+wcf91:: db ; used with a lot of things (too much to list here)
+
+; which pokemon you selected
+wWhichPokemon:: db
+
+; if non-zero, then print item prices when displaying lists
+wPrintItemPrices:: db
+
+; type of HP bar
+; $00 = enemy HUD in battle
+...
+```
+
+So, in vanilla, this soundtrack can hand 16 musics...
