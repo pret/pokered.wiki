@@ -83,6 +83,7 @@ Here's all we have so far:
 - [Move Deleter & Move Relearner](https://github.com/pret/pokered/wiki/Adding-a-Move-Relearner-&-Move-Deleter)
 - [Hyper Training](https://github.com/pret/pokered/wiki/Hyper-Training)
 - [Already Caught Icon on Battle Hud](https://github.com/pret/pokered/wiki/Add-caught-icon-to-already-in-pok%C3%A9dex-mons)
+- [Portable PC in the START menu](https://github.com/pret/pokered/wiki/Portable-PC-in-the-START-menu)
 
 ## Removing features
 - [Remove Artificial Save Delay](Remove-Artificial-Save-Delay)
