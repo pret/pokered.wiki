@@ -11,14 +11,15 @@ This is not a simple fix, and may need to be adapted to your own ROM hack, depen
 1. [Split Move Constants](#1-split-move-constants)
 2. [Split Animation Pointers](#2-split-animation-pointers)
 3. [Define Separate Animation ID](#3-define-separate-animation-id)
-4. [Modify Core Animation Code](#4-modify-core-animation-code)
-5. [Edge Cases](#5-edge-cases)
+4. [Split the Special Effects](#4-split-the-special-effects)
+5. [Modify Core Animation Code](#5-modify-core-animation-code)
+6. [Edge Cases](#6-edge-cases)
    - [engine/battle/core.asm](#enginebattlecoreasm)
    - [engine/battle/effects.asm](#enginebattleeffectsasm)
    - [engine/items/item_effects.asm](#engineitemsitem_effectsasm)
    - [engine/battle/trainer_ai.asm](#enginebattletrainer_aiasm)
    - [engine/movie/trade.asm](#enginemovietradeasm)
-6. [Closing Remarks](#6-closing-remarks)
+7. [Closing Remarks](#7-closing-remarks)
 
 ## 1. Split Move Constants
 We'll start by separating the move/move animation constants from the other battle animation constants.
@@ -102,8 +103,45 @@ wAnimationID:: db
 ```
 The rest of the tutorial is just modifying the battle code to account for the use of two different animation IDs; `wAnimationID` and `wAltAnimationID`.
 
+## 4. Split the Special Effects
+Before we get to modifying the core code, we will split some special animations that share IDs across the two animation types.
+Open up [data/battle_anims/special_effects.asm](https://github.com/pret/pokered/blob/master/data/battle_anims/special_effects.asm)
+and make the change:
+```diff
+ AnimationIdSpecialEffects:
+ 	; animation id, effect routine address
+ 	anim_special_effect MEGA_PUNCH,            AnimationFlashScreen
+ 	anim_special_effect GUILLOTINE,            AnimationFlashScreen
+ 	anim_special_effect MEGA_KICK,             AnimationFlashScreen
+ 	anim_special_effect HEADBUTT,              AnimationFlashScreen
+ 	anim_special_effect TAIL_WHIP,             TailWhipAnimationUnused
+ 	anim_special_effect GROWL,                 DoGrowlSpecialEffects
+ 	anim_special_effect DISABLE,               AnimationFlashScreen
+ 	anim_special_effect BLIZZARD,              DoBlizzardSpecialEffects
+ 	anim_special_effect BUBBLEBEAM,            AnimationFlashScreen
+ 	anim_special_effect HYPER_BEAM,            FlashScreenEveryFourFrameBlocks
+ 	anim_special_effect THUNDERBOLT,           FlashScreenEveryEightFrameBlocks
+ 	anim_special_effect REFLECT,               AnimationFlashScreen
+ 	anim_special_effect SELFDESTRUCT,          DoExplodeSpecialEffects
+ 	anim_special_effect SPORE,                 AnimationFlashScreen
+ 	anim_special_effect EXPLOSION,             DoExplodeSpecialEffects
+ 	anim_special_effect ROCK_SLIDE,            DoRockSlideSpecialEffects
++	db -1 ; end
++
++AltAnimationIdSpecialEffects:
+ 	anim_special_effect TRADE_BALL_DROP_ANIM,  TradeHidePokemon
+ 	anim_special_effect TRADE_BALL_SHAKE_ANIM, TradeShakePokeball
+ 	anim_special_effect TRADE_BALL_TILT_ANIM,  TradeJumpPokeball
+ 	anim_special_effect TOSS_ANIM,             DoBallTossSpecialEffects
+ 	anim_special_effect SHAKE_ANIM,            DoBallShakeSpecialEffects
+ 	anim_special_effect POOF_ANIM,             DoPoofSpecialEffects
+ 	anim_special_effect GREATTOSS_ANIM,        DoBallTossSpecialEffects
+ 	anim_special_effect ULTRATOSS_ANIM,        DoBallTossSpecialEffects
+ 	db -1 ; end
+```
+This lists will be used in the main animation code
 
-## 4. Modify Core Animation Code
+## 5. Modify Core Animation Code
 Next up, we modify the main subroutine that all of the battle animations get funneled into. 
 Open up [engine/battle/animations.asm](https://github.com/pret/pokered/blob/master/engine/battle/animations.asm) and head to the `PlayAnimation:` subroutine. 
 We will make the following modifications:
@@ -194,9 +232,34 @@ Now checkout `TossBallAnimation:` and make the following change:
 ...
 ```
 Since the ball toss/ball block animations are not attack animations, we want to load the alternative animation ID instead.
+Lastly, we modify `DoSpecialEffectByAnimationId`.
+```diff
+ DoSpecialEffectByAnimationId:
+ 	push hl
+ 	push de
+ 	push bc
++	ld a, [wAltAnimationID]
++	and a
++	ld hl, AltAnimationIdSpecialEffects
++	jr nz, .usingAltAnimation
+ 	ld a, [wAnimationID]
+ 	ld hl, AnimationIdSpecialEffects
++.usingAltAnimation
+ 	ld de, 3
+ 	call IsInArray
+ 	jr nc, .done
+ 	inc hl
+ 	ld a, [hli]
+ 	ld h, [hl]
+ 	ld l, a
+ 	ld de, .done
+ 	push de
+ 	jp hl
+ .done
+```
+Again, we just need to make sure we load the correct list depending on which animation we are using.
 
-
-## 5. Edge Cases
+## 6. Edge Cases
 The remainder of this tutorial is just making sure we correctly load/modify `wAnimationID` and `wAltAnimationId`.
 
 ### engine/battle/core.asm
@@ -566,7 +629,7 @@ Make the following change to the subroutine, `Trade_ShowAnimation:`
  	predef_jump MoveAnimation
 ```
 
-## 6. Closing Remarks
+## 7. Closing Remarks
 That's it. You should now be able to get to 254 total moves in the game and you even have room to add other kinds of animations, say, for new items added to the game. 
 I hope you can modify this to fit your current ROM hack. 
 Again, it's all about keeping track of the different IDs that need to be loaded. 
