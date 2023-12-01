@@ -1,3 +1,5 @@
+Code by JoJoBear13 (in [ShinPokered](https://github.com/jojobear13/shinpokered))
+
 [data\text\text_2.asm](https://github.com/pret/pokered/blob/master/data/text/text_2.asm):
 
 ``` diff
