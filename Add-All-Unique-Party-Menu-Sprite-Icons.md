@@ -387,4 +387,4 @@ Trade_AnimCircledMon:
 
 The custom party mon sprites should now work correctly in all contexts:
 
-![party-menu](https://github.com/pret/pokered/assets/5231310/7896ec4f-84da-4003-ae6f-3114ea4ad852) ![nickname-screen](https://github.com/pret/pokered/assets/5231310/ea0f66d0-2e85-42cc-b33f-a9d14dbab45f) ![trade-screen](https://github.com/pret/pokered/assets/5231310/f5cd2966-34e6-4fc1-8b0a-cf1d00eecfdd)
+![party-menu](https://github.com/pret/pokered/assets/5231310/acc4ed72-20e7-49a6-97dc-b5c248e62a12) ![nickname-screen](https://github.com/pret/pokered/assets/5231310/46d7ee86-2e9f-423d-a94a-84edf6604323) ![trade-screen](https://github.com/pret/pokered/assets/5231310/8c5804f2-2124-4fd7-8b2b-5c005c5c6b18)
