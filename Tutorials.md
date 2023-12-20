@@ -47,7 +47,6 @@ Here's all we have so far:
 - [Trainer (Overworld)](https://github.com/pret/pokered/wiki/How-to-Add-a-New-Trainer)
 - [Trainer Class](https://github.com/pret/pokered/wiki/Trainer-Class)
 - [In-Game Trade](https://github.com/pret/pokered/wiki/Adding-an-In-Game-Trade)
-- [Add a new party menu icon](https://github.com/pret/pokered/wiki/Add-a-new-party-menu-icon)
 
 ## How to edit the...
 - [Town Map](Edit-the-Town-Map)
@@ -65,6 +64,7 @@ Here's all we have so far:
 
 ## Upgrades to existing features
 - [Improve the Pokemon picture system](Improve-the-Pokemon-picture-system)
+- [Add All Unique Party Menu Sprite Icons](Add-All-Unique-Party-Menu-Sprite-Icons)
 - [Trainers are not Pokemon](https://github.com/pret/pokered/wiki/Trainers-are-not-Pokemon)
 - [Making the Debug Fight Function use moves other than Pound](https://github.com/pret/pokered/wiki/Making-the-Debug-Fight-Function-use-moves-other-than-Pound)
 - [Experience System & Exp. All Enhancements](https://github.com/pret/pokered/wiki/Experience-System-&-Exp.-All-Enhancements-(Single-message,-etc))
