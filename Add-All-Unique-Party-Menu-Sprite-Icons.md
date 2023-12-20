@@ -387,6 +387,4 @@ Trade_AnimCircledMon:
 
 The custom party mon sprites should now work correctly in all contexts:
 
-![Screenshot 2023-12-19 220922](https://github.com/pret/pokered/assets/5231310/62200782-f685-431d-8e9e-c68e10f0eb3f)  
-![Screenshot 2023-12-19 220737](https://github.com/pret/pokered/assets/5231310/f1c82219-4fee-478c-9997-c410b9f5079a)  
-![Screenshot 2023-12-19 222152](https://github.com/pret/pokered/assets/5231310/0dc28a9f-a57f-438c-bdc2-d7b611f07a66)
+![new_icons_collage](https://cdn.discordapp.com/attachments/963912784523972648/1186912480803438602/new_icons_collage.png)
