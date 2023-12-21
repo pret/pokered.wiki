@@ -388,3 +388,42 @@ Trade_AnimCircledMon:
 The custom party mon sprites should now work correctly in all contexts:
 
 ![party-menu](https://github.com/pret/pokered/assets/5231310/acc4ed72-20e7-49a6-97dc-b5c248e62a12) ![nickname-screen](https://github.com/pret/pokered/assets/5231310/46d7ee86-2e9f-423d-a94a-84edf6604323) ![trade-screen](https://github.com/pret/pokered/assets/5231310/8c5804f2-2124-4fd7-8b2b-5c005c5c6b18)
+
+---
+
+**Optional**: By default, the party menu and nickname screen only use 3 distinct colors for the sprites (white, white, light, and black), but the custom sprites were designed to take advantage of 4 colors (white, light, dark, and black).
+
+To use all 4 colors in the party menu, make this change to `RedrawPartyMenu_` in **engine/menus/party_menu.asm**:
+
+```diff
+ 	ld a, 1
+ 	ldh [hAutoBGTransferEnabled], a
+ 	call Delay3
+-	jp GBPalNormal
++	ld a, %11100100 ; 3210
++	ldh [rBGP], a
++	ldh [rOBP0], a
++	ret
+ .printItemUseMessage
+ 	and $0F
+ 	ld hl, PartyMenuItemUseMessagePointers
+```
+
+and make a similar change to `DisplayNamingScreen` in **engine/menus/naming_screen.asm**:
+
+```diff
+ 	ld [wAnimCounter], a
+ .selectReturnPoint
+ 	call PrintAlphabet
+-	call GBPalNormal
++	ld a, %11100100 ; 3210
++	ldh [rBGP], a
++	ldh [rOBP0], a
+ .ABStartReturnPoint
+ 	ld a, [wNamingScreenSubmitName]
+ 	and a
+```
+
+The sprites will look more detailed and true to the intentions of the spriters that created them:
+
+![party-menu-2](https://github.com/pret/pokered/assets/5231310/febdafbd-5da9-4c8b-ae6e-ba2b14a05d52)
