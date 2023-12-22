@@ -349,11 +349,11 @@ index 39c7ab91..fc673e4b 100644
 +
 +_SortComplete::
 +	text "Sorting is"
-+	next "Complete."
++	next "complete!"
 +	prompt
 +
 +_NothingToSort::
-+	text "There is nothing"
++	text "There are no items"
 +	next "to sort."
 +	prompt
 ```
