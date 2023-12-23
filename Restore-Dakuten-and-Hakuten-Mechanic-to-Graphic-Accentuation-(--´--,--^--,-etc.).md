@@ -146,7 +146,8 @@ These can be in different locations, just make sure not to overwrite a tile you 
 
 Now that that's done, we can move on to the character map. In `constants/charmap.asm` add your characters like so:
 
-```
+``` diff
+...
 	charmap "<NULL>",        $00
 +
 +; add your characters from $01 to $48
@@ -180,7 +181,8 @@ Now, if you build this without any extra code, it won't appear correctly. That's
 
 In `home/text.asm`:
 
-```
+``` diff
+...
         dict "<USER>",    PlaceMoveUsersName
 	
 +	cp "`"
