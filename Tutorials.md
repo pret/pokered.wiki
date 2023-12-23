@@ -74,7 +74,7 @@ Here's all we have so far:
 - [Separate Move Animations from Other Battle Animations](https://github.com/pret/pokered/wiki/Separate-Move-Animations-from-Other-Battle-Animations)
 
 ## Features from different generations
-- [Running Shoes](Running-Shoes)
+- [Running Shoes](https://github.com/pret/pokered/wiki/Running-Shoes)
 - [Turn to face enemy trainers when "Seen" by them](https://github.com/pret/pokered/wiki/Turn-to-face-enemy-trainers-when-seen-by-them)
 - [Adding Gender Selection](https://github.com/pret/pokered/wiki/Adding-Gender-Selection-(original-tutorial-done-by-Mateo))
 - [Item Descriptions](https://github.com/pret/pokered/wiki/Item-Descriptions)
@@ -86,8 +86,8 @@ Here's all we have so far:
 - [Portable PC in the START menu](https://github.com/pret/pokered/wiki/Portable-PC-in-the-START-menu)
 
 ## Removing features
-- [Remove Artificial Save Delay]https://github.com/pret/pokered/wiki/(Remove-Artificial-Save-Delay)
-- [Remove SHIFT Mode]https://github.com/pret/pokered/wiki/(Remove-SHIFT-Mode)
+- [Remove Artificial Save Delay](https://github.com/pret/pokered/wiki/Remove-Artificial-Save-Delay)
+- [Remove SHIFT Mode](https://github.com/pret/pokered/wiki/Remove-SHIFT-Mode)
 - [Remove Redundant TrainerNamePointers](https://github.com/pret/pokered/wiki/Remove-Redundant-TrainerNamePointers)
 - [Remove Redundant Card Key Function](https://github.com/pret/pokered/wiki/Remove-Redundant-Card-Key-Function)
 - [Remove Some Japanese Text Grammar Functions(data\moves\grammar.asm)](https://github.com/pret/pokered/wiki/Remove-Some-Japanese-Text-Grammar-Functions)
