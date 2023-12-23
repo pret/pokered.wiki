@@ -97,7 +97,6 @@ Here's all we have so far:
 - [Remove Blank Leader Name](https://github.com/pret/pokered/wiki/Remove-Blank-Leader-Names)
 
 ## Restoring features
-- [Restoring the Prof. Oak fight](https://github.com/pret/pokered/wiki/Restoring-the-Prof.-Oak-fight)
 - [Restoring/adding PC tiles to the Celadon Hotel invisible PC](Restore-the-invisible-PC-in-the-Celadon-Hotel)
 - [Palette Tutorial: Restore Cut Celadon SGB Rainbow Palette](https://github.com/pret/pokered/wiki/Palette-Tutorial:--Restore-cut-Celadon-SGB-Rainbow-Palette)
 - [Restore text that shows when RIVAL beats you](https://github.com/pret/pokered/wiki/Restore-Rival-Victory-Speeches)
