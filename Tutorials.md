@@ -35,22 +35,22 @@ Here's all we have so far:
 - [Pokémon Yellow Tutorials](https://github.com/pret/pokeyellow/wiki/Tutorials)
 
 ## How to add a new...
-- [Pokemon](Adding-a-New-Pokemon)
-- [Type (Dark)](Add-a-new-Type)
-- [Item (Big Nugget)](Add-a-new-item)
-- [Move (Heart Stamp)](Add-a-new-move)
-- [Wild encounter slots](Wild-encounter-slots)
-- [Attack animation tiles](Attack-animation-tiles)
-- [Add a New Map to the Game](Add-a-New-Map-to-the-Game)
-- [Map Sprite](Add-a-new-map-sprite)
+- [Pokemon](https://github.com/pret/pokered/wiki/Adding-a-New-Pokemon)
+- [Type (Dark)](https://github.com/pret/pokered/wiki/Add-a-new-Type)
+- [Item (Big Nugget)](https://github.com/pret/pokered/wiki/Add-a-new-item)
+- [Move (Heart Stamp)](https://github.com/pret/pokered/wiki/Add-a-new-move)
+- [Wild encounter slots](https://github.com/pret/pokered/wiki/Wild-encounter-slots)
+- [Attack animation tiles](https://github.com/pret/pokered/wiki/Attack-animation-tiles)
+- [Add a New Map to the Game](https://github.com/pret/pokered/wiki/Add-a-New-Map-to-the-Game)
+- [Map Sprite](https://github.com/pret/pokered/wiki/Add-a-new-map-sprite)
 - [Tileset](https://github.com/pret/pokered/wiki/Adding-a-new-Tileset)
 - [Trainer (Overworld)](https://github.com/pret/pokered/wiki/How-to-Add-a-New-Trainer)
 - [Trainer Class](https://github.com/pret/pokered/wiki/Trainer-Class)
 - [In-Game Trade](https://github.com/pret/pokered/wiki/Adding-an-In-Game-Trade)
 
 ## How to edit the...
-- [Town Map](Edit-the-Town-Map)
-- [Wild encounters](Edit-the-wild-encounters)
+- [Town Map](https://github.com/pret/pokered/wiki/Edit-the-Town-Map)
+- [Wild encounters](https://github.com/pret/pokered/wiki/Edit-the-wild-encounters)
 - [Maps that require FLASH](https://github.com/pret/pokered/wiki/Maps-that-require-Flash)
 - [Trainer movesets](https://github.com/pret/pokered/wiki/Edit-the-trainer-movesets)
 
@@ -63,8 +63,8 @@ Here's all we have so far:
 - [Swift will not hit through fly or dig](https://github.com/pret/pokered/wiki/Swift-will-not-hit-through-fly-or-dig)
 
 ## Upgrades to existing features
-- [Improve the Pokemon picture system](Improve-the-Pokemon-picture-system)
-- [Add All Unique Party Menu Sprite Icons](Add-All-Unique-Party-Menu-Sprite-Icons)
+- [Improve the Pokemon picture system](https://github.com/pret/pokered/wiki/Improve-the-Pokemon-picture-system)
+- [Add All Unique Party Menu Sprite Icons](https://github.com/pret/pokered/wiki/Add-All-Unique-Party-Menu-Sprite-Icons)
 - [Trainers are not Pokemon](https://github.com/pret/pokered/wiki/Trainers-are-not-Pokemon)
 - [Making the Debug Fight Function use moves other than Pound](https://github.com/pret/pokered/wiki/Making-the-Debug-Fight-Function-use-moves-other-than-Pound)
 - [Experience System & Exp. All Enhancements](https://github.com/pret/pokered/wiki/Experience-System-&-Exp.-All-Enhancements-(Single-message,-etc))
@@ -75,8 +75,8 @@ Here's all we have so far:
 
 ## Features from different generations
 - [Running Shoes](Running-Shoes)
-- [Turn to face enemy trainers when "Seen" by them](Turn-to-face-enemy-trainers-when-seen-by-them)
-- [Adding Gender Selection](Adding-Gender-Selection-(original-tutorial-done-by-Mateo))
+- [Turn to face enemy trainers when "Seen" by them](https://github.com/pret/pokered/wiki/Turn-to-face-enemy-trainers-when-seen-by-them)
+- [Adding Gender Selection](https://github.com/pret/pokered/wiki/Adding-Gender-Selection-(original-tutorial-done-by-Mateo))
 - [Item Descriptions](https://github.com/pret/pokered/wiki/Item-Descriptions)
 - [Physical/Special Split](https://github.com/pret/pokered/wiki/Physical-Special-Split)
 - [Back Sprites 48x48](https://github.com/pret/pokered/wiki/Back-Sprites-48x48-(Like-GEN-2))
@@ -86,8 +86,8 @@ Here's all we have so far:
 - [Portable PC in the START menu](https://github.com/pret/pokered/wiki/Portable-PC-in-the-START-menu)
 
 ## Removing features
-- [Remove Artificial Save Delay](Remove-Artificial-Save-Delay)
-- [Remove SHIFT Mode](Remove-SHIFT-Mode)
+- [Remove Artificial Save Delay]https://github.com/pret/pokered/wiki/(Remove-Artificial-Save-Delay)
+- [Remove SHIFT Mode]https://github.com/pret/pokered/wiki/(Remove-SHIFT-Mode)
 - [Remove Redundant TrainerNamePointers](https://github.com/pret/pokered/wiki/Remove-Redundant-TrainerNamePointers)
 - [Remove Redundant Card Key Function](https://github.com/pret/pokered/wiki/Remove-Redundant-Card-Key-Function)
 - [Remove Some Japanese Text Grammar Functions(data\moves\grammar.asm)](https://github.com/pret/pokered/wiki/Remove-Some-Japanese-Text-Grammar-Functions)
@@ -97,12 +97,12 @@ Here's all we have so far:
 - [Remove Blank Leader Name](https://github.com/pret/pokered/wiki/Remove-Blank-Leader-Names)
 
 ## Restoring features
-- [Restoring/adding PC tiles to the Celadon Hotel invisible PC](Restore-the-invisible-PC-in-the-Celadon-Hotel)
+- [Restoring/adding PC tiles to the Celadon Hotel invisible PC](https://github.com/pret/pokered/wiki/Restore-the-invisible-PC-in-the-Celadon-Hotel)
 - [Palette Tutorial: Restore Cut Celadon SGB Rainbow Palette](https://github.com/pret/pokered/wiki/Palette-Tutorial:--Restore-cut-Celadon-SGB-Rainbow-Palette)
 - [Restore text that shows when RIVAL beats you](https://github.com/pret/pokered/wiki/Restore-Rival-Victory-Speeches)
 
 ## Japanese features
-- [Restore the `PRESENTS` text under the Game Freak logo in the title animation](Restore-the-PRESENTS-subtitle-under-the-Game-Freak-logo-in-the-intro-animation)
+- [Restore the `PRESENTS` text under the Game Freak logo in the title animation](https://github.com/pret/pokered/wiki/Restore-the-PRESENTS-subtitle-under-the-Game-Freak-logo-in-the-intro-animation)
 - [Restore Japanese Title Screen (Red and Green)](https://github.com/pret/pokered/wiki/Restoring-Japanese-Title-Screen-from-Red-and-Green)
 - [Restore Dakuten and Hakuten Mechanic (add marks to the tops of letters without compromising letter size, graphic accentuation)](https://github.com/pret/pokered/wiki/Restore-Dakuten-and-Hakuten-Mechanic-to-Graphic-Accentuation-(--%C2%B4--,--%5E--,-etc.))
 - [Restore "feet, pounds" to the Metric System](https://github.com/pret/pokered/wiki/Metric-System)
@@ -112,9 +112,9 @@ Here's all we have so far:
 - [Restore the Japanese flower animation (Overworld)](https://github.com/pret/pokered/wiki/Restore-the-Japanese-flower-animation-(Overworld))
 
 ## Miscellaneous
-- [Build pokered with BLUEMONS.gb's debugging features (a REDMONS.gb of sorts)](Add-debug-mode-to-red)
-- [Adding an NPC that will trade your own pokemon back for evolution purposes](Adding-an-NPC-that-will-trade-your-own-pokemon-back-for-evolution-purposes)
-- [Nuzlocke Mode](Nuzlocke-Mode)
+- [Build pokered with BLUEMONS.gb's debugging features (a REDMONS.gb of sorts)](https://github.com/pret/pokered/wiki/Add-debug-mode-to-red)
+- [Adding an NPC that will trade your own pokemon back for evolution purposes](https://github.com/pret/pokered/wiki/Adding-an-NPC-that-will-trade-your-own-pokemon-back-for-evolution-purposes)
+- [Nuzlocke Mode](https://github.com/pret/pokered/wiki/Nuzlocke-Mode)
 - [Elite Four Members play Gym Leader Battle Theme](https://github.com/pret/pokered/wiki/Elite-Four-Members-play-Gym-Leader-Battle-Theme)
 - [Expanding Tilesets Technique](https://github.com/pret/pokered/wiki/Expanding-Tilesets-Technique)
 - [Scripted Losses](https://github.com/pret/pokered/wiki/Scripted-Losses)
