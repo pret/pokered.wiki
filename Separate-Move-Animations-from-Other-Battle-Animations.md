@@ -197,12 +197,21 @@ MoveAnimation:
  	ld a, [wAnimationID]
  	and a
  	jr z, .animationFinished
++       jr .moveAnimation
 
  	; if throwing a Poké Ball, skip the regular animation code
 +.checkTossAnimation
  	cp TOSS_ANIM
  	jr nz, .moveAnimation
-...
+        ld de, .animationFinished
+        push de
+        jp TossBallAnimation
+
+.moveAnimation
+        ; check if battle animations are disabled in the options
+        ld a, [wOptions]
+
+
 ```
 This is more of a safety measure here. We just check the value of `[wAltAnimationID]` and if non-zero, then check the toss animation.
 Now checkout `TossBallAnimation:` and make the following change:
