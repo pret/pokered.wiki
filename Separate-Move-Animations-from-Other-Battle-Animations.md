@@ -543,6 +543,18 @@ I've made a quick hack to handle this situation, but there is probably a cleaner
 ...
 ```
 
+Subroutine `BideEffect:`. Need to use the alternative animation.
+```diff
+...
+	inc a
+	ld [bc], a ; set Bide counter to 2 or 3 at random
+	ldh a, [hWhoseTurn]
+	add XSTATITEM_ANIM
+-       jp PlayBattleAnimation2
++       jp PlayAlternativeAnimation2
+...
+```
+
 Subroutine `UpdateStatDone:`. The reason for this change will be more clear when we get to modifying the file `engine/items/item_effects`.
 ```diff
 ...
