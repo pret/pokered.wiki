@@ -480,7 +480,27 @@ PlayBattleAnimationGotID:
 The idea is the same as we did in `engine/battle/core.asm`.
 We break apart the two different animations that can play and make sure to zero out `[wAltAnimationID]` if we are playing a move animation.
 Again, we need to go back and make changes for all the different animations that play in this file. 
-There aren't too many situations in this file.
+
+Subroutine `PoisonEffect:`
+```diff
+...
+.continue
+	pop de
+	ld a, [de]
+	cp POISON_EFFECT
+	jr z, .regularPoisonEffect
+	ld a, b
+-       call PlayBattleAnimation2
++       call PlayAlternativeAnimation2
+	jp PrintText
+.regularPoisonEffect
+	call PlayCurrentMoveAnimation2
+	jp PrintText
+.noEffect
+	ld a, [de]
+	cp POISON_EFFECT
+...
+```
 
 Subroutine `FreezeBurnParalyzeEffect:`
 ```diff
