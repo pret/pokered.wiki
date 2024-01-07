@@ -19,7 +19,8 @@ This is not a simple fix, and may need to be adapted to your own ROM hack, depen
    - [engine/items/item_effects.asm](#engineitemsitem_effectsasm)
    - [engine/battle/trainer_ai.asm](#enginebattletrainer_aiasm)
    - [engine/movie/trade.asm](#enginemovietradeasm)
-7. [Closing Remarks](#7-closing-remarks)
+7. [Fix Field Moves](#7-fix-field-moves)
+8. [Closing Remarks](#8-closing-remarks)
 
 ## 1. Split Move Constants
 We'll start by separating the move/move animation constants from the other battle animation constants.
@@ -670,7 +671,31 @@ Make the following change to the subroutine, `Trade_ShowAnimation:`
  	predef_jump MoveAnimation
 ```
 
-## 7. Closing Remarks
+## 7. Fix field moves
+Lastly, there is an unused field indexed by `ANIM_B4`. We will get rid of this 
+```diff
+FieldMoveDisplayData:
+        ; move id, FieldMoveNames index, leftmost tile
+        ; (leftmost tile = -1 + tile column in which the first
+        ;  letter of the move's name should be displayed)
+        db CUT,        1, $0C
+        db FLY,        2, $0C
+-       db ANIM_B4,    3, $0C ; unused
+        db SURF,       4, $0C
+...
+```
+And also remove the corresponding text in, `data/moves/field_move_names.asm`
+```diff
+; see also FieldMoveDisplayData
+FieldMoveNames:
+        db "CUT@"
+        db "FLY@"
+-       db "@"
+        db "SURF@"
+...
+```
+
+## 8. Closing Remarks
 That's it. You should now be able to get to 254 total moves in the game and you even have room to add other kinds of animations, say, for new items added to the game. 
 I hope you can modify this to fit your current ROM hack. 
 Again, it's all about keeping track of the different IDs that need to be loaded. 
