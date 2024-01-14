@@ -184,7 +184,7 @@ Since crobat evolves from golbat, we will need to add its evolution data under g
 ...
  GolbatEvosMoves:
  ; Evolutions
-+	db EV_LEVEL, 32, CROBAT
++	db EVOLVE_LEVEL, 32, CROBAT
  	db 0
 ...
 ```
