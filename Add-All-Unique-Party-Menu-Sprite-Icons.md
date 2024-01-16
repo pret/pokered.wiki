@@ -19,6 +19,8 @@ Additionally, we need some data:
 Add this code to the very bottom of **engine/gfx/mon_icons.asm**. The code is pretty straightforward and pretty well commented. Take a moment to read through it to get an idea of how it works.
 
 ```asm
+PUSHS
+
 SECTION "Party Mon Sprites Routines", ROMX
 
 ; load and place the party mon icon according to wMonPartySpriteSpecies
@@ -178,6 +180,8 @@ INCBIN "gfx/icons/party_mon_sprites.2bpp", $0, $4000
 SECTION "Party Mon Sprites Gfx 2", ROMX
 
 INCBIN "gfx/icons/party_mon_sprites.2bpp", $4000
+
+POPS
 ```
 
 ---
