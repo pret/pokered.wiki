@@ -59,7 +59,7 @@ Navigate to [main.asm](https://github.com/pret/pokered/blob/master/main.asm) and
 ...
   INCLUDE "engine/overworld/elevator.asm"
   INCLUDE "engine/items/tm_prices.asm"
-+ INCLUDE data/pokemon/Fluctuating.asm
++ INCLUDE "data/pokemon/Fluctuating.asm"
 ```
 
 If the compiler complains about the bank being full, you can also start a new Bank below 1E and put it there like this:
@@ -70,7 +70,7 @@ If the compiler complains about the bank being full, you can also start a new Ba
   INCLUDE "engine/items/tm_prices.asm"
 +
 + SECTION "bank1F", ROMX
-+ INCLUDE data/pokemon/Fluctuating.asm
++ INCLUDE "data/pokemon/Fluctuating.asm"
 ```
 
 # 4. Creating the new Growth Rate
@@ -127,7 +127,7 @@ CalcExperience::
 
 If you are reusing another growth rate, just replace GROWTH_FLUCTUATING with the appropriate constant.
 
-Finally, the actually looking up:
+Finally, the actual looking up:
 
 ```diff
 ...
