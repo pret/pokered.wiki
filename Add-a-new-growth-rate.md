@@ -53,7 +53,7 @@ eg/ for Level 4, the experience required is 32. in 3 byte Hex this would be expr
 
 # 3.Include your new file in the ROM
 
-Navigate to [/main.asm](https://github.com/pret/pokered/blob/master/main.asm) and add your new file to the bottom of Bank 1E:
+Navigate to [main.asm](https://github.com/pret/pokered/blob/master/main.asm) and add your new file to the bottom of Bank 1E:
 
 ```diff
 ...
@@ -75,7 +75,7 @@ If the compiler complains about the bank being full, you can also start a new Ba
 
 # 4. Creating the new Growth Rate
 
-Open [/constants/pokemon_data_constants.asm](https://github.com/pret/pokered/blob/master/constants/pokemon_data_constants.asm) and add a new line as below:
+Open [constants/pokemon_data_constants.asm](https://github.com/pret/pokered/blob/master/constants/pokemon_data_constants.asm) and add a new line as below:
 
 ```diff
 ...
@@ -92,7 +92,7 @@ DEF NUM_GROWTH_RATES EQU const_value
 ```
 Alternatively, skip this step and just reuse "GROWTH_SLIGHTLY_FAST" or "GROWTH_SLIGHTLY_SLOW" which exist but are not used. In that case, skip the next part to and go straight to section 5.
 
-Open [/data/growth_rates.asm](https://github.com/pret/pokered/blob/master/data/growth_rates.asm)
+Open [data/growth_rates.asm](https://github.com/pret/pokered/blob/master/data/growth_rates.asm)
 
 Add in a new line here, the numbers DO NOT MATTER as they will be ignored by the code. Alternatively, you can skip this step if you are reusing "Slightly Fast" or "Slightly Slow".
 
@@ -183,7 +183,7 @@ Read below to create a "simple" growth rate as mentioned in the introduction.
 
 Here we'll create a basic polynomial growth rate named: "Too Fast".
 
-Open [/constants/pokemon_data_constants.asm](https://github.com/pret/pokered/blob/master/constants/pokemon_data_constants.asm) and add a new line as below:
+Open [constants/pokemon_data_constants.asm](https://github.com/pret/pokered/blob/master/constants/pokemon_data_constants.asm) and add a new line as below:
 
 ```diff
 ...
@@ -200,7 +200,7 @@ DEF NUM_GROWTH_RATES EQU const_value
 ```
 Alternatively, skip this step and just reuse "GROWTH_SLIGHTLY_FAST" or "GROWTH_SLIGHTLY_SLOW" which exist but are not used. In that case, skip the next part to and go straight to section 5.
 
-Open [/data/growth_rates.asm](https://github.com/pret/pokered/blob/master/data/growth_rates.asm)
+Open [data/growth_rates.asm](https://github.com/pret/pokered/blob/master/data/growth_rates.asm)
 
 Add in a new line here, the numbers DO NOT MATTER as they will be ignored by the code. Alternatively, you can skip this step if you are reusing "Slightly Fast" or "Slightly Slow".
 
