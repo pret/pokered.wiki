@@ -199,11 +199,8 @@ Open [constants/pokemon_data_constants.asm](https://github.com/pret/pokered/blob
 DEF NUM_GROWTH_RATES EQU const_value
 ...
 ```
-Alternatively, skip this step and just reuse "GROWTH_SLIGHTLY_FAST" or "GROWTH_SLIGHTLY_SLOW" which exist but are not used. In that case, skip the next part to and go straight to section 5.
 
-Open [data/growth_rates.asm](https://github.com/pret/pokered/blob/master/data/growth_rates.asm)
-
-Add in a new line here, the numbers DO NOT MATTER as they will be ignored by the code. Alternatively, you can skip this step if you are reusing "Slightly Fast" or "Slightly Slow".
+Open [data/growth_rates.asm](https://github.com/pret/pokered/blob/master/data/growth_rates.asm) and add a new line as below:
 
 ```diff
 ...
