@@ -195,7 +195,7 @@ Next, item evolution. If you'd like to add a new evolution item, the method desc
 ...
  GolbatEvosMoves:
  ; Evolutions
-+	db EV_ITEM, MOON_STONE, 1, CROBAT
++	db EVOLVE_ITEM, MOON_STONE, 1, CROBAT
  	db 0
 ...
 ```
@@ -206,7 +206,7 @@ The last evolution method in gen 1 is by trade.
 ...
  GolbatEvosMoves:
  ; Evolutions
-+	db EV_TRADE, 1, CROBAT
++	db EVOLVE_TRADE, 1, CROBAT
  	db 0
 ...
 ```
