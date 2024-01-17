@@ -174,6 +174,7 @@ CalcDSquared:
 	xor a
 
 ...
+```
 
 And with that, it should work. Don't forget to change the Growth rate in the Pokemon Base Stats file to use it on a Pokemon.
 
