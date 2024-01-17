@@ -2,7 +2,7 @@
 
 In this guide we'll be adding the "Fluctuating" growth rate into the game, but you can use the steps below to add in any growth rate you like, including completely custom ones.
 
-To create a "simple" growth rate that follows the same format of the original four growth rates (if n = level, (a/b) * n^3 + c * n^2 + d * n - e), jump to the end of this guide. 
+To create a "simple" growth rate that follows the same format of the original four growth rates (where n is level, (a/b) * n^3 + c * n^2 + d * n - e), jump to the end of this guide. 
 
 # 2. Creating the Data File
 
