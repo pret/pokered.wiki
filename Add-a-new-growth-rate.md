@@ -210,6 +210,6 @@ Open [data/growth_rates.asm](https://github.com/pret/pokered/blob/master/data/gr
 	assert_table_length NUM_GROWTH_RATES
 ```
 
-Note the numbers here are each a part of the equation where a, b, c, d, e go into: (a/b) * n^3 + c * n^2 + d * n - e and n is level.
+Note the numbers here are each a part of the equation where "growth_rate a, b, c, d, e" go into: (a/b) * n^3 + c * n^2 + d * n - e and n is level.
 
-This growth rate maxes out at only 250,000 EXP.
+This example growth rate maxes out at only 250,000 EXP.
