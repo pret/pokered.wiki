@@ -268,6 +268,37 @@ Lastly, we modify `DoSpecialEffectByAnimationId`.
  .done
 ```
 Again, we just need to make sure we load the correct list depending on which animation we are using.
+A few small things to finish here. Moves like Growl and Roar which play the Pokemon's cry can mess up the the alternative animations from playing correctly. We modify `DrawFrameBlock:` 
+```diff
+...
+        cp FRAMEBLOCKMODE_04
+        jr z, .done ; skip cleaning OAM buffer and don't advance the frame block destination address
+;;; Need to "CleanOAM" if using an alternative animation
++       ld a, [wAltAnimationID]
++       and a
++       jr nz, .skipGrowlCheck
+        ld a, [wAnimationID]
+        cp GROWL
+        jr z, .resetFrameBlockDestAddr
++.skipGrowlCheck
+        call AnimationCleanOAM
+.resetFrameBlockDestAddr
+        ld hl, wShadowOAM
+...
+```
+and now modify `IsCryMove:`
+```diff
+IsCryMove:
+; set carry if the move animation involves playing a monster cry
++       ld a, [wAltAnimationID]
++       and a
++       ret nz
+        ld a, [wAnimationID]
+        cp GROWL
+        jr z, .CryMove
+...
+```
+There's a few things to consider with these last two modifications. If you have an alternative animation that makes use of the Pokemon's cry, then it will not play that cry. So just keep that in mind if you have other plans in the future.
 
 ## 6. Edge Cases
 The remainder of this tutorial is just making sure we correctly load/modify `wAnimationID` and `wAltAnimationId`.
