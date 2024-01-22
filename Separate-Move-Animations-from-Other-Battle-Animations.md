@@ -564,6 +564,16 @@ Subroutine `FreezeBurnParalyzeEffect:`
 ...
 ```
 
+Subroutine `ThrashPetalDanceEffect:`
+```diff
+...
+        ld [de], a ; set thrash/petal dance counter to 2 or 3 at random
+	ldh a, [hWhoseTurn]
+	add SHRINKING_SQUARE_ANIM
+-       jp PlayBattleAnimation2
++       jp PlayAlternativeAnimation2
+```
+
 Subroutine `ChargeEffect:`. For this subroutine, the structure is a little bit more complicated.
 Essentially it could play play either a move animation or an alternative animation.
 I've made a quick hack to handle this situation, but there is probably a cleaner way to handle it.
