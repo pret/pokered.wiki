@@ -34,7 +34,7 @@ ENDM
 	trainer_const BURGLAR        ; $0B
 	trainer_const ENGINEER       ; $0C
 -	trainer_const UNUSED_JUGGLER ; $0D
-+       trainer_const NAMEHERE       ; $0D
++       trainer_const NEW_TRAINER1   ; $0D
 	trainer_const FISHER         ; $0E
 	trainer_const SWIMMER        ; $0F
 	trainer_const CUE_BALL       ; $10
@@ -49,7 +49,7 @@ ENDM
 	trainer_const RIVAL1         ; $19
 	trainer_const PROF_OAK       ; $1A
 -	trainer_const CHIEF          ; $1B
-+       trainer_const HAMEHERE       ; $1B
++       trainer_const NEW_TRAINER2   ; $1B
 	trainer_const SCIENTIST      ; $1C
 	trainer_const GIOVANNI       ; $1D
 	trainer_const ROCKET         ; $1E
@@ -72,6 +72,7 @@ ENDM
 	trainer_const LANCE          ; $2F
 DEF NUM_TRAINERS EQU const_value - 1
 ```
+Note that we've moved the position of the trainer that is replacing the `UNUSED_JUGGLER` to be below `PROF_OAK`. This is important when we need to modify the code for loading 
 [data\trainers\ai_pointers.asm](https://github.com/pret/pokered/blob/master/data/trainers/ai_pointers.asm):
 
 ``` diff
@@ -94,7 +95,7 @@ TrainerAIPointers:
 	dbw 3, GenericAI
 	dbw 3, GenericAI
 -	dbw 3, JugglerAI ; unused_juggler
-+       dbw 3, GenericAI ; namehere
++       dbw 3, GenericAI ; new trainer1
 	dbw 3, GenericAI
 	dbw 3, GenericAI
 	dbw 3, GenericAI
@@ -109,7 +110,7 @@ TrainerAIPointers:
 	dbw 3, GenericAI ; rival1
 	dbw 3, GenericAI
 -	dbw 1, GenericAI ; chief
-+       dbw 3, GenericAI ; namehere
++       dbw 3, GenericAI ; new trainer2
 	dbw 3, GenericAI
 	dbw 1, GiovanniAI ; giovanni
 	dbw 3, GenericAI
@@ -182,7 +183,7 @@ TrainerClassMoveChoiceModifications:
 	move_choices 1, 3    ; BURGLAR
 	move_choices 1       ; ENGINEER
 -	move_choices 1, 2    ; UNUSED_JUGGLER
-+       move_choices 1, 2, 3 ; NAMEHERE
++       move_choices 1, 2, 3 ; NEW_TRAINER1
 	move_choices 1, 3    ; FISHER
 	move_choices 1, 3    ; SWIMMER
 	move_choices         ; CUE_BALL
@@ -197,7 +198,7 @@ TrainerClassMoveChoiceModifications:
 	move_choices 1       ; RIVAL1
 	move_choices 1, 3    ; PROF_OAK
 -	move_choices 1, 2    ; CHIEF
-+       move_choices 1       ; NAMEHERE
++       move_choices 1       ; NEW_TRAINER2
 	move_choices 1, 2    ; SCIENTIST
 	move_choices 1, 3    ; GIOVANNI
 	move_choices 1       ; ROCKET
@@ -320,7 +321,7 @@ TrainerNames::
 	li "BURGLAR"
 	li "ENGINEER"
 -	li "JUGGLER"
-+       li "NAMEHERE"
++       li "NEW TRAINER1"
 	li "FISHERMAN"
 	li "SWIMMER"
 	li "CUE BALL"
@@ -335,7 +336,7 @@ TrainerNames::
 	li "RIVAL1"
 	li "PROF.OAK"
 -	li "CHIEF"
-+       li "NAMEHERE"
++       li "NEW TRAINER2"
 	li "SCIENTIST"
 	li "GIOVANNI"
 	li "ROCKET"
@@ -376,7 +377,7 @@ TrainerDataPointers:
 	dw BurglarData
 	dw EngineerData
 -	dw UnusedJugglerData
-+       dw NameHere1Data
++       dw NewTrainer1Data
 	dw FisherData
 	dw SwimmerData
 	dw CueBallData
@@ -391,7 +392,7 @@ TrainerDataPointers:
 	dw Green1Data
 	dw ProfOakData
 -	dw ChiefData
-+       dw NameHere2Data
++       dw NewTrainer2Data
 	dw ScientistData
 	dw GiovanniData
 ...
@@ -405,7 +406,7 @@ EngineerData:
 
 -UnusedJugglerData:
 -; none
-+NameHere1Data:
++NewTrainer1Data:
 +       db 5, CATERPIE, 0
 
 FisherData:
@@ -419,7 +420,7 @@ ProfOakData:
 
 -ChiefData:
 -; none
-+NameHere2Data:
++NewTrainer2Data:
 +       db $FF, 50, CHARIZARD, 50, BLASTOISE, 0
 
 ScientistData:
@@ -449,7 +450,7 @@ TrainerPicAndMoneyPointers::
 	pic_money BurglarPic,      9000
 	pic_money EngineerPic,     5000
 -	pic_money JugglerPic,      3500
-+       pic_money NameHere1Pic,     500
++       pic_money NewTrainer1Pic,   500
 	pic_money FisherPic,       3500
 	pic_money SwimmerPic,       500
 	pic_money CueBallPic,      2500
@@ -464,7 +465,7 @@ TrainerPicAndMoneyPointers::
 	pic_money Rival1Pic,       3500
 	pic_money ProfOakPic,      9900
 -	pic_money ChiefPic,        3000
-+       pic_money NameHere2Pic,    9900
++       pic_money NewTrainer2Pic,  9900
 	pic_money ScientistPic,    5000
 	pic_money GiovanniPic,     9900
 	pic_money RocketPic,       3000
@@ -542,6 +543,7 @@ TamerPic::         INCBIN "gfx/trainers/tamer.pic"
 BirdKeeperPic::    INCBIN "gfx/trainers/birdkeeper.pic"
 BlackbeltPic::     INCBIN "gfx/trainers/blackbelt.pic"
 Rival1Pic::        INCBIN "gfx/trainers/rival1.pic"
++NameHere1Pic::    INCBIN "gfx/trainers/newtrainer1.pic"
 
 +SECTION "Trainer Pics 2", ROMX
 
@@ -567,6 +569,5 @@ LoreleiPic::       INCBIN "gfx/trainers/lorelei.pic"
 ChannelerPic::     INCBIN "gfx/trainers/channeler.pic"
 AgathaPic::        INCBIN "gfx/trainers/agatha.pic"
 LancePic::         INCBIN "gfx/trainers/lance.pic"
-+NameHere1Pic::    INCBIN "gfx/trainers/namehere.pic"
-+NameHere2Pic::    INCBIN "gfx/trainers/hamehere.pic"
++NameHere2Pic::    INCBIN "gfx/trainers/newtrainer2.pic"
 ```
