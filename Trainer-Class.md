@@ -1,6 +1,6 @@
-First, editing the constants, names, parties, encounter type and A.I.
+Adding a new trainer class is fairly straightforward. A lot the changes are just for specifying information about the new trainer you'd like to add. For example, their name, what A.I. they'll have, what the Pokemon teams will be, etc... Although, slight code modification is necessary to allow for the new sprites to be loaded.
 
-You can use Unused Classes (UNUSED_JUGGLER and CHIEF) like in this tutorial.
+This tutorial will specifically replace the unused classes, UNUSED_JUGGLER and CHIEF. If you want to add more than this you can repeat the process but add them at the end of the each list if you'd like.
 
 [constants\trainer_constants.asm](https://github.com/pret/pokered/blob/master/constants/trainer_constants.asm):
 ``` diff
