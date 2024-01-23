@@ -1,4 +1,4 @@
-Card Key (for Silph Co. doors) has two functions in-game. One of thats, in [engine\items\item_effects.asm](https://github.com/pret/pokered/blob/master/engine/items/item_effects.asm) always jump to ``ItemUseNotTime``.
+Card Key (for Silph Co. doors) has two functions in-game. One of them, in [engine\items\item_effects.asm](https://github.com/pret/pokered/blob/master/engine/items/item_effects.asm), is bugged and always jumps to ``ItemUseNotTime``.
 
 [engine\items\item_effects.asm](https://github.com/pret/pokered/blob/master/engine/items/item_effects.asm):
 
