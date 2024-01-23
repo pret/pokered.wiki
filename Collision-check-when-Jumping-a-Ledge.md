@@ -1,11 +1,11 @@
 
 ## Walkable tiles explanation
 
-In Pokémon Green/Red/Blue/Yellow, which determines if a 16x16 overworld block is walkable is his lower-left tile!
+The tile that determines whether a block is walkable or not is its bottom-left tile in Pokémon Gen 1.
 
 ![210029763-7057161b-0870-48e1-9bf3-be0daa428e18 - Copia](https://github.com/pret/pokered/assets/71769330/7c11b2c3-d4f8-4513-b2db-9d3407daa9af)
-``` diff
-Subtitles:
+```
+Table of contents:
 1. Walkable
 2. Not walkable
 3. Walkable
@@ -13,7 +13,7 @@ Subtitles:
 5. Player comparison
 ```
 
-Check in [data\tilesets\collision_tile_ids.asm](https://github.com/pret/pokered/blob/master/data/tilesets/collision_tile_ids.asm) for walkable tiles in the ``overworld`` tileset ([gfx\tilesets\overworld.png](https://github.com/pret/pokered/blob/master/gfx/tilesets/overworld.png)):
+Check [data\tilesets\collision_tile_ids.asm](https://github.com/pret/pokered/blob/master/data/tilesets/collision_tile_ids.asm) for walkable tiles in the ``overworld`` tileset ([gfx\tilesets\overworld.png](https://github.com/pret/pokered/blob/master/gfx/tilesets/overworld.png)):
 
 ## [data\tilesets\collision_tile_ids.asm](https://github.com/pret/pokered/blob/master/data/tilesets/collision_tile_ids.asm)
 
