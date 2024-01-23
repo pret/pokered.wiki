@@ -1,6 +1,6 @@
 Code by Cram-o-Dev (in [Cramorant Version](https://github.com/Cram-o-dev/cramorantedition/commit/bbbc743b7d12890100ced531f67937f0526c1167))
 
-Edited a bit to disable ``SFX_PRESS_AB`` when selecting a music, reset cursor position and Debug Menu support instead Overworld Item as Cramorant Version.
+Edited a bit to disable ``SFX_PRESS_AB`` when selecting music, reset cursor position and put the Sound Test in the Debug Menu, rather than the overworld like Pokémon Cramorant Ver.
 
 [constants\item_constants.asm](https://github.com/pret/pokered/blob/master/constants/item_constants.asm):
 
