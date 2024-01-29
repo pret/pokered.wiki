@@ -45,6 +45,9 @@ FIRST_STILL_SPRITE EQU const_value
 
 
 ## 3. Design and include the GFX files
+
+Edit [gfx/sprites.asm](../blob/master/gfx/sprites.asm).
+
 Regular sprites can either be 16x48 if they don't need to move, or 16x96 if they need to move. Still sprites are 16x16.
 
 ```diff
