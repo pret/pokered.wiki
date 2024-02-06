@@ -73,6 +73,7 @@ Here's all we have so far:
 - [Add Item Sorting In Bag](https://github.com/pret/pokered/wiki/Add-Item-Sorting-In-Bag)
 - [Push B in Wild Battle Moves to Run](https://github.com/pret/pokered/wiki/Push-B-in-wild-battle-moves-to-Run)
 - [Separate Move Animations from Other Battle Animations](https://github.com/pret/pokered/wiki/Separate-Move-Animations-from-Other-Battle-Animations)
+- [All Trees Permanently Get Cut](https://github.com/pret/pokered/wiki/All-Trees-Permanently-Get-Cut)
 
 ## Features from different generations
 - [Running Shoes](https://github.com/pret/pokered/wiki/Running-Shoes)
