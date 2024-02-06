@@ -383,7 +383,7 @@ Before:
 
 
 After:
-![image](https://github.com/pret/pokered/assets/36523934/4f2c6545-dd6d-4e85-b888-10219dd57974)
+![image](https://github.com/pret/pokered/assets/36523934/ff151b42-8abb-446c-a644-cd207b7a51c0)
 
 In `CutTreeLocations`, change the location accordingly:
 
