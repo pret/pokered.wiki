@@ -229,7 +229,7 @@ You can make your own fishing groups by simply making them like this;
 	db 15, GOLDEEN
 ```
 
-You will also want to add an entry to `songs.asm`, like so;
+You will also want to add an entry to `data/maps/songs.asm`, like so;
 ```diff
 MapSongBanks::
 	table_width 2, MapSongBanks
@@ -242,5 +242,7 @@ MapSongBanks::
 	db MUSIC_CITIES1, 0 ; CERULEAN_BADGE_HOUSE
 +	db MUSIC_NAMEHERE, 0 ; NAME_HERE (it's helpful trust me)
 ```
+
+Another thing you want to keep in mind is editing `data/maps/town_map_entries.asm`, in order for your map to be shown in the proper location on the town map.
 
 This is the minimum necessary to ensure an entirely new map can build, but it's worth poking around to see where you can get the most out of your new map. For example, `dungeon_maps.asm` can change the wild encounter animations, `badge_maps.asm` has gym leader associations, and there are various town map associations as well. Experimentation is encouraged - there's a lot you can do here!
