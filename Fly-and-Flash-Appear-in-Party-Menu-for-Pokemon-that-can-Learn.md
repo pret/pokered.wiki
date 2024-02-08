@@ -149,7 +149,7 @@ index cdb8841d..d0442b86 100644
 +	ld [wTempCoins1], a
 +	ld a, [wObtainedBadges]
 +	bit BIT_BOULDERBADGE, a
-+	jr z, .nextMove
++	jp z, .nextMove
 +	push bc
 +	push de
 +	push hl
