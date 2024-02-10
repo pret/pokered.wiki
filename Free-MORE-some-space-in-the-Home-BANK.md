@@ -23,7 +23,7 @@ ViridianMartText3:
     text_far _ViridianMartText3
     text_end
 
-+ViridianCashierText:
++ViridianClerkText:
 +   script_mart POKE_BALL, ANTIDOTE, PARLYZ_HEAL, BURN_HEAL
 ```
 
@@ -36,7 +36,7 @@ PewterMartText3:
 	text_far _PewterMartText3
 	text_end
 
-+PewterCashierText:
++PewterClerkText:
 +	script_mart POKE_BALL, POTION, ESCAPE_ROPE, ANTIDOTE, BURN_HEAL, AWAKENING, PARLYZ_HEAL
 ```
 
@@ -47,7 +47,7 @@ CeruleanMartText3:
 	text_far _CeruleanMartText3
 	text_end
 
-+CeruleanCashierText:
++CeruleanClerkText:
 +	script_mart POKE_BALL, POTION, REPEL, ANTIDOTE, BURN_HEAL, AWAKENING, PARLYZ_HEAL
 ```
 
@@ -58,7 +58,7 @@ VermilionMartText3:
 	text_far _VermilionMartText3
 	text_end
 
-+VermilionCashierText:
++VermilionClerkText:
 +	script_mart POKE_BALL, SUPER_POTION, ICE_HEAL, AWAKENING, PARLYZ_HEAL, REPEL
 ```
 
@@ -71,7 +71,7 @@ LavenderMartText3:
 	text_far _LavenderMartNuggetText
 	text_end
 
-+LavenderCashierText:
++LavenderClerkText:
 +	script_mart GREAT_BALL, SUPER_POTION, REVIVE, ESCAPE_ROPE, SUPER_REPEL, ANTIDOTE, BURN_HEAL, ICE_HEAL, PARLYZ_HEAL
 ```
 
@@ -121,7 +121,7 @@ FuchsiaMartText3:
 	text_far _FuchsiaMartText3
 	text_end
 
-+FuchsiaCashierText:
++FuchsiaClerkText:
 +	script_mart ULTRA_BALL, GREAT_BALL, SUPER_POTION, REVIVE, FULL_HEAL, SUPER_REPEL
 ```
 
@@ -132,7 +132,7 @@ CinnabarMartText3:
 	text_far _CinnabarMartText3
 	text_end
 
-+CinnabarCashierText:
++CinnabarClerkText:
 +	script_mart ULTRA_BALL, GREAT_BALL, HYPER_POTION, MAX_REPEL, ESCAPE_ROPE, FULL_HEAL, REVIVE
 ```
 
@@ -143,7 +143,7 @@ SaffronMartText3:
 	text_far _SaffronMartText3
 	text_end
 
-+SaffronCashierText:
++SaffronClerkText:
 +	script_mart GREAT_BALL, HYPER_POTION, MAX_REPEL, ESCAPE_ROPE, FULL_HEAL, REVIVE
 ```
 
@@ -153,6 +153,6 @@ SaffronMartText3:
 IndigoTradeNurseText:
 	script_cable_club_receptionist
 
-+IndigoCashierText:
++IndigoClerkText:
 +	script_mart ULTRA_BALL, GREAT_BALL, FULL_RESTORE, MAX_POTION, FULL_HEAL, REVIVE, MAX_REPEL
 ```
