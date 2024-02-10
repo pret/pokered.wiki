@@ -111,7 +111,7 @@ TBD
 
 TBD
 
-### 'ItemUseEvoStone': Sun Stone
+### `ItemUseEvoStone`: Sun Stone
 
 Edit [constants/item_constants.asm](../blob/master/constants/item_constants.asm):
 
