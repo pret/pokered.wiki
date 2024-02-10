@@ -746,6 +746,25 @@ FieldMoveNames:
         db "SURF@"
 ...
 ```
+Lastly in `engine/menus/start_sub_menus.asm`, we need to remove the corresponding field move pointer. This is in `StartMenu_Pokemon`.
+```diff
+...
+	jp hl
+.outOfBattleMovePointers
+	dw .cut
+	dw .fly
+	dw .surf
+-       dw .surf
+	dw .strength
+	dw .flash
+	dw .dig
+	dw .teleport
+	dw .softboiled
+.fly
+	bit BIT_THUNDERBADGE, a
+...
+```
+Surf does double work for the unused field move, so we must get rid of it, otherwise, field moves won't work correctly.
 
 ## 8. Closing Remarks
 That's it. You should now be able to get to 254 total moves in the game and you even have room to add other kinds of animations, say, for new items added to the game. 
