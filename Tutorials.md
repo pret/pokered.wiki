@@ -124,6 +124,7 @@ Here's all we have so far:
 - [Fix No-Mon Scenarios Softlock](https://github.com/pret/pokered/wiki/Fix-No-Mon-Scenarios-Softlock)
 - [Collision check when Jumping a Ledge](https://github.com/pret/pokered/wiki/Collision-check-when-Jumping-a-Ledge)
 - [Sound Test in Debug Menu](https://github.com/pret/pokered/wiki/Sound-Test-in-Debug-Menu)
+- [Improve the Pokédex AREA functionality](https://github.com/pret/pokered/wiki/Improve-the-Pok%C3%A9dex-AREA-functionality)
 
 
 ## To do
