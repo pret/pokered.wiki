@@ -3,6 +3,7 @@ In its vanilla version, bugs will happen as soon as more than 30 _individual_ en
 This is due to the fact that `CheckMapForMon` saves _every single_ encounter, and keeps looping in a specific map even after has found a single match. This is wasteful in terms of memory and CPU, and can be easily improved as shown below.
 There is even a function fully dedicated to get rid of copies of the same entry, which can be skipped entirely in case all of your grass encounters are different from your water encounters in each given map.
 
+In `engine/items/item_effects.asm`, just edit the following:
 ```diff
 CheckMapForMon:
 	inc hl
