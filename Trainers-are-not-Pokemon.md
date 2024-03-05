@@ -24,7 +24,7 @@ wSavedNPCMovementDirections2Index:: db
 ## Modify the engine
 In the code, to check whether a trainer or Pokémon is used, the value of `wCurOpponent` is compared against `OPP_ID_OFFSET`
 (which is 200). Instead of this logic, we can simply check the byte at `wIsTrainerBattle` to know whether the battle is against a Pokémon (0) or a trainer (1). Therefore, we need to make the following modifications to a host of files.  
-Open [audio/play_battle_music.asm](https://github.com/pret/pokered/blob/master/audio/play_battle_music.asm#L16) and make this change:
+Open [audio/play_battle_music.asm](https://github.com/pret/pokered/blob/master/audio/play_battle_music.asm#L16) and make the following change to the subroutine `PlayBattleMusic`:
 ```diff
 ...
 .notGymLeaderBattle
@@ -53,7 +53,7 @@ GetBattleTransitionID_WildOrTrainer:
 	ret
 ...
 ```
-Next, open the file [engine/battle/core.asm](https://github.com/pret/pokered/blob/master/engine/items/item_effects.asm#L945) and make the following modification:
+Next, open the file [engine/battle/core.asm](https://github.com/pret/pokered/blob/master/engine/battle/core.asm) and make the following modification to `TrainerBattleVictory`:
 ```diff
 ...
 	call PrintEndBattleText
@@ -71,6 +71,7 @@ Next, open the file [engine/battle/core.asm](https://github.com/pret/pokered/blo
 	ld c, $3
 ...
 ```
+
 Head own down about 200 lines or so and make this change:
 ```diff
 ...
