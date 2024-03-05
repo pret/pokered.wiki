@@ -116,7 +116,9 @@ Next open, [engine/battle/wild_encounters.asm](https://github.com/pret/pokered/b
 
 INCLUDE "data/wild/probabilities.asm"
 ```
-Next is [home/trainers.asm](https://github.com/pret/pokered/blob/master/home/trainers.asm#L191):
+Now we modify `EndTrainerBattle:` in [home/trainers.asm](https://github.com/pret/pokered/blob/master/home/trainers.asm#L191).
+This subroutine will remove any non-trainer sprite from the overworld; for example, the Voltorbs in the Power Plant or Snorlax on the side of the roads. 
+We use the variable `wWasTrainerBattle` to determine if we should remove the sprite; that is, if the last fight was a trainer fight, then the value stored in `wWasTrainerBattle` should be non-zero.
 ```diff
 ...
 	ld hl, wFlags_0xcd60
@@ -210,6 +212,21 @@ And now to `EngageMapTrainer` and make these changes:
  	jp PlayTrainerMusic
 ...
 ```
+Lastly, the `EndTrainerBattle` subroutine is not called for all trainer fights (e.g. Rival fights), therefore, we initialize `wWasTrainerBattle` to be zero at the start of every fight.
+Make the following modification to `InitBattleVariables` in [engine/battle/init_battle_variables.asm](https://github.com/pret/pokered/blob/master/engine/battle/init_battle_variables.asm)
+```diff
+InitBattleVariables:
+	ldh a, [hTileAnimations]
+	ld [wSavedTileAnimations], a
+	xor a
++       ld [wWasTrainerBattle], a
+	ld [wActionResultOrTookBattleTurn], a
+	ld [wBattleResult], a
+	ld hl, wPartyAndBillsPCSavedMenuItem
+...
+```
+
+
 
 ## Modify the Scripts for Rival
 Finally, we need to modify all the scripts which handle the Rival fights. This is necessary as all of the Rival fights are manually handled by the script files. We'll just go down the list.
