@@ -1,6 +1,6 @@
 # 1. Introduction
 
-When receiving your starter Pokemon at Oak's Lab, the game temporarily sets the "pokedex owned" bits for Bulbasaur, Charmander, Squirtle, and for some reason, Ivysaur to 1. This allows the game to then show the Pokedex Entry as if you already have the Pokemon. 
+When receiving your starter Pokemon at Oak's Lab, the game temporarily sets the "pokedex owned" bits for Bulbasaur, Charmander, Squirtle, and for some reason, Ivysaur to 1. This allows the game to then show the Pokedex Entry as if you have already caught the Pokemon. 
 
 If you try to change your starter to any other Pokemon, the game will run just fine, but during this scene, the Pokedex entry will show without the Dex Entry text and other information (in other words, as if it was just "seen").
 
