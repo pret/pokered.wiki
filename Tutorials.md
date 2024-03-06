@@ -125,6 +125,7 @@ Here's all we have so far:
 - [Collision check when Jumping a Ledge](https://github.com/pret/pokered/wiki/Collision-check-when-Jumping-a-Ledge)
 - [Sound Test in Debug Menu](https://github.com/pret/pokered/wiki/Sound-Test-in-Debug-Menu)
 - [Improve the Pokédex AREA functionality](https://github.com/pret/pokered/wiki/Improve-the-Pok%C3%A9dex-AREA-functionality)
+- [Make Custom Starter Dex Entries Show at Oak's Lab](https://github.com/pret/pokered/wiki/Make-Custom-Starter-Dex-Entries-Show-at-Oak's-Lab)
 
 
 ## To do
