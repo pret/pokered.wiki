@@ -37,6 +37,7 @@ StarterDex:
 +    dec b
 +    jr nz, .again2
 +    pop hl
-    ret```
+    ret
+```
 
 Please note the value of b that is set to $13 (=19 bytes) twice in the code. This is dependent on the length of your own Pokedex data. For example if your pokedex has between 153 and 160 Pokemon, this value will be $14 instead. For each 8 pokemon added, this value will need to be increased,
