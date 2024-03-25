@@ -379,11 +379,10 @@ Here's what the issue looks like without a fix:
 ![route9issue](https://github.com/pret/pokered/assets/36523934/d7c738da-cf07-418c-8989-fd36a9270134)
 
 Before:
-![image](https://github.com/pret/pokered/assets/36523934/ade74370-2c62-4d4c-8c01-0389d22af271)
-
+![before](https://github.com/pret/pokered/assets/36523934/5774da53-656f-4e3c-bf0e-0ac4d056c8eb)
 
 After:
-![image](https://github.com/pret/pokered/assets/36523934/ff151b42-8abb-446c-a644-cd207b7a51c0)
+![after](https://github.com/pret/pokered/assets/36523934/24069f3e-953b-43d5-abef-a2791c6a48fd)
 
 In `CutTreeLocations`, change the location accordingly:
 
