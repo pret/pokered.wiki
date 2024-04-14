@@ -357,3 +357,5 @@ index 39c7ab91..fc673e4b 100644
 +	next "to sort."
 +	prompt
 ```
+
+* Note: This does allow the Start button to be pressed in menus like Elevator rooms. It doesn't break anything, but to make this only affect the bag menu, and to allow this to work in the PC bag menu, [make these few changes to the above code](https://gitlab.com/devolov/rpp_v3_fork/-/commit/aaf19d6d3ebaa6b0508a0819add20191c6e6c1f6).
