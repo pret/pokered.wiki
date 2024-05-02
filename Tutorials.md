@@ -74,6 +74,7 @@ Here's all we have so far:
 - [Push B in Wild Battle Moves to Run](https://github.com/pret/pokered/wiki/Push-B-in-wild-battle-moves-to-Run)
 - [Separate Move Animations from Other Battle Animations](https://github.com/pret/pokered/wiki/Separate-Move-Animations-from-Other-Battle-Animations)
 - [All Trees Permanently Get Cut](https://github.com/pret/pokered/wiki/All-Trees-Permanently-Get-Cut)
+- [Increase the total amount of money that can be won from trainer battles](https://github.com/pret/pokered/wiki/Increase-the-total-amount-of-money-that-can-be-won-from-trainer-battles)
 
 ## Features from different generations
 - [Running Shoes](https://github.com/pret/pokered/wiki/Running-Shoes)
