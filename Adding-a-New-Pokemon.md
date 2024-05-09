@@ -324,7 +324,9 @@ Finally, we add the pokedex entry text in [data/pokemon/dex_text.asm](../blob/ma
 
 ## 5. Pokemon Pics
 
-For our last step, we will add the front and back sprites of our new pokemon. The front picture will need to be a png file with only four colors and a size of either 40x40, 48x48, or 56x56 pixels. The back picture is a 32x32 file, however the image itself is 28x28 pixels, with the bottom and rightmost four rows left blank. This is because the 28x28 image will be scaled up by 2 to fill the 56x56 space, but the dimensions of the file must be a multiple of 8. The files will be placed in gfx/pokemon/front and gfx/pokemon/back, respectively. We then include those files in [gfx/pics.asm](../blob/master/gfx/pics.asm). Where we place them depends on what method we use to load the pokemon pictures. For this method, we must follow the index order.
+For our last step, we will add the front and back sprites of our new pokemon. The front picture will need to be a png file with only four colors and a size of either 40x40, 48x48, or 56x56 pixels. The back picture is a 32x32 file, however the image itself is 28x28 pixels, with the bottom and rightmost four rows left blank. This is because the 28x28 image will be scaled up by 2 to fill the 56x56 space, but the dimensions of the file must be a multiple of 8. You may need to run the `palfix.py` tool on your png file to get your palettes to look correct in game.
+
+The files will be placed in gfx/pokemon/front and gfx/pokemon/back, respectively. We then include those files in [gfx/pics.asm](../blob/master/gfx/pics.asm). Where we place them depends on what method we use to load the pokemon pictures. For this method, we must follow the index order.
 
 ```diff
 ...
