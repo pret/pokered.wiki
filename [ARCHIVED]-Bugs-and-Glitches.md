@@ -22,7 +22,7 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
   - [Substitute may leave the user with 0 HP after it's used](#substitute-may-leave-the-user-with-0-hp-after-its-used)
   - [Dual-type move effectiveness may be misreported](#dual-type-move-effectiveness-may-be-misreported)
   - [HP draining moves and Dream Eater may hit when they shouldn't](#hp-draining-moves-and-dream-eater-may-hit-when-they-shouldnt)
-  - [PP restore moves do not account for PP Ups when used](#pp-restore-moves-do-not-account-for-pp-ups-when-used)
+  - [PP restoring items do not account for PP Ups when used](#pp-restoring-items-do-not-account-for-pp-ups-when-used)
   - [Unexpected Counter damage](#unexpected-counter-damage)
   - [Bide damage doesn't get cleared properly in link battles if you are the host](#bide-damage-doesnt-get-cleared-properly-in-link-battles-if-you-are-the-host)
   - [Struggle may not function correctly if any move has at least one PP Up](#struggle-may-not-function-correctly-if-any-move-has-at-least-one-pp-up)
@@ -35,7 +35,7 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
 - [Single-player battle engine](#single-player-battle-engine)
   - [CoolTrainerFAI switches all the time at 10-20% health instead of 25%](#cooltrainerfai-switches-all-the-time-at-10-20%-health-instead-of-25)
   - [Blaine uses Super Potion even when his Pokémon aren't below 10% health](#blaine-uses-super-potion-even-when-his-pok%C3%A9mon-arent-below-10-health)
-  - [Transformed Pokémon are assumed to be Dittos](#transformed-pok%C3%A9mon-are-assumed-to-be-dittos)
+  - [Transformed Pokémon are assumed to be Ditto](#transformed-pok%C3%A9mon-are-assumed-to-be-ditto)
   - [The Pokémon behind the Ghost is identified as seen in the Pokédex even if you didn't use the Silph Scope on it](#the-pok%C3%A9mon-behind-the-ghost-is-identified-as-seen-in-the-pok%C3%A9dex-even-if-you-didnt-use-the-silph-scope-on-it)
   - [Ghost Pokémon can be identified without the Silph Scope](#ghost-pok%C3%A9mon-can-be-identified-without-the-silph-scope)
   - [Move swap sound is played in the wrong bank](#move-swap-sound-is-played-in-the-wrong-bank)
@@ -344,7 +344,7 @@ HP draining moves (such as Leech Life and Mega Drain) and Dream Eater may be abl
 ```
 
 
-### PP restore moves do not account for PP Ups when used
+### PP restoring items do not account for PP Ups when used
 
 Due to an oversight in the code used for PP restoring items like Ethers and Elixirs, PP Ups aren't accounted for and may not show 'no effect' like they should on a move with full PP and any PP Ups used on it.
 
@@ -580,9 +580,9 @@ Due to an oversight in Blaine's AI in Red/Blue, the routine that checks if Blain
 ```
 
 
-### Transformed Pokémon are assumed to be Dittos
+### Transformed Pokémon are assumed to be Ditto
 
-Just like the bug from [Generation 2](https://github.com/pret/pokecrystal/blob/master/docs/bugs_and_glitches.md#catching-a-transformed-pok%C3%A9mon-always-catches-a-ditto) [(webpage version here)](https://pret.github.io/pokecrystal/bugs_and_glitches.html#catching-a-transformed-pok%C3%A9mon-always-catches-a-ditto), Transformed Pokémon are assumed to be Dittos and therefore this is a bug that was carried into Gen 2.
+Just like the bug from [Generation 2](https://github.com/pret/pokecrystal/blob/master/docs/bugs_and_glitches.md#catching-a-transformed-pok%C3%A9mon-always-catches-a-ditto) [(webpage version here)](https://pret.github.io/pokecrystal/bugs_and_glitches.html#catching-a-transformed-pok%C3%A9mon-always-catches-a-ditto), Transformed Pokémon are assumed to be Ditto and therefore this is a bug that was carried into Gen 2.
 
 **Fix:** Edit `ItemUseBall.skipShakeCalculations` in [engine/items/item_effects.asm](https://github.com/pret/pokered/blob/master/engine/items/item_effects.asm):
 
