@@ -56,7 +56,7 @@ Delete (or comment out by putting ; in front) the red lines that start with - an
 	cp "<NEXT>"
 	jr nz, .NotNext
 ......
--	bit 2, a
+	bit 2, a
 	jr z, .ok
 +	.line_feed
 	ld bc, SCREEN_WIDTH
