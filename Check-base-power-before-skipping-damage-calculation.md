@@ -1,19 +1,11 @@
-# Check base power before skipping damage calculation
+**DISCLAIMER**: As with any changes to the battle engine, one should always make sure to test and check for bugs; especially if these changes will conflict with preexisting changes that you have already made. Please make a note in this tutorial or let me know on Discord (@Xillicis) if you discover any issues or realize a more efficient implementation.
 
-**DISCLAIMER**: The modifications listed in this tutorial have not
-been fully tested. Unforseen glitches or strange behavior could occur.
-However, the results seem to be working as intended. Please make a
-note in this tutorial or let me know on Discord (@Xillicis) if you
-discover any issues.
-
-The main motivation for this tutorial is to make it easier to
-implement new moves such as Mud Slap, Fire Lash, Chilling Water, Low
+**WHY?** The main motivation for this tutorial is to make it easier to implement new moves such as Mud Slap, Fire Lash, Chilling Water, Low
 Sweep, Mud Shot, etc...
 
 Take for example Mud Slap. The base power is 20 and the move always
 lowers the targets accuracy (assuming the move didn't miss). In
-generation 1, moves that always lower a stat like Sand Attack or Tail
-Whip will automatically skip the damage calculation. Therefore, if we
+generation 1, moves that always lower a stat like Sand Attack or Tail Whip will automatically skip the damage calculation. In particular, any move with the move effect belonging to the list `residual_effects_2.asm` will skip the damage calculation. Therefore, if we
 try to implement Mud Slap following this tutorial [Add a New
 Move](https://github.com/pret/pokered/wiki/Add-a-new-move) and use the
 `ACCURACY_DOWN1_EFFECT` as the move effect, the move will never deal
@@ -22,7 +14,7 @@ damage.
 We will solve this issue by checking that the base power is not zero.
 Open up
 [engine/battle/core.asm](https://github.com/pret/pokered/blob/master/engine/battle/core.asm#L3206)
-and make the following change,
+and make the following change to the subroutine `MirrorMoveCheck:`,
 ```diff
 ...
 .next
@@ -39,11 +31,18 @@ and make the following change,
 	ld a, [wMoveMissed]
 	and a
 	jr z, .moveDidNotMiss
+	call PrintMoveFailureText
+	ld a, [wPlayerMoveEffect]
+	cp EXPLODE_EFFECT ; even if Explosion or Selfdestruct missed, its effect still needs to be activated
+	jr z, .notDone
+	jp ExecutePlayerMoveDone ; otherwise, we're done if the move missed
+.moveDidNotMiss
+	call ApplyAttackToEnemyPokemon
 ...
 ```
-Note this is for the players move, so we also need to make a similar
-change for the enemy's move. Head down a bit farther to about line
-5773 and make the change,
+Notice that old code checks if the move effect belongs to the list `ResidualEffects2` and if so it jumps to the move effect which effectively leaves the current subroutine hence skipping the `ApplyAttackToEnemyPokemon`. (Note: `IsInArray` sets the carry flag `c` if the value stored in register `a` belongs to the array pointed to by `hl`.) So instead, we change the code to check if the move effect is in `ResidualEffects2` **and** check if the base power is zero before jumping to the move effect.
+
+So this code is only for the players move, so we also need to make a similar change for the enemy's move. Head down a bit farther to the subroutine `EnemyCheckIfMirrorMoveEffect:` make the following change,
 ```diff
 ...
 	ld hl, ResidualEffects2
