@@ -2491,7 +2491,7 @@ The Trainer Card screen on a DMG with a modern IPS LCD screen mod can show a sho
 
 ### Double Edge looks weird when the opponent uses it
 
-When the player uses double edge, circular orbs come in from the 4 corners of the player's sprite. However when the opponent uses it, they don't- instead they come from strange locations. The fix is very simple. Modify the definition of `Subanim_0CirclesCentering`.
+When the player uses double edge, circular orbs come in from the 4 corners of the player's sprite. However when the opponent uses it, they don't- instead they come from strange locations. The fix is very simple. Modify the definition of `Subanim_0CirclesCentering` in [data/battle_anims/subanimations.asm](https://github.com/pret/pokered/blob/master/data/battle_anims/subanimations.asm):
 
 ```diff
 Subanim_0CirclesCentering:
