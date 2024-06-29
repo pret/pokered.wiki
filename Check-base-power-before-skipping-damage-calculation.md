@@ -3,18 +3,18 @@
 **WHY?** The main motivation for this tutorial is to make it easier to implement new moves such as Mud Slap, Fire Lash, Chilling Water, Low
 Sweep, Mud Shot, etc...
 
-Take for example Mud Slap. The base power is 20 and the move always
-lowers the targets accuracy (assuming the move didn't miss). In
-generation 1, moves that always lower a stat like Sand Attack or Tail Whip will automatically skip the damage calculation. In particular, any move with the move effect belonging to the list `residual_effects_2.asm` will skip the damage calculation. Therefore, if we
-try to implement Mud Slap following this tutorial [Add a New
-Move](https://github.com/pret/pokered/wiki/Add-a-new-move) and use the
-`ACCURACY_DOWN1_EFFECT` as the move effect, the move will never deal
-damage.
+In particular, this applies to any move with a move effect belonging to the list `ResidualEffects2` which is found in `data/battle/residual_effects_2.asm`. 
+The `ResidualEffects2` include all stat up and stat down moves along with `BIDE_EFFECT` and `SLEEP_EFFECT` which correspond to the moves `BIDE` and `SPORE`, respectively. 
+Currently, the changes outlined in this tutorial will not cover damaging moves that have a 100% chance of causing a status effect on the opponent; e.g. Zap Cannon. 
 
-We will solve this issue by checking that the base power is not zero.
-Open up
-[engine/battle/core.asm](https://github.com/pret/pokered/blob/master/engine/battle/core.asm#L3206)
-and make the following change to the subroutine `MirrorMoveCheck:`,
+Let's consider an example move: Mud Slap. 
+The base power is 20 and the move always lowers the targets accuracy (assuming the move didn't miss). 
+In generation 1, moves that always lower a stat like Sand Attack or Tail Whip will automatically skip the damage calculation. 
+In particular, any move with the move effect belonging to the list `residual_effects_2.asm` will skip the damage calculation. 
+Therefore, if we try to implement Mud Slap following this tutorial [Add a New Move](https://github.com/pret/pokered/wiki/Add-a-new-move) and use the `ACCURACY_DOWN1_EFFECT` as the move effect, then the move will never deal damage.
+
+We solve this issue by checking that the base power is not zero.
+Open up [engine/battle/core.asm](https://github.com/pret/pokered/blob/master/engine/battle/core.asm#L3206) and make the following change to the subroutine `MirrorMoveCheck:`,
 ```diff
 ...
 .next
@@ -42,7 +42,7 @@ and make the following change to the subroutine `MirrorMoveCheck:`,
 ```
 Notice that old code checks if the move effect belongs to the list `ResidualEffects2` and if so it jumps to the move effect which effectively leaves the current subroutine hence skipping the `ApplyAttackToEnemyPokemon`. (Note: `IsInArray` sets the carry flag `c` if the value stored in register `a` belongs to the array pointed to by `hl`.) So instead, we change the code to check if the move effect is in `ResidualEffects2` **and** check if the base power is zero before jumping to the move effect.
 
-So this code is only for the players move, so we also need to make a similar change for the enemy's move. Head down a bit farther to the subroutine `EnemyCheckIfMirrorMoveEffect:` make the following change,
+This code is only for the players move, so we also need to make a similar change for the enemy's move. Head down a bit farther to the subroutine `EnemyCheckIfMirrorMoveEffect:` make the following change,
 ```diff
 ...
 	ld hl, ResidualEffects2
@@ -59,15 +59,12 @@ So this code is only for the players move, so we also need to make a similar cha
 	jr z, .moveDidNotMiss
 ...
 ```
-Damage will now be applied properly; however, if you try the move out,
-you'll find that the animation will play twice. Once for the damage 
-and once for the stat reduction. There are two corrections that have 
-to be made for this. The first, is if the move increased the user's stat,
-e.g. Flame Charge. The second is if the move lowered the opponent's stat,
-e.g. Mud Slap. 
-To correct this, open up
-[engine/battle/effects.asm](https://github.com/pret/pokered/blob/master/engine/battle/effects.asm#L485)
-and make the following change,
+Damage will now be applied properly; however, if you try the move out, you'll find that the animation will play twice. 
+Once for the damage and once for the stat reduction. 
+There are two corrections that have to be made for this. 
+The first, is if the move increased the user's stat, e.g. Flame Charge. 
+The second is if the move lowered the opponent's stat, e.g. Mud Slap. 
+To correct this, open up [engine/battle/effects.asm](https://github.com/pret/pokered/blob/master/engine/battle/effects.asm#L485) and modify the subroutine `UpdateStat:` with the following changes,
 ```diff
 ...
         call nz, Bankswitch
@@ -88,10 +85,10 @@ and make the following change,
         jr nz, .applyBadgeBoostsAndStatusPenalties
 ...
 ```
-Go down a bit further and make the following changes,
+Go down a bit further and make the following changes to the subroutine `UpdateLoweredStatDone:`,
 ```diff
 ...
-ld a, [de]
+        ld a, [de]
         cp $44
         jr nc, .ApplyBadgeBoostsAndStatusPenalties
 +       ldh a, [hWhoseTurn] ; check who is using the move
