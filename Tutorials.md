@@ -103,6 +103,7 @@ Here's all we have so far:
 - [Restoring/adding PC tiles to the Celadon Hotel invisible PC](https://github.com/pret/pokered/wiki/Restore-the-invisible-PC-in-the-Celadon-Hotel)
 - [Palette Tutorial: Restore Cut Celadon SGB Rainbow Palette](https://github.com/pret/pokered/wiki/Palette-Tutorial:--Restore-cut-Celadon-SGB-Rainbow-Palette)
 - [Restore text that shows when RIVAL beats you](https://github.com/pret/pokered/wiki/Restore-Rival-Victory-Speeches)
+- [Left Shore can spawn Pokémon](https://github.com/pret/pokered/wiki/Left-Shore-can-spawn-Pok%C3%A9mon)
 
 ## Japanese features
 - [Restore the `PRESENTS` text under the Game Freak logo in the title animation](https://github.com/pret/pokered/wiki/Restore-the-PRESENTS-subtitle-under-the-Game-Freak-logo-in-the-intro-animation)
