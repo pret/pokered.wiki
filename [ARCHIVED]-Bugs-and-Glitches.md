@@ -2820,14 +2820,14 @@ Due to an off-by-one error, the slot machine that is determined by the game to b
 
 When the player is stopped by the guard at the Route 8 gate before Cycling Road, the player is facing left, towards the very door the guard is trying to block access to, instead of facing up, directly towards the guard in question.
 
-**Fix:** Edit `Route8GateScript0` in [scripts/Route8Gate.asm](https://github.com/pret/pokered/blob/master/scripts/Route8Gate.asm):
+**Fix:** Edit `Route8GateDefaultScript` in [scripts/Route8Gate.asm](https://github.com/pret/pokered/blob/master/scripts/Route8Gate.asm):
 
 ```diff
-Route8GateScript0:
-	ld a, [wd728]
-	bit 6, a
+Route8GateDefaultScript:
+	ld a, [wStatusFlags1]
+	bit BIT_GAVE_SAFFRON_GUARDS_DRINK, a
 	ret nz
-	ld hl, CoordsData_1e22c
+	ld hl, .PlayerInCoordsArray
 	call ArePlayerCoordsInArray
 	ret nc
 -	ld a, PLAYER_DIR_LEFT
