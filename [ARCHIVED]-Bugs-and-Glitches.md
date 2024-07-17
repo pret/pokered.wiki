@@ -110,7 +110,7 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
   - [The Lift Key can be immediately grabbed after the Rocket Grunt drops it](#the-lift-key-can-be-immediately-grabbed-after-the-rocket-grunt-drops-it)
   - [The Silph Co. elevator can exhibit strange behavior on the 11th floor](#the-silph-co-elevator-can-exhibit-strange-behavior-on-the-11th-floor)
   - [Saving Mr. Fuji and warping to his house doesn't let you immediately leave](#saving-mr-fuji-and-warping-to-his-house-doesnt-let-you-immediately-leave)
-  - [`CoordsData_6055e` doesn't have a proper ending terminator](#coordsdata_6055e-doesnt-have-a-proper-ending-terminator)
+  - [`PokemonTower2FRivalEncounterEventCoords` doesn't have a proper ending terminator](#PokemonTower2FRivalEncounterEventCoords-doesnt-have-a-proper-ending-terminator)
 - [Internal engine routines](#internal-engine-routines)
   - [Saves corrupted by mid-save shutoff are not handled](#saves-corrupted-by-mid-save-shutoff-are-not-handled)
   - [Multiple dialogs are able to be held on-screen with the A button](#multiple-dialogs-are-able-to-be-held-on-screen-with-the-A-button)
@@ -2925,11 +2925,11 @@ Saving Mr. Fuji from the Pokémon Tower doesn't let you immediately leave his ho
 ```
 
 
-### `CoordsData_6055e` doesn't have a proper ending terminator
+### `PokemonTower2FRivalEncounterEventCoords` doesn't have a proper ending terminator
 
 In the second floor of the Pokémon Tower, there's some coordinate data that isn't properly terminated and may cause adverse effects ingame.
 
-**Fix:** Edit `CoordsData_6055e` in [scripts/PokemonTower2F.asm](https://github.com/pret/pokered/blob/master/scripts/PokemonTower2F.asm):
+**Fix:** Edit `PokemonTower2FRivalEncounterEventCoords` in [scripts/PokemonTower2F.asm](https://github.com/pret/pokered/blob/master/scripts/PokemonTower2F.asm):
 
 ```diff
 	dbmapcoord 15,  5
