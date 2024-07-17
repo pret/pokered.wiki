@@ -2800,7 +2800,7 @@ The text for one of the NPCs that battle you on Route 8 has text that can sound 
 
 Due to an off-by-one error, the slot machine that is determined by the game to be the lucky one can be the nonexistent slot machine -1 (or 255).
 
-**Fix:** Edit `CeladonGameCornerScript_48bcf` in [scripts/GameCorner.asm](https://github.com/pret/pokered/blob/master/scripts/GameCorner.asm):
+**Fix:** Edit `GameCornerSelectLuckySlotMachine` in [scripts/GameCorner.asm](https://github.com/pret/pokered/blob/master/scripts/GameCorner.asm):
 
 ```diff
 	ld hl, wCurrentMapScriptFlags
@@ -2811,7 +2811,7 @@ Due to an off-by-one error, the slot machine that is determined by the game to b
 	ldh a, [hRandomAdd]
 -	cp $7
 +	cp $8
-	jr nc, .asm_48be2
+	jr nc, .not_max
 	ld a, $8
 ```
 
