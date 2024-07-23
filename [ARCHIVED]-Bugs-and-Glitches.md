@@ -2566,11 +2566,11 @@ Due to an oversight in the handling of the battle victory music, it can play in 
 
 One of the channels for Prof. Oak's lab music can effectively be stopped before it plays if V-Blank interrupts it.
 
-**Fix:** Edit `OaksLabScript4` in [scripts/OaksLab.asm](https://github.com/pret/pokered/blob/master/scripts/OaksLab.asm):
+**Fix:** Edit `OaksLabFollowedOakScript` in [scripts/OaksLab.asm](https://github.com/pret/pokered/blob/master/scripts/OaksLab.asm):
 
 ```diff
-	ld hl, wFlags_D733
-	res 1, [hl]
+	ld hl, wStatusFlags7
+	res BIT_NO_MAP_MUSIC, [hl]
 +	call DelayFrame
 	call PlayDefaultMusic
 ```
