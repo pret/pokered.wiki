@@ -1,3 +1,5 @@
+_Note: This tutorial doesn't seem to work as intended. The result (tested on 1 Aug 2024) seems to modify the sprite resolutions, but they display in-battle with their tiles misaligned vertically, and not scaled properly. So some step seems to be missing. Help would be appreciated if anybody knows how to resolve this. I suspect it may have something to do with the first line in this tutorial: 1024 tiles = 1 SECTION "name", ROMX_
+
 1024 tiles = 1 SECTION "name", ROMX
 
 [home\pics.asm](https://github.com/pret/pokered/blob/master/home/pics.asm):
