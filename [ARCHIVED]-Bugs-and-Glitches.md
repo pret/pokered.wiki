@@ -2630,7 +2630,7 @@ Due to an oversight in the audio engine code, when the slide variables are initi
 
 ### Articuno's cry may get distorted when you see it in the binoculars on Route 15/Fossils play their Pokémon's cry when they shouldn't in Pewter Museum
 
-When you see Articuno in the binoculars on Route 15, it's cry may be distorted and in some cases may sound like Nidoking. Pewter Museum has a similar problem where the fossils play the respective Pokémon's cry when fossils normally don't make any sound.
+When you see Articuno in the binoculars on Route 15, its cry may be distorted and in some cases may sound like Nidoking. Pewter Museum has a similar problem where the fossils play the respective Pokémon's cry when fossils normally don't make any sound.
 
 **Fix:** Edit `DisplayMonFrontSpriteInBox` in [engine/events/hidden_objects/museum_fossils.asm](https://github.com/pret/pokered/blob/master/engine/events/hidden_objects/museum_fossils.asm):
 
