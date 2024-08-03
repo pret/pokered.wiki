@@ -16,7 +16,7 @@ Open the file and paste the following
 ```diff
 +FlucEXP:
 +    table_width 3, FlucEXP
-+    for n, 1, MAX_LEVEL + 1
++    for n, 1, MAX_LEVEL + 2
 +        if n < 15
 +            DEF x = (n + 1) / 3 + 24
 +        elif n < 36
@@ -27,10 +27,12 @@ Open the file and paste the following
 +        def x = x * n**3 / 50
 +        db x >> 16, HIGH(x), LOW(x)
 +    endr
-+    assert_table_length MAX_LEVEL
++    assert_table_length MAX_LEVEL + 1
 +	
 ```
 This is a very clever bit of code contributed by Sylvie that generates a table of the experience amounts for each level.
+
+Note that this includes values for up to level 101. without this, a bug will occur after hitting level 100.
 
 It's also possible to hard code the amounts like this:
 
