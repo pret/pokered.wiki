@@ -30,7 +30,7 @@ make the following change,
 .WakeUp
         ld hl, WokeUpText
         call PrintText
-+       jr z, .FrozenCheck
++       jr .FrozenCheck
 .sleepDone
         xor a
 ...
@@ -42,7 +42,7 @@ make the change
 .wokeUp
         ld hl, WokeUpText
         call PrintText
-+       jr z, .checkIfFrozen
++       jr .checkIfFrozen
 .sleepDone
         xor a
 ...
