@@ -10,7 +10,7 @@ Today we are going to do a tutorial of how to add a hard mode to the game. This 
 ## 1. Define difficulty
 
 
-To start, we define the difficulty in `ram/wram.asm`.
+To start, we define the difficulty in `ram/wram.asm`. This will ensure that our scripts will be understood.
 
 ```diff
 ...
@@ -26,7 +26,7 @@ wGameProgressFlagsEnd::
 ...
 ```
 
-Let's also define `wGameStage` for something later.
+Let's also define `wGameStage` for checking if it's post game or not, as level caps will be disabled post game.
 
 ```diff
 ...
@@ -63,7 +63,7 @@ We will force the player to play on Set Mode when on Hard Mode. Open `engine/bat
 
 ## 3. No items in battle
 
-To do this, stay in `engine/battle/core.asm` and make the following changes:
+We'll prevent the player from using items in battle, and it will say in atrainer battle "Items can't be used right now."To do this, stay in `engine/battle/core.asm` and make the following changes:
 
 ```diff
 ...
@@ -161,7 +161,7 @@ We will level cap the gyms so that you can't overlevel past them with a Rare Can
 ...
 ```
 
-Open `engine/battle/experience.asm` and add the following lines.
+Open `engine/battle/experience.asm` and add the following lines. This will reset gained  EXP back to 0 if on hard mode and above the level cap
 
 ```diff
 ...
@@ -210,7 +210,7 @@ ld [wd0b5], a
 ...
 ```
 
-Now go to `engine/items/item_effects.asm` to fix the Rare Candy.
+Now go to `engine/items/item_effects.asm` to make the Rare Candy not work on Pokémon that are above the level cap.
 
 ```diff
 ...
@@ -268,7 +268,7 @@ Now go to `engine/items/item_effects.asm` to fix the Rare Candy.
 ```
 ...
 
-Now for the daycare. Open `scripts/Daycare.asm` and make the following edits.
+Now for the daycare. Open `scripts/Daycare.asm` and make the following edits. This will make the daycare unable to level up your pokemon past the level cap.
 
 ```diff
 ...
@@ -428,7 +428,7 @@ In `data/text/text_3.asm`, add these:
 ...
 ```
 
-Finally, let's open `engine/movie/oak_speech/oak_speech.asm` and make the following changes.
+Finally, let's open `engine/movie/oak_speech/oak_speech.asm` and make the following changes. This will activate the difficulty menu when starting a new file.
 
 ```diff
 ...
@@ -464,7 +464,7 @@ Finally, let's open `engine/movie/oak_speech/oak_speech.asm` and make the follow
 ...
 ```
 
-Go a little bit more down and add these:
+Go a little bit more down and add these to import the text from the text files:
 
 ```diff
 ...
@@ -484,7 +484,7 @@ Go a little bit more down and add these:
 ...
 ```
 
-Finally, go a bit more down and add these:
+Finally, go a bit more down and add these lines to make the menus:
 
 ```diff
 ...
