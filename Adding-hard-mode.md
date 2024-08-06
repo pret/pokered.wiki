@@ -211,6 +211,29 @@ ld [wd0b5], a
 ...
 ```
 
+
+At the end of `experience.asm` add these lines to make the function `GetBadgesObtained`
+
+```diff
+...
++; function to count the set bits in wObtainedBadges
++; OUTPUT:
++; a = set bits in wObtainedBadges
++GetBadgesObtained::
++	push hl
++	push bc
++	push de
++	ld hl, wObtainedBadges
++	ld b, $1
++	call CountSetBits
++	pop de
++	pop bc
++	pop hl
++	ld a, [wNumSetBits]
++	ret
+...
+```
+
 Now go to `engine/items/item_effects.asm` to make the Rare Candy not work on Pokémon that are above the level cap.
 
 ```diff
