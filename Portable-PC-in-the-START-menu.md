@@ -153,16 +153,16 @@ Finally, edit `home/start_menu.asm`, as it follows:
 	jp z, StartMenu_SaveReset
 	cp 5
 	jp z, StartMenu_Option
-; new/edited
-	cp 6
-	jp z, .exitOrPortablePC
-	jr CloseStartMenu
++ ; new/edited
++	cp 6
++	jp z, .exitOrPortablePC
++	jr CloseStartMenu
 
-.exitOrPortablePC
-       CheckEvent EVENT_GOT_POKEDEX
-	jr z, CloseStartMenu
-	jp StartMenu_PortablePC
-; back to vanilla
++ .exitOrPortablePC
++       CheckEvent + EVENT_GOT_POKEDEX
++	jr z, CloseStartMenu
++	jp StartMenu_PortablePC
++ ; back to vanilla
 
 ; EXIT falls through to here
 [...]
