@@ -98,13 +98,14 @@ We'll prevent the player from using items in battle, and it will say in atrainer
 
 OldManItemList:
 	db 1 ; # items
++       ; optional: changes the number of poke balls from 50 to 1 to maintain logic
 -	db POKE_BALL, 50
 +       db POKE_BALL, 1
 	db -1 ; end
 ...
 ```
 
-The last one is optional, but I made the old man only have 1 Poke ball for fun. You can keep it at 50 if you want to.
+The last one is optional, but I made the old man only have 1 Poke ball for logical consistency. You can keep it at 50 if you want to.
 
 ## 4. Gym Level Caps
 
