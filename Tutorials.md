@@ -75,6 +75,7 @@ Here's all we have so far:
 - [Separate Move Animations from Other Battle Animations](https://github.com/pret/pokered/wiki/Separate-Move-Animations-from-Other-Battle-Animations)
 - [All Trees Permanently Get Cut](https://github.com/pret/pokered/wiki/All-Trees-Permanently-Get-Cut)
 - [Increase the total amount of money that can be won from trainer battles](https://github.com/pret/pokered/wiki/Increase-the-total-amount-of-money-that-can-be-won-from-trainer-battles)
+- [Adding hard mode](https://github.com/pret/pokered/wiki/Adding-hard-mode)
 
 ## Features from different generations
 - [Running Shoes](https://github.com/pret/pokered/wiki/Running-Shoes)
