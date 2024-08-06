@@ -440,7 +440,7 @@ Finally, let's open `engine/movie/oak_speech/oak_speech.asm` and make the follow
 + 	call PrintText
 + 	call DifficultyChoice
 +	ld a, [wCurrentMenuItem]
-+	ld [], a
++	ld [wDifficulty], a
 +	cp 0 ; normal
 +	jr z, .SelectedNormalMode
 +	cp 1 ; hard
