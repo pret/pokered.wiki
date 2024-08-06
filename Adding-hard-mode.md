@@ -320,7 +320,7 @@ Now for the daycare. Open `scripts/Daycare.asm` and make the following edits. Th
 +	ld b, 43 ; Alakazam's level
 +	jr nc, .next1
 +       cp 4
-+	ld b, 43 ; Venomoth's level
++	ld b, 43 ; Weezing's level
 +	jr nc, .next1
 +	cp 3
 +	ld b, 29 ; Vileplume's level
