@@ -232,30 +232,30 @@ Now go to `engine/items/item_effects.asm` to fix the Rare Candy.
 +	farcall GetBadgesObtained
 +	ld a, [wNumSetBits]
 +	cp 8
-+	ld b, 65 ; Jolteon/Flareon/Vaporeon's level
++	ld b, 65 ; Venusaur/Charizard/Blastoise's level
 +	jr nc, .next1
 +	cp 7
-+	ld b, 55 ; Rhydon's level
++	ld b, 50 ; Rhydon's level
 +	jr nc, .next1
 +	cp 6
-+	ld b, 53 ; Magmar's level
++	ld b, 47 ; Arcanine's level
 +	jr nc, .next1
 +	cp 5
-+	ld b, 50 ; Alakazam's level
++	ld b, 43 ; Alakazam's level
 +	jr nc, .next1
-+    cp 4
-+	ld b, 43 ; Venomoth's level
++       cp 4
++	ld b, 43 ; Weezing's level
 +	jr nc, .next1
 +	cp 3
-+	ld b, 35 ; Vileplume's level
++	ld b, 29 ; Vileplume's level
 +	jr nc, .next1
 +	cp 2
-+    ld b, 24 ; Bit below Raichu's level
++       ld b, 24 ; Raichu's level
 +	jr nc, .next1
 +	cp 1
 +	ld b, 21 ; Starmie's level
 +	jr nc, .next1
-+	ld b, 12 ; Onix's level
++	ld b, 14 ; Onix's level
 +.next1
 +
 +	pop hl
