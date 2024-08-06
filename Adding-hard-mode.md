@@ -42,6 +42,20 @@ wSecondLockTrashCanIndex:: db
 ...
 ```
 
+Lastly, let's define `wMaxDaycareLevel` to prevent the player from overleveling in the daycare.
+
+```diff
+...
+; the address of the menu cursor's current location within wTileMap
+wMenuCursorLocation:: dw
+
++; index in party of currently battling mon
++wMaxDaycareLevel:: db
+
++	ds 1
+...
+```
+
 ## 2. Force Set Mode
 
 We will force the player to play on Set Mode when on Hard Mode. Open `engine/battle/core.asm` and make the following changes.
