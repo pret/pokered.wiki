@@ -119,6 +119,20 @@ OldManItemList:
 ...
 ```
 
+NOTE: Use `make` after this change to check, do you get the the "jr target out of reach" error on line 2169? If you do, follow this and if no, skip this.
+
+```diff
+...
+.throwSafariBallWasSelected
+	ld a, SAFARI_BALL
+	ld [wCurItem], a
+-	jr UseBagItem
++       jp UseBagItem
+...
+```
+
+I got this error while making this, and if you get the error here's how to fix it.
+
 The last one is optional, but I made the old man only have 1 Poke ball for logical consistency. You can keep it at 50 if you want to.
 
 ## 4. Gym Level Caps
