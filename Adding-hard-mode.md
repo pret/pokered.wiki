@@ -240,7 +240,7 @@ ld [wd0b5], a
 ```
 
 
-At the end of `experience.asm` add these lines to make the function `GetBadgesObtained`
+At the end of `experience.asm` add these lines to make the function `GetBadgesObtained`.
 
 ```diff
 ...
@@ -409,7 +409,7 @@ Now for the daycare. Open `scripts/Daycare.asm` and make the following edits. Th
 
 ## 5. Difficulty menu at start
 
-We will ask the player the difficulty to give them a choice between Normal and Hard Mode. Open `constants/menu_constants.asm` and add these lines:
+We will ask the player the difficulty to give them a choice between Normal and Hard Mode. Open `constants/menu_constants.asm` and add these lines to make a constant for the difficulty selection menu:
 
 ```diff
 ...
@@ -422,7 +422,7 @@ We will ask the player the difficulty to give them a choice between Normal and H
 ...
 ```
 
-Now go to `data/yes_no_menu_strings.asm` and add this line:
+Now go to `data/yes_no_menu_strings.asm` and add this line to make the menu. (7, 3) means the size of the window, and `FALSE` means that the first option will be false.
 
 ```diff
 ...
@@ -445,7 +445,7 @@ And at the end, add this line:
 ...
 ```
 
-In `data/text/text_2.asm`, add these at the end:
+In `data/text/text_2.asm`, add these at the end to create selecting text and adding "Are you sure?" to make sure they don't make it accidentally:
 
 ```diff
 ...
@@ -459,7 +459,7 @@ In `data/text/text_2.asm`, add these at the end:
 ...
 ```
 
-In `data/text/text_3.asm`, add these:
+In `data/text/text_3.asm`, add these to describe the difficulties after choice:
 
 ```diff
 ...
@@ -536,7 +536,7 @@ Go a little bit more down and add these to import the text from the text files:
 ...
 ```
 
-Finally, go a bit more down and add these lines to make the menus:
+Finally, add these at the bottom to make the functions from the first script we did to this file:
 
 ```diff
 ...
