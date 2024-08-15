@@ -116,7 +116,8 @@ Here's all we have so far:
 - [Restore the Japanese flower animation (Overworld)](https://github.com/pret/pokered/wiki/Restore-the-Japanese-flower-animation-(Overworld))
 
 ## Miscellaneous
-- [Build pokered with BLUEMONS.gb's debugging features (a REDMONS.gb of sorts)](https://github.com/pret/pokered/wiki/Add-debug-mode-to-red)
+- [How to use pokeblue_debug.gbc's debugging features](https://github.com/pret/pokered/wiki/How-to-use-pokeblue_debug.gbc-debugging-features)
+- [Build pokered with pokeblue_debug.gbc's debugging features (a pokered_debug.gbc of sorts)](https://github.com/pret/pokered/wiki/Add-debug-mode-to-red)
 - [Adding an NPC that will trade your own pokemon back for evolution purposes](https://github.com/pret/pokered/wiki/Adding-an-NPC-that-will-trade-your-own-pokemon-back-for-evolution-purposes)
 - [Nuzlocke Mode](https://github.com/pret/pokered/wiki/Nuzlocke-Mode)
 - [Elite Four Members play Gym Leader Battle Theme](https://github.com/pret/pokered/wiki/Elite-Four-Members-play-Gym-Leader-Battle-Theme)
