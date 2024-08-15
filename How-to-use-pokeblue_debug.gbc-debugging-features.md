@@ -8,14 +8,14 @@ Selecting the FIGHT option prompts you to nickname your Rhydon, then takes you t
 
 <img width="479" alt="image" src="https://github.com/user-attachments/assets/1a0029a0-75fd-4f6c-8775-cb2da5e7e626">
 
-Rhydon is the only mon in your party. Whatever move you select, Rhydon will instead use Pound. Your Item menu is not intitialized and is filled with garbage data. Ending the battle (win, lose, or run) starts the cycle over again. You must reset the game to leave the battle loop.
+Whatever move you select, Rhydon will instead use Pound. Rhydon is the only Pokémon in your party. Your Item menu is not intitialized and is filled with garbage data. Ending the battle (win, lose, or run) starts the cycle over again. You must reset the game to leave the battle loop.
 
 Many of the parameters of the debug battle can be modified in `debug_menu.asm`.
 
 ### DEBUG
 
-Selecting the DEBUG option prompts you to nickname your party, then puts you into the end of Oak's introduction speech with the default name `NINTEN`. You begin outside your house, not in your bedroom.
+Selecting the DEBUG option prompts you to nickname your party members, then brings you to the end of Oak's introduction speech. Your player name is NINTEN. You begin the game outside your house, not in your bedroom.
 
-You begin with a full party that knows most field moves (Cut, Fly, Surf, Strength, and Dig), a complete Pokedex, all Fly locations available, and 7 badges. All of this can be edited in `debug_party.asm`.
+You start out with a full party that knows most field moves (Cut, Fly, Surf, Strength, and Dig), a complete Pokédex, all Fly locations available, and 7 badges. All of this can be edited in `debug_party.asm`.
 
-While walking in the overworld, hold B to prevent trainer and wild battles. Some scripted battles cannot be avoided in this way (e.g. vs. Rival in Cerulean City).
+While walking in the overworld, hold B to prevent wild Pokémon encounters and prevent NPC trainers from seeing you. You can still initiate a trainer battle while holding B by talking to the trainer. Some scripted battles cannot be avoided in this way (e.g. vs. Rival in Cerulean City).
