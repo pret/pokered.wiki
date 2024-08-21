@@ -330,7 +330,7 @@ Afterwards, modify [scripts/CeruleanCity.asm](https://github.com/pret/pokered/bl
  
  	xor a
  	ldh [hJoyHeld], a
-	call CeruleanCityScript_1955d
+	call CeruleanCityFaceRivalScript
  	ld a, SCRIPT_CERULEANCITY_RIVAL_DEFEATED
  	ld [wCeruleanCityCurScript], a
  	ret
@@ -338,10 +338,10 @@ Afterwards, modify [scripts/CeruleanCity.asm](https://github.com/pret/pokered/bl
  CeruleanCityRivalDefeatedScript:
  	ld a, [wIsInBattle]
  	cp $ff
- 	jp z, CeruleanCityScript_1948c
+ 	jp z, CeruleanCityClearScripts
 +	xor a
 +	ld [wIsTrainerBattle], a
- 	call CeruleanCityScript_1955d
+ 	call CeruleanCityFaceRivalScript
  	ld a, D_RIGHT | D_LEFT | D_UP | D_DOWN
 ...
 ```
@@ -437,10 +437,10 @@ And finally [scripts/ChampionsRoom.asm](https://github.com/pret/pokered/blob/mas
  	ld [wChampionsRoomCurScript], a
  	ret
  
- GaryScript3:
+ ChampionsRoomRivalDefeatedScript:
  	ld a, [wIsInBattle]
  	cp $ff
- 	jp z, ResetGaryScript
+ 	jp z, ResetRivalScript
 +	xor a
 +	ld [wIsTrainerBattle], a
  	call UpdateSprites
