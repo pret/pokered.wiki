@@ -2,7 +2,12 @@
 
 In this guide we'll be adding the "Fluctuating" growth rate into the game, but you can use the steps below to add in any growth rate you like, including completely custom ones.
 
-To create a "simple" growth rate that follows the same format of the original four growth rates (where n is level, (a/b) * n^3 + c * n^2 + d * n - e), jump to the end of this guide. 
+A "simple" growth rate that follows the same format of the original four growth rates behaves as a cubic function: (where n is level, 
+
+$$\text{EXP}(n) := \frac{a}{b} n^3 + c n^2 + dn - e$$
+
+Here, $n$ is the level and $a\geq 0$, $b>0$, $c\geq 0$, $d\geq 0$, and $e\geq 0$ are user defined parameters which modulate the growth rate.
+Jump to the end of this guide for an explanation on how to define your own cubic function of this form in the code.
 
 # 2. Creating the Data File
 
@@ -212,6 +217,8 @@ Open [data/growth_rates.asm](https://github.com/pret/pokered/blob/master/data/gr
 	assert_table_length NUM_GROWTH_RATES
 ```
 
-Note the numbers here are each a part of the equation where "growth_rate a, b, c, d, e" go into: (a/b) * n^3 + c * n^2 + d * n - e and n is level.
+Note the numbers here are each a part of the equation where `growth_rate a, b, c, d, e` go into: $\frac{a}{b} n^3 + c n^2 + d n - e$ and $n$ is level.
 
 This example growth rate maxes out at only 250,000 EXP.
+
+You can also plot the function in [desmos](https://www.desmos.com/) to get idea for the values you would like to use.
