@@ -53,37 +53,45 @@ To start with, we'll implement a new item that just has the essential data. A Bi
 Edit [constants/item_constants.asm](../blob/master/constants/item_constants.asm):
 
 ```diff
+...
 	const SECRET_KEY    ; $2B
--	const UNUSED_ITEM   ; $2C "?????"
+-	const ITEM_2C       ; $2C ; unused
 +	const BIG_NUGGET    ; $2C
 	const BIKE_VOUCHER  ; $2D
+...
 ```
 
 Edit [data/items/names.asm](../blob/master/data/items/names.asm):
 
 ```diff
+...
 	li "SECRET KEY"
--	li "?????"
+-	li "?????" ; ITEM_2C
 +	li "BIG NUGGET"
 	li "BIKE VOUCHER"
+...
 ```
 
 Edit [data/items/prices.asm](../blob/master/data/items/prices.asm):
 
 ```diff
+...
 	bcd3 0     ; SECRET_KEY
--       bcd3 0     ; ?????
+-       bcd3 0     ; ITEM_2C
 +	bcd3 20000 ; BIG_NUGGET
 	bcd3 0     ; BIKE_VOUCHER
+...
 ```
 
 Edit [engine/items/item_effects.asm](../blob/master/engine/items/item_effects.asm):
 
 ```diff
+...
 	dw UnusableItem      ; SECRET_KEY
--       dw UnusableItem
+-       dw UnusableItem      ; ITEM_2C
 +	dw UnusableItem      ; BIG_NUGGET
 	dw UnusableItem      ; BIKE_VOUCHER
+...
 ```
 
 Anyway, that's all you need to add a basic item:
