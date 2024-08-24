@@ -88,6 +88,7 @@ Here's all we have so far:
 - [Hyper Training](https://github.com/pret/pokered/wiki/Hyper-Training)
 - [Already Caught Icon on Battle Hud](https://github.com/pret/pokered/wiki/Add-caught-icon-to-already-in-pok%C3%A9dex-mons)
 - [Portable PC in the START menu](https://github.com/pret/pokered/wiki/Portable-PC-in-the-START-menu)
+- [Allow multiple moves to be learned at the same level](https://github.com/pret/pokered/wiki/Allow-multiple-moves-to-be-learned-at-the-same-level)
 
 ## Removing features
 - [Remove Artificial Save Delay](https://github.com/pret/pokered/wiki/Remove-Artificial-Save-Delay)
