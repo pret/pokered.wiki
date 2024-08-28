@@ -252,7 +252,7 @@ If the result of the formula is 255 (dec) or greater the catch will succeed. If 
 +	call Divide
 +	
 +; read ball table
-+	ld a, [wcf91]
++	ld a, [wCurItem]
 +	cp MASTER_BALL
 +	jr z, .captured
 +	ld b, a
