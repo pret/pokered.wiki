@@ -5,7 +5,9 @@ The formula that this code will apply is the following:
 Catch Rate * HP Modifier * Ball Modifier * Status Modifier = Catch Threshold
 
 HP Modifier:
+
 _The HP values correspond to the wild pokémon the player's trying to catch._
+
 * 75% - 100% HP = 1/3
 * 50% - 75% HP  = 1/2
 * 25% - 50% HP  = 2/3
@@ -13,7 +15,9 @@ _The HP values correspond to the wild pokémon the player's trying to catch._
 * 1 HP          = 1
 
 Ball Modifier:
+
 _Determined on a table that will also be included._
+
 * Poké Ball   = 1
 * Great Ball  = 3/2
 * Safari Ball = 3/2
@@ -25,7 +29,7 @@ Status Modifier:
 * SLP       = 2
 * FRZ       = 2
 * PAR       = 3/2
-* POI       = 3/2
+* PSN       = 3/2
 * BRN       = 3/2
 * No status = 1
 
@@ -356,16 +360,10 @@ If the result of the formula is 255 (dec) or greater the catch will succeed. If 
 
 ```diff
 +BallMultipliers:
-+	db POKE_BALL
-+	db 1 ; Multiplier
-+	db 1 ; Divisor
-+	db GREAT_BALL
-+	db 3 ; Multiplier
-+	db 2 ; Divisor
-+       db SAFARI_BALL
-+	db 3 ; Multiplier
-+	db 2 ; Divisor
-+	db ULTRA_BALL
-+	db 2 ; Multiplier
-+	db 1 ; Divisor
++; 	db ITEM_ID, Numerator, Denominator
++	db POKE_BALL   , 1, 1	; x1
++	db GREAT_BALL  , 3, 2	; x1.5
++	db SAFARI_BALL , 3, 2   ; x1.5
++	db ULTRA_BALL  , 2, 1	; x2
++	db -1 ; end
 ```
