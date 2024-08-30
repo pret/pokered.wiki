@@ -35,7 +35,7 @@ Here's all we have so far:
 - [Pokémon Yellow Tutorials](https://github.com/pret/pokeyellow/wiki/Tutorials)
 
 ## How to add a new...
-- [Pokemon](https://github.com/pret/pokered/wiki/Adding-a-New-Pokemon)
+- [Pokémon](https://github.com/pret/pokered/wiki/Adding-a-New-Pokemon)
 - [Type (Dark)](https://github.com/pret/pokered/wiki/Add-a-new-Type)
 - [Item (Big Nugget)](https://github.com/pret/pokered/wiki/Add-a-new-item)
 - [Move (Heart Stamp)](https://github.com/pret/pokered/wiki/Add-a-new-move)
@@ -64,9 +64,9 @@ Here's all we have so far:
 - [Swift will not hit through fly or dig](https://github.com/pret/pokered/wiki/Swift-will-not-hit-through-fly-or-dig)
 
 ## Upgrades to existing features
-- [Improve the Pokemon picture system](https://github.com/pret/pokered/wiki/Improve-the-Pokemon-picture-system)
+- [Improve the Pokémon picture system](https://github.com/pret/pokered/wiki/Improve-the-Pokemon-picture-system)
 - [Add All Unique Party Menu Sprite Icons](https://github.com/pret/pokered/wiki/Add-All-Unique-Party-Menu-Sprite-Icons)
-- [Trainers are not Pokemon](https://github.com/pret/pokered/wiki/Trainers-are-not-Pokemon)
+- [Trainers are not Pokémon](https://github.com/pret/pokered/wiki/Trainers-are-not-Pokemon)
 - [Making the Debug Fight Function use moves other than Pound](https://github.com/pret/pokered/wiki/Making-the-Debug-Fight-Function-use-moves-other-than-Pound)
 - [Experience System & Exp. All Enhancements](https://github.com/pret/pokered/wiki/Experience-System-&-Exp.-All-Enhancements-(Single-message,-etc))
 - [Free some space in the Home BANK](https://github.com/pret/pokered/wiki/Free-MORE-some-space-in-the-Home-BANK)
@@ -113,13 +113,13 @@ Here's all we have so far:
 - [Restore "feet, pounds" to the Metric System](https://github.com/pret/pokered/wiki/Metric-System)
 - [Restore the Japanese monetary (yen) sign to after money sums](https://github.com/pret/pokered/wiki/Tutorial:-Restore-Yen-(Monetary)-Sign-to-After-Money-Sum)
 - [Restore the Japanese town map layout (without compromising town name length)](https://github.com/pret/pokered/wiki/Restore-Japanese-Town-Map)
-- [Restore the Japanese main pokedex layout](https://github.com/pret/pokered/wiki/Restoring-to-the-Japanese-Pokedex-Screen)
+- [Restore the Japanese main Pokédex layout](https://github.com/pret/pokered/wiki/Restoring-to-the-Japanese-Pokedex-Screen)
 - [Restore the Japanese flower animation (Overworld)](https://github.com/pret/pokered/wiki/Restore-the-Japanese-flower-animation-(Overworld))
 
 ## Miscellaneous
 - [How to use pokeblue_debug.gbc's debugging features](https://github.com/pret/pokered/wiki/How-to-use-pokeblue_debug.gbc-debugging-features)
 - [Build pokered with pokeblue_debug.gbc's debugging features (a pokered_debug.gbc of sorts)](https://github.com/pret/pokered/wiki/Add-debug-mode-to-red)
-- [Adding an NPC that will trade your own pokemon back for evolution purposes](https://github.com/pret/pokered/wiki/Adding-an-NPC-that-will-trade-your-own-pokemon-back-for-evolution-purposes)
+- [Adding an NPC that will trade your own Pokémon back for evolution purposes](https://github.com/pret/pokered/wiki/Adding-an-NPC-that-will-trade-your-own-pokemon-back-for-evolution-purposes)
 - [Nuzlocke Mode](https://github.com/pret/pokered/wiki/Nuzlocke-Mode)
 - [Elite Four Members play Gym Leader Battle Theme](https://github.com/pret/pokered/wiki/Elite-Four-Members-play-Gym-Leader-Battle-Theme)
 - [Expanding Tilesets Technique](https://github.com/pret/pokered/wiki/Expanding-Tilesets-Technique)
@@ -131,6 +131,7 @@ Here's all we have so far:
 - [Improve the Pokédex AREA functionality](https://github.com/pret/pokered/wiki/Improve-the-Pok%C3%A9dex-AREA-functionality)
 - [Make Custom Starter Dex Entries Show at Oak's Lab](https://github.com/pret/pokered/wiki/Make-Custom-Starter-Dex-Entries-Show-at-Oak's-Lab)
 - [Left Shore can spawn Pokémon](https://github.com/pret/pokered/wiki/Left-Shore-can-spawn-Pok%C3%A9mon)
+- [Expand Dex Entries](https://github.com/pret/pokered/wiki/Expand-Dex-Entries)
 
 
 ## To do
