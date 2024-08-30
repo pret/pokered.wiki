@@ -15,7 +15,7 @@ And that should be it! With this small edit, the Pokédex now has room for all t
 
 ```diff
 _BulbasaurDexEntry::
-+ IF DEF(_BLUE)
++IF DEF(_BLUE)
 	text "A strange seed was"
 	next "planted on its"
 	next "back at birth."
@@ -23,7 +23,7 @@ _BulbasaurDexEntry::
 	page "The plant sprouts"
 	next "and grows with"
 	next "this #MON"
-+ ELSE
++ELSE
 +	text "There is a plant"
 +	next "seed on its back"
 +	next "right from the day"
@@ -34,6 +34,6 @@ _BulbasaurDexEntry::
 +
 +	page "The seed slowly"
 +	next "grows larger"
-+ ENDC
++ENDC
 	dex
 ```
