@@ -76,6 +76,7 @@ Here's all we have so far:
 - [All Trees Permanently Get Cut](https://github.com/pret/pokered/wiki/All-Trees-Permanently-Get-Cut)
 - [Increase the total amount of money that can be won from trainer battles](https://github.com/pret/pokered/wiki/Increase-the-total-amount-of-money-that-can-be-won-from-trainer-battles)
 - [Adding hard mode](https://github.com/pret/pokered/wiki/Adding-hard-mode)
+- [Improve the Catching System](https://github.com/pret/pokered/wiki/Improved-Catching-System)
 
 ## Features from different generations
 - [Running Shoes](https://github.com/pret/pokered/wiki/Running-Shoes)
