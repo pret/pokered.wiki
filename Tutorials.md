@@ -90,6 +90,7 @@ Here's all we have so far:
 - [Already Caught Icon on Battle Hud](https://github.com/pret/pokered/wiki/Add-caught-icon-to-already-in-pok%C3%A9dex-mons)
 - [Portable PC in the START menu](https://github.com/pret/pokered/wiki/Portable-PC-in-the-START-menu)
 - [Allow multiple moves to be learned at the same level](https://github.com/pret/pokered/wiki/Allow-multiple-moves-to-be-learned-at-the-same-level)
+- [Gen 2 styled menu account](Menu-account)
 
 ## Removing features
 - [Remove Artificial Save Delay](https://github.com/pret/pokered/wiki/Remove-Artificial-Save-Delay)
@@ -133,6 +134,7 @@ Here's all we have so far:
 - [Make Custom Starter Dex Entries Show at Oak's Lab](https://github.com/pret/pokered/wiki/Make-Custom-Starter-Dex-Entries-Show-at-Oak's-Lab)
 - [Left Shore can spawn Pokémon](https://github.com/pret/pokered/wiki/Left-Shore-can-spawn-Pok%C3%A9mon)
 - [Expand Dex Entries](https://github.com/pret/pokered/wiki/Expand-Dex-Entries)
+- [Location indicator on Save and Continue info boxes](Map-legend-in-save-infobox)
 
 
 ## To do
