@@ -135,6 +135,7 @@ Here's all we have so far:
 - [Left Shore can spawn Pokémon](https://github.com/pret/pokered/wiki/Left-Shore-can-spawn-Pok%C3%A9mon)
 - [Expand Dex Entries](https://github.com/pret/pokered/wiki/Expand-Dex-Entries)
 - [Location indicator on Save and Continue info boxes](Map-legend-in-save-infobox)
+- [Adding Gym Leader Rematches](https://github.com/pret/pokered/wiki/Adding-gym-leader-rematches#3-make-scripts)
 
 
 ## To do
