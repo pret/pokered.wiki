@@ -273,16 +273,20 @@ Due to an oversight in the substitute health-checking code, in rare circumstance
 **Fix:** Edit `SubstituteEffect_` in [engine/battle/move_effects/substitute.asm](https://github.com/pret/pokered/blob/master/engine/battle/move_effects/substitute.asm):
 
 ```diff
-	ld a, [hld]
-; subtract [max hp / 4] to current HP
-	sub b
-	ld d, a
-	ld a, [hl]
-	sbc 0
-	pop bc
-	jr c, .notEnoughHP ; underflow means user would be left with negative health
--                           ; bug: since it only branches on carry, it will possibly leave user with 0 HP
-+	jr z, .notEnoughHP
+.animationEnabled
+    call Bankswitch ; jump to routine depending on animation setting
+    ld hl, SubstituteText
+    call PrintText
++.checkRemainingHP
++   ld a, [wEnemyMonHP+1]
++   and a
++   jr nz, .done ;if there's HP left, we are done
++   ld a, [wEnemyMonHP] ;check HP high byte
++   and a
++   jr nz, .done
++   set 0, [wEnemyMonHP+1] ;set HP to 1.
++++.done
+    jpfar DrawHUDsAndHPBars
 ```
 
 
