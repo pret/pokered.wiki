@@ -284,7 +284,8 @@ Due to an oversight in the substitute health-checking code, in rare circumstance
 +   ld a, [wEnemyMonHP] ;check HP high byte
 +   and a
 +   jr nz, .done
-+   set 0, [wEnemyMonHP+1] ;set HP to 1.
++   ld hl, wEnemyMonHp+1
++   set 0, [hl] ;set HP to 1.
 +++.done
     jpfar DrawHUDsAndHPBars
 ```
