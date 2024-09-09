@@ -455,7 +455,7 @@ Due to the way Psywave's RNG works, Psywave can deal 0 damage on the target's si
 
 When using Fly or Dig, if you are hit by confusion damage or fully paralyzed after the first stage, it can cause your Pokémon to become impenetrable until you use Fly or Dig again.
 
-**Fix:** Edit `.MonHurtItselfOrFullyParalysed` in [engine/battle/core.asm](https://github.com/pret/pokered/blob/master/engine/battle/core.asm):
+**Fix:** Edit `CheckPlayerStatusConditions.MonHurtItselfOrFullyParalysed` in [engine/battle/core.asm](https://github.com/pret/pokered/blob/master/engine/battle/core.asm):
 
 ```diff
 .MonHurtItselfOrFullyParalysed
@@ -467,6 +467,19 @@ When using Fly or Dig, if you are hit by confusion damage or fully paralyzed aft
 +	and ~((1 << STORING_ENERGY) | (1 << THRASHING_ABOUT) | (1 << CHARGING_UP) | (1 << USING_TRAPPING_MOVE) | (1 << INVULNERABLE))
 	ld [hl], a
 	ld a, [wPlayerMoveEffect]
+```
+And also edit the enemy's counterpart `CheckEnemyStatusConditions.monHurtItselfOrFullyParalysed` in [engine/battle/core.asm](https://github.com/pret/pokered/blob/master/engine/battle/core.asm):
+
+```diff
+.monHurtItselfOrFullyParalysed
+	ld hl, wEnemyBattleStatus1
+	ld a, [hl]
+-	; clear bide, thrashing about, charging up, and multi-turn moves such as warp
+-	and ~((1 << STORING_ENERGY) | (1 << THRASHING_ABOUT) | (1 << CHARGING_UP) | (1 << USING_TRAPPING_MOVE))
++	; clear bide, thrashing, charging up, trapping moves such as wrap (already cleared for confusion damage), and invulnerable moves
++	and ~((1 << STORING_ENERGY) | (1 << THRASHING_ABOUT) | (1 << CHARGING_UP) | (1 << USING_TRAPPING_MOVE) | (1 << INVULNERABLE))
+	ld [hl], a
+	ld a, [wEnemyMoveEffect]
 ```
 
 
