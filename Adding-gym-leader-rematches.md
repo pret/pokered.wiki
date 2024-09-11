@@ -194,6 +194,12 @@ PewterGymBrockText:
 +	ld hl, .PreBattleRematch2Text
 +	call PrintText
 +	call Delay3
++	ld hl, wStatusFlags3
++	set BIT_TALKED_TO_TRAINER, [hl]
++	set BIT_PRINT_END_BATTLE_TEXT, [hl]
++	ld hl, PewterGymRematchDefeatedText
++	ld de, PewterGymRematchVictoryText
++	call SaveEndBattleTextPointers
 +	ld a, OPP_BROCK
 +	ld [wCurOpponent], a
 +	ld a, 2
@@ -247,6 +253,21 @@ Customize the text for other gym leaders to make them sound more like themselves
 +	text "Stones sharpen!"
 +	line "Let's battle!"
 +	done
+
++_PewterGymRematchDefeatedText::
++	text "I knew"
++	line "you were strong,"
++	cont "but this..."
++	prompt
+
++_PewterGymRematchVictoryText::
++	text "The best"
++	line "offense is a"
++	cont "good defense!"
+
++	para "That's my way of"
++	line "doing things!"
++	prompt
 
 +_PewterGymRematchPostBattleText::
 +	text "Incredible!"
