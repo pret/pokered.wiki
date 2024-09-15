@@ -244,14 +244,14 @@ Customize the text for other gym leaders to make them sound more like themselves
 +	cont "lifetime?"
 +	done
 
-+_GymRematchRefusedText::
-+	text "Maybe some other"
-+	line "time."
-+	done
-
 +_PewterGymPreRematchBattle2Text::
 +	text "Stones sharpen!"
 +	line "Let's battle!"
++	done
+
++_PewterGymRematchRefusedText::
++	text "Maybe some other"
++	line "time."
 +	done
 
 +_PewterGymRematchDefeatedText::
