@@ -37,7 +37,7 @@ SECTION "Pics 7", ROMX
 CrobatPicFront::  INCBIN "gfx/pokemon/front/crobat.pic"
 CrobatPicBack::   INCBIN "gfx/pokemon/back/crobatb.pic"
 
-+FossilKabutopsPic::   INCBIN "gfx/pokemon/front/fossilkabutops.pic"
++FossilKabutopsPic::    INCBIN "gfx/pokemon/front/fossilkabutops.pic"
 +FossilAerodactylPic::  INCBIN "gfx/pokemon/front/fossilaerodactyl.pic"
 +GhostPic::             INCBIN "gfx/battle/ghost.pic"
 ```
@@ -60,7 +60,7 @@ UncompressMonSprite::
 -; $4A ≤ index < $74:       bank $B ("Pics 3")
 -; $74 ≤ index < $99:       bank $C ("Pics 4")
 -; $99 ≤ index:             bank $D ("Pics 5")
-	ld a, [wcf91]
+	ld a, [wCurPartySpecies]
 -	ld b, a
 -	cp MEW
 -	ld a, BANK(MewPicFront)
@@ -110,7 +110,7 @@ UncompressMonSprite::
 	ld [wSpriteInputPtr], a    ; fetch sprite input pointer
 	ld a, [hl]
 	ld [wSpriteInputPtr+1], a
-	ld a, [wcf91] ; XXX name for this ram location
+	ld a, [wCurPartySpecies]
 	cp FOSSIL_KABUTOPS
 	jr z, .RecallBank
 	cp FOSSIL_AERODACTYL
