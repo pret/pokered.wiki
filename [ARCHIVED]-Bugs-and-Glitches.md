@@ -1,4 +1,4 @@
-**NOTICE:** This document has _not_ been vetted by the maintainers of the project and will be deleted in the future.
+**NOTICE:** This document has _not_ been vetted by the maintainers of the project and will be deleted in the future once better bug documentation is created.
 ***
 
 # Bugs and Glitches
