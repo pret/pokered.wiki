@@ -91,7 +91,7 @@ Here's all we have so far:
 - [Portable PC in the START menu](https://github.com/pret/pokered/wiki/Portable-PC-in-the-START-menu)
 - [Allow multiple moves to be learned at the same level](https://github.com/pret/pokered/wiki/Allow-multiple-moves-to-be-learned-at-the-same-level)
 - [Gen 2-style start menu item descriptions](https://github.com/pret/pokered/wiki/Menu-account)
-- [In-battle EXP bar](https://github.com/pret/pokered/wiki/exp-bar)
+- [In-battle EXP bar](https://github.com/pret/pokered/wiki/In-battle-EXP-bar)
 
 ## Removing features
 - [Remove Artificial Save Delay](https://github.com/pret/pokered/wiki/Remove-Artificial-Save-Delay)
