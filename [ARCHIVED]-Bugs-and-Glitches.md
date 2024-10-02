@@ -286,7 +286,7 @@ Due to an oversight in the substitute health-checking code, in rare circumstance
 +   jr nz, .done
 +   ld hl, wEnemyMonHp+1
 +   set 0, [hl] ;set HP to 1.
-+++.done
++.done
     jpfar DrawHUDsAndHPBars
 ```
 
