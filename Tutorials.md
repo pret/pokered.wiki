@@ -87,7 +87,7 @@ Here's all we have so far:
 - [Back Sprites 48x48](https://github.com/pret/pokered/wiki/Back-Sprites-48x48-(Like-GEN-2))
 - [Move Deleter & Move Relearner](https://github.com/pret/pokered/wiki/Adding-a-Move-Relearner-&-Move-Deleter)
 - [Hyper Training](https://github.com/pret/pokered/wiki/Hyper-Training)
-- [Already Caught Icon on Battle Hud](https://github.com/pret/pokered/wiki/Add-caught-icon-to-already-in-pok%C3%A9dex-mons)
+- [Already Caught Icon on Battle HUD](https://github.com/pret/pokered/wiki/Add-caught-icon-to-battle-HUD-for-already%E2%80%90owned-Pok%C3%A9mon)
 - [Portable PC in the START menu](https://github.com/pret/pokered/wiki/Portable-PC-in-the-START-menu)
 - [Allow multiple moves to be learned at the same level](https://github.com/pret/pokered/wiki/Allow-multiple-moves-to-be-learned-at-the-same-level)
 - [Gen 2-style start menu item descriptions](https://github.com/pret/pokered/wiki/Menu-account)
