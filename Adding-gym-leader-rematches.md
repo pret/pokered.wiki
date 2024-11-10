@@ -34,7 +34,7 @@ Since we're making a rematch for Brock, we'll add him a party in `data/trainers/
 BrockData:
 	db $FF, 12, GEODUDE, 14, ONIX, 0
 +; Rematch
-+	db $FF, 62, OMASTAR, 63, ONIX, 63, KABUTOPS, 62, GOLEM, 64, RHYDON, 64, AERODACTYL, 0
++	db $FF, 62, OMASTAR, 63, ONIX, 63, KABUTOPS, 62, GOLEM, 64, DUGTRIO, 64, AERODACTYL, 0
 ...
 ```
 
