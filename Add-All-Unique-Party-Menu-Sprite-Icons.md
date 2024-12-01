@@ -62,14 +62,14 @@ LoadPartyMonSprites:
 LoadPartyMonSprite:
 	push de
 
-	ld [wd11e], a
+	ld [wPokedexNum], a
 	predef IndexToPokedex
 
 	; hMultiplicand = pokedex number - 1
 	xor a
 	ld [hMultiplicand], a
 	ld [hMultiplicand + 1], a
-	ld a, [wd11e]
+	ld a, [wPokedexNum]
 	dec a
 	ld [hMultiplicand + 2], a
 
@@ -333,7 +333,7 @@ and call our new `LoadSinglePartyMonSprite` instead of the old `WriteMonPartySpr
 -	farcall WriteMonPartySpriteOAMBySpecies
 +	farcall LoadSinglePartyMonSprite
  	pop af
- 	ld [wd11e], a
+ 	ld [wNamedObjectIndex], a
  	call GetMonName
 ```
 
