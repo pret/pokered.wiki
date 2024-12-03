@@ -92,6 +92,7 @@ Here's all we have so far:
 - [Allow multiple moves to be learned at the same level](https://github.com/pret/pokered/wiki/Allow-multiple-moves-to-be-learned-at-the-same-level)
 - [Gen 2-style start menu item descriptions](https://github.com/pret/pokered/wiki/Menu-account)
 - [In-battle EXP bar](https://github.com/pret/pokered/wiki/In%E2%80%90battle-EXP-bar)
+- [Gen 7+ critical hit chance mechanic](https://github.com/pret/pokered/wiki/Gen-7--critical-hit-chance-mechanic)
 
 ## Removing features
 - [Remove Artificial Save Delay](https://github.com/pret/pokered/wiki/Remove-Artificial-Save-Delay)
