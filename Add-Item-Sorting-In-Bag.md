@@ -5,6 +5,22 @@ By devolov
 
 
 ```diff
+------------------------- constants/ram_constants.asm -------------------------
+index 756aaa68..aa7d829f 100644
+@@ -6,9 +6,9 @@
+ ; wMiscFlags
+ 	const_def
+ 	const BIT_SEEN_BY_TRAINER      ; 0
+ 	const BIT_BOULDER_DUST         ; 1
+-	const BIT_TURNING              ; 2
++	const BIT_TURNING              ; 2 Also using for if item sorting is allowed
+ 	const BIT_USING_GENERIC_PC     ; 3
+ 	const BIT_NO_SPRITE_UPDATES    ; 4
+ 	const BIT_NO_MENU_BUTTON_SOUND ; 5
+ 	const BIT_TRIED_PUSH_BOULDER   ; 6
+```
+
+```diff
 ------------------------------ home/list_menu.asm ------------------------------
 index 77e75012..db84931d 100644
 @@ -49,9 +49,9 @@ DisplayListMenuID::
@@ -12,8 +28,13 @@ index 77e75012..db84931d 100644
  	ld [wTopMenuItemY], a
  	ld a, 5
  	ld [wTopMenuItemX], a
--	ld a, A_BUTTON | B_BUTTON | SELECT
-+	ld a, A_BUTTON | B_BUTTON | SELECT | START
++	ld a, [[wMiscFlags]]
++	ld b, a
+	ld a, A_BUTTON | B_BUTTON | SELECT
++	bit BIT_TURNING, b
++	jr z, .noSortingOption
++	or a, START
++.noSortingOption
  	ld [wMenuWatchedKeys], a
  	ld c, 10
  	call DelayFrames
@@ -23,7 +44,7 @@ index 77e75012..db84931d 100644
  	jp nz, ExitListMenu ; if so, exit the menu
  	bit BIT_SELECT, a
  	jp nz, HandleItemListSwapping ; if so, allow the player to swap menu entries
-+	bit 3,a ; was the start button pressed?
++	bit BIT_START, a
 +	jp nz,.sortItems ; if so, allow the player to swap menu entries
  	ld b, a
  	bit BIT_D_DOWN, b
@@ -47,7 +68,18 @@ index 77e75012..db84931d 100644
 ```diff
 ----------------------- engine/menus/start_sub_menus.asm -----------------------
 index 7dfb7dc3..1565c9c3 100644
-@@ -318,8 +318,9 @@ StartMenu_Item::
+@@ -306,8 +306,10 @@ StartMenu_Item::
+ 	ld hl, CannotUseItemsHereText
+ 	call PrintText
+ 	jr .exitMenu
+ .notInCableClubRoom
++	ld hl, wMiscFlags
++	set BIT_TURNING, [hl]
+ 	ld bc, wNumBagItems
+ 	ld hl, wListPointer
+ 	ld a, c
+ 	ld [hli], a
+@@ -318,12 +320,15 @@ StartMenu_Item::
  	ld [wListMenuID], a
  	ld a, [wBagSavedMenuItem]
  	ld [wCurrentMenuItem], a
@@ -57,6 +89,12 @@ index 7dfb7dc3..1565c9c3 100644
  	ld [wBagSavedMenuItem], a
  	jr nc, .choseItem
  .exitMenu
++	ld hl, wMiscFlags
++	res BIT_TURNING, [hl]
+ 	call LoadScreenTilesFromBuffer2 ; restore saved screen
+ 	call LoadTextBoxTilePatterns
+ 	call UpdateSprites
+ 	jp RedisplayStartMenu
 @@ -436,8 +438,11 @@ StartMenu_Item::
  	ld hl, wNumBagItems
  	call TossItem
@@ -111,7 +149,11 @@ index 2d506ce2..64e4acb6 100644
 +	ld de, 0
 +	ld hl, ItemSortList
 +	ld b, [hl] ; This is the first item to check for
-+	ld hl, wBagItems
++	ld hl, wListPointer
++	ld a, [hli]
++	ld h, [hl]
++	ld l, a
++	inc hl
 +	ld c, 0 ; Relative to wBagItems, this is where we'd like to begin swapping
 +.loopCurrItemInBag
 +	ld a, [hl] ; Load the value of hl to a (which is an item number) and Increments to the quantity
@@ -128,7 +170,11 @@ index 2d506ce2..64e4acb6 100644
 +	ld hl, ItemSortList
 +	add hl, de
 +	ld b, [hl]
-+	ld hl, wBagItems ; Resets hl to start at the beginning of the bag
++	ld hl, wListPointer
++	ld a, [hli]
++	ld h, [hl]
++	ld l, a
++	inc hl ; Resets hl to start at the beginning of the bag
 +	ld a, b
 +	cp -1 ; Check if we got through all of the items, to the last one
 +	jr z, .finishedSwapping
@@ -139,7 +185,11 @@ index 2d506ce2..64e4acb6 100644
 +	push de
 +	ld d, h
 +	ld e, l
-+	ld hl, wBagItems
++	ld hl, wListPointer
++	ld a, [hli]
++	ld h, [hl]
++	ld l, a
++	inc hl
 +	ld a, b
 +	ld b, 0
 +	add hl, bc ; hl now holds where we'd like to swap to
@@ -358,4 +408,142 @@ index 39c7ab91..fc673e4b 100644
 +	prompt
 ```
 
-* Note: This does allow the Start button to be pressed in menus like Elevator rooms. It doesn't break anything, but to make this only affect the bag menu, and to allow this to work in the PC bag menu, [make these few changes to the above code](https://gitlab.com/devolov/rpp_v3_fork/-/commit/aaf19d6d3ebaa6b0508a0819add20191c6e6c1f6).
+```diff
+------------------------- engine/menus/players_pc.asm -------------------------
+index 402275b5..55610744 100644
+@@ -72,8 +72,9 @@ ExitPlayerPC:
+ 	call WaitForSoundToFinish
+ .next
+ 	ld hl, wMiscFlags
+ 	res BIT_NO_MENU_BUTTON_SOUND, [hl]
++	res BIT_TURNING, [hl]
+ 	call LoadScreenTilesFromBuffer2
+ 	xor a
+ 	ld [wListScrollOffset], a
+ 	ld [wBagSavedMenuItem], a
+@@ -93,8 +94,10 @@ PlayerPCDeposit:
+ 	ld hl, NothingToDepositText
+ 	call PrintText
+ 	jp PlayerPCMenu
+ .loop
++	ld hl, wMiscFlags
++	set BIT_TURNING, [hl]
+ 	ld hl, WhatToDepositText
+ 	call PrintText
+ 	ld hl, wNumBagItems
+ 	ld a, l
+@@ -105,8 +108,9 @@ PlayerPCDeposit:
+ 	ld [wPrintItemPrices], a
+ 	ld a, ITEMLISTMENU
+ 	ld [wListMenuID], a
+ 	call DisplayListMenuID
++	jr nz, .sortItems
+ 	jp c, PlayerPCMenu
+ 	call IsKeyItem
+ 	ld a, 1
+ 	ld [wItemQuantity], a
+@@ -119,8 +123,10 @@ PlayerPCDeposit:
+ 	call DisplayChooseQuantityMenu
+ 	cp $ff
+ 	jp z, .loop
+ .next
++	ld hl, wMiscFlags
++	res BIT_TURNING, [hl]
+ 	ld hl, wNumBoxItems
+ 	call AddItemToInventory
+ 	jr c, .roomAvailable
+ 	ld hl, NoRoomToStoreText
+@@ -135,8 +141,11 @@ PlayerPCDeposit:
+ 	call WaitForSoundToFinish
+ 	ld hl, ItemWasStoredText
+ 	call PrintText
+ 	jp .loop
++.sortItems
++	callfar SortItems
++	jr .loop
+ 
+ PlayerPCWithdraw:
+ 	xor a
+ 	ld [wCurrentMenuItem], a
+@@ -147,8 +156,10 @@ PlayerPCWithdraw:
+ 	ld hl, NothingStoredText
+ 	call PrintText
+ 	jp PlayerPCMenu
+ .loop
++	ld hl, wMiscFlags
++	set BIT_TURNING, [hl]
+ 	ld hl, WhatToWithdrawText
+ 	call PrintText
+ 	ld hl, wNumBoxItems
+ 	ld a, l
+@@ -159,8 +170,9 @@ PlayerPCWithdraw:
+ 	ld [wPrintItemPrices], a
+ 	ld a, ITEMLISTMENU
+ 	ld [wListMenuID], a
+ 	call DisplayListMenuID
++	jr nz, .sortItems
+ 	jp c, PlayerPCMenu
+ 	call IsKeyItem
+ 	ld a, 1
+ 	ld [wItemQuantity], a
+@@ -173,8 +185,10 @@ PlayerPCWithdraw:
+ 	call DisplayChooseQuantityMenu
+ 	cp $ff
+ 	jp z, .loop
+ .next
++	ld hl, wMiscFlags
++	res BIT_TURNING, [hl]
+ 	ld hl, wNumBagItems
+ 	call AddItemToInventory
+ 	jr c, .roomAvailable
+ 	ld hl, CantCarryMoreText
+@@ -189,8 +203,11 @@ PlayerPCWithdraw:
+ 	call WaitForSoundToFinish
+ 	ld hl, WithdrewItemText
+ 	call PrintText
+ 	jp .loop
++.sortItems
++	callfar SortItems
++	jr .loop
+ 
+ PlayerPCToss:
+ 	xor a
+ 	ld [wCurrentMenuItem], a
+@@ -201,8 +218,10 @@ PlayerPCToss:
+ 	ld hl, NothingStoredText
+ 	call PrintText
+ 	jp PlayerPCMenu
+ .loop
++	ld hl, wMiscFlags
++	set BIT_TURNING, [hl]
+ 	ld hl, WhatToTossText
+ 	call PrintText
+ 	ld hl, wNumBoxItems
+ 	ld a, l
+@@ -215,8 +234,9 @@ PlayerPCToss:
+ 	ld [wListMenuID], a
+ 	push hl
+ 	call DisplayListMenuID
+ 	pop hl
++	jr nz, .sortItems
+ 	jp c, PlayerPCMenu
+ 	push hl
+ 	call IsKeyItem
+ 	pop hl
+@@ -236,10 +256,15 @@ PlayerPCToss:
+ 	pop hl
+ 	cp $ff
+ 	jp z, .loop
+ .next
++	ld hl, wMiscFlags
++	res BIT_TURNING, [hl]
+ 	call TossItem ; disallows tossing key items
+ 	jp .loop
++.sortItems
++	callfar SortItems
++	jr .loop
+ 
+ PlayersPCMenuEntries:
+ 	db   "WITHDRAW ITEM"
+ 	next "DEPOSIT ITEM"
+```
