@@ -375,7 +375,8 @@ index aa7d829f..c7a4f6e9 100644
 -	const BIT_TURNING              ; 2
 +	const BIT_TURNING              ; 2 Also if we're in a Mart menu Item Sorting's purpose
  	const BIT_USING_GENERIC_PC     ; 3
- 	const BIT_NO_SPRITE_UPDATES    ; 4
+-	const BIT_NO_SPRITE_UPDATES    ; 4
++	const BIT_NO_SPRITE_UPDATES    ; 4 Also if we're in the PC for Item Sorting's purpose
  	const BIT_NO_MENU_BUTTON_SOUND ; 5
  	const BIT_TRIED_PUSH_BOULDER   ; 6
 ```
@@ -405,6 +406,39 @@ index b280c711..21f1e20a 100644
 ```
 
 ```diff
+------------------------- engine/menus/players_pc.asm -------------------------
+index 402275b5..ad9e5d28 100644
+@@ -6,10 +6,11 @@ PlayerPC::
+ 	call SaveScreenTilesToBuffer1
+ 	xor a
+ 	ld [wBagSavedMenuItem], a
+ 	ld [wParentMenuItem], a
+-	ld a, [wMiscFlags]
+-	bit BIT_USING_GENERIC_PC, a
++	ld hl, wMiscFlags
++	bit BIT_USING_GENERIC_PC, [hl]
++	set BIT_NO_SPRITE_UPDATES, [hl]
+ 	jr nz, PlayerPCMenu
+ ; accessing it directly
+ 	ld a, SFX_TURN_ON_PC
+ 	call PlaySound
+@@ -62,10 +63,11 @@ PlayerPCMenu:
+ 	dec a
+ 	jp z, PlayerPCToss
+ 
+ ExitPlayerPC:
+-	ld a, [wMiscFlags]
+-	bit BIT_USING_GENERIC_PC, a
++	ld hl, [wMiscFlags]
++	bit BIT_USING_GENERIC_PC, [hl]
++	res BIT_NO_SPRITE_UPDATES, [hl]
+ 	jr nz, .next
+ ; accessing it directly
+ 	ld a, SFX_TURN_OFF_PC
+ 	call PlaySound
+```
+
+```diff
 ------------------------- engine/menus/swap_items.asm -------------------------
 index 6eaba3c4..180c1f6c 100644
 @@ -181,16 +181,35 @@ SortItems::
@@ -420,9 +454,9 @@ index 6eaba3c4..180c1f6c 100644
 -	; To keep things simple, we will just always display a textbox after sorting items in the overworld.
 +	ld hl, PokemonSellingGreetingText
 +	ld a, [wMiscFlags]
-+	bit BIT_TURNING, a
-+	jr nz, .done ; In mart
-+	bit BIT_USING_GENERIC_PC, a
++	bit BIT_TURNING, a  ; Is in Mart?
++	jr nz, .done
++	bit BIT_NO_SPRITE_UPDATES, a  ; Is in PC?
 +	jr z, .overworld
 +	ld a, [wParentMenuItem]
 +	and a
