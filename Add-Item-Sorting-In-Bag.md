@@ -1,24 +1,7 @@
 By devolov
 
 **Goal:** Allow sorting items in the bag by pressing Start button.  
-![sorting](https://github.com/pret/pokered/assets/36523934/dd243722-6471-44e5-b678-7a3e4b2c9bfd)
-
-
-```diff
-------------------------- constants/ram_constants.asm -------------------------
-index 756aaa68..aa7d829f 100644
-@@ -6,9 +6,9 @@
- ; wMiscFlags
- 	const_def
- 	const BIT_SEEN_BY_TRAINER      ; 0
- 	const BIT_BOULDER_DUST         ; 1
--	const BIT_TURNING              ; 2
-+	const BIT_TURNING              ; 2 Also using for if item sorting is allowed
- 	const BIT_USING_GENERIC_PC     ; 3
- 	const BIT_NO_SPRITE_UPDATES    ; 4
- 	const BIT_NO_MENU_BUTTON_SOUND ; 5
- 	const BIT_TRIED_PUSH_BOULDER   ; 6
-```
+![bagsorting](https://github.com/user-attachments/assets/2bf6891e-a176-43b4-9ab9-893ab53438c6)
 
 ```diff
 ------------------------------ home/list_menu.asm ------------------------------
@@ -28,13 +11,8 @@ index 77e75012..db84931d 100644
  	ld [wTopMenuItemY], a
  	ld a, 5
  	ld [wTopMenuItemX], a
-+	ld a, [[wMiscFlags]]
-+	ld b, a
-	ld a, A_BUTTON | B_BUTTON | SELECT
-+	bit BIT_TURNING, b
-+	jr z, .noSortingOption
-+	or a, START
-+.noSortingOption
+-	ld a, A_BUTTON | B_BUTTON | SELECT
++	ld a, A_BUTTON | B_BUTTON | SELECT | START
  	ld [wMenuWatchedKeys], a
  	ld c, 10
  	call DelayFrames
@@ -45,92 +23,42 @@ index 77e75012..db84931d 100644
  	bit BIT_SELECT, a
  	jp nz, HandleItemListSwapping ; if so, allow the player to swap menu entries
 +	bit BIT_START, a
-+	jp nz,.sortItems ; if so, allow the player to swap menu entries
++	jp nz, SortItems
  	ld b, a
  	bit BIT_D_DOWN, b
  	ld hl, wListScrollOffset
  	jr z, .upPressed
-@@ -190,8 +192,12 @@ DisplayListMenuIDLoop::
- 	and a
- 	jp z, DisplayListMenuIDLoop
- 	dec [hl]
- 	jp DisplayListMenuIDLoop
-+.sortItems
-+	rra ; Sets the zero flag to 0 so the sorting function will happen
-+	rla
-+	jp BankswitchBack
- 
- DisplayChooseQuantityMenu::
- ; text box dimensions/coordinates for just quantity
- 	hlcoord 15, 9
-```
-
-```diff
------------------------ engine/menus/start_sub_menus.asm -----------------------
-index 7dfb7dc3..1565c9c3 100644
-@@ -306,8 +306,10 @@ StartMenu_Item::
- 	ld hl, CannotUseItemsHereText
- 	call PrintText
- 	jr .exitMenu
- .notInCableClubRoom
-+	ld hl, wMiscFlags
-+	set BIT_TURNING, [hl]
- 	ld bc, wNumBagItems
- 	ld hl, wListPointer
- 	ld a, c
- 	ld [hli], a
-@@ -318,12 +320,15 @@ StartMenu_Item::
- 	ld [wListMenuID], a
- 	ld a, [wBagSavedMenuItem]
- 	ld [wCurrentMenuItem], a
- 	call DisplayListMenuID
-+	jp nz, .sortItems
- 	ld a, [wCurrentMenuItem]
- 	ld [wBagSavedMenuItem], a
- 	jr nc, .choseItem
- .exitMenu
-+	ld hl, wMiscFlags
-+	res BIT_TURNING, [hl]
- 	call LoadScreenTilesFromBuffer2 ; restore saved screen
- 	call LoadTextBoxTilePatterns
- 	call UpdateSprites
- 	jp RedisplayStartMenu
-@@ -436,8 +438,11 @@ StartMenu_Item::
- 	ld hl, wNumBagItems
- 	call TossItem
- .tossZeroItems
- 	jp ItemMenuLoop
-+.sortItems
-+	callfar SortItems
-+	jp ItemMenuLoop
- 
- CannotUseItemsHereText:
- 	text_far _CannotUseItemsHereText
- 	text_end
 ```
 
 ```diff
 ------------------------- engine/menus/swap_items.asm -------------------------
-index 2d506ce2..64e4acb6 100644
-@@ -146,4 +146,254 @@ HandleItemListSwapping::
+index 2d506ce2..4707ed20 100644
+@@ -146,4 +146,308 @@ HandleItemListSwapping::
  	ld [wMenuItemToSwap], a ; 0 means no item is currently being swapped
  	pop de
  	pop hl
  	jp DisplayListMenuIDLoop
 +
 +SortItems::
++	ld a, [wListMenuID]
++	cp ITEMLISTMENU
++	jp nz, DisplayListMenuIDLoop ; only rearrange item list menus
 +	push hl
 +	push bc
 +	ld hl, SortItemsText ; Display the text to ask to sort
 +	call PrintText
-+	call YesNoChoice
++	hlcoord 14, 7
++	lb bc, 8, 15
++	ld a, TWO_OPTION_MENU
++	ld [wTextBoxID], a
++	call DisplayTextBoxID ; Used for Yes/Nop without affecting Buffer1 or 2
 +	ld a, [wCurrentMenuItem]
 +	and a
 +	jp z, .beginSorting ; If yes
-+	jr .done
++	jr .cleanWindow
 +.finishedSwapping
 +	ld a, [hSwapTemp] ; If not 0, then a swap of items did occur
-+	cp 0
++	and a
 +	jr z, .nothingSorted
 +	ld hl, SortComplete
 +	jr .printResultText
@@ -138,11 +66,43 @@ index 2d506ce2..64e4acb6 100644
 +	ld hl, NothingToSort
 +.printResultText
 +	call PrintText
++.cleanWindow
++	ld a, LIST_MENU_BOX
++	ld [wTextBoxID], a
++	ld hl, EmptyString
++	ld a, [wIsInBattle]
++	and a
++	jr nz, .done ; In battle
++	ld hl, WhatDoYouWantText  
++	; This is the hackiest part. It will print the text "What do you want to do?",
++	; even when the ideal scenerio is to show no textbox in the overwold, and a mildly different
++	; message in the PC. but to clean up the overworld, LoadScreenTilesFromBuffer2 would need to be used,
++	; but that would not work for the PC, so then PC tracking is needed.
++	; To keep things simple, we will just always display a textbox after sorting items in the overworld.
 +.done
++	call PrintText
++	ld a, ITEMLISTMENU
++	ld [wListMenuID], a
++	ld a, 1 ; max menu item ID is 1 if the list has less than 2 entries
++	ld [wMenuWatchMovingOutOfBounds], a
++	ld a, [wListCount]
++	cp 2 ; does the list have less than 2 entries?
++	jr c, .setMenuVariables
++	ld a, 2 ; max menu item ID is 2 if the list has at least 2 entries
++.setMenuVariables
++	ld [wMaxMenuItem], a
++	ld a, 4
++	ld [wTopMenuItemY], a
++	ld a, 5
++	ld [wTopMenuItemX], a
++	ld a, [wMiscFlags]
++	ld b, a
++	ld a, A_BUTTON | B_BUTTON | SELECT | START
++	ld [wMenuWatchedKeys], a
 +	xor a ; Zeroes a
 +	pop bc
 +	pop hl
-+	ret
++	jp DisplayListMenuIDLoop
 +.beginSorting
 +	xor a
 +	ld [hSwapTemp], a ; 1 if something in the bag got sorted
@@ -177,7 +137,7 @@ index 2d506ce2..64e4acb6 100644
 +	inc hl ; Resets hl to start at the beginning of the bag
 +	ld a, b
 +	cp -1 ; Check if we got through all of the items, to the last one
-+	jr z, .finishedSwapping
++	jp z, .finishedSwapping
 +	jr .loopCurrItemInBag
 +.hasItem ; c contains where to swap to relative to the start of wBagItems
 +		 ; hl contains where the item to swap is absolute.
@@ -232,6 +192,7 @@ index 2d506ce2..64e4acb6 100644
 +
 +NothingToSort::
 +	text_far _NothingToSort
++EmptyString::
 +	db "@"
 +
 +ItemSortList::
@@ -380,170 +341,128 @@ index 2d506ce2..64e4acb6 100644
 +	db HM01 + 2
 +	db HM01 + 3
 +	db HM01 + 4
-+	db -1 ; end
++	db -1
+```
+
+# Removing The Window After Sorting
+
+You may notice the following lines in the sorting code:
+```
+; This is the hackiest part. It will print the text "What do you want to do?",
+; even when the ideal scenerio is to show no textbox in the overwold, and a mildly different
+; message in the PC. but to clean up the overworld, LoadScreenTilesFromBuffer2 would need to be used,
+; but that would not work for the PC, so then PC tracking is needed.
+; To keep things simple, we will just always display a textbox after sorting items in the overworld.
+```
+
+This is due to there being four places where the item menu can be called, and the way to handle leaving the message differs between the locations.
+The locations are:
+1. From the Start Menu.
+2. From the PC.
+3. In the Battle Menu.
+4. In the Mart when selling an item.
+
+It's less one-size-fits-all, but if you'd like each of those to appear the same way as before sorting started, you can make the following changes to the above code.
+
+```diff
+------------------------- constants/ram_constants.asm -------------------------
+index aa7d829f..c7a4f6e9 100644
+@@ -6,9 +6,9 @@
+ ; wMiscFlags
+ 	const_def
+ 	const BIT_SEEN_BY_TRAINER      ; 0
+ 	const BIT_BOULDER_DUST         ; 1
+-	const BIT_TURNING              ; 2
++	const BIT_TURNING              ; 2 Also if we're in a Mart menu Item Sorting's purpose
+ 	const BIT_USING_GENERIC_PC     ; 3
+ 	const BIT_NO_SPRITE_UPDATES    ; 4
+ 	const BIT_NO_MENU_BUTTON_SOUND ; 5
+ 	const BIT_TRIED_PUSH_BOULDER   ; 6
 ```
 
 ```diff
------------------------------ data/text/text_4.asm -----------------------------
-index 39c7ab91..fc673e4b 100644
-@@ -228,4 +228,19 @@ ENDC
- 	para "Please contact"
- 	line "your friend and"
- 	cont "come again!"
- 	done
-+
-+_SortItemsText::
-+	text "Would you like to"
-+	next "sort items?"
-+	done
-+
-+_SortComplete::
-+	text "Sorting is"
-+	next "complete!"
-+	prompt
-+
-+_NothingToSort::
-+	text "There are no items"
-+	next "to sort."
-+	prompt
+-------------------------- engine/events/pokemart.asm --------------------------
+index b280c711..21f1e20a 100644
+@@ -1,5 +1,7 @@
+ DisplayPokemartDialogue_::
++	ld hl, wMiscFlags
++	set BIT_TURNING, [hl]
+ 	ld a, [wListScrollOffset]
+ 	ld [wSavedListScrollOffset], a
+ 	call UpdateSprites
+ 	xor a
+@@ -217,8 +219,10 @@ DisplayPokemartDialogue_::
+ 	ld hl, PokemartItemBagFullText
+ 	call PrintText
+ 	jr .returnToMainPokemartMenu
+ .done
++	ld hl, wMiscFlags
++	res BIT_TURNING, [hl]
+ 	ld hl, PokemartThankYouText
+ 	call PrintText
+ 	ld a, 1
+ 	ld [wUpdateSpritesEnabled], a
 ```
 
 ```diff
-------------------------- engine/menus/players_pc.asm -------------------------
-index 402275b5..55610744 100644
-@@ -72,8 +72,9 @@ ExitPlayerPC:
- 	call WaitForSoundToFinish
- .next
- 	ld hl, wMiscFlags
- 	res BIT_NO_MENU_BUTTON_SOUND, [hl]
-+	res BIT_TURNING, [hl]
- 	call LoadScreenTilesFromBuffer2
- 	xor a
- 	ld [wListScrollOffset], a
- 	ld [wBagSavedMenuItem], a
-@@ -93,8 +94,10 @@ PlayerPCDeposit:
- 	ld hl, NothingToDepositText
+------------------------- engine/menus/swap_items.asm -------------------------
+index 6eaba3c4..180c1f6c 100644
+@@ -181,16 +181,35 @@ SortItems::
+ 	ld hl, EmptyString
+ 	ld a, [wIsInBattle]
+ 	and a
+ 	jr nz, .done ; In battle
+-	ld hl, WhatDoYouWantText  
+-	; This is the hackiest part. It will print the text "What do you want to do?",
+-	; even when the ideal scenerio is to show no textbox in the overwold, and a mildly different
+-	; message in the PC. but to clean up the overworld, LoadScreenTilesFromBuffer2 would need to be used,
+-	; but that would not work for the PC, so then PC tracking is needed.
+-	; To keep things simple, we will just always display a textbox after sorting items in the overworld.
++	ld hl, PokemonSellingGreetingText
++	ld a, [wMiscFlags]
++	bit BIT_TURNING, a
++	jr nz, .done ; In mart
++	bit BIT_USING_GENERIC_PC, a
++	jr z, .overworld
++	ld a, [wParentMenuItem]
++	and a
++	ld hl, WhatToWithdrawText
++	jr z, .done
++	ld hl, WhatToDepositText
++	dec a
++	jr z, .done
++	ld hl, WhatToTossText
++	dec a
++	jr z, .done
++	ld hl, EmptyString
++	jr .done
++.overworld
++	call LoadScreenTilesFromBuffer2  ; Reloads the overworld
++	call DisplayTextBoxID ; draw the menu text box
++	call UpdateSprites ; disable sprites behind the text box
++	jr .displayListMenuIDPostSwap
+ .done
  	call PrintText
- 	jp PlayerPCMenu
- .loop
-+	ld hl, wMiscFlags
-+	set BIT_TURNING, [hl]
- 	ld hl, WhatToDepositText
- 	call PrintText
- 	ld hl, wNumBagItems
- 	ld a, l
-@@ -105,8 +108,9 @@ PlayerPCDeposit:
- 	ld [wPrintItemPrices], a
++.displayListMenuIDPostSwap  ; Very similar to the latter-half of displayListMenuID
++							; but without the frame delay at the end.
  	ld a, ITEMLISTMENU
  	ld [wListMenuID], a
- 	call DisplayListMenuID
-+	jr nz, .sortItems
- 	jp c, PlayerPCMenu
- 	call IsKeyItem
- 	ld a, 1
- 	ld [wItemQuantity], a
-@@ -119,8 +123,10 @@ PlayerPCDeposit:
- 	call DisplayChooseQuantityMenu
- 	cp $ff
- 	jp z, .loop
- .next
-+	ld hl, wMiscFlags
-+	res BIT_TURNING, [hl]
- 	ld hl, wNumBoxItems
- 	call AddItemToInventory
- 	jr c, .roomAvailable
- 	ld hl, NoRoomToStoreText
-@@ -135,8 +141,11 @@ PlayerPCDeposit:
- 	call WaitForSoundToFinish
- 	ld hl, ItemWasStoredText
- 	call PrintText
- 	jp .loop
-+.sortItems
-+	callfar SortItems
-+	jr .loop
- 
- PlayerPCWithdraw:
- 	xor a
- 	ld [wCurrentMenuItem], a
-@@ -147,8 +156,10 @@ PlayerPCWithdraw:
- 	ld hl, NothingStoredText
- 	call PrintText
- 	jp PlayerPCMenu
- .loop
-+	ld hl, wMiscFlags
-+	set BIT_TURNING, [hl]
- 	ld hl, WhatToWithdrawText
- 	call PrintText
- 	ld hl, wNumBoxItems
- 	ld a, l
-@@ -159,8 +170,9 @@ PlayerPCWithdraw:
- 	ld [wPrintItemPrices], a
- 	ld a, ITEMLISTMENU
- 	ld [wListMenuID], a
- 	call DisplayListMenuID
-+	jr nz, .sortItems
- 	jp c, PlayerPCMenu
- 	call IsKeyItem
- 	ld a, 1
- 	ld [wItemQuantity], a
-@@ -173,8 +185,10 @@ PlayerPCWithdraw:
- 	call DisplayChooseQuantityMenu
- 	cp $ff
- 	jp z, .loop
- .next
-+	ld hl, wMiscFlags
-+	res BIT_TURNING, [hl]
- 	ld hl, wNumBagItems
- 	call AddItemToInventory
- 	jr c, .roomAvailable
- 	ld hl, CantCarryMoreText
-@@ -189,8 +203,11 @@ PlayerPCWithdraw:
- 	call WaitForSoundToFinish
- 	ld hl, WithdrewItemText
- 	call PrintText
- 	jp .loop
-+.sortItems
-+	callfar SortItems
-+	jr .loop
- 
- PlayerPCToss:
- 	xor a
- 	ld [wCurrentMenuItem], a
-@@ -201,8 +218,10 @@ PlayerPCToss:
- 	ld hl, NothingStoredText
- 	call PrintText
- 	jp PlayerPCMenu
- .loop
-+	ld hl, wMiscFlags
-+	set BIT_TURNING, [hl]
- 	ld hl, WhatToTossText
- 	call PrintText
- 	ld hl, wNumBoxItems
- 	ld a, l
-@@ -215,8 +234,9 @@ PlayerPCToss:
- 	ld [wListMenuID], a
- 	push hl
- 	call DisplayListMenuID
- 	pop hl
-+	jr nz, .sortItems
- 	jp c, PlayerPCMenu
- 	push hl
- 	call IsKeyItem
- 	pop hl
-@@ -236,10 +256,15 @@ PlayerPCToss:
- 	pop hl
- 	cp $ff
- 	jp z, .loop
- .next
-+	ld hl, wMiscFlags
-+	res BIT_TURNING, [hl]
- 	call TossItem ; disallows tossing key items
- 	jp .loop
-+.sortItems
-+	callfar SortItems
-+	jr .loop
- 
- PlayersPCMenuEntries:
- 	db   "WITHDRAW ITEM"
- 	next "DEPOSIT ITEM"
+ 	ld a, 1 ; max menu item ID is 1 if the list has less than 2 entries
+ 	ld [wMenuWatchMovingOutOfBounds], a
 ```
+
+And that's it!  
+This has been tested on all menus that call `DisplayListMenuID` with `ITEMLISTMENU`. Tests of each are shown below.
+If you run into any issues, please message me on Discord.
+
+## From the Start Menu.   
+![overworld](https://github.com/user-attachments/assets/1aec3986-d45b-4c5c-b80b-bad4fe8cc22b)
+
+## From the PC.
+![pc](https://github.com/user-attachments/assets/ff4bfc74-061d-4681-8300-8f559d5e1013)
+
+## In the Battle Menu.
+![battle](https://github.com/user-attachments/assets/7bf9f88c-867a-4f66-8293-f3b8314d2e56)
+
+## In the Mart when selling an item.
+![mart](https://github.com/user-attachments/assets/450bb173-03aa-4776-8d8d-2431ad967c6f)
