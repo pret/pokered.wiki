@@ -27,8 +27,8 @@ This design flaw prevents you from using more than 128 move effects.
      jr z, .next1
      ld a, [wEnemyMoveEffect]
  .next1
-     dec a
--    add a
+     dec a ; subtract 1, there is no special effect for 00
+-    add a ; x2, 16bit pointers
 -    ld hl, MoveEffectPointerTable
 -    ld b, 0
 -    ld c, a
@@ -40,7 +40,7 @@ This design flaw prevents you from using more than 128 move effects.
      ld a, [hli]
      ld h, [hl]
      ld l, a
-     jp hl
+     jp hl ; jump to special effect handler
 ```
 
 
