@@ -77,6 +77,7 @@ Here's all we have so far:
 - [Increase the total amount of money that can be won from trainer battles](https://github.com/pret/pokered/wiki/Increase-the-total-amount-of-money-that-can-be-won-from-trainer-battles)
 - [Adding hard mode](https://github.com/pret/pokered/wiki/Adding-hard-mode)
 - [Improve the Catching System](https://github.com/pret/pokered/wiki/Improved-Catching-System)
+- [Increase Bag Space](https://github.com/pret/pokered/wiki/Increase-Bag-Space)
 
 ## Features from different generations
 - [Running Shoes](https://github.com/pret/pokered/wiki/Running-Shoes)
