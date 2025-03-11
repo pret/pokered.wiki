@@ -5,8 +5,9 @@ All credit goes to Vortiene for showing me how to do this!
 **constants/menu_constants.asm**
 ```
 -       DEF BAG_ITEM_CAPACITY EQU 20
-+       DEF BAG_ITEM_CAPACITY EQU 20
-        DEF PC_ITEM_CAPACITY  EQU 50
+TO
+
++       DEF BAG_ITEM_CAPACITY EQU 50
 ```
 
 Go to Wram and down to line 1750 and make the following changes
