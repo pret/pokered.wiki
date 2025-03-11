@@ -28,12 +28,12 @@ Now still in Wram go further down to line 1827 and make the following changes
 +  ds 128
 
 +NEXTU
-+wNumBagItems:: db
-+; item, quantity
-+wBagItems:: ds BAG_ITEM_CAPACITY * 2 + 1 ; now holds 50 items
-+;;;;
-+; 26 bytes left to use
-+ENDU
-+;;;;;;;;;;
++  wNumBagItems:: db
++  ; item, quantity
++  wBagItems:: ds BAG_ITEM_CAPACITY * 2 + 1 ; now holds 50 items
++  ;;;;
++  ; 26 bytes left to use
++  ENDU
++  ;;;;;;;;;;
 ```
 Same equation as above applies: NUM ITEM X 2 + 1 (50 X 2 + 1) = 101 + the byte for NumBagItems (1) which equals 102.  128-102 = 26 bytes of free space left.
