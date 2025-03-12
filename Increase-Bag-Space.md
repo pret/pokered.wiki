@@ -2,15 +2,20 @@ This increases Bag Space from original 20 limit to 50.
 
 All credit goes to Vortiene for showing me how to do this!
 
+First we need to find where the bag capacity is located. Menu Constants will show both item and pc capacity at the top of the page.
+
 **constants/menu_constants.asm**
 ```
 -       DEF BAG_ITEM_CAPACITY EQU 20
+
 TO
 
 +       DEF BAG_ITEM_CAPACITY EQU 50
 ```
+We are changing the 20 to 50 because we want the Item bag to be able to carry 50 items now instead of 20.
 
-Go to Wram and down to line 1750 and make the following changes
+
+Next step is to go to Wram and down to line 1750 and make the following changes
 **ram/wram.asm**
 ```
 -       wNumBagItems:: db
@@ -20,9 +25,13 @@ Go to Wram and down to line 1750 and make the following changes
 TO
 +	ds 42
 ```
-The reason we make this ds 42 is bag space equation is NUM ITEM X 2 + 1 (20 X 2 + 1) = 41 + the byte for NumBagItems (1) which equals 42
+The reason we make this ds 42 is bag space equation is NUM ITEM X 2 + 1 (20 bag space itemsX 2 + 1) = 41 + the byte for NumBagItems (1) which equals 42. Since we need to move it, we add 42 bytes of free space back to this location.
 
-Now still in Wram go further down to line 1827 and make the following changes
+But we have to move those wram bytes elsewhere…
+
+ To increase bag space to any bigger size, we need to find a bigger wram byte space. Fortunately there is a section with 128 byes of free space.
+
+Look at line 1827 and make the following changes
 **ram/wram.asm**
 ``` 
 -       ds 128
@@ -42,4 +51,8 @@ Now still in Wram go further down to line 1827 and make the following changes
 +       ENDU
 +       ;;;;;;;;;;
 ```
-Same equation as above applies: NUM ITEM X 2 + 1 (50 X 2 + 1) = 101 + the byte for NumBagItems (1) which equals 102.  128-102 = 26 bytes of free space left.
+
+We are dedicating a portion of the unused big space by moving the bag space wram bytes to this location. 
+
+
+The Same equation as above applies: NUM ITEM X 2 + 1 (50 bag space items X 2 + 1) = 101 bytes needed + the byte for NumBagItems (1) which equals 102 bytes.  128-102 = 26 bytes of free space left to use for other new additions.
