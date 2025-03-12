@@ -56,3 +56,9 @@ We are dedicating a portion of the unused big space by moving the bag space wram
 
 
 The Same equation as above applies: NUM ITEM X 2 + 1 (50 bag space items X 2 + 1) = 101 bytes needed + the byte for NumBagItems (1) which equals 102 bytes.  128-102 = 26 bytes of free space left to use for other new additions.
+
+*** Note doing this will alter save compatibility. All current items will be removed from bag or replaced by glitch items. If you want to keep your current save file, I suggest putting your important items in the PC first. Once you purchase a new item the bag space glitch items will disappear.
+
+Also using a save editor like PKHEX will not work if you try to add items to your bag. If you must use a save editor. You can add items to your PC and withdraw them and put them in your bag that way.
+
+I have tried it for the sake of this tutorial but use at your own risk!***
