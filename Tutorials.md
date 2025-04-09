@@ -94,6 +94,7 @@ Here's all we have so far:
 - [Gen 2-style start menu item descriptions](https://github.com/pret/pokered/wiki/Menu-account)
 - [In-battle EXP bar](https://github.com/pret/pokered/wiki/In%E2%80%90battle-EXP-bar)
 - [Gen 7+ critical hit chance mechanic](https://github.com/pret/pokered/wiki/Gen-7--critical-hit-chance-mechanic)
+- [Enemy Pokémon Use PP](https://github.com/pret/pokered/wiki/Enemy-Pok%C3%A9mon-Use-PP)
 
 ## Removing features
 - [Remove Artificial Save Delay](https://github.com/pret/pokered/wiki/Remove-Artificial-Save-Delay)
