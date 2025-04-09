@@ -1,5 +1,3 @@
-# Enemy Pokémon Use PP
-
 ## Introduction
 
 If you are reading this, you likely already know that enemy Pokémon never run out of PP in generation one.
