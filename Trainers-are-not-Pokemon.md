@@ -72,7 +72,7 @@ Next, open the file [engine/battle/core.asm](https://github.com/pret/pokered/blo
 ...
 ```
 
-Head own down about 200 lines or so and make this change:
+Head on down about 200 lines or so and make this change:
 ```diff
 ...
 HandlePlayerBlackOut:
