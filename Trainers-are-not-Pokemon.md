@@ -83,7 +83,7 @@ HandlePlayerBlackOut:
 	jr z, .notRival1Battle
 ...
 ```
-Continue down to `InitBattleCommon` which is around line 6780 and make these changes:
+Continue down to `InitBattleCommon` which is around line 6800 and make these changes:
 ```diff
 ...
 InitBattleCommon:
