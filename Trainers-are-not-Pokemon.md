@@ -122,7 +122,7 @@ We use the variable `wWasTrainerBattle` to determine if we should remove the spr
 ```diff
 ...
 	ld hl, wMiscFlags
-	res 0, [hl] ; player is no longer engaged by any trainer
+	res BIT_SEEN_BY_TRAINER, [hl] ; player is no longer engaged by any trainer
 	ld a, [wIsInBattle]
 	cp $ff
 -	jp z, ResetButtonPressedAndMapScript
