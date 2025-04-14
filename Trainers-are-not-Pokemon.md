@@ -49,7 +49,7 @@ GetBattleTransitionID_WildOrTrainer:
 +	ld a, [wIsTrainerBattle]
 +	and a
 +	jr nz, .trainer
-	res 0, c
+	res BIT_TRAINER_BATTLE_TRANSITION, c
 	ret
 ...
 ```
