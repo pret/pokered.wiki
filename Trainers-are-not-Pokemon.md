@@ -80,7 +80,7 @@ HandlePlayerBlackOut:
 +	ld [wIsTrainerBattle], a
 	ld a, [wLinkState]
 	cp LINK_STATE_BATTLING
-	jr z, .notSony1Battle
+	jr z, .notRival1Battle
 ...
 ```
 Continue down to `InitBattleCommon` which is around line 6780 and make these changes:
