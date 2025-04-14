@@ -8,7 +8,7 @@ Open up [ram/wram.asm](https://github.com/pret/pokered/blob/master/ram/wram.asm)
 ...
 wPseudoItemID:: db
 
-wUnusedD153:: db
+wUnusedAlreadyOwnedFlag:: db
 
 -	ds 2
 +wIsTrainerBattle:: db
