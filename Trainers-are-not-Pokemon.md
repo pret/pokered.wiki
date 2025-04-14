@@ -121,8 +121,8 @@ This subroutine will remove any non-trainer sprite from the overworld; for examp
 We use the variable `wWasTrainerBattle` to determine if we should remove the sprite; that is, if the last fight was a trainer fight, then the value stored in `wWasTrainerBattle` should be non-zero.
 ```diff
 ...
-	ld hl, wFlags_0xcd60
-	res 0, [hl]                  ; player is no longer engaged by any trainer
+	ld hl, wMiscFlags
+	res 0, [hl] ; player is no longer engaged by any trainer
 	ld a, [wIsInBattle]
 	cp $ff
 -	jp z, ResetButtonPressedAndMapScript
