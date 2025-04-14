@@ -35,8 +35,8 @@ Open [audio/play_battle_music.asm](https://github.com/pret/pokered/blob/master/a
 +	and a
 +	jr z, .wildBattle
 +	ld a, [wCurOpponent]
-        cp OPP_RIVAL3
-        jr z, .finalBattle
+	cp OPP_RIVAL3
+	jr z, .finalBattle
 ...
 ```
 Next open up [engine/battle/battle_transitions.asm](https://github.com/pret/pokered/blob/master/engine/battle/battle_transitions.asm#L84) and make this change:
