@@ -259,62 +259,62 @@ OaksLabRivalEndBattleScript:
 Then, [scripts/Route22.asm](https://github.com/pret/pokered/blob/master/scripts/Route22.asm#L32):
 ```diff
 Route22GetRivalTrainerNoByStarterScript:
-        ld a, [wRivalStarter]
-        ld b, a
+	ld a, [wRivalStarter]
+	ld b, a
 .next_trainer_no
-        ld a, [hli]
-        cp b
-        jr z, .got_trainer_no
-        inc hl
-        jr .next_trainer_no
+	ld a, [hli]
+	cp b
+	jr z, .got_trainer_no
+	inc hl
+	jr .next_trainer_no
 .got_trainer_no
-        ld a, [hl]
-        ld [wTrainerNo], a
-+       ld a, 1
-+       ld [wIsTrainerBattle], a
-        ret
+	ld a, [hl]
+	ld [wTrainerNo], a
++	ld a, 1
++	ld [wIsTrainerBattle], a
+	ret
 ```
 Head down a bit further and add:
 ```diff
 Route22Rival1AfterBattleScript:
-        ld a, [wIsInBattle]
-        cp $ff
-        jp z, Route22SetDefaultScript
-+       xor a
-+       ld [wIsTrainerBattle], a
-        ld a, [wSpritePlayerStateData1FacingDirection]
-        and a ; cp SPRITE_FACING_DOWN
+	ld a, [wIsInBattle]
+	cp $ff
+	jp z, Route22SetDefaultScript
++	xor a
++	ld [wIsTrainerBattle], a
+	ld a, [wSpritePlayerStateData1FacingDirection]
+	and a ; cp SPRITE_FACING_DOWN
 ...
 ```
 and further down to add:
 ```diff
 Route22Rival2AfterBattleScript:
-        ld a, [wIsInBattle]
-        cp $ff
-        jp z, Route22SetDefaultScript
-+       xor a
-+       ld [wIsTrainerBattle], a
-        ld a, ROUTE22_RIVAL2
-        ldh [hSpriteIndex], a
+	ld a, [wIsInBattle]
+	cp $ff
+	jp z, Route22SetDefaultScript
++	xor a
++	ld [wIsTrainerBattle], a
+	ld a, ROUTE22_RIVAL2
+	ldh [hSpriteIndex], a
 ...
 ```
 And lastly for Route 22,
 ```diff
 Route22GetRivalTrainerNoByStarterScript:
-        ld a, [wRivalStarter]
-        ld b, a
+	ld a, [wRivalStarter]
+	ld b, a
 .next_trainer_no
-        ld a, [hli]
-        cp b
-        jr z, .got_trainer_no
-        inc hl
-        jr .next_trainer_no
+	ld a, [hli]
+	cp b
+	jr z, .got_trainer_no
+	inc hl
+	jr .next_trainer_no
 .got_trainer_no
-        ld a, [hl]
-        ld [wTrainerNo], a
-+       ld a, 1
-+       ld [wIsTrainerBattle], a
-        ret
+	ld a, [hl]
+	ld [wTrainerNo], a
++	ld a, 1
++	ld [wIsTrainerBattle], a
+	ret
 ```
 
 ### Cerulean City
