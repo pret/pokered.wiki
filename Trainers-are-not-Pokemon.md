@@ -298,24 +298,6 @@ Route22Rival2AfterBattleScript:
 	ldh [hSpriteIndex], a
 ...
 ```
-And lastly for Route 22,
-```diff
-Route22GetRivalTrainerNoByStarterScript:
-	ld a, [wRivalStarter]
-	ld b, a
-.next_trainer_no
-	ld a, [hli]
-	cp b
-	jr z, .got_trainer_no
-	inc hl
-	jr .next_trainer_no
-.got_trainer_no
-	ld a, [hl]
-	ld [wTrainerNo], a
-+	ld a, 1
-+	ld [wIsTrainerBattle], a
-	ret
-```
 
 ### Cerulean City
 Afterwards, modify [scripts/CeruleanCity.asm](https://github.com/pret/pokered/blob/master/scripts/CeruleanCity.asm#L157):
