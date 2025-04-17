@@ -248,10 +248,10 @@ OaksLabRivalStartBattleScript:
 
 ...
 OaksLabRivalEndBattleScript:
-+       xor a
-+       ld [wIsTrainerBattle], a
-        ld a, D_RIGHT | D_LEFT | D_UP | D_DOWN
-        ld [wJoyIgnore], a
++	xor a
++	ld [wIsTrainerBattle], a
+	ld a, D_RIGHT | D_LEFT | D_UP | D_DOWN
+	ld [wJoyIgnore], a
 ...
 ```
 
