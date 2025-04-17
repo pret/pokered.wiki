@@ -235,8 +235,8 @@ Finally, we need to modify all the scripts which handle the Rival fights. This i
 Start with [scripts/OaksLab.asm](https://github.com/pret/pokered/blob/master/scripts/OaksLab.asm#L378) and modify `OaksLabRivalStartBattleScript:` and `OaksLabRivalEndBattleScript:`
 ```diff
 OaksLabRivalStartBattleScript:
- 	ld a, [wd730]
- 	bit 0, a
+ 	ld a, [wStatusFlags5]
+ 	bit BIT_SCRIPTED_NPC_MOVEMENT, a
  	ret nz
  
  	; define which team rival uses, and fight it
