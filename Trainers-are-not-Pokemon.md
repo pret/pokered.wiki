@@ -415,7 +415,7 @@ And finally [scripts/ChampionsRoom.asm](https://github.com/pret/pokered/blob/mas
  
  	xor a
  	ldh [hJoyHeld], a
- 	ld a, $3
+ 	ld a, SCRIPT_CHAMPIONSROOM_RIVAL_DEFEATED
  	ld [wChampionsRoomCurScript], a
  	ret
  
