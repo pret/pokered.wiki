@@ -153,9 +153,9 @@ We use the variable `wWasTrainerBattle` to determine if we should remove the spr
  .skipRemoveSprite
 +	xor a
 +	ld [wWasTrainerBattle], a
- 	ld hl, wd730
- 	bit 4, [hl]
- 	res 4, [hl]
+ 	ld hl, wStatusFlags5
+ 	bit BIT_UNKNOWN_5_4, [hl]
+ 	res BIT_UNKNOWN_5_4, [hl]
  	ret nz
 -
 -ResetButtonPressedAndMapScript::
