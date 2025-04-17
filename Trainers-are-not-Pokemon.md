@@ -171,7 +171,7 @@ We use the variable `wWasTrainerBattle` to determine if we should remove the spr
  	ret
 ...
 ```
-Head down a bit further to around and modify `InitBattleEnemyParameters`:
+Head down a bit further to around line 240 and modify `InitBattleEnemyParameters`:
 ```diff
 ...
 InitBattleEnemyParameters::
