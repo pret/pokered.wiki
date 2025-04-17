@@ -376,9 +376,9 @@ And down a bit further:
  .done
  	ld [wTrainerNo], a
  
-+       ld a, 1
++	ld a, 1
 +	ld [wIsTrainerBattle], a
-        ld a, SCRIPT_POKEMONTOWER2F_DEFEATED_RIVAL
+	ld a, SCRIPT_POKEMONTOWER2F_DEFEATED_RIVAL
  	ld [wPokemonTower2FCurScript], a
 ...
 ```
