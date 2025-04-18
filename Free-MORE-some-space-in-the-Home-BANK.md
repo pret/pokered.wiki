@@ -159,23 +159,43 @@ IndigoTradeNurseText:
 
 ***
 
-# Free even MORE space by moving CalcStat
+# Free even MORE space by moving CalcStats
 
 By ZetaPhoenix with the help of Vortiene and Engezerstorung.
 
 [home\move_mon.asm](https://github.com/pret/pokered/blob/master/home/move_mon.asm)
 
-`CalcStat`
+`CalcStats`
 
 ```diff
+...
+; calculates all 5 stats of current mon and writes them to [de]
+CalcStats::
++	homecall _CalcStats
+-	ld c, $0
+-.statsLoop
+-	inc c
+-	call CalcStat
+-	ldh a, [hMultiplicand+1]
+-	ld [de], a
+-	inc de
+-	ldh a, [hMultiplicand+2]
+-	ld [de], a
+-	inc de
+-	ld a, c
+-	cp NUM_STATS
+-	jr nz, .statsLoop
+	ret
+
 ; calculates stat c of current mon
 ; c: stat to calc (HP=1,Atk=2,Def=3,Spd=4,Spc=5)
 ; b: consider stat exp?
 ; hl: base ptr to stat exp values ([hl + 2*c - 1] and [hl + 2*c])
 CalcStat::
-	push hl
-	push de
-	push bc
++	homecall _CalcStat
+-	push hl
+-	push de
+-	push bc
 -	ld a, b
 -	ld d, a
 -	push hl
@@ -346,18 +366,37 @@ CalcStat::
 -	ld a, LOW(MAX_STAT_VALUE)
 -	ldh [hMultiplicand+2], a
 -.noOverflow
-+	homecall _CalcStat
-	pop bc
-	pop de
-	pop hl
+-	pop bc
+-	pop de
+-	pop hl
 	ret
+...
 ```
-Make a new file called "calc_stat.asm" in engine\pokemon
+Make a new file called "calc_stats.asm" in engine\pokemon
 
-`engine\pokemon\calc_stat.asm`
+`engine\pokemon\calc_stats.asm`
 
 ```
+_CalcStats::
+	ld c, $0
+.statsLoop
+	inc c
+	call _CalcStat
+	ldh a, [hMultiplicand+1]
+	ld [de], a
+	inc de
+	ldh a, [hMultiplicand+2]
+	ld [de], a
+	inc de
+	ld a, c
+	cp NUM_STATS
+	jr nz, .statsLoop
+	ret
+
 _CalcStat::
+	push hl
+	push de
+	push bc
 	ld a, b
 	ld d, a
 	push hl
@@ -528,6 +567,9 @@ _CalcStat::
 	ld a, LOW(MAX_STAT_VALUE)
 	ldh [hMultiplicand+2], a
 .noOverflow
+	pop bc
+	pop de
+	pop hl
 	ret
 ```
 [main.asm](https://github.com/pret/pokered/blob/master/main.asm)
@@ -535,10 +577,15 @@ _CalcStat::
 `SECTION "Vending Machine", ROMX`
 
 ```diff
+...
 SECTION "Vending Machine", ROMX
 
 INCLUDE "engine/events/vending_machine.asm"
-+INCLUDE "engine/pokemon/calc_stat.asm"
++INCLUDE "engine/pokemon/calc_stats.asm"
+
+
+SECTION "Itemfinder 2", ROMX
+...
 ```
 OPTIONAL: To make even more space we're gonna edit the Homecall MACRO.
 
@@ -547,6 +594,7 @@ OPTIONAL: To make even more space we're gonna edit the Homecall MACRO.
 `MACRO homecall`
 
 ```diff
+...
 MACRO homecall
 	ldh a, [hLoadedROMBank]
 	push af
@@ -560,6 +608,23 @@ MACRO homecall
 -	ld [MBC1RomBank], a
 +	call SetCurBank
 ENDM
+
+
+MACRO homecall_sf ; homecall but save flags by popping into bc instead of af
+	ldh a, [hLoadedROMBank]
+	push af
+	ld a, BANK(\1)
+-	ldh [hLoadedROMBank], a
+-	ld [MBC1RomBank], a
++	call SetCurBank
+	call \1
+	pop bc
+	ld a, b
+-	ldh [hLoadedROMBank], a
+-	ld [MBC1RomBank], a
++	call SetCurBank
+ENDM
+
 ```
 Add this code at the end of [home/bankswitch.asm](https://github.com/pret/pokered/blob/master/home/bankswitch.asm)
 
