@@ -201,6 +201,10 @@ If the result of the formula is 255 (dec) or greater the catch will succeed. If 
 +.noOverflow
 +	jr .loop
 +.foundEnd
++	and a
++	jr nz, .notDividingBy0
++	inc a
++.notDividingBy0
 +	ldh [hDivisor], a
 +	ld b, 4 ; number of bytes in dividend
 +	call Divide
