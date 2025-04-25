@@ -196,7 +196,7 @@ If the result of the formula is 255 (dec) or greater the catch will succeed. If 
 +.lastRotate
 +	rra
 +	sla c
-+	jr nz, .noOverflow
++	jr nc, .noOverflow
 +	ld c, $FF
 +.noOverflow
 +	jr .loop
