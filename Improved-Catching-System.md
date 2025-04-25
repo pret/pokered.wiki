@@ -6,7 +6,9 @@ Catch Rate * HP Modifier * Ball Modifier * Status Modifier = Catch Threshold
 
 HP Modifier:
 
-_A formula approximates the value based on the percentage of HP the enemy Pokémon has left. 100% would be 1/3, 0% would be 1._
+_A formula approximates the value based on the percentage of HP the enemy Pokémon has left._
+
+100% would be 1/3, 0% would be 1. The rest fall between those values.
 
 Ball Modifier:
 
