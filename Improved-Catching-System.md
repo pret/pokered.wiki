@@ -6,13 +6,7 @@ Catch Rate * HP Modifier * Ball Modifier * Status Modifier = Catch Threshold
 
 HP Modifier:
 
-_The HP values correspond to the wild pokémon the player's trying to catch._
-
-* 75% - 100% HP = 1/3
-* 50% - 75% HP  = 1/2
-* 25% - 50% HP  = 2/3
-* 1 - 25% HP    = 5/6
-* 1 HP          = 1
+_A formula approximates the value based on the percentage of HP the enemy Pokémon has left. 100% would be 1/3, 0% would be 1._
 
 Ball Modifier:
 
@@ -179,69 +173,45 @@ If the result of the formula is 255 (dec) or greater the catch will succeed. If 
 +; Gen 3 Style Catching by ZetaPhoenix
 +
 +; HP calc
-+	ld a, [wEnemyMonHP]
-+	ld d, a
-+	ld a, [wEnemyMonHP + 1]
-+	ld e, a
-+	push de
 +	xor a
 +	ldh [hMultiplicand], a
-+	ld hl, wEnemyMonMaxHP
++	ld hl, wEnemyMonHP
 +	ld a, [hli]
 +	ldh [hMultiplicand + 1], a
 +	ld a, [hl]
 +	ldh [hMultiplicand + 2], a
-+	ld a, 3
++	ld a, 85
 +	ldh [hMultiplier], a
 +	call Multiply
-+	ld a, 4
++	ld a, [wEnemyMonMaxHP]
++	ld b, a
++	ld a, [wEnemyMonMaxHP + 1]
++	ld c, 1
++.loop
++	srl b
++	jr c, .lastRotate
++	jr z, .foundEnd
++.lastRotate
++	rra
++	sla c
++	jr nz, .noOverflow
++	ld c, $FF
++.noOverflow
++	jr .loop
++.foundEnd
 +	ldh [hDivisor], a
 +	ld b, 4 ; number of bytes in dividend
 +	call Divide
-+	ldh a, [hQuotient + 2]
-+	ld h, a
++	ld a, c
++	ldh [hDivisor], a
++	call Divide
 +	ldh a, [hQuotient + 3]
-+	ld l, a
-+	pop de
-+	; de = Cur HP
-+	; hl = Max HP * 3/4
-+	call CompareDEHL ; c = de greater, nc = hl greater, z = equal
-+	jr c, .enemyHas75PercentTo100PercentHP
-+	ld a, [wEnemyMonMaxHP]
-+	ld h, a
-+	ld a, [wEnemyMonMaxHP + 1]
-+	ld l, a
-+	srl h
-+	rr l
-+	call CompareDEHL ; c = de greater, nc = hl greater, z = equal
-+	jr c, .enemyHas50PercentTo75PercentHP
-+	srl h
-+	rr l
-+	call CompareDEHL ; c = de greater, nc = hl greater, z = equal
-+	jr c, .enemyHas25PercentTo50PercentHP
-+	ld hl, 1
-+	call CompareDEHL ; c = de greater, nc = hl greater, z = equal
-+	jr c, .enemyHas1HPto25PercentHP
-+	; enemy has 1HP
-+	ld b, 1 ; multiplier
-+	ld c, 1 ; divisor
-+	jr .calcCatchThreshold
-+.enemyHas1HPto25PercentHP
-+	ld b, 5 ; multiplier
-+	ld c, 6 ; divisor
-+	jr .calcCatchThreshold
-+.enemyHas25PercentTo50PercentHP
-+	ld b, 2 ; multiplier
-+	ld c, 3 ; divisor
-+	jr .calcCatchThreshold
-+.enemyHas50PercentTo75PercentHP
-+	ld b, 1 ; multiplier
-+	ld c, 2 ; divisor
-+	jr .calcCatchThreshold	
-+.enemyHas75PercentTo100PercentHP
-+	ld b, 1 ; multiplier
-+	ld c, 3 ; divisor
-+.calcCatchThreshold	
++	ld b, a
++	sla b
++	ld a, 255
++	sub b
++	ld b, a		; multiplier
++	ld c, 255	; divisor	
 +	xor a
 +	ldh [hMultiplicand], a
 +	ldh [hMultiplicand + 1], a
