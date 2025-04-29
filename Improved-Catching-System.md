@@ -211,7 +211,23 @@ If the result of the formula is 255 (dec) or greater the catch will succeed. If 
 +	ld a, c
 +	ldh [hDivisor], a
 +	call Divide
++	ldh a, [hQuotient + 1]
++	and a
++	jr z, .curHPLowerOrEqualThanMaxHP1
++	ld a, 85
++	ldh [hQuotient + 3], a
++.curHPLowerOrEqualThanMaxHP1
++	ldh a, [hQuotient + 2]
++	and a
++	jr z, .curHPLowerOrEqualThanMaxHP2
++	ld a, 85
++	ldh [hQuotient + 3], a
++.curHPLowerOrEqualThanMaxHP2
 +	ldh a, [hQuotient + 3]
++	cp 86
++	jr c, .curHPLowerOrEqualThanMaxHP3
++	ld a, 85
++.curHPLowerOrEqualThanMaxHP3
 +	ld b, a
 +	sla b
 +	ld a, 255
@@ -238,17 +254,15 @@ If the result of the formula is 255 (dec) or greater the catch will succeed. If 
 +	ld b, a
 +	ld hl, BallMultipliers
 +.checkLoop
-+	ld a, [hl]
++	ld a, [hli]
 +	cp b
 +	jr z, .ballFound
 +	cp -1
 +	jr z, .failedToCapture
 +	inc hl
 +	inc hl
-+	inc hl
 +	jr .checkLoop
 +.ballFound
-+	inc hl
 +	ld b, [hl]
 +	inc hl
 +	ld c, [hl]
