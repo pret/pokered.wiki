@@ -457,6 +457,8 @@ When an enemy uses Disable against the player, it will choose a random move to D
 This PP check is skipped when _we_ use Disable against the enemy, except for in link cable battles.
 Therefore, we can simply remove the "is this a link cable battle?" check and _always_ do this check.
 
+In engine/battle/effects.asm:
+
 ``` diff
 	cp LINK_STATE_BATTLING   
 	pop hl ; wEnemyMonMoves
