@@ -6,7 +6,7 @@ If you try to change your starter to any other Pokemon, the game will run just f
 
 # 2. Changing the StarterDex Function
 
-Navigate to [main.asm](https://github.com/pret/pokered/blob/master/engine\events\starter_dex.asm)
+Navigate to [engine/events/starter_dex.asm](https://github.com/pret/pokered/blob/master/engine/events/starter_dex.asm)
 
 Upon seeing this file, it may seem like you could just change the entries such as "DEX_BULBASAUR" to "DEX_LICKITUNG" for example, but this will not work beyond the first eight Pokemon (Bulbasaur to Wartortle). 
 
