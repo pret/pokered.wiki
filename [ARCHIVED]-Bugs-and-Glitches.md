@@ -2544,31 +2544,36 @@ UpdateSpriteFacingOffsetAndDelayMovement::
 -	ldh a, [hCurrentSpriteOffset]
 -	add $8
 -	ld l, a
+-	ld a, $7f ; maximum movement delay
+-	ld [hl], a ; x#SPRITESTATEDATA2_MOVEMENTDELAY
 +	ld a, SPRITESTATEDATA2_MOVEMENTDELAY
 +	ldh [hSpriteDataOffset], a
 +	call GetPointerWithinSpriteStateData2
-	ld [hl], $7f ; x#SPRITESTATEDATA2_MOVEMENTDELAY = maximum movement delay
-+	assert SPRITESTATEDATA1_FACINGDIRECTION == SPRITESTATEDATA2_MOVEMENTDELAY + 1
-	dec h ; HIGH(wSpriteStateData1)
-+       inc l
++	ld [hl], $7F ; x#SPRITESTATEDATA2_MOVEMENTDELAY = maximum movement delay
+-	dec h ; HIGH(wSpriteStateData1)
 -	ldh a, [hCurrentSpriteOffset]
 -	add $9
 -	ld l, a
++	assert SPRITESTATEDATA1_FACINGDIRECTION == SPRITESTATEDATA2_MOVEMENTDELAY + 1
++	inc l
++	dec h       ; move to SPRITESTATEDATA1 and FACINGDIRECTION
 	ld a, [hld] ; x#SPRITESTATEDATA1_FACINGDIRECTION
 	ld b, a
 	xor a
-	ld [hld], a
-	ld [hl], a ; x#SPRITESTATEDATA1_ANIMFRAMECOUNTER
-+       ld a, l
+	ld [hld], a ; x#SPRITESTATEDATA1_ANIMFRAMECOUNTER
+	ld [hl], a ; x#SPRITESTATEDATA1_INTRAANIMFRAMECOUNTER
 -	ldh a, [hCurrentSpriteOffset]
 -	add SPRITESTATEDATA1_IMAGEINDEX
++       ld a, l
 +	assert SPRITESTATEDATA1_INTRAANIMFRAMECOUNTER > SPRITESTATEDATA1_IMAGEINDEX
 +	sub SPRITESTATEDATA1_INTRAANIMFRAMECOUNTER - SPRITESTATEDATA1_IMAGEINDEX
 	ld l, a
 	ld a, [hl] ; x#SPRITESTATEDATA1_IMAGEINDEX
 	or b ; or in the facing direction
 	ld [hld], a
-	ld [hl], 2 ; x#SPRITESTATEDATA1_MOVEMENTSTATUS = delayed movement status
+-	ld a, $2 ; delayed movement status
+-	ld [hl], a ; x#SPRITESTATEDATA1_MOVEMENTSTATUS
++       ld [hl], 2 ; x#SPRITESTATEDATA1_MOVEMENTSTATUS = delayed movement status
 	ret
 ```
 This will make it use the correct sprite index set before triggering the text display function, instead of hCurrentSpriteOffset which, when this is run, will always be set to 15.
