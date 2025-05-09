@@ -2547,10 +2547,10 @@ UpdateSpriteFacingOffsetAndDelayMovement::
 +	ld a, SPRITESTATEDATA2_MOVEMENTDELAY
 +	ldh [hSpriteDataOffset], a
 +	call GetPointerWithinSpriteStateData2
--	ld [hl], $7f ; x#SPRITESTATEDATA2_MOVEMENTDELAY = maximum movement delay
-+	ld [hli], $7f ; x#SPRITESTATEDATA2_MOVEMENTDELAY = maximum movement delay
+	ld [hl], $7f ; x#SPRITESTATEDATA2_MOVEMENTDELAY = maximum movement delay
 +	assert SPRITESTATEDATA1_FACINGDIRECTION == SPRITESTATEDATA2_MOVEMENTDELAY + 1
 	dec h ; HIGH(wSpriteStateData1)
++       inc l
 -	ldh a, [hCurrentSpriteOffset]
 -	add $9
 -	ld l, a
