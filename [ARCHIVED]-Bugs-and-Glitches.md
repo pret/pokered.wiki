@@ -93,7 +93,7 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
   - [OAM updates can be interrupted by V-Blank](#oam-updates-can-be-interrupted-by-v-blank)
   - [Trainer Card transition screens can show brief garbage on DMG](#trainer-card-transition-screens-can-show-brief-garbage-on-dmg)
   - [Double Edge looks weird when the opponent uses it](#Double-Edge-looks-weird-when-the-opponent-uses-it)
-  - [The 15th Sprite on a map can be rendered in the wrong position when it first shows on-screen](#The-15th-Sprite-on-a-map-can-be-rendered-in-the-wrong position-when-it-first-shows-on-screen)
+  - [The 15th Sprite on a map can be rendered in the wrong position when it first shows onscreen](#The-15th-Sprite-on-a-map-can-be-rendered-in-the-wrong position-when-it-first-shows-onscreen)
 - [Audio](#audio)
   - [The battle victory music can sometimes play at the wrong time](#the-battle-victory-music-can-sometimes-play-at-the-wrong-time)
   - [Prof. Oak's lab music can sometimes play with a channel cut off](#prof-oaks-lab-music-can-sometimes-play-with-a-channel-cut-off)
@@ -2520,7 +2520,7 @@ Subanim_0CirclesCentering:
 	db FRAMEBLOCK_45, BASECOORD_65, FRAMEBLOCKMODE_00
 ```
 
-### The 15th Sprite on a map can be rendered in the wrong position when it first shows on-screen
+### The 15th Sprite on a map can be rendered in the wrong position when it first shows onscreen
 
 A rarely observed visual bug can happen when a map has 15 NPC sprites. In the original game, only Saffron City has this many sprites, and the bug doesn't appear to affect that sprite. However if you create a new map with 15 sprites you might have this visual bug occur. It's caused by some broken code in text_script.asm
 
