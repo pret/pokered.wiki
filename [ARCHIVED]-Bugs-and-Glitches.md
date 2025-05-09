@@ -2536,7 +2536,11 @@ A rarely observed visual bug can happen when a map has 15 NPC sprites. In the or
 	pop de
 ;;;;
 ```
-You can either remove the indicated block of code, since it didn't even work correctly anyway, or make it work like it should have. This function appears to reset NPCs movement counters so they don't walk away too quickly after talking to them. If you want it to work correctly, you can update it like this:
+You can either remove the indicated block of code, since it didn't even work correctly anyway, or make it work like it should have. This function appears to reset NPCs movement counters so they don't walk away too quickly after talking to them. 
+
+Please note: **This entire function was removed in pokemon yellow so it's most likely not even needed**
+
+If you want it to work correctly, you can update it like this:
 
 ```diff
 UpdateSpriteFacingOffsetAndDelayMovement::
