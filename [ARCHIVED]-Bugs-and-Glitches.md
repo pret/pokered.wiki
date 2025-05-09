@@ -93,6 +93,7 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
   - [OAM updates can be interrupted by V-Blank](#oam-updates-can-be-interrupted-by-v-blank)
   - [Trainer Card transition screens can show brief garbage on DMG](#trainer-card-transition-screens-can-show-brief-garbage-on-dmg)
   - [Double Edge looks weird when the opponent uses it](#Double-Edge-looks-weird-when-the-opponent-uses-it)
+  - [The 15th Sprite on a map can be rendered in the wrong position when it first shows on-screen](#The 15th Sprite on a map can be rendered in the wrong position when it first shows on-screen)
 - [Audio](#audio)
   - [The battle victory music can sometimes play at the wrong time](#the-battle-victory-music-can-sometimes-play-at-the-wrong-time)
   - [Prof. Oak's lab music can sometimes play with a channel cut off](#prof-oaks-lab-music-can-sometimes-play-with-a-channel-cut-off)
@@ -2519,6 +2520,58 @@ Subanim_0CirclesCentering:
 	db FRAMEBLOCK_45, BASECOORD_65, FRAMEBLOCKMODE_00
 ```
 
+### The 15th Sprite on a map can be rendered in the wrong position when it first shows on-screen
+
+A rarely observed visual bug can happen when a map has 15 NPC sprites. In the original game, only Saffron City has this many sprites, and the bug doesn't appear to affect that sprite. However if you create a new map with 15 sprites you might have this visual bug occur. It's caused by some broken code in text_script.asm
+
+```
+.spriteHandling
+; get the text ID of the sprite
+	push hl
+;;;; TODO: This block of code may be entirely pointless since it doesn't seem to work correctly in the original game (always uses sprite 15)
+	push de
+	push bc
+	farcall UpdateSpriteFacingOffsetAndDelayMovement ; update the graphics of the sprite the player is talking to (to face the right direction)
+	pop bc
+	pop de
+;;;;
+```
+You can either remove the indicated block of code, since it didn't even work correctly anyway, or make it work like it should have. This function appears to reset NPCs movement counters so they don't walk away too quickly after talking to them. If you want it to work correctly, you can update it like this:
+
+```diff
+UpdateSpriteFacingOffsetAndDelayMovement::
+-	ld h, HIGH(wSpriteStateData2)
+-	ldh a, [hCurrentSpriteOffset]
+-	add $8
+-	ld l, a
++	ld a, SPRITESTATEDATA2_MOVEMENTDELAY
++	ldh [hSpriteDataOffset], a
++	call GetPointerWithinSpriteStateData2
+-	ld [hl], $7f ; x#SPRITESTATEDATA2_MOVEMENTDELAY = maximum movement delay
++	ld [hli], $7f ; x#SPRITESTATEDATA2_MOVEMENTDELAY = maximum movement delay
++	assert SPRITESTATEDATA1_FACINGDIRECTION == SPRITESTATEDATA2_MOVEMENTDELAY + 1
+	dec h ; HIGH(wSpriteStateData1)
+-	ldh a, [hCurrentSpriteOffset]
+-	add $9
+-	ld l, a
+	ld a, [hld] ; x#SPRITESTATEDATA1_FACINGDIRECTION
+	ld b, a
+	xor a
+	ld [hld], a
+	ld [hl], a ; x#SPRITESTATEDATA1_ANIMFRAMECOUNTER
++       ld a, l
+-	ldh a, [hCurrentSpriteOffset]
+-	add SPRITESTATEDATA1_IMAGEINDEX
++	assert SPRITESTATEDATA1_INTRAANIMFRAMECOUNTER > SPRITESTATEDATA1_IMAGEINDEX
++	sub SPRITESTATEDATA1_INTRAANIMFRAMECOUNTER - SPRITESTATEDATA1_IMAGEINDEX
+	ld l, a
+	ld a, [hl] ; x#SPRITESTATEDATA1_IMAGEINDEX
+	or b ; or in the facing direction
+	ld [hld], a
+	ld [hl], 2 ; x#SPRITESTATEDATA1_MOVEMENTSTATUS = delayed movement status
+	ret
+```
+This will make it use the correct sprite index set before triggering the text display function, instead of hCurrentSpriteOffset which, when this is run, will always be set to 15.
 
 ## Audio
 
