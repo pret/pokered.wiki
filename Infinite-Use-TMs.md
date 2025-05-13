@@ -1,4 +1,4 @@
-This tutorial will show how to have TMs be infinite use in game, as well as delete HMs with TMs or other level up moves.
+This tutorial will show how to have TMs be infinite use in game.
 
 First we need to go into where using TMs are stored. Go into **Engine/Items/Item_Effects.asm.**
 
