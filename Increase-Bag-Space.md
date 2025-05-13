@@ -1,4 +1,4 @@
-This increases Bag Space from original 20 limit to 50.
+This tutorial will show how to increase the Bag Space from the original 20 limit to 50.
 
 All credit goes to Vortiene for showing me how to do this!
 
