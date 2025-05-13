@@ -1,6 +1,6 @@
 This tutorial will show how to have TMs be infinite use in game, as well as delete HMs with TMs or other level up moves.
 
-First we need to go into where using TMs are stored. Go into Engine/Items/Item_Effects.asm.
+First we need to go into where using TMs are stored. Go into **Engine/Items/Item_Effects.asm.**
 
 Around line 2298 you should see .checkIfAlreadyLearnedMove. This is showing a portion of the code that allows the Pokemon to learn the move. After it learns the move, it removes it. So we need to remove the code that checks for it next. Remove the lines and just "ret" it instead.
 ```
@@ -26,10 +26,10 @@ Around line 2298 you should see .checkIfAlreadyLearnedMove. This is showing a po
 And now you should have infinite TM use in game.
 
 
-FOR DELETABLE HM MOVES: First we need to find the file that contains HMs not being able to be deletable. Go into Engine/Pokemon/Learn_Move.asm.
+FOR DELETABLE HM MOVES: First we need to find the file that contains HMs not being able to be deletable. Go into ***Engine/Pokemon/Learn_Move.asm.**
 
 In section: "TryingToLearn:" around line 112, you should see this.
-
+```
 TryingToLearn:
 	push hl
 	ld hl, TryingToLearnText
@@ -104,6 +104,7 @@ TryingToLearn:
 	pop bc
 	pop de
 	ld a, d
+```
 ```diff
 -	jr c, .hm
 ;       jr c, .hm
