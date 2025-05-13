@@ -104,7 +104,7 @@ TryingToLearn:
 	pop de
 	ld a, d
 -	jr c, .hm
-;       jr c, .hm
++;       jr c, .hm
 	pop hl
 	add hl, bc
 	and a
@@ -114,11 +114,11 @@ TryingToLearn:
 -	call PrintText
 -	pop hl
 -	jr .loop
-;.hm
-;	ld hl, HMCantDeleteText
-;	call PrintText
-;	pop hl
-;	jr .loop
++;.hm
++;	ld hl, HMCantDeleteText
++;	call PrintText
++;	pop hl
++;	jr .loop
 .cancel
 	scf
 	ret
@@ -129,9 +129,9 @@ And finally for a little bit more space, at the end of the file you can remove t
 -HMCantDeleteText:
 -	text_far _HMCantDeleteText
 -	text_end
-;HMCantDeleteText:
-;	text_far _HMCantDeleteText
-;	text_end
++;HMCantDeleteText:
++;	text_far _HMCantDeleteText
++;	text_end
 ```
 
 
