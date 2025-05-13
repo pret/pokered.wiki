@@ -78,6 +78,7 @@ Here's all we have so far:
 - [Adding hard mode](https://github.com/pret/pokered/wiki/Adding-hard-mode)
 - [Improve the Catching System](https://github.com/pret/pokered/wiki/Improved-Catching-System)
 - [Increase Bag Space](https://github.com/pret/pokered/wiki/Increase-Bag-Space)
+- [Infinite TMs/ Deletable HMs] (https://github.com/pret/pokered/wiki/Infinite-Use-TMs--Deletable-HMs)
 
 ## Features from different generations
 - [Running Shoes](https://github.com/pret/pokered/wiki/Running-Shoes)
