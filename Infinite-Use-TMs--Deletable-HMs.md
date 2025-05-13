@@ -109,7 +109,6 @@ TryingToLearn:
 	add hl, bc
 	and a
 	ret
-```diff
 -.hm
 -	ld hl, HMCantDeleteText
 -	call PrintText
