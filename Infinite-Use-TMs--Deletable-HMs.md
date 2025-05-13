@@ -28,7 +28,7 @@ And now you should have infinite TM use in game.
 FOR DELETABLE HM MOVES: First we need to find the file that contains HMs not being able to be deletable. Go into ***Engine/Pokemon/Learn_Move.asm.**
 
 In section: "TryingToLearn:" around line 112, you should see this.
-```
+```diff
 TryingToLearn:
 	push hl
 	ld hl, TryingToLearnText
@@ -103,11 +103,8 @@ TryingToLearn:
 	pop bc
 	pop de
 	ld a, d
-```
-```diff
 -	jr c, .hm
 ;       jr c, .hm
-```
 	pop hl
 	add hl, bc
 	and a
@@ -123,10 +120,10 @@ TryingToLearn:
 ;	call PrintText
 ;	pop hl
 ;	jr .loop
-```
 .cancel
 	scf
 	ret
+```
 
 And finally for a little bit more space, at the end of the file you can remove these lines as well:
 ```diff
