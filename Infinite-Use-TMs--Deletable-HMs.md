@@ -3,7 +3,7 @@ This tutorial will show how to have TMs be infinite use in game, as well as dele
 First we need to go into where using TMs are stored. Go into **Engine/Items/Item_Effects.asm.**
 
 Around line 2298 you should see .checkIfAlreadyLearnedMove. This is showing a portion of the code that allows the Pokemon to learn the move. After it learns the move, it removes it. So we need to remove the code that checks for it next. Remove the lines and just "ret" it instead.
-```
+```diff
 .checkIfAlreadyLearnedMove
     callfar CheckIfMoveIsKnown ; check if the pokemon already knows the move
     jr c, .chooseMon
@@ -12,7 +12,6 @@ Around line 2298 you should see .checkIfAlreadyLearnedMove. This is showing a po
     ld [wCurItem], a
     pop af
     ld [wWhichPokemon], a
-```diff
 -   ld a, b
 -   and a
 -   ret z
