@@ -31,8 +31,6 @@ Credit: Vortiene for helping Bowser288 with this
 Around line 2616 you should see iSKeyItem_::. This is showing a portion of the code that is defining how most items being defined as Key Items. TMs and HMs are included in a portion of this. Make these changes to have TMs be Key Items..
 
 ```diff
-```
-
 IsKeyItem_::
     ld a, $01
     ld [wIsKeyItem], a
@@ -62,4 +60,5 @@ IsKeyItem_::
 -   ret c
     xor a
     ld [wIsKeyItem], a
-    ret```
+    ret
+```
