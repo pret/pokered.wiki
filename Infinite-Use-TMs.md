@@ -23,3 +23,43 @@ Around line 2298 you should see .checkIfAlreadyLearnedMove. This is showing a po
 ```
 
 And now you should have infinite TM use in game.
+
+OPTIONAL: Making TMs Key Items.
+
+Credit: Vortiene for helping Bowser288 with this
+
+Around line 2616 you should see iSKeyItem_::. This is showing a portion of the code that is defining how most items being defined as Key Items. TMs and HMs are included in a portion of this. Make these changes to have TMs be Key Items..
+
+```diff
+```
+
+IsKeyItem_::
+    ld a, $01
+    ld [wIsKeyItem], a
+    ld a, [wCurItem]
+    cp HM01 ; is the item an HM or TM?
+-   jr nc, .checkIfItemIsHM
++   ret nc
+; if the item is not an HM or TM
+    push af
+    ld hl, KeyItemFlags
+    ld de, wBuffer
+    ld bc, 15 ; only 11 bytes are actually used
+    ASSERT 15 >= (NUM_ITEMS + 7) / 8
+    rst _CopyData
+    pop af
+    dec a
+    ld c, a
+    ld hl, wBuffer
+    ld b, FLAG_TEST
+    predef FlagActionPredef
+    ld a, c
+    and a
+    ret nz
+-.checkIfItemIsHM
+-   ld a, [wCurItem]
+-   call IsItemHM
+-   ret c
+    xor a
+    ld [wIsKeyItem], a
+    ret```
