@@ -26,6 +26,8 @@ And now you should have infinite TM use in game.
 
 OPTIONAL: Making TMs Key Items.
 
+_NOTE: It's not recommended doing this without increasing both Bag and PC item capacity first. Without modifications item capacity is 70 between both bag and PC. Making all TMs key items would made them not be allowed to be thrown so at some point the player will only be holding key items and be unable to pick anything else up._
+
 Credit: Vortiene for helping Bowser288 with this
 
 Around line 2616 you should see IsKeyItem_::. This is showing a portion of the code that is defining how most items being defined as Key Items. TMs and HMs are included in a portion of this. Make these changes to have TMs be Key Items..
