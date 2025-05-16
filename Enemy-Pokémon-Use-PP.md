@@ -549,24 +549,20 @@ Now we'll include an almost identical check for the enemy:
 	ld hl, EnemyCanExecuteMove
 	jp .enemyReturnToHL
 	
-;;;New This is before Decrement PP so PP not decremented yet!
-.TriedToUseNoPPMoveCheck
-	ld a, [wEnemySelectedMove]
-	cp STRUGGLE
-	jr z, .checkEnemyStatusConditionsDone ; if Struggle, don't check PP
-	ld a, [wEnemyMoveListIndex] ;0-3
-	ld c, a
-	ld b, 0
-	ld hl, wEnemyMonPP
-	add hl, bc
-	ld a, [hl]
-	cp 0
-	jr nz, .checkEnemyStatusConditionsDone ; enemy can normally move this turn
-	call PrintMoveHasNoPPText ;User's Move has no PP left!
-	ld hl, ExecuteEnemyMoveDone ; enemy can't move this turn
-	;jp .enemyReturnToHL; just fallthrough
-;;;;;;;;;;;;;;;;;;
-	
++.TriedToUseNoPPMoveCheck
++	ld a, [wEnemySelectedMove]
++	cp STRUGGLE
++	jr z, .checkEnemyStatusConditionsDone ; if Struggle, don't check PP
++	ld a, [wEnemyMoveListIndex] ;0-3
++	ld c, a
++	ld b, 0
++	ld hl, wEnemyMonPP
++	add hl, bc
++	ld a, [hl]
++	cp 0
++	jr nz, .checkEnemyStatusConditionsDone ; enemy can normally move this turn
++	call PrintMoveHasNoPPText ;User's Move has no PP left!
++	ld hl, ExecuteEnemyMoveDone ; enemy can't move this turn
 	
 .enemyReturnToHL
 	xor a ; set Z flag
