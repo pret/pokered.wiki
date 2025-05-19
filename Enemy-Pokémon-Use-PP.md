@@ -89,6 +89,15 @@ DecrementPP:
 	                     ; its opponent, which is *not* the same as its real PP as part of your
 	                     ; party.  So we return, and don't do that part.
 
++;if wild AND ENEMY'S TURN, do not decrement Enemy Party PP
++	ldh a, [hWhoseTurn]
++	and a
++	jr z, .playersTurn7
++	ld a, [wIsInBattle]
++	dec a ; is it a wild battle?
++	ret z
++.playersTurn7
+
 	ld hl, wPartyMon1PP  ; PP of first move (in party)
 +	ldh a, [hWhoseTurn]
 +	and a
