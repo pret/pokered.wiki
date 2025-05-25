@@ -94,6 +94,7 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
   - [Trainer Card transition screens can show brief garbage on DMG](#trainer-card-transition-screens-can-show-brief-garbage-on-dmg)
   - [Double Edge looks weird when the opponent uses it](#Double-Edge-looks-weird-when-the-opponent-uses-it)
   - [The 15th Sprite on a map can be rendered in the wrong position when it first shows onscreen](#the-15th-sprite-on-a-map-can-be-rendered-in-the-wrong-position-when-it-first-shows-onscreen)
+  - [Pewter Gym Youngster sprite glitch](#pewter-gym-youngster-sprite-glitch)
 - [Audio](#audio)
   - [The battle victory music can sometimes play at the wrong time](#the-battle-victory-music-can-sometimes-play-at-the-wrong-time)
   - [Prof. Oak's lab music can sometimes play with a channel cut off](#prof-oaks-lab-music-can-sometimes-play-with-a-channel-cut-off)
@@ -2586,6 +2587,24 @@ UpdateSpriteFacingOffsetAndDelayMovement::
 
 </details>
 This will make it use the correct sprite index set before triggering the text display function, instead of hCurrentSpriteOffset which, when this is run, will always be set to 15. However, fixing it will break things like Oak walking you to the lab, so it's advised to simply remove it like they did in yellow.
+
+### Pewter Gym Youngster sprite glitch
+
+In Pewter City, the youngster who guides the player to the Gym has a sprite tearing issue when leaving due to a wrongly loaded Y coordinate.
+
+**Fix:** Edit `PewterCityYoungsterShowsPlayerGymScript` in [scripts/PewterCity.asm](https://github.com/pret/pokered/blob/master/scripts/PewterCity.asm)``:
+
+```diff
+PewterCityYoungsterShowsPlayerGymScript:
+	...
+	ld a, $3c
+	ldh [hSpriteScreenYCoord], a
+-	ld a, $40
++	ld a, $50
+	ldh [hSpriteScreenXCoord], a
+	...
+```
+
 
 ## Audio
 
