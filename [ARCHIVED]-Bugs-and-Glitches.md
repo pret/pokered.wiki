@@ -2592,7 +2592,7 @@ This will make it use the correct sprite index set before triggering the text di
 
 In Pewter City, the youngster who guides the player to the Gym has a sprite tearing issue when leaving due to a wrongly loaded Y coordinate.
 
-**Fix:** Edit `PewterCityYoungsterShowsPlayerGymScript` in [scripts/PewterCity.asm](https://github.com/pret/pokered/blob/master/scripts/PewterCity.asm)``:
+**Fix:** Edit `PewterCityYoungsterShowsPlayerGymScript` in [scripts/PewterCity.asm](https://github.com/pret/pokered/blob/master/scripts/PewterCity.asm):
 
 ```diff
 PewterCityYoungsterShowsPlayerGymScript:
