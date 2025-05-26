@@ -24,6 +24,8 @@ Replace the files in your pokered-master with those files. The game will run the
 
 **Note that this will change the movesets of some trainers to their Pokémon Yellow movesets. The methods outlined below can be used to change them back.** Affected trainers are the Rival, the Gym Leaders, the Elite Four, a single Youngster and a single Bug Catcher.
 
+If you want to use Red/Blue's special move data as your baseline instead of Yellow's, but using Yellow's tidier special move system, see the table in the notes section at the end of this tutorial.
+
 ## 2. Editing a Trainer's team
 
 We will be using the following files:
@@ -79,4 +81,74 @@ Now that we know what's in the files, making changes to the movesets is simple.
 * The movelist can be found in [data/moves/names.asm](../blob/master/data/moves/names.asm)
 
 * In theory, this table might get too big. You'd have to move it to its own bank in that case. I don't know what this entails, but at least it seems to have a solution.
+
+* If you wish to implement Yellow's special move system and have all of the Red/Blue special moves, you can use the following for your Special Moves table:
+
+```
+SpecialTrainerMoves:
+	db BROCK, 1
+	db 2, 3, BIDE ;Onix has bide in the third slot
+	db 0
+
+	db MISTY, 1
+	db 2, 3, BUBBLEBEAM ;Starmie has Bubblebeam in the third slot
+	db 0
+
+	db LT_SURGE, 1
+	db 3, 3, THUNDERBOLT ;Raichu has Thunderbolt in the third slot
+	db 0
+
+	db ERIKA, 1
+	db 3, 3, MEGA_DRAIN ;Vileplume has Mega Drain in the third slot
+	db 0
+
+	db KOGA, 1
+	db 4, 3, TOXIC ;Weezing has Toxic in the third slot
+	db 0
+
+	db BLAINE, 1
+	db 4, 3, FIRE_BLAST ; Arcanine has Fire Blast in the third slot
+	db 0
+
+	db SABRINA, 1
+	db 4, 3, PSYWAVE ; Alakazam has Psywave in the third slot
+	db 0
+
+	db GIOVANNI, 3
+	db 5, 3, FISSURE ; Rhydon has Fissure in the third slot
+	db 0
+
+	db LORELEI, 1
+	db 5, 3, BLIZZARD ; Lapras has Blizzard in the third slot
+	db 0
+
+	db BRUNO, 1
+	db 5, 3, FISSURE ; Machamp has Fissure in the third slot
+	db 0
+
+	db AGATHA, 1
+	db 5, 3, TOXIC ; Gengar 2 has Toxic in the third slot
+	db 0
+
+	db LANCE, 1
+	db 5, 3, BARRIER ; Dragonite has Barrier in the third slot
+	db 0
+
+	db RIVAL3, 1 ; Blastoise Team
+	db 1, 3, SKY_ATTACK ; Pidgeot has Sky Attack in the third slot
+	db 6, 3, BLIZZARD ; Blastoise has Blizzard in the third slot
+	db 0
+
+	db RIVAL3, 2 ; Venusaur Team
+	db 1, 3, SKY_ATTACK ; Pidgeot has Sky Attack in the third slot
+	db 6, 3, MEGA_DRAIN ; Venusaur has Mega Drain in the third slot
+	db 0
+
+	db RIVAL3, 3 ; Charizard Team
+	db 1, 3, SKY_ATTACK ; Pidgeot has Sky Attack in the third slot
+	db 6, 3, FIRE_BLAST ; Charizard has Fire Blast in the third slot
+	db 0
+
+	db -1 ; end
+``` 
 
