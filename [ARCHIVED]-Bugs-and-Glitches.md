@@ -113,6 +113,7 @@ Fixes in the [multi-player battle engine](#multi-player-battle-engine) category 
   - [The Silph Co. elevator can exhibit strange behavior on the 11th floor](#the-silph-co-elevator-can-exhibit-strange-behavior-on-the-11th-floor)
   - [Saving Mr. Fuji and warping to his house doesn't let you immediately leave](#saving-mr-fuji-and-warping-to-his-house-doesnt-let-you-immediately-leave)
   - [`PokemonTower2FRivalEncounterEventCoords` doesn't have a proper ending terminator](#PokemonTower2FRivalEncounterEventCoords-doesnt-have-a-proper-ending-terminator)
+  - [Battles can get stuck in a disabled state causing softlocks](#battles-can-get-stuck-in-a-disabled-state-causing-softlocks)
 - [Internal engine routines](#internal-engine-routines)
   - [Saves corrupted by mid-save shutoff are not handled](#saves-corrupted-by-mid-save-shutoff-are-not-handled)
   - [Multiple dialogs are able to be held on-screen with the A button](#multiple-dialogs-are-able-to-be-held-on-screen-with-the-A-button)
@@ -3041,6 +3042,45 @@ In the second floor of the Pokémon Tower, there's some coordinate data that isn
 -	db $0F ; end? (should be $ff?)
 +	db -1 ; end
 ```
+
+### Battles can get stuck in a disabled state causing softlocks
+
+In the original game, if we are "close" to the super nerd who picks up a fossil in Mt Moon's lowest floor, battles get disabled by the map script. However, if we happen to use an escape rope, teleport, or dig to get out of mt moon when standing near him in this "battles disabled" state, battles will get stuck disabled. This means we will never encounter any wild pokemon, and walking into a trainers line of sight will correctly trigger their trainer encounter, but battle will never start and the game will be softlocked.
+
+To fix it we must look at the very first script in scripts/MtMoonB2F.asm, `MtMoonB2F_Script`
+
+```diff
+MtMoonB2F_Script:
+	call EnableAutoTextBoxDrawing
+	ld hl, MtMoon3TrainerHeaders
+	ld de, MtMoonB2F_ScriptPointers
+	ld a, [wMtMoonB2FCurScript]
+	call ExecuteCurMapScriptInTable
+	ld [wMtMoonB2FCurScript], a
+	CheckEvent EVENT_BEAT_MT_MOON_EXIT_SUPER_NERD
+	ret z
+	ld hl, MtMoonB2FFossilAreaCoords
+	call ArePlayerCoordsInArray
++	ld hl, wStatusFlags4
+	jr nc, .enable_battles
+-	ld hl, wStatusFlags4	
++	ld a, [wStatusFlags6]
++	bit BIT_ESCAPE_WARP, a
++	jr nz, .enable_battles
+	set BIT_NO_BATTLES, [hl]
+	ret
+.enable_battles
+-	ld hl, wStatusFlags4
+	res BIT_NO_BATTLES, [hl]
+	ret
+```
+
+Why does this happen?
+1. The game sets BIT_NO_BATTLES when you are near the super nerd
+2. Using teleport or dig will reset BIT_NO_BATTLES, which seems like it should fix the issue
+3. However, the map script will run one more time before you actually escape rope/dig/teleport out, setting BIT_NO_BATTLES again, which causes this issue
+
+To fix it, we can simply check if the "player is currently using escape rope/dig/teleport" before setting BIT_NO_BATTLES.
 
 
 ## Internal engine routines
