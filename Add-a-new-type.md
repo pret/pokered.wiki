@@ -218,18 +218,18 @@ db 0 ; padding
 ## 5. Update the move types
 Luckily, one move in Gen I did get retrofitted to be Dark type in Gen II onwards. That move is Bite. So, edit the type column in [data/moves/moves.asm](../blob/master/data/moves/moves.asm):
 ```diff
- move: macro
-	 db \1 ; animation (interchangeable with move id)
-	 db \2 ; effect
-	 db \3 ; power
-	 db \4 ; type
-	 db \5 percent ; accuracy
-	 db \6 ; pp
+MACRO move
+	db \1 ; animation (interchangeable with move id)
+	db \2 ; effect
+	db \3 ; power
+	db \4 ; type
+	db \5 percent ; accuracy
+	db \6 ; pp
 ENDM
 
 Moves:
 ; Characteristics of each move.
-	 table_width MOVE_LENGTH, Moves
+	 table_width MOVE_LENGTH
 	 move POUND,        NO_ADDITIONAL_EFFECT,        40, NORMAL,   100, 35
     ...
  	move PIN_MISSILE,  TWO_TO_FIVE_ATTACKS_EFFECT,  14, BUG,       85, 20
