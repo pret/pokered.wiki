@@ -51,7 +51,7 @@ Edit [data/types/names.asm](../blob/master/data/types/names.asm):
 
 ```diff
 TypeNames:
-	table_width 2, TypeNames
+	table_width 2
 
 	dw .Normal
 	dw .Fighting
@@ -74,7 +74,7 @@ ENDR
 	dw .Psychic
 	dw .Ice
 	dw .Dragon
-+       dw .Dark
++	dw .Dark
 	assert_table_length NUM_TYPES
 
  .Normal:   db "NORMAL@"
