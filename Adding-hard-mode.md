@@ -66,10 +66,7 @@ We will force the player to play on Set Mode when on Hard Mode. Open `engine/bat
         jr z, .next4
 +       ld a, [wDifficulty] ; Check if player is on hard mode
 +       and a
-+       jr z, .DontForceSetMode
--       jr z, .next4 
-+       jr .next4 ; skip switch request if on hard mode
-+ .DontForceSetMode
++       jr nz, .next4 ; if hard mode is enabled (nz), skip switch request
         ld a, [wOptions]
 	bit BIT_BATTLE_SHIFT, a
 ...
