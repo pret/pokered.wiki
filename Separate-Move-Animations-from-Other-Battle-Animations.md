@@ -1,4 +1,3 @@
-# Separate Move Animations from Other Battle Animations
 In this tutorial we will cover how to separate the move animations from other battle animations, like tossing a Pokeball or the poison/burn animation that plays when you take poison or burn damage.
 The reason for doing this is that these other battle animations take up precious slots for new moves that we'd like to add to the game. 
 Ideally, you'd expect to have around 254 moves, but these other battle animations limit you to around 220 or so total moves that can be in the game.
