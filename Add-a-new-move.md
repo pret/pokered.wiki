@@ -1,8 +1,8 @@
 This tutorial is for how to add new moves to the game. This is a relatively simple copy/paste job that should give you a basic idea of how move data is used in the game, and as such, we won't be making any new animations here. Also, if you want to have more than 255 moves in your hack, you will need to extend the move index to 2 bytes, which will also not be covered here. For this example, we'll be adding Heart Stamp, a move introduced in Generation V, as it is, more or less, a clone of Bite.
 
-**DISCLAIMER:** Always backup your disassembly before editing anything. Neither I (RetroKoH), or anyone in the community, are responsible for anything going awry. Always take care and be sure to report any issues or ask any questions if you are unsure.
+**DISCLAIMER:** Always backup your disassembly before editing anything. Neither I (RetroKoH), nor anyone in the community, are responsible for anything going awry. Always take care and be sure to report any issues or ask any questions if you are unsure.
 **ALSO:** This guide assumes you are using the latest build of pokered. Older versions may have Labels and/or data in other files or folders. When in doubt, search through your disassembly or ask for help.
-**ONE OTHER THING:** If you're using this guide, the practical limit for moves is 218. If you want to add more than that, you're going to have to do some things that are out of the scope of this tutorial.
+**ONE OTHER THING:** If you're using this guide, the practical limit for moves is 218. If you want to add more than that, see the tutorial to [Separate Move Animations from Other Battle Animations](../Separate-Move-Animations-from-Other-Battle-Animations).
 
 ## Contents
 - [Define a move constant](#1-define-a-move-constant)
