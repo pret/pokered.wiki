@@ -317,7 +317,7 @@ Finally, we add the pokedex entry text in [data/pokemon/dex_text.asm](../blob/ma
 +	
 +	page "flight, a new set"
 +	next "of wings grew on"
-+	next "its hind legs"
++	next "its hind legs."
 +	dex
 ...
 ```
