@@ -12,7 +12,7 @@ LancePic::         INCBIN "gfx/trainers/lance.pic"
 +CrobatPicBack::   INCBIN "gfx/pokemon/back/crobatb.pic"
 ```
 
-This method does assume that the pics for fossil kabutops, fossil aerodactyl, and ghost are all included in the same back, so we will move them to `Pics 7` as well.
+This method does assume that the pics for fossil kabutops, fossil aerodactyl, and ghost are all included in the same bank, so we will move them to `Pics 7` as well.
 
 ```diff
 ...
