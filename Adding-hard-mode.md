@@ -40,6 +40,7 @@ wMenuCursorLocation:: dw
 +; index in party of currently battling mon
 +wMaxDaycareLevel:: db
 
+-	ds 2
 +	ds 1
 ...
 ```
@@ -449,6 +450,7 @@ Now go to `engine/items/item_effects.asm` to make the Rare Candy not work on Pok
 +	jr z, .next1 ; no level caps if not on hard mode
 +	callfar GetLevelCap
 +	ld b, a
++.next1
 +	pop hl ; retrieve mon level
 	ld a, [hl] ; a = level
 -	cp MAX_LEVEL
