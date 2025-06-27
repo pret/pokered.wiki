@@ -15,34 +15,22 @@ To start, we define the difficulty in `ram/wram.asm`. This will ensure that our 
 ```diff
 ...
 wRoute18Gate1FCurScript:: db
--        ds 78
-+	; ds 78
+	ds 78
 wGameProgressFlagsEnd::
 
 +wDifficulty::
 +	; $00 = normal
 +	; $01 = hard
 +		ds 1
+
+-	ds 56
++	ds 55
+
+wObtainedHiddenItemsFlags:: flag_array MAX_HIDDEN_ITEMS
 ...
 ```
 
-Let's also define `wGameStage` for checking if it's post game or not, as level caps will be disabled post game.
-
-```diff
-...
-wFirstLockTrashCanIndex:: db
-wSecondLockTrashCanIndex:: db
-
--	ds 2
-+       ds 1
-	
-+wGameStage:: db
-+	; $00 = before champion fight
-+	; $01 = post game
-...
-```
-
-Lastly, let's define `wMaxDaycareLevel` to prevent the player from overleveling in the daycare.
+Next, let's define `wMaxDaycareLevel` to prevent the player from overleveling in the daycare.
 
 ```diff
 ...
@@ -53,6 +41,33 @@ wMenuCursorLocation:: dw
 +wMaxDaycareLevel:: db
 
 +	ds 1
+...
+```
+
+Let's also define a constant in `constants/event_constants.asm` for checking if it's post game or not, as level caps will be disabled post game. 
+
+```diff
+...
+	const EVENT_BEAT_ARTICUNO
+	
++; Post Game events
++	const_next $9E0
++	const EVENT_PLAYER_IS_CHAMPION
+
+; End of events
+	const_next $A00
+DEF NUM_EVENTS EQU const_value
+```
+
+We need to set an appropriate place for this event to trigger. Head over to `scripts/HallOfFame.asm` and add the following near the bottom.
+
+```diff
+...
+	ld a, HS_CERULEAN_CAVE_GUY
+	ld [wMissableObjectIndex], a
+	predef HideObject
++	SetEvent EVENT_PLAYER_IS_CHAMPION
+	ld a, SCRIPT_HALLOFFAME_RESET_EVENTS_AND_SAVE
 ...
 ```
 
@@ -69,6 +84,58 @@ We will force the player to play on Set Mode when on Hard Mode. Open `engine/bat
 +       jr nz, .next4 ; if hard mode is enabled (nz), skip switch request
         ld a, [wOptions]
 	bit BIT_BATTLE_SHIFT, a
+...
+```
+
+We can prevent the toggle for set and switch from being moved in the options menu by making some edits to `engine/menus/main_menu.asm`
+
+Prevent the cursor from moving:
+```diff
+...
+.cursorInBattleStyle
++	ld a, [wDifficulty]
++	and a
++	jr nz, .lockedToSet
+	ld a, [wOptionsBattleStyleCursorX] ; battle style cursor X coordinate
+	xor 1 ^ 10 ; toggle between 1 and 10
+	ld [wOptionsBattleStyleCursorX], a
+	jp .eraseOldMenuCursor
++.lockedToSet
++	ld a, 10 ; SET mode cursor position
++	ld [wOptionsBattleStyleCursorX], a
++	jp .eraseOldMenuCursor
+.pressedLeftInTextSpeed
+...
+```
+
+Ensure the correct bit is set:
+```diff
+...
+.battleStyleShift
+	res BIT_BATTLE_SHIFT, d
++	ld a, [wDifficulty]
++	and a
++	jr nz, .battleStyleSet
+.storeOptions
+...
+```
+
+Ensure the correct starting position of the arrow:
+```diff
+...
+.storeBattleAnimationCursorX
+	ld [wOptionsBattleAnimCursorX], a ; battle animation cursor X coordinate
+	hlcoord 0, 8
+	call .placeUnfilledRightArrow
+	sla c
++	ld a, [wDifficulty]
++	and a
++	ld a, 10
++	jr nz, .storeBattleStyleCursorX
+	ld a, 1
+	jr nc, .storeBattleStyleCursorX
+	ld a, 10
+.storeBattleStyleCursorX
 ...
 ```
 
@@ -132,118 +199,186 @@ I got this error while making this, and if you get the error here's how to fix i
 
 The last one is optional, but I made the old man only have 1 Poke ball for logical consistency. You can keep it at 50 if you want to.
 
-## 4. Gym Level Caps
+## 3b. Restrict Items in battle
 
-We will level cap the gyms so that you can't overlevel past them with a Rare Candy, Gaining Exp via battles, or Daycare. Start by staying in `engine/battle/core.asm`, to make gaining EXP via battles impossible.
+If you dont want to remove all items in battle you can restrict certain items by taking advantage of fall throughs built into the code of `engine/items/Item_Effects.asm`
+
+To start we will need to create an alternate list of Item Use Pointers. Please note how this list differs from the original just above it. Items that are set as `ItemUseMedicine` can be restricted from use in battle by setting them as `ItemUseVitamin`. This is because `ItemUseVitamin` only checks if the user is in a battle. If the player is in a battle, it will give a message about it not being the right time to use that item, else if the player is not in a battle, it will fall through to `ItemUseMedicine` and the items normal effect will be loaded. A similar relationship is found between `ItemUsePPRestore` and `ItemUsePPUp`, with the latter being restricted in battle otherwise falling through to the former. 
 
 ```diff
 ...
-    ld a, [wPlayerID]
-    cp [hl]
-    jr nz, .monIsTraded
+	dw ItemUsePPRestore  ; MAX_ELIXER
 
-+       ld a, [wDifficulty] ; Check if player is on hard mode
-+	and a
-+	jr z, .NormalMode2
-+; what level might disobey?
-+	ld a, [wGameStage] ; Check if player has beat the game
-+	and a
-+	ld a, 101
-+	jr nz, .next
-+	farcall GetBadgesObtained
-+	ld a, [wNumSetBits]
-+	cp 8
-+	ld a, 65 ; Venusaur/Charizard/Blastoise's level
-+	jr nc, .next
-+	cp 7
-+	ld a, 50 ; Rhydon's level
-+	jr nc, .next
-+	cp 6
-+	ld a, 47 ; Arcanine's level
-+	jr nc, .next
-+	cp 5
-+	ld a, 43 ; Alakazam's level
-+	jr nc, .next
-+       cp 4
-+	ld a, 43 ; Weezing's level
-+	jr nc, .next
-+	cp 3
-+	ld a, 29 ; Vileplume's level
-+	jr nc, .next
-+	cp 2
-+       ld a, 24 ; Raichu's level
-+	jr nc, .next
-+	cp 1
-+	ld a, 21 ; Starmie's level
-+	jr nc, .next
-+	ld a, 14 ; Onix's level
-+	jp .next
-+.NormalMode2
-+	inc hl
-+	ld a, [wPlayerID + 1]
-+	cp [hl]
-+	jp z, .canUseMove ; on normal mode non traded pokemon will always obey
-+	; it was traded
+ItemUsePtrTableHard:
+; entries correspond to item ids
++	dw ItemUseBall       ; MASTER_BALL
++	dw ItemUseBall       ; ULTRA_BALL
++	dw ItemUseBall       ; GREAT_BALL
++	dw ItemUseBall       ; POKE_BALL
++	dw ItemUseTownMap    ; TOWN_MAP
++	dw ItemUseBicycle    ; BICYCLE
++	dw ItemUseSurfboard  ; SURFBOARD
++	dw ItemUseBall       ; SAFARI_BALL
++	dw ItemUsePokedex    ; POKEDEX
++	dw ItemUseEvoStone   ; MOON_STONE
++	dw ItemUseMedicine   ; ANTIDOTE
++	dw ItemUseMedicine   ; BURN_HEAL
++	dw ItemUseMedicine   ; ICE_HEAL
++	dw ItemUseMedicine   ; AWAKENING
++	dw ItemUseMedicine   ; PARLYZ_HEAL
++	dw ItemUseMedicine   ; FULL_RESTORE
++	dw ItemUseMedicine   ; MAX_POTION
++	dw ItemUseMedicine   ; HYPER_POTION
++	dw ItemUseMedicine   ; SUPER_POTION
++	dw ItemUseMedicine   ; POTION
++	dw ItemUseBait       ; BOULDERBADGE
++	dw ItemUseRock       ; CASCADEBADGE
++	dw UnusableItem      ; THUNDERBADGE
++	dw UnusableItem      ; RAINBOWBADGE
++	dw UnusableItem      ; SOULBADGE
++	dw UnusableItem      ; MARSHBADGE
++	dw UnusableItem      ; VOLCANOBADGE
++	dw UnusableItem      ; EARTHBADGE
++	dw ItemUseEscapeRope ; ESCAPE_ROPE
++	dw ItemUseRepel      ; REPEL
++	dw UnusableItem      ; OLD_AMBER
++	dw ItemUseEvoStone   ; FIRE_STONE
++	dw ItemUseEvoStone   ; THUNDER_STONE
++	dw ItemUseEvoStone   ; WATER_STONE
++	dw ItemUseVitamin    ; HP_UP
++	dw ItemUseVitamin    ; PROTEIN
++	dw ItemUseVitamin    ; IRON
++	dw ItemUseVitamin    ; CARBOS
++	dw ItemUseVitamin    ; CALCIUM
++	dw ItemUseVitamin    ; RARE_CANDY
++	dw UnusableItem      ; DOME_FOSSIL
++	dw UnusableItem      ; HELIX_FOSSIL
++	dw UnusableItem      ; SECRET_KEY
++	dw UnusableItem      ; ITEM_2C
++	dw UnusableItem      ; BIKE_VOUCHER
++	dw ItemUseXAccuracy  ; X_ACCURACY
++	dw ItemUseEvoStone   ; LEAF_STONE
++	dw ItemUseCardKey    ; CARD_KEY
++	dw UnusableItem      ; NUGGET
++	dw UnusableItem      ; ITEM_32
++	dw ItemUsePokeDoll   ; POKE_DOLL
++	dw ItemUseMedicine   ; FULL_HEAL
++	dw ItemUseVitamin    ; REVIVE
++	dw ItemUseVitamin    ; MAX_REVIVE
++	dw ItemUseGuardSpec  ; GUARD_SPEC
++	dw ItemUseSuperRepel ; SUPER_REPEL
++	dw ItemUseMaxRepel   ; MAX_REPEL
++	dw ItemUseDireHit    ; DIRE_HIT
++	dw UnusableItem      ; COIN
++	dw ItemUseVitamin    ; FRESH_WATER
++	dw ItemUseVitamin    ; SODA_POP
++	dw ItemUseVitamin    ; LEMONADE
++	dw UnusableItem      ; S_S_TICKET
++	dw UnusableItem      ; GOLD_TEETH
++	dw ItemUseXStat      ; X_ATTACK
++	dw ItemUseXStat      ; X_DEFEND
++	dw ItemUseXStat      ; X_SPEED
++	dw ItemUseXStat      ; X_SPECIAL
++	dw ItemUseCoinCase   ; COIN_CASE
++	dw ItemUseOaksParcel ; OAKS_PARCEL
++	dw ItemUseItemfinder ; ITEMFINDER
++	dw UnusableItem      ; SILPH_SCOPE
++	dw ItemUsePokeFlute  ; POKE_FLUTE
++	dw UnusableItem      ; LIFT_KEY
++	dw UnusableItem      ; EXP_ALL
++	dw ItemUseOldRod     ; OLD_ROD
++	dw ItemUseGoodRod    ; GOOD_ROD
++	dw ItemUseSuperRod   ; SUPER_ROD
++	dw ItemUsePPUp       ; PP_UP
++	dw ItemUsePPUp       ; ETHER
++	dw ItemUsePPUp       ; MAX_ETHER
++	dw ItemUsePPUp       ; ELIXER
++	dw ItemUsePPUp       ; MAX_ELIXER
+
+ItemUseBall:
 ...
 ```
 
-Open `engine/battle/experience.asm` and add the following lines. This will reset gained  EXP back to 0 if on hard mode and above the level cap
+Now we will need some logic to load the correct list based on the game's difficulty setting. Look further up in the same file and make the following edit. 
 
 ```diff
 ...
-ld [wd0b5], a
+UseItem_::
+	ld a, 1
+	ld [wActionResultOrTookBattleTurn], a ; initialise to success value
+	ld a, [wCurItem]
+	cp HM01
+	jp nc, ItemUseTMHM
++	ld a, [wDifficulty]
++	and a
++	ld hl, ItemUsePtrTableHard
++	jr nz, .hardItems
+	ld hl, ItemUsePtrTable
++.hardItems
+	ld a, [wCurItem]
+	dec a
+	add a
+...
+```
+
+Now certain items will need a more nuanced approach for in-battle restriction. Let's use Poke-Flute as an example. Unlimited Awakens the item isn't very hard mode, is it? Search further down in the same file for `ItemUsePokeFlute:`.
+
+```diff
+...
+UseItem_::
+ItemUsePokeFlute:
+	ld a, [wIsInBattle]
+	and a
+	jr nz, .inBattle
+; if not in battle
+	call ItemUseReloadOverworldData
+	ld a, [wCurMap]
+...
+```
+
+Here we see that the item already checks if it is being used in battle. We can use that. Look lower for `.inBattle` and add the following.
+
+```diff
+...
+	jp PrintText
+.inBattle
++	ld a, [wDifficulty]
++	and a
++	jp nz, ItemUseNotTime
+	xor a
+	ld [wWereAnyMonsAsleep], a
+...
+```
+
+This will restrict the use of the PokeFlute in battle, but only in hard mode.
+
+## 4. Gym Level Caps
+
+We will level cap the gyms so that you can't overlevel past them with a Rare Candy, Gaining Exp via battles, or Daycare. Start in `engine/battle/experience.asm` and add the following lines. This will reset gained EXP back to 0 if on hard mode and above the level cap to make gaining EXP via battles impossible.
+
+```diff
+...
+	ld [wCurSpecies], a
 	call GetMonHeader
 	ld d, MAX_LEVEL
 
 +       ld a, [wDifficulty] ; Check if player is on hard mode
 +	and a
 +	jr z, .next1 ; no level caps if not on hard mode
-
-+	ld a, [wGameStage] ; Check if player has beat the game
-+	and a
-+	ld d, 100
-+	jr nz, .next1
-+	call GetBadgesObtained
-+	ld a, [wNumSetBits]
-+	cp 8
-+	ld d, 65 ; Venusaur/Charizard/Blastoise's level
-+	jr nc, .next1
-+	cp 7
-+	ld d, 50 ; Rhydon's level
-+	jr nc, .next1
-+	cp 6
-+	ld d, 47 ; Arcanine's level
-+	jr nc, .next1
-+	cp 5
-+	ld d, 43 ; Alakazam's level
-+	jr nc, .next1
-+       cp 4
-+	ld d, 43 ; Weezing's level
-+	jr nc, .next1
-+	cp 3
-+	ld d, 29 ; Vileplume's level
-+	jr nc, .next1
-+	cp 2
-+       ld d, 24 ; Raichu's level
-+	jr nc, .next1
-+	cp 1
-+	ld d, 21 ; Starmie's level
-+	jr nc, .next1
-+	ld d, 14 ; Onix's level
++	call GetLevelCap
++	ld d, a
 +.next1
 	callfar CalcExperience ; get max exp
 
 ...
 ```
 
-
-At the end of `experience.asm` add these lines to make the function `GetBadgesObtained`.
+At the end of `experience.asm` add these lines to make the functions `GetBadgesObtained`.
 
 ```diff
 ...
 +; function to count the set bits in wObtainedBadges
-+; OUTPUT:
-+; a = set bits in wObtainedBadges
++; returns the number of badges in register a
 +GetBadgesObtained::
 +	push hl
 +	push bc
@@ -256,10 +391,50 @@ At the end of `experience.asm` add these lines to make the function `GetBadgesOb
 +	pop hl
 +	ld a, [wNumSetBits]
 +	ret
-...
+
++; returns the level cap in register a
++; loads wNumSetBits a lot to avoid using another register
++GetLevelCap::	
++	CheckEvent EVENT_PLAYER_IS_CHAMPION
++	ld a, 100
++	ret nz
++	call GetBadgesObtained
++	cp 8
++	ld a, 65 ; Champion's starter level
++	ret nc
++	ld a, [wNumSetBits]
++	cp 7
++	ld a, 50 ; Rhydon's level
++	ret nc
++	ld a, [wNumSetBits]
++	cp 6
++	ld a, 47 ; Arcanine's level
++	ret nc
++	ld a, [wNumSetBits]
++	cp 5
++	ld a, 43 ; Alakazam's level
++	ret nc
++	ld a, [wNumSetBits]
++	cp 4
++	ld a, 43 ; Weezing's level
++	ret nc
++	ld a, [wNumSetBits]
++	cp 3
++	ld a, 29 ; Vileplume's level
++	ret nc
++	ld a, [wNumSetBits]
++	cp 2
++	ld a, 24 ; Raichu's level
++	ret nc
++	ld a, [wNumSetBits]
++	cp 1
++	ld a, 21 ; Starmie's level
++	ret nc
++	ld a, 14 ; Onix's level
++	ret
 ```
 
-Now go to `engine/items/item_effects.asm` to make the Rare Candy not work on Pokémon that are above the level cap.
+Now go to `engine/items/item_effects.asm` to make the Rare Candy not work on Pokémon that are above the level cap. Search for `.useRareCandy`
 
 ```diff
 ...
@@ -267,53 +442,20 @@ Now go to `engine/items/item_effects.asm` to make the Rare Candy not work on Pok
 	push hl
 	ld bc, wPartyMon1Level - wPartyMon1
 	add hl, bc ; hl now points to level
-	ld a, [hl] ; a = level
--	cp MAX_LEVEL
-+       ld b, MAX_LEVEL
-
-+	ld a, [wDifficulty] ; Check if player is on hard mode
++	push hl ; preserve value of mon's level
++	ld b, MAX_LEVEL
++	ld a, [wDifficulty]
 +	and a
 +	jr z, .next1 ; no level caps if not on hard mode
-+
-+	ld a, [wGameStage] ; Check if player has beat the game
-+	and a
-+	jr nz, .next1
-+	farcall GetBadgesObtained
-+	ld a, [wNumSetBits]
-+	cp 8
-+	ld b, 65 ; Venusaur/Charizard/Blastoise's level
-+	jr nc, .next1
-+	cp 7
-+	ld b, 50 ; Rhydon's level
-+	jr nc, .next1
-+	cp 6
-+	ld b, 47 ; Arcanine's level
-+	jr nc, .next1
-+	cp 5
-+	ld b, 43 ; Alakazam's level
-+	jr nc, .next1
-+       cp 4
-+	ld b, 43 ; Weezing's level
-+	jr nc, .next1
-+	cp 3
-+	ld b, 29 ; Vileplume's level
-+	jr nc, .next1
-+	cp 2
-+       ld b, 24 ; Raichu's level
-+	jr nc, .next1
-+	cp 1
-+	ld b, 21 ; Starmie's level
-+	jr nc, .next1
-+	ld b, 14 ; Onix's level
-+.next1
-+
-+	pop hl
-+	ld a, [hl] ; a = level
++	callfar GetLevelCap
++	ld b, a
++	pop hl ; retrieve mon level
+	ld a, [hl] ; a = level
+-	cp MAX_LEVEL
 +	cp b ; MAX_LEVEL on normal mode, level cap on hard mode
-        jr z, .vitaminNoEffect ; can't raise level above 100
-	inc a
-	ld [hl], a ; store incremented level
-
+-	jr z, .vitaminNoEffect ; can't raise level above 100
++	jr nc, .vitaminNoEffect ; can't raise level above cap ; Carry is better than zero here.
+...
 ```
 ...
 
@@ -321,7 +463,6 @@ Now for the daycare. Open `scripts/Daycare.asm` and make the following edits. Th
 
 ```diff
 ...
-
 .daycareInUse
 	xor a
 	ld hl, wDayCareMonName
@@ -332,75 +473,131 @@ Now for the daycare. Open `scripts/Daycare.asm` and make the following edits. Th
 	callfar CalcLevelFromExperience
 -	ld a, d
 -	cp MAX_LEVEL
--	jr c, .skipCalcExp
-- ld d, MAX_LEVEL
--	callfar CalcExperience
--	ld hl, wDayCareMonExp
--	ldh a, [hExperience]
--	ld [hli], a
--	ldh a, [hExperience + 1]
--	ld [hli], a
--	ldh a, [hExperience + 2]
--	ld [hl], a
--	ld d, MAX_LEVEL
-
-+	push bc
-+	ld a, [wDifficulty] ; Check if player is on hard mode
-+	and a
++	push bc ; b is being used as a scratch register here
 +	ld b, MAX_LEVEL
-+	jr z, .next1 ; no level caps if not on hard mode
-+
-+	ld a, [wGameStage] ; Check if player has beat the game
++	ld a, [wDifficulty]
 +	and a
-+	jr nz, .next1
-+	farcall GetBadgesObtained
-+	ld a, [wNumSetBits]
-+	cp 8
-+	ld b, 65 ; Venusaur/Charizard/Blastoise's level
-+	jr nc, .next1
-+	cp 7
-+	ld b, 50 ; Rhydon's level
-+	jr nc, .next1
-+	cp 6
-+	ld b, 47 ; Arcanine's level
-+	jr nc, .next1
-+	cp 5
-+	ld b, 43 ; Alakazam's level
-+	jr nc, .next1
-+       cp 4
-+	ld b, 43 ; Weezing's level
-+	jr nc, .next1
-+	cp 3
-+	ld b, 29 ; Vileplume's level
-+	jr nc, .next1
-+	cp 2
-+       ld b, 24 ; Raichu's level
-+	jr nc, .next1
-+	cp 1
-+	ld b, 21 ; Starmie's level
-+	jr nc, .next1
-+	ld b, 14 ; Onix's level
++	jr z, .next1 ; no level cap on normal mode
++	callfar GetLevelCap
++	ld b, a
 +.next1
 +	ld a, b
 +	ld [wMaxDaycareLevel], a
 +	ld a, d
 +	cp b
-+	pop bc
-+	jr c, .skipCalcExp
-+
++	pop bc ; restore b's original value
+	jr c, .skipCalcExp
+
+-	ld d, MAX_LEVEL
 +	ld a, [wMaxDaycareLevel]
 +	ld d, a
-+	callfar CalcExperience
-+	ld hl, wDayCareMonExp
-+	ldh a, [hExperience]
-+	ld [hli], a
-+	ldh a, [hExperience + 1]
-+	ld [hli], a
-+	ldh a, [hExperience + 2]
-+	ld [hl], a
+	callfar CalcExperience
+	ld hl, wDayCareMonExp
+	ldh a, [hExperience]
+	ld [hli], a
+	ldh a, [hExperience + 1]
+	ld [hli], a
+	ldh a, [hExperience + 2]
+	ld [hl], a
+-	ld d, MAX_LEVEL
 +	ld a, [wMaxDaycareLevel]
 +	ld d, a
 
+.skipCalcExp
+...
+...
+```
+
+This logic can also be applied to the disobey code in `engine/battle/core.asm` as well. This wont do anything unless you set the disobey cutoff below the level cap. This example will result in Pokemon at the level cap occasionally disobeying. Add more `dec a` to make them disobey at lower levels.
+
+```diff
+	ld a, [wPlayerID]
+	cp [hl]
+	jr nz, .monIsTraded
+
++       ld a, [wDifficulty] ; Check if player is on hard mode
++	and a
++	jr z, .next ; on normal mode non traded pokemon will always obey
++; what level might disobey?
++	callfar GetLevelCap
++	cp 100 ; prevent pokemon from disobeying at level 100
++	jr z, .next
++	dec a ; Lowers cut off by 1 so pokemon at the cap might disobey
++	jr .next
++.next
+	inc hl
+	ld a, [wPlayerID + 1]
+	cp [hl]
+	jp z, .canUseMove
+	; it was traded
+```
+
+Finally, we will want to prevent the player from catching mons above the level cap, because if they do, they will see their level rollback as soon as they gain exp. Head back to `engine/items/items_effects.asm`.
+
+```diff
+...
+	jp z, BoxFullCannotThrowBall
+
++; Hard mode, can't throw balls at pokemon above level cap
++	ld a, [wDifficulty]
++	and a
++	jr z, .canUseBall ; skip on normal mode
++	callfar GetLevelCap
++	ld b, a ; b = max allowed level
++	ld a, [wEnemyMonLevel]
++	inc a ; wEnemyMonLevel starts at zero, ie level 11 pokemon has 10 in this value
++	cp b
++	jp nc, TooStrongToCatch
+
+.canUseBall
+...
+```
+
+That handles the logic, but we need to code our new message. Scroll down and add these two snippets where shown.
+
+```diff
+...
+ItemUseNotTime:
+	ld hl, ItemUseNotTimeText
+	jr ItemUseFailed
+	
++TooStrongToCatch:
++	ld hl, TooStrongToCatchText
++	jr ItemUseFailed
+
+ItemUseNotYoursToUse:
+	ld hl, ItemUseNotYoursToUseText
+...
+```
+```diff
+...
+ItemUseNotTimeText:
+	text_far _ItemUseNotTimeText
+	text_end
+	
++TooStrongToCatchText:
++	text_far _TooStrongToCatchText
++	text_end
+
+ItemUseNotYoursToUseText:
+	text_far _ItemUseNotYoursToUseText
+...
+```
+
+Finally, we need text for it to display. This should be placed in `data/text/text_6.asm`.
+
+```diff
+...
+	prompt
+	
++_TooStrongToCatchText::
++	text "This #MON is"
++	line "too strong for"
++	cont "you to catch"
++	cont "right now!"
++	prompt
+
+_ItemUseNotYoursToUseText::
 ...
 ```
 
@@ -456,7 +653,7 @@ In `data/text/text_2.asm`, add these at the end to create selecting text and add
 ...
 ```
 
-In `data/text/text_3.asm`, add these to describe the difficulties after choice:
+In `data/text/text_3.asm`, add these to describe the difficulties after choice. Adjust the text as necessary.
 
 ```diff
 ...
@@ -517,7 +714,6 @@ Go a little bit more down and add these to import the text from the text files:
 
 ```diff
 ...
-
 +NormalModeText:
 +	text_far _NormalModeText
 +	text_end
@@ -526,9 +722,6 @@ Go a little bit more down and add these to import the text from the text files:
 +	text_end
 +DifficultyText:
 +	text_far _DifficultyText
-+	text_end
-+YesNoNormalHardText:
-+	text_far _AreYouSureText
 +	text_end
 ...
 ```
