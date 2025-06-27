@@ -605,35 +605,41 @@ _ItemUseNotYoursToUseText::
 
 ## 5. Difficulty menu at start
 
-We will ask the player the difficulty to give them a choice between Normal and Hard Mode. Open `constants/menu_constants.asm` and add these lines to make a constant for the difficulty selection menu:
+We will ask the player the difficulty to give them a choice between Normal and Hard Mode. Open `constants/menu_constants.asm` and change these lines to make a constant for the difficulty selection menu:
 
 ```diff
 ...
-
-        const TRADE_CANCEL_MENU ; 5
-	const HEAL_CANCEL_MENU  ; 6
-	const NO_YES_MENU       ; 7
-+	const DIFFICULTY_SELECTION_MENU ; 8
-
+	const_def
+	const YES_NO_MENU       ; 0
+	const NORTH_WEST_MENU   ; 1
+-	const SOUTH_EAST_MENU   ; 2
++	const DIFFICULTY_MENU   ; 2
+	const WIDE_YES_NO_MENU  ; 3
 ...
 ```
 
-Now go to `data/yes_no_menu_strings.asm` and add this line to make the menu. (7, 3) means the size of the window, and `FALSE` means that the first option will be false.
+Now go to `data/yes_no_menu_strings.asm` and change this line. (7, 3) means the size of the window, and `FALSE` means that the first option will be false.
 
 ```diff
 ...
-        two_option_menu 7, 4, TRUE,  .HealCancelMenu
-	two_option_menu 4, 3, FALSE, .NoYesMenu
+TwoOptionMenuStrings:
+; entries correspond to *_MENU constants
+	table_width 5
+	; width, height, blank line before first menu item?, text pointer
+	two_option_menu 4, 3, FALSE, .YesNoMenu
+	two_option_menu 6, 3, FALSE, .NorthWestMenu
+-	two_option_menu 6, 3, FALSE, .SouthEastMenu
 +	two_option_menu 7, 3, FALSE, .DifficultyMenu
+	two_option_menu 6, 3, FALSE, .YesNoMenu
 ...
 ```
 And at the end, add this line:
 
 ```diff
 ...
-.HealCancelMenu:
-	db   "HEAL"
-	next "CANCEL@"
+-.SouthEastMenu:
+-	db   "SOUTH"
+-	next "EAST@"
 
 +.DifficultyMenu:
 +	db   "NORMAL"
@@ -648,10 +654,6 @@ In `data/text/text_2.asm`, add these at the end to create selecting text and add
 +_DifficultyText::
 +   text "Select Difficulty"
 +   done
-
-+_AreYouSureText::
-+	text "Are you sure?"
-+	done
 ...
 ```
 
@@ -660,18 +662,26 @@ In `data/text/text_3.asm`, add these to describe the difficulties after choice. 
 ```diff
 ...
 +_NormalModeText::
-+	text "Are you sure?"
++	text "You have chosen"
++	line "NORMAL MODE!"
 
-+	para "Classic #MON"
-+	line "rules."
++	para "Classic #MON."
++	line "No difficulty"
++	cont "changes made."
+	
++	para "Continue on"
++	line "NORMAL MODE?"
 +	done
 
 +_HardModeText::
-+	text "Are you sure?"
++	text "You have chosen"
++	line "HARD MODE!"
+
++	para "Increased"
++	line "difficulty."
 	
-+	para "Set mode, no"
-+	line "items in battle,"
-+	cont "gym level caps."
++	para "Continue on"
++	line "HARD MODE?"
 +	done
 ...
 ```
@@ -689,10 +699,9 @@ Finally, let's open `engine/movie/oak_speech/oak_speech.asm` and make the follow
 + 	call DifficultyChoice
 +	ld a, [wCurrentMenuItem]
 +	ld [wDifficulty], a
-+	cp 0 ; normal
++	and a
 +	jr z, .SelectedNormalMode
-+	cp 1 ; hard
-+	jr z, .SelectedHardMode
++	jr .SelectedHardMode
 +	; space for more game modes down the line
 +.SelectedNormalMode
 +	ld hl, NormalModeText
@@ -704,11 +713,11 @@ Finally, let's open `engine/movie/oak_speech/oak_speech.asm` and make the follow
 +.YesNoNormalHard ; Give the player a brief description of each game mode and make sure that's what they want
 +  	call YesNoNormalHardChoice
 +	ld a, [wCurrentMenuItem]
-+	cp 0
++	and a
 +	jr z, .doneLoop
 +	jp .MenuCursorLoop ; If player says no, back to difficulty selection
 +.doneLoop
-+   	call ClearScreen ; clear the screen before resuming normal intro
++   call ClearScreen ; clear the screen before resuming normal intro
 ...
 ```
 
