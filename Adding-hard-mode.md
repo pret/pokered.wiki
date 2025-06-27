@@ -690,9 +690,6 @@ Finally, let's open `engine/movie/oak_speech/oak_speech.asm` and make the follow
 
 ```diff
 ...
-        ld a, [wStatusFlags6]
-	bit BIT_DEBUG_MODE, a
-	jp nz, .skipSpeech
 +.MenuCursorLoop ; difficulty menu
 +	ld hl, DifficultyText
 + 	call PrintText
@@ -717,7 +714,10 @@ Finally, let's open `engine/movie/oak_speech/oak_speech.asm` and make the follow
 +	jr z, .doneLoop
 +	jp .MenuCursorLoop ; If player says no, back to difficulty selection
 +.doneLoop
-+   call ClearScreen ; clear the screen before resuming normal intro
++	call ClearScreen ; clear the screen before resuming normal intro
+        ld a, [wStatusFlags6]
+	bit BIT_DEBUG_MODE, a
+	jp nz, .skipSpeech
 ...
 ```
 
@@ -749,7 +749,7 @@ Finally, add these at the bottom to make the functions from the first script we 
 +	jr DisplayDifficultyChoice
 +
 +InitDifficultyTextBoxParameters::
-+  	ld a, $8 ; loads the value for the difficulty menu
++  	ld a, DIFFICULTY_MENU
 +	ld [wTwoOptionMenuID], a
 +	coord hl, 5, 5
 +	ld bc, $606 ; Cursor Pos
@@ -768,7 +768,7 @@ Finally, add these at the bottom to make the functions from the first script we 
 +	jr DisplayYesNoNormalHardChoice
 +
 +InitYesNoNormalHardTextBoxParameters::
-+  	ld a, $0 ; loads the value for the difficulty menu
++  	ld a, YES_NO_MENU
 +	ld [wTwoOptionMenuID], a
 +	coord hl, 7, 5
 +	ld bc, $608 ; Cursor Pos
