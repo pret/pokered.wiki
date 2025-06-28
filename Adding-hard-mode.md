@@ -373,7 +373,7 @@ We will level cap the gyms so that you can't overlevel past them with a Rare Can
 ...
 ```
 
-At the end of `experience.asm` add these lines to make the functions `GetBadgesObtained`.
+At the end of `experience.asm` add these lines to make the functions `GetBadgesObtained` and `GetLevelCap`.
 
 ```diff
 ...
@@ -719,6 +719,9 @@ Go a little bit more down and add these to import the text from the text files:
 
 ```diff
 ...
+OakSpeechText3:
+	text_far _OakSpeechText3
+	text_end
 +NormalModeText:
 +	text_far _NormalModeText
 +	text_end
