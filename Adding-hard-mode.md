@@ -394,44 +394,45 @@ At the end of `experience.asm` add these lines to make the functions `GetBadgesO
 +GetLevelCap::	
 +	CheckEvent EVENT_PLAYER_IS_CHAMPION
 +	ld b, 100
-+	jr nz .storeValue
++	jr nz, .storeValue
 +	call GetBadgesObtained
 +	ld a, [wNumSetBits]
 +	ld c, 8
 +	cp c
 +	ld b, 65 ; Champion's starter level
-+	jr nc .storeValue
++	jr nc, .storeValue
 +	dec c
 +	cp c
 +	ld b, 50 ; Rhydon's level
-+	jr nc .storeValue
++	jr nc, .storeValue
 +	dec c
 +	cp c
 +	ld b, 47 ; Arcanine's level
-+	jr nc .storeValue
++	jr nc, .storeValue
 +	dec c
 +	cp c
 +	ld b, 43 ; Alakazam's level
-+	jr nc .storeValue
++	jr nc, .storeValue
 +	dec c
 +	cp c
 +	ld b, 43 ; Weezing's level
-+	jr nc .storeValue
++	jr nc, .storeValue
 +	dec c
 +	cp c
 +	ld b, 29 ; Vileplume's level
-+	jr nc .storeValue
++	jr nc, .storeValue
 +	dec c
 +	cp c
 +	ld b, 24 ; Raichu's level
-+	jr nc .storeValue
++	jr nc, .storeValue
 +	dec c
 +	cp c
 +	ld b, 21 ; Starmie's level
-+	jr nc .storeValue
++	jr nc, .storeValue
 +	ld b, 14 ; Onix's level
 +.storeValue
-+	ld [wMaxLevel], b
++	ld a, b
++	ld [wMaxLevel], a
 +	ret
 ```
 
@@ -540,7 +541,8 @@ Finally, we will want to prevent the player from catching mons above the level c
 +	and a
 +	jr z, .canUseBall ; skip on normal mode
 +	callfar GetLevelCap
-+	ld b, [wMaxLevel]
++	ld a, [wMaxLevel]
++	ld b, a
 +	ld a, [wEnemyMonLevel]
 +	inc a ; wEnemyMonLevel starts at zero, ie level 11 pokemon has 10 in this value
 +	cp b
@@ -743,12 +745,12 @@ Finally, add these at the bottom to make the functions from the first script we 
 +InitDifficultyTextBoxParameters::
 +  	ld a, DIFFICULTY_MENU
 +	ld [wTwoOptionMenuID], a
-+	coord hl, 5, 5
-+	ld bc, $606 ; Cursor Pos
++	hlcoord 5, 5
++	lb bc, 6, 6 ; Cursor Pos
 +	ret
 +	
 +DisplayDifficultyChoice::
-+	ld a, $14
++	ld a, TWO_OPTION_MENU
 +	ld [wTextBoxID], a
 +	call DisplayTextBoxID
 +	jp LoadScreenTilesFromBuffer1
@@ -762,12 +764,12 @@ Finally, add these at the bottom to make the functions from the first script we 
 +InitYesNoNormalHardTextBoxParameters::
 +  	ld a, YES_NO_MENU
 +	ld [wTwoOptionMenuID], a
-+	coord hl, 7, 5
-+	ld bc, $608 ; Cursor Pos
++	hlcoord 7, 5
++	lb bc, 6, 8 ; Cursor Pos
 +	ret
 +	
 +DisplayYesNoNormalHardChoice::
-+	ld a, $14
++	ld a, TWO_OPTION_MENU
 +	ld [wTextBoxID], a
 +	call DisplayTextBoxID
 +	jp LoadScreenTilesFromBuffer1
