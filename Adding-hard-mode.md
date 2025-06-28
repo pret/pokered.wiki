@@ -390,43 +390,34 @@ At the end of `experience.asm` add these lines to make the functions `GetBadgesO
 +; returns the level cap in wMaxLevel
 +; uses b for the number to store as level cap
 +; uses a for the number of badges the player had
-+; uses c to check against a
 +GetLevelCap::	
 +	CheckEvent EVENT_PLAYER_IS_CHAMPION
 +	ld b, 100
 +	jr nz, .storeValue
 +	call GetBadgesObtained
 +	ld a, [wNumSetBits]
-+	ld c, 8
-+	cp c
++	cp 8
 +	ld b, 65 ; Champion's starter level
 +	jr nc, .storeValue
-+	dec c
-+	cp c
++	cp 7
 +	ld b, 50 ; Rhydon's level
 +	jr nc, .storeValue
-+	dec c
-+	cp c
++	cp 6
 +	ld b, 47 ; Arcanine's level
 +	jr nc, .storeValue
-+	dec c
-+	cp c
++	cp 5
 +	ld b, 43 ; Alakazam's level
 +	jr nc, .storeValue
-+	dec c
-+	cp c
++	cp 4
 +	ld b, 43 ; Weezing's level
 +	jr nc, .storeValue
-+	dec c
-+	cp c
++	cp 3
 +	ld b, 29 ; Vileplume's level
 +	jr nc, .storeValue
-+	dec c
-+	cp c
++	cp 2
 +	ld b, 24 ; Raichu's level
 +	jr nc, .storeValue
-+	dec c
-+	cp c
++	cp 1
 +	ld b, 21 ; Starmie's level
 +	jr nc, .storeValue
 +	ld b, 14 ; Onix's level
@@ -544,7 +535,7 @@ Finally, we will want to prevent the player from catching mons above the level c
 +	ld a, [wMaxLevel]
 +	ld b, a
 +	ld a, [wEnemyMonLevel]
-+	inc a ; wEnemyMonLevel starts at zero, ie level 11 pokemon has 10 in this value
++	dec a ; force a carry if values are equal
 +	cp b
 +	jp nc, TooStrongToCatch
 
