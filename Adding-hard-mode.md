@@ -30,15 +30,14 @@ wObtainedHiddenItemsFlags:: flag_array MAX_HIDDEN_ITEMS
 ...
 ```
 
-Next, let's define `wMaxDaycareLevel` to prevent the player from overleveling in the daycare.
+Next, let's define `wMaxLevel` to store the value of the level cap through far calls. 
 
 ```diff
 ...
 ; the address of the menu cursor's current location within wTileMap
 wMenuCursorLocation:: dw
 
-+; index in party of currently battling mon
-+wMaxDaycareLevel:: db
++wMaxLevel:: db
 
 -	ds 2
 +	ds 1
@@ -362,11 +361,11 @@ We will level cap the gyms so that you can't overlevel past them with a Rare Can
 	ld [wCurSpecies], a
 	call GetMonHeader
 	ld d, MAX_LEVEL
-
 +       ld a, [wDifficulty] ; Check if player is on hard mode
 +	and a
 +	jr z, .next1 ; no level caps if not on hard mode
 +	call GetLevelCap
++	ld a, [wMaxLevel]
 +	ld d, a
 +.next1
 	callfar CalcExperience ; get max exp
@@ -379,59 +378,60 @@ At the end of `experience.asm` add these lines to make the functions `GetBadgesO
 ```diff
 ...
 +; function to count the set bits in wObtainedBadges
-+; returns the number of badges in register a
++; returns the number of badges in wNumSetBits
 +GetBadgesObtained::
-+	push hl
-+	push bc
 +	push de
 +	ld hl, wObtainedBadges
 +	ld b, $1
 +	call CountSetBits
 +	pop de
-+	pop bc
-+	pop hl
-+	ld a, [wNumSetBits]
 +	ret
 
-+; returns the level cap in register a
-+; loads wNumSetBits a lot to avoid using another register
++; returns the level cap in wMaxLevel
++; uses b for the number to store as level cap
++; uses a for the number of badges the player had
++; uses c to check against a
 +GetLevelCap::	
 +	CheckEvent EVENT_PLAYER_IS_CHAMPION
-+	ld a, 100
-+	ret nz
++	ld b, 100
++	jr nz .storeValue
 +	call GetBadgesObtained
-+	cp 8
-+	ld a, 65 ; Champion's starter level
-+	ret nc
 +	ld a, [wNumSetBits]
-+	cp 7
-+	ld a, 50 ; Rhydon's level
-+	ret nc
-+	ld a, [wNumSetBits]
-+	cp 6
-+	ld a, 47 ; Arcanine's level
-+	ret nc
-+	ld a, [wNumSetBits]
-+	cp 5
-+	ld a, 43 ; Alakazam's level
-+	ret nc
-+	ld a, [wNumSetBits]
-+	cp 4
-+	ld a, 43 ; Weezing's level
-+	ret nc
-+	ld a, [wNumSetBits]
-+	cp 3
-+	ld a, 29 ; Vileplume's level
-+	ret nc
-+	ld a, [wNumSetBits]
-+	cp 2
-+	ld a, 24 ; Raichu's level
-+	ret nc
-+	ld a, [wNumSetBits]
-+	cp 1
-+	ld a, 21 ; Starmie's level
-+	ret nc
-+	ld a, 14 ; Onix's level
++	ld c, 8
++	cp c
++	ld b, 65 ; Champion's starter level
++	jr nc .storeValue
++	dec c
++	cp c
++	ld b, 50 ; Rhydon's level
++	jr nc .storeValue
++	dec c
++	cp c
++	ld b, 47 ; Arcanine's level
++	jr nc .storeValue
++	dec c
++	cp c
++	ld b, 43 ; Alakazam's level
++	jr nc .storeValue
++	dec c
++	cp c
++	ld b, 43 ; Weezing's level
++	jr nc .storeValue
++	dec c
++	cp c
++	ld b, 29 ; Vileplume's level
++	jr nc .storeValue
++	dec c
++	cp c
++	ld b, 24 ; Raichu's level
++	jr nc .storeValue
++	dec c
++	cp c
++	ld b, 21 ; Starmie's level
++	jr nc .storeValue
++	ld b, 14 ; Onix's level
++.storeValue
++	ld [wMaxLevel], b
 +	ret
 ```
 
@@ -443,15 +443,16 @@ Now go to `engine/items/item_effects.asm` to make the Rare Candy not work on Pok
 	push hl
 	ld bc, wPartyMon1Level - wPartyMon1
 	add hl, bc ; hl now points to level
-+	push hl ; preserve value of mon's level
++	push hl ; store mon's level
 +	ld b, MAX_LEVEL
 +	ld a, [wDifficulty]
 +	and a
 +	jr z, .next1 ; no level caps if not on hard mode
 +	callfar GetLevelCap
++	ld a, [wMaxLevel]
 +	ld b, a
 +.next1
-+	pop hl ; retrieve mon level
++	pop hl ; retrieve mon's level
 	ld a, [hl] ; a = level
 -	cp MAX_LEVEL
 +	cp b ; MAX_LEVEL on normal mode, level cap on hard mode
@@ -473,25 +474,23 @@ Now for the daycare. Open `scripts/Daycare.asm` and make the following edits. Th
 	ld [wMonDataLocation], a
 	call LoadMonData
 	callfar CalcLevelFromExperience
--	ld a, d
--	cp MAX_LEVEL
-+	push bc ; b is being used as a scratch register here
 +	ld b, MAX_LEVEL
 +	ld a, [wDifficulty]
 +	and a
++	ld a, b
++	ld [wMaxLevel], a
 +	jr z, .next1 ; no level cap on normal mode
 +	callfar GetLevelCap
++	ld a, [wMaxLevel]
 +	ld b, a
 +.next1
-+	ld a, b
-+	ld [wMaxDaycareLevel], a
-+	ld a, d
+	ld a, d
+-	cp MAX_LEVEL
 +	cp b
-+	pop bc ; restore b's original value
 	jr c, .skipCalcExp
 
 -	ld d, MAX_LEVEL
-+	ld a, [wMaxDaycareLevel]
++	ld a, [wMaxLevel]
 +	ld d, a
 	callfar CalcExperience
 	ld hl, wDayCareMonExp
@@ -502,7 +501,7 @@ Now for the daycare. Open `scripts/Daycare.asm` and make the following edits. Th
 	ldh a, [hExperience + 2]
 	ld [hl], a
 -	ld d, MAX_LEVEL
-+	ld a, [wMaxDaycareLevel]
++	ld a, [wMaxLevel]
 +	ld d, a
 
 .skipCalcExp
@@ -513,25 +512,21 @@ Now for the daycare. Open `scripts/Daycare.asm` and make the following edits. Th
 This logic can also be applied to the disobey code in `engine/battle/core.asm` as well. This wont do anything unless you set the disobey cutoff below the level cap. This example will result in Pokemon at the level cap occasionally disobeying. Add more `dec a` to make them disobey at lower levels.
 
 ```diff
-	ld a, [wPlayerID]
-	cp [hl]
 	jr nz, .monIsTraded
-
-+       ld a, [wDifficulty] ; Check if player is on hard mode
+-	inc hl
+-	ld a, [wPlayerID + 1]
+-	cp [hl]
++	ld a, [wDifficulty] ; Check if player is on hard mode
 +	and a
-+	jr z, .next ; on normal mode non traded pokemon will always obey
-+; what level might disobey?
+	jp z, .canUseMove
 +	callfar GetLevelCap
++	ld a, [wMaxLevel]
 +	cp 100 ; prevent pokemon from disobeying at level 100
 +	jr z, .next
 +	dec a ; Lowers cut off by 1 so pokemon at the cap might disobey
 +	jr .next
-+.next
-	inc hl
-	ld a, [wPlayerID + 1]
-	cp [hl]
-	jp z, .canUseMove
-	; it was traded
+; it was traded
+.monIsTraded
 ```
 
 Finally, we will want to prevent the player from catching mons above the level cap, because if they do, they will see their level rollback as soon as they gain exp. Head back to `engine/items/items_effects.asm`.
@@ -545,7 +540,7 @@ Finally, we will want to prevent the player from catching mons above the level c
 +	and a
 +	jr z, .canUseBall ; skip on normal mode
 +	callfar GetLevelCap
-+	ld b, a ; b = max allowed level
++	ld b, [wMaxLevel]
 +	ld a, [wEnemyMonLevel]
 +	inc a ; wEnemyMonLevel starts at zero, ie level 11 pokemon has 10 in this value
 +	cp b
