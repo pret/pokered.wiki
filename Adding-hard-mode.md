@@ -693,22 +693,19 @@ Finally, let's open `engine/movie/oak_speech/oak_speech.asm` and make the follow
 +	ld [wDifficulty], a
 +	and a
 +	jr z, .SelectedNormalMode
-+	jr .SelectedHardMode
-+	; space for more game modes down the line
-+.SelectedNormalMode
-+	ld hl, NormalModeText
++	ld hl, HardModeText
 +	call PrintText
 +	jp .YesNoNormalHard
-+.SelectedHardMode
-+	ld hl, HardModeText
++.SelectedNormalMode
++	ld hl, NormalModeText
 +	call PrintText
 +.YesNoNormalHard ; Give the player a brief description of each game mode and make sure that's what they want
 +  	call YesNoNormalHardChoice
 +	ld a, [wCurrentMenuItem]
 +	and a
-+	jr z, .doneLoop
++	jr z, .done
 +	jp .MenuCursorLoop ; If player says no, back to difficulty selection
-+.doneLoop
++.done
 +	call ClearScreen ; clear the screen before resuming normal intro
         ld a, [wStatusFlags6]
 	bit BIT_DEBUG_MODE, a
