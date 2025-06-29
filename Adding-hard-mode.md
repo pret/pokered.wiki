@@ -390,17 +390,16 @@ At the end of `experience.asm` add these lines to make the functions `GetBadgesO
 +; returns the level cap in wMaxLevel
 +GetLevelCap::	
 +	CheckEvent EVENT_PLAYER_IS_CHAMPION
-+	ld b, 100
++	ld a, 100
 +	jr nz, .storeValue
 +	call GetBadgesObtained
-+	ld a, [wNumOfSetBits]
++	ld a, [wNumSetBits]
 +	ld hl, BadgeLevelRestrictions
 +	ld b, 0
 +	ld c, a
 +	add hl, bc
-+	ld b, [hl]
++	ld a, [hl]
 +.storeValue
-+	ld a, b
 +	ld [wMaxLevel], a
 +	ret
 
@@ -486,7 +485,6 @@ Now for the daycare. Open `scripts/Daycare.asm` and make the following edits. Th
 +	ld d, a
 
 .skipCalcExp
-...
 ...
 ```
 
@@ -631,7 +629,6 @@ In `data/text/text_2.asm`, add these at the end to create selecting text and add
 +_DifficultyText::
 +   text "Select Difficulty"
 +   done
-...
 ```
 
 In `data/text/text_3.asm`, add these to describe the difficulties after choice. Adjust the text as necessary.
@@ -660,7 +657,6 @@ In `data/text/text_3.asm`, add these to describe the difficulties after choice. 
 +	para "Continue on"
 +	line "HARD MODE?"
 +	done
-...
 ```
 
 Finally, let's open `engine/movie/oak_speech/oak_speech.asm` and make the following changes. This will activate the difficulty menu when starting a new file.
@@ -756,8 +752,6 @@ Finally, add these at the bottom to make the functions from the first script we 
 +	ld [wTextBoxID], a
 +	call DisplayTextBoxID
 +	jp LoadScreenTilesFromBuffer1
-
-...
 ```
 
 If you've done this, feel free to update. Thanks for seeing this and hope it works for you.
