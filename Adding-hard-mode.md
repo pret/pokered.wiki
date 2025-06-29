@@ -393,7 +393,7 @@ At the end of `experience.asm` add these lines to make the functions `GetBadgesO
 +	ld b, 100
 +	jr nz, .storeValue
 +	call GetBadgesObtained
-+	ld a, [wNumberOfSetBits]
++	ld a, [wNumOfSetBits]
 +	ld hl, BadgeLevelRestrictions
 +	ld b, 0
 +	ld c, a
