@@ -388,43 +388,32 @@ At the end of `experience.asm` add these lines to make the functions `GetBadgesO
 +	ret
 
 +; returns the level cap in wMaxLevel
-+; uses b for the number to store as level cap
-+; uses a for the number of badges the player had
 +GetLevelCap::	
 +	CheckEvent EVENT_PLAYER_IS_CHAMPION
 +	ld b, 100
 +	jr nz, .storeValue
 +	call GetBadgesObtained
-+	ld a, [wNumSetBits]
-+	cp 8
-+	ld b, 65 ; Champion's starter level
-+	jr nc, .storeValue
-+	cp 7
-+	ld b, 50 ; Rhydon's level
-+	jr nc, .storeValue
-+	cp 6
-+	ld b, 47 ; Arcanine's level
-+	jr nc, .storeValue
-+	cp 5
-+	ld b, 43 ; Alakazam's level
-+	jr nc, .storeValue
-+	cp 4
-+	ld b, 43 ; Weezing's level
-+	jr nc, .storeValue
-+	cp 3
-+	ld b, 29 ; Vileplume's level
-+	jr nc, .storeValue
-+	cp 2
-+	ld b, 24 ; Raichu's level
-+	jr nc, .storeValue
-+	cp 1
-+	ld b, 21 ; Starmie's level
-+	jr nc, .storeValue
-+	ld b, 14 ; Onix's level
++	ld a, [wNumberOfSetBits]
++	ld hl, BadgeLevelRestrictions
++	ld b, 0
++	ld c, a
++	add hl, bc
++	ld b, [hl]
 +.storeValue
 +	ld a, b
 +	ld [wMaxLevel], a
 +	ret
+
++BadgeLevelRestrictions:
++    db 14 ; Onix
++    db 21 ; Starmie
++    db 24 ; Raichu
++    db 29 ; Vileplume
++    db 43 ; Alakazam
++    db 43 ; Weezing
++    db 47 ; Arcanine
++    db 50 ; Rhydon
++    db 65 ; Champion's starter
 ```
 
 Now go to `engine/items/item_effects.asm` to make the Rare Candy not work on Pokémon that are above the level cap. Search for `.useRareCandy`
