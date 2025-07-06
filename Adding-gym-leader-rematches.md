@@ -3,25 +3,37 @@
 Today we're going to add gym leader rematches to the game. This means that we are going  to add rematchable gym leaders once the game is beaten. In this tutorial we'll add it to Brock, but it's done in nearly the same way for every gym leader.
 
 ## Contents
-- [Define wGameStage to check post game](#1-define-wgamestage-to-check-post-game)
+- [Define Event to check post game](#1-define-wgamestage-to-check-post-game)
 - [Create party](#2-create-party)
 - [Make Scripts](#3-make-scripts)
 - [Add Text](#4-add-text)
 
-## 1. Define wGameStage to check post game
+## 1. Define Event to check post game
 
-We're going to create a check to see if it's post game or not. If not, the rematch won't be triggered. Go to `ram/wram.asm` and make the following changes:
+Let's start by defining a constant in `constants/event_constants.asm` for checking if it's post game or not, as rematches will only be enabled post game. 
 
 ```diff
 ...
-wFirstLockTrashCanIndex:: db
-wSecondLockTrashCanIndex:: db
--        ds 2
-+	 ds 1
+	const EVENT_BEAT_ARTICUNO
 	
-+wGameStage:: db
-+	; $00 = before champion fight
-+	; $01 = post game
++; Post Game events
++	const_next $9E0
++	const EVENT_PLAYER_IS_CHAMPION
+
+; End of events
+	const_next $A00
+DEF NUM_EVENTS EQU const_value
+```
+
+We need to set an appropriate place for this event to trigger. Head over to `scripts/HallOfFame.asm` and add the following near the bottom.
+
+```diff
+...
+	ld a, HS_CERULEAN_CAVE_GUY
+	ld [wMissableObjectIndex], a
+	predef HideObject
++	SetEvent EVENT_PLAYER_IS_CHAMPION
+	ld a, SCRIPT_HALLOFFAME_RESET_EVENTS_AND_SAVE
 ...
 ```
 
@@ -43,94 +55,23 @@ BrockData:
 Open `scripts/PewterGym.asm` and make these changes.
 
 ```diff
-PewterGym_Script:
-	ld hl, wCurrentMapScriptFlags
-	bit 6, [hl]
-	res 6, [hl]
-	call nz, .LoadNames
-	call EnableAutoTextBoxDrawing
-	ld hl, PewterGymTrainerHeaders
-	ld de, PewterGym_ScriptPointers
-	ld a, [wPewterGymCurScript]
-	call ExecuteCurMapScriptInTable
-	ld [wPewterGymCurScript], a
-	ret
-
-.LoadNames:
-	ld hl, .CityName
-	ld de, .LeaderName
-	jp LoadGymLeaderAndCityName
-
-.CityName:
-	db "PEWTER CITY@"
-
-.LeaderName:
-	db "BROCK@"
-
-PewterGymResetScripts:
-	xor a
-	ld [wJoyIgnore], a
-	ld [wPewterGymCurScript], a
-	ld [wCurMapScript], a
-	ret
-
-PewterGym_ScriptPointers:
-	def_script_pointers
-	dw_const CheckFightingMapTrainers,              SCRIPT_PEWTERGYM_DEFAULT
-	dw_const DisplayEnemyTrainerTextAndStartBattle, SCRIPT_PEWTERGYM_START_BATTLE
-	dw_const EndTrainerBattle,                      SCRIPT_PEWTERGYM_END_BATTLE
-	dw_const PewterGymBrockPostBattle,              SCRIPT_PEWTERGYM_BROCK_POST_BATTLE
-
 PewterGymBrockPostBattle:
 	ld a, [wIsInBattle]
 	cp $ff
 	jp z, PewterGymResetScripts
 	ld a, D_RIGHT | D_LEFT | D_UP | D_DOWN
 	ld [wJoyIgnore], a
-+	ld a, [wGameStage] ; Check if player has beat the game
-+	and a
++	CheckEvent EVENT_PLAYER_IS_CHAMPION
 +	jr nz, BrockRematchPostBattle
 ; fallthrough
 PewterGymScriptReceiveTM34:
-	ld a, TEXT_PEWTERGYM_BROCK_WAIT_TAKE_THIS
-	ldh [hSpriteIndexOrTextID], a
-	call DisplayTextID
-	SetEvent EVENT_BEAT_BROCK
-	lb bc, TM_BIDE, 1
-	call GiveItem
-	jr nc, .BagFull
-	ld a, TEXT_PEWTERGYM_RECEIVED_TM34
-	ldh [hSpriteIndexOrTextID], a
-	call DisplayTextID
-	SetEvent EVENT_GOT_TM34
-	jr .gymVictory
-.BagFull
-	ld a, TEXT_PEWTERGYM_TM34_NO_ROOM
-	ldh [hSpriteIndexOrTextID], a
-	call DisplayTextID
-.gymVictory
-	ld hl, wObtainedBadges
-	set BIT_BOULDERBADGE, [hl]
-	ld hl, wBeatGymFlags
-	set BIT_BOULDERBADGE, [hl]
-
-	ld a, HS_GYM_GUY
-	ld [wMissableObjectIndex], a
-	predef HideObject
-	ld a, HS_ROUTE_22_RIVAL_1
-	ld [wMissableObjectIndex], a
-	predef HideObject
-
-	ResetEvents EVENT_1ST_ROUTE22_RIVAL_BATTLE, EVENT_ROUTE22_RIVAL_WANTS_BATTLE
-
-	; deactivate gym trainers
-	SetEvent EVENT_BEAT_PEWTER_GYM_TRAINER_0
-
-	jp PewterGymResetScripts
-
+...
+```
+```diff
+...
 +BrockRematchPostBattle:
 +	ld a, TEXT_PEWTERGYM_REMATCH_POST_BATTLE
-+	ldh [hSpriteIndexOrTextID], a
++	ldh [hTextID], a
 +	call DisplayTextID
 +	jp PewterGymResetScripts
 
@@ -143,13 +84,10 @@ PewterGym_TextPointers:
 	dw_const PewterGymReceivedTM34Text,      TEXT_PEWTERGYM_RECEIVED_TM34
 	dw_const PewterGymTM34NoRoomText,        TEXT_PEWTERGYM_TM34_NO_ROOM
 +	dw_const PewterGymRematchPostBattleText, TEXT_PEWTERGYM_REMATCH_POST_BATTLE
-
-PewterGymTrainerHeaders:
-	def_trainers 2
-PewterGymTrainerHeader0:
-	trainer EVENT_BEAT_PEWTER_GYM_TRAINER_0, 5, PewterGymCooltrainerMBattleText, PewterGymCooltrainerMEndBattleText, PewterGymCooltrainerMAfterBattleText
-	db -1 ; end
-
+...
+```
+```diff
+...
 PewterGymBrockText:
 	text_asm
 	CheckEvent EVENT_BEAT_BROCK
@@ -158,14 +96,15 @@ PewterGymBrockText:
 	jr nz, .afterBeat
 	call z, PewterGymScriptReceiveTM34
 	call DisableWaitingAfterTextDisplay
-	jr .done
+-	jr .done
++	jp TextScriptEnd
 .afterBeat
-+       ld a, [wGameStage] ; Check if player has beat the game
-+	and a
-+	jr nz, .BrockRematch
++	CheckEvent EVENT_PLAYER_IS_CHAMPION
++	jr nz, BrockRematchPostBattle
 	ld hl, .PostBattleAdviceText
 	call PrintText
-	jr .done
+-	jr .done
++	jp TextScriptEnd
 .beforeBeat
 	ld hl, .PreBattleText
 	call PrintText
@@ -183,15 +122,15 @@ PewterGymBrockText:
 	ld [wGymLeaderNo], a
 	xor a
 	ldh [hJoyHeld], a
-	jr .endBattle
++	jr .endBattle
 +.BrockRematch
-+	ld hl, .PreBattleRematch1Text
++	ld hl, .PreBattleRematchText
 +	call PrintText
 +	call YesNoChoice
 +	ld a, [wCurrentMenuItem]
 +	and a
 +	jr nz, .refused
-+	ld hl, .PreBattleRematch2Text
++	ld hl, .PreBattleRematchAcceptedText
 +	call PrintText
 +	call Delay3
 +	ld hl, wStatusFlags3
@@ -211,13 +150,44 @@ PewterGymBrockText:
 +.refused
 +	ld hl, .PreBattleRematchRefusedText
 +	call PrintText
-+	jr .done
-.endBattle
++	jp TextScriptEnd
++.endBattle
 	ld a, SCRIPT_PEWTERGYM_BROCK_POST_BATTLE
 	ld [wPewterGymCurScript], a
 	ld [wCurMapScript], a
-.done
+-.done
 	jp TextScriptEnd
+...
+```
+```diff
+...
+.PostBattleAdviceText:
+	text_far _PewterGymBrockPostBattleAdviceText
+	text_end
+
++.PreBattleRematchText
++	text_far _PewterGymRematchPreBattleText
++	text_end
+	
++.PreBattleRematchAcceptedText
++	text_far _PewterGymRematchAcceptedText
++	text_end
+	
++.PreBattleRematchRefusedText
++	text_far _PewterGymRematchRefusedText
++	text_end
+
++PewterGymRematchDefeatedText:
++	text_far _PewterGymRematchDefeatedText
++	text_end
+
++PewterGymRematchVictoryText:
++	text_far _PewterGymRematchVictoryText
++	text_end
+
++PewterGymRematchPostBattleText:
++	text_far _PewterGymRematchPostBattleText
++	text_end
 ...
 ```
 
@@ -228,7 +198,7 @@ Customize the text for other gym leaders to make them sound more like themselves
 
 ```diff
 ...
-+_PewterGymRematchPreBattle1Text::
++_PewterGymRematchPreBattleText::
 +	text "Since our last"
 +	line "battle, my"
 	
@@ -244,7 +214,7 @@ Customize the text for other gym leaders to make them sound more like themselves
 +	cont "lifetime?"
 +	done
 
-+_PewterGymPreRematchBattle2Text::
++_PewterGymRematchAcceptedText::
 +	text "Stones sharpen!"
 +	line "Let's battle!"
 +	done
