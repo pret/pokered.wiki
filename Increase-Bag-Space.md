@@ -36,7 +36,7 @@ Look at line 1827 and make the following changes
 +	ds 128
 
 +	NEXTU
-+	:: db
++	wNumBagItems:: db
 +	; item, quantity
 +       wBagItems:: ds BAG_ITEM_CAPACITY * 2 + 1 ; now holds 50 items
 +       ;;;;
