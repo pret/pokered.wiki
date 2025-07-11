@@ -139,6 +139,52 @@ Ensure the correct starting position of the arrow:
 ...
 ```
 
+## 2A. Force Set Mode- Yellow Version
+
+To start, we look in another location for Options menu for Yellow Version. Proceed into engine/menus/options and make the following changes
+
+```diff
+...
+OptionsMenu_BattleStyle:
+	ldh a, [hJoy5]
+	and PAD_LEFT | PAD_RIGHT
+	jr nz, .asm_41d6b
++	ld a, [wDifficulty]
++       and a
++       jr nz, .lockedToSet
+	ld a, [wOptions]
+	and $40 ; mask other bits
+	jr .asm_41d73
+.asm_41d6b
++       ld a, [wDifficulty]
++       and a
++       jr nz, .lockedToSet
+	ld a, [wOptions]
+	xor $40
+	ld [wOptions], a
++       jr .asm_41d73
++.lockedToSet
++       ld a, [wOptions]
++       or $40
++       ld [wOptions], a
+.asm_41d73
+	ld bc, $0
+	sla a
+	sla a
+	rl c
+	ld hl, BattleStyleOptionStringsPointerTable
+	add hl, bc
+	add hl, bc
+	ld e, [hl]
+	inc hl
+	ld d, [hl]
+	hlcoord 14, 6
+	call PlaceString
+	and a
+	ret
+...
+```
+
 ## 3. No items in battle
 
 We'll prevent the player from using items in battle, and it will say in atrainer battle "Items can't be used right now."To do this, stay in `engine/battle/core.asm` and make the following changes:
