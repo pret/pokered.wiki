@@ -215,10 +215,9 @@ First part is the trainers skipping. Instead of looking for the terminator, we r
  	dec b
  	jr z, .IterateTrainer
 -.SkipTrainer
--	ld a, [hli]
+ 	ld a, [hli]
 -	and a
 -	jr nz, .SkipTrainer
-+	call GetNextTrainerDataByte
 +	add l
 +	ld l, a
 +	adc h
