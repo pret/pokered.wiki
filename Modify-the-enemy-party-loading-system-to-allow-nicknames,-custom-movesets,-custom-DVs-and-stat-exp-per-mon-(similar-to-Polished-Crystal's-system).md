@@ -206,26 +206,25 @@ Edit the `end_trainer` macro in `data/trainers/macros.asm` to change the format:
 ```
 Edit `engine/battle/read_trainer_party.asm` to handle the new format.
 
-First part is the trainers skipping. Instead of looking for the terminator, we read the size and add it to `hl` until we find the right trainer. We're also renaming the label because there is no inner loop anymore:
+First part is the trainers skipping. Instead of looking for the terminator, we read the size and add it to `hl` until we find the right trainer:
 ```diff
  ; and hl points to the trainer class.
  ; Our next task is to iterate through the trainers,
  ; decrementing b each time, until we get to the right one.
--.outer
-+.nextTrainer
+ .CheckNextTrainer
  	dec b
  	jr z, .IterateTrainer
--.inner
- 	ld a, [hli]
+-.SkipTrainer
+-	ld a, [hli]
 -	and a
--	jr nz, .inner
--	jr .outer
+-	jr nz, .SkipTrainer
++	call GetNextTrainerDataByte
 +	add l
 +	ld l, a
 +	adc h
 +	sub l
 +	ld h, a
-+	jr .nextTrainer
+ 	jr .CheckNextTrainer
  
  ; if the first byte of trainer data is FF,
  ; - each pokemon has a specific level
