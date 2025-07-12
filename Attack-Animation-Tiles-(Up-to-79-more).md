@@ -337,6 +337,23 @@ Navigate to color/data/ and make a copy of animtileset1palettes.bin. Rename the 
 
 This tutorial does not cover modifying the contents of that file, but you can open it in your favourite hex editor and assign colour palettes to each of the tiles in tileset3 as you see fit.
 
+Also in[engine/battle/animations.asm](../blob/master/engine/battle/animations.asm), use this slight variation on what I showed above:
+
+```
+LoadMoveAnimationTiles:
+	ld a, [wWhichBattleAnimTileset]
+	add a
+	add a
+	ld e, a
+	ld d, 0
+
+	; HAX: Load corresponding palettes as well
+	call _LoadAnimationTilesetPalettes
+	
+	callfar _LoadMoveAnimationTiles
+	ret
+```
+
 ## 5. Using Your New Tileset
 
 When creating your move animation data specify the tileset as number 3, and it will use your new tiles.
