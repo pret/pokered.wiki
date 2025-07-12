@@ -41,6 +41,7 @@ Here's all we have so far:
 - [Move (Heart Stamp)](https://github.com/pret/pokered/wiki/Add-a-new-move)
 - [Wild encounter slots](https://github.com/pret/pokered/wiki/Wild-encounter-slots)
 - [Attack animation tiles](https://github.com/pret/pokered/wiki/Attack-animation-tiles)
+- [Attack Animation Tiles (Up to 79 more)](https://github.com/pret/pokered/wiki/Attack-Animation-Tiles-(Up-to-79-more))
 - [Map to the Game](https://github.com/pret/pokered/wiki/Add-a-New-Map-to-the-Game)
 - [Map Sprite](https://github.com/pret/pokered/wiki/Add-a-new-map-sprite)
 - [Tileset](https://github.com/pret/pokered/wiki/Adding-a-new-Tileset)
