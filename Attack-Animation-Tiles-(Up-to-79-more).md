@@ -1,5 +1,3 @@
-# Attack Animation Tiles (Up to 79 more)
-
 ## Introduction
 
 Greetings, this tutorial was inspired by the original "Attack animation tiles" tutorial which offers two methods to add more tiles, with each method allowing for the addition of 22 and 32 tiles respectively.
