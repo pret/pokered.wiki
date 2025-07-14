@@ -62,19 +62,17 @@ PewterGymBrockPostBattle:
 	ld a, D_RIGHT | D_LEFT | D_UP | D_DOWN
 	ld [wJoyIgnore], a
 +	CheckEvent EVENT_PLAYER_IS_CHAMPION
-+	jr nz, BrockRematchPostBattle
-; fallthrough
++	jr z, PewterGymScriptReceiveTM34	
++	ld a, TEXT_PEWTERGYM_REMATCH_POST_BATTLE
++	ldh [hTextID], a
++	call DisplayTextID
++	jp PewterGymResetScripts
+-; fallthrough
 PewterGymScriptReceiveTM34:
 ...
 ```
 ```diff
 ...
-+BrockRematchPostBattle:
-+	ld a, TEXT_PEWTERGYM_REMATCH_POST_BATTLE
-+	ldh [hTextID], a
-+	call DisplayTextID
-+	jp PewterGymResetScripts
-
 PewterGym_TextPointers:
 	def_text_pointers
 	dw_const PewterGymBrockText,             TEXT_PEWTERGYM_BROCK
@@ -96,15 +94,13 @@ PewterGymBrockText:
 	jr nz, .afterBeat
 	call z, PewterGymScriptReceiveTM34
 	call DisableWaitingAfterTextDisplay
--	jr .done
-+	jp TextScriptEnd
+	jr .done
 .afterBeat
 +	CheckEvent EVENT_PLAYER_IS_CHAMPION
 +	jr nz, .BrockRematch
 	ld hl, .PostBattleAdviceText
 	call PrintText
--	jr .done
-+	jp TextScriptEnd
+	jr .done
 .beforeBeat
 	ld hl, .PreBattleText
 	call PrintText
@@ -137,7 +133,7 @@ PewterGymBrockText:
 +	set BIT_TALKED_TO_TRAINER, [hl]
 +	set BIT_PRINT_END_BATTLE_TEXT, [hl]
 +	ld hl, PewterGymRematchDefeatedText
-+	ld de, PewterGymRematchVictoryText
++	ld de, PewterGymRematchDefeatedText
 +	call SaveEndBattleTextPointers
 +	ld a, OPP_BROCK
 +	ld [wCurOpponent], a
@@ -147,12 +143,12 @@ PewterGymBrockText:
 +.refused
 +	ld hl, .PreBattleRematchRefusedText
 +	call PrintText
-+	jp TextScriptEnd
++	jr. done
 +.endBattle
 	ld a, SCRIPT_PEWTERGYM_BROCK_POST_BATTLE
 	ld [wPewterGymCurScript], a
 	ld [wCurMapScript], a
--.done
+.done
 	jp TextScriptEnd
 ...
 ```
@@ -176,10 +172,6 @@ PewterGymBrockText:
 
 +PewterGymRematchDefeatedText:
 +	text_far _PewterGymRematchDefeatedText
-+	text_end
-
-+PewterGymRematchVictoryText:
-+	text_far _PewterGymRematchVictoryText
 +	text_end
 
 +PewterGymRematchPostBattleText:
@@ -225,15 +217,6 @@ Customize the text for other gym leaders to make them sound more like themselves
 +	text "I knew"
 +	line "you were strong,"
 +	cont "but this..."
-+	prompt
-
-+_PewterGymRematchVictoryText::
-+	text "The best"
-+	line "offense is a"
-+	cont "good defense!"
-
-+	para "That's my way of"
-+	line "doing things!"
 +	prompt
 
 +_PewterGymRematchPostBattleText::
