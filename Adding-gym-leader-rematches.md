@@ -100,7 +100,7 @@ PewterGymBrockText:
 +	jp TextScriptEnd
 .afterBeat
 +	CheckEvent EVENT_PLAYER_IS_CHAMPION
-+	jr nz, BrockRematchPostBattle
++	jr nz, .BrockRematch
 	ld hl, .PostBattleAdviceText
 	call PrintText
 -	jr .done
