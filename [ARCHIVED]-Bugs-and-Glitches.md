@@ -298,11 +298,11 @@ Changes were made to prevent repeated caps on `b`.
 -	jr nz, .focusEnergyUsed
 +	jr z, .noFocusEnergyUsed
 	sla b                        ; *2 for focus energy
-+	jr c, .capCritical           ; cap at 255/256
++	jr c, .capFocus              ; cap at 255/256
 +	sla b                        ; *4 for focus energy
-+	jr c, .capCritical           ; cap at 255/256
--	jr nc, .noFocusEnergyUsed
--	ld b, $ff                    ; cap at 255/256
+	jr nc, .noFocusEnergyUsed
++.capFocus
+	ld b, $ff                    ; cap at 255/256
 -	jr .noFocusEnergyUsed
 -.focusEnergyUsed
 -	srl b
