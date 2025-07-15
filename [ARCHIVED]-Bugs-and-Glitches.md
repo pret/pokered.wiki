@@ -268,6 +268,67 @@ Note that this fix will lower the normal critical hit rate. If you would prefer 
 -.SkipHighCritical
 ```
 
+An alternative method to keep the vanilla crit-rate for normal moves, but making Focus energy *4 not /4. The idea here is to change the formula According to this:
+Vanilla:
+BaseSpeed > (Always /2) > (Focus? Yes /2 | No *2) > (HighCrit? Yes *4 | No /2)
+New:
+BaseSpeed > (Focus? Yes *4 | No --) > (HighCrit? Yes *4 | No /2)
+
+Changes were made to prevent repeated caps on `b`.
+
+```Diff
+	ld a, [wMonHBaseSpeed]
+	ld b, a
+-	srl b                        ; (effective (base speed/2))
+	ldh a, [hWhoseTurn]
+	and a
+	ld hl, wPlayerMovePower
+	ld de, wPlayerBattleStatus2
+	jr z, .calcCriticalHitProbability
+	ld hl, wEnemyMovePower
+	ld de, wEnemyBattleStatus2
+.calcCriticalHitProbability
+	ld a, [hld]                  ; read base power from RAM
+	and a
+	ret z                        ; do nothing if zero
+	dec hl
+	ld c, [hl]                   ; read move id
+	ld a, [de]
+	bit GETTING_PUMPED, a        ; test for focus energy
+-	jr nz, .focusEnergyUsed
++	jr z, .noFocusEnergyUsed
+	sla b                        ; *2 for focus energy
++	jr c, .capCritical           ; cap at 255/256
++	sla b                        ; *4 for focus energy
++	jr c, .capCritical           ; cap at 255/256
+-	jr nc, .noFocusEnergyUsed
+-	ld b, $ff                    ; cap at 255/256
+-	jr .noFocusEnergyUsed
+-.focusEnergyUsed
+-	srl b
+.noFocusEnergyUsed
+	ld hl, HighCriticalMoves     ; table of high critical hit moves
+.Loop
+	ld a, [hli]                  ; read move from move table
+	cp c                         ; does it match the move about to be used?
+	jr z, .HighCritical          ; if so, the move about to be used is a high critical hit ratio move
+	inc a                        ; move on to the next move, FF terminates loop
+	jr nz, .Loop                 ; check the next move in HighCriticalMoves
+	srl b                        ; /2 for regular move (effective (base speed / 2))
+	jr .SkipHighCritical         ; continue as a normal move
+.HighCritical
+	sla b                        ; *2 for high critical hit moves
+-	jr nc, .noCarry
++	jr c, .capCritical 
+-	ld b, $ff                    ; cap at 255/256
+-.noCarry
+	sla b                        ; *4 for high critical move (effective (base speed/2)*8))
+	jr nc, .SkipHighCritical
++.capCritical
+	ld b, $ff
+.SkipHighCritical
+```
+
 
 ### Substitute may leave the user with 0 HP after it's used
 
