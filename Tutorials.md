@@ -80,6 +80,7 @@ Here's all we have so far:
 - [Improve the Catching System](https://github.com/pret/pokered/wiki/Improved-Catching-System)
 - [Increase Bag Space](https://github.com/pret/pokered/wiki/Increase-Bag-Space)
 - [Infinite TMs](https://github.com/pret/pokered/wiki/Infinite-Use-TMs)
+- [Allor to fly to any map and from any map](https://github.com/pret/pokered/wiki/Allow-to-fly-to-any-map-and-from-any-map)
 
 ## Features from different generations
 - [Running Shoes](https://github.com/pret/pokered/wiki/Running-Shoes)
