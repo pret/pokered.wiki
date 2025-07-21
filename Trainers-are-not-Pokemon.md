@@ -333,24 +333,24 @@ And [scripts/SSAnne2F.asm](https://github.com/pret/pokered/blob/master/scripts/S
 ```diff
 ...
 .Charmander
- 	ld a, $3
- .done
- 	ld [wTrainerNo], a
+	ld a, $3
+.done
+	ld [wTrainerNo], a
 +	ld a, 1
 +	ld [wIsTrainerBattle], a
- 
- 	call SSAnne2FSetFacingDirectionScript
- 	ld a, SCRIPT_SSANNE2F_RIVAL_AFTER_BATTLE
- 	ld [wSSAnne2FCurScript], a
- 	ret
- 
- SSAnne2FRivalAfterBattleScript:
- 	ld a, [wIsInBattle]
- 	cp $ff
- 	jp z, SSAnne2FResetScripts
+
+	call SSAnne2FSetFacingDirectionScript
+	ld a, SCRIPT_SSANNE2F_RIVAL_AFTER_BATTLE
+	ld [wSSAnne2FCurScript], a
+	ret
+
+SSAnne2FRivalAfterBattleScript:
+	ld a, [wIsInBattle]
+	cp $ff
+	jp z, SSAnne2FResetScripts
 +	xor a
 +	ld [wIsTrainerBattle], a
- 	call SSAnne2FSetFacingDirectionScript
+	call SSAnne2FSetFacingDirectionScript
 ...
 ```
 
