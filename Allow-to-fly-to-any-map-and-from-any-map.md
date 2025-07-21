@@ -37,11 +37,11 @@ BuildFlyLocationsList:
 	jr nc, .notVisited
 	ld a, b ; store the map number of the town if it has been visited
 +; new for Route 4 and Route 10
-+	cp 13
++	cp 11
 +	jr nz, .notRoute4
 +	ld a, ROUTE_4
 +.notRoute4
-+	cp 14
++	cp 12
 +	jr nz, .notRoute10
 +	ld a, ROUTE_10
 +; back to vanilla
@@ -89,7 +89,7 @@ DisplayPokemonCenterDialogue_::
 +	ld a, [wCurMap]
 +	cp MT_MOON_POKECENTER
 +	jr nz, .checkRockTunnelPokecenter
-+	ld c, 13
++	ld c, 11
 +	ld b, FLAG_SET
 +	ld hl, wTownVisitedFlag   ; mark town as visited (for flying)
 +	predef FlagActionPredef
@@ -97,7 +97,7 @@ DisplayPokemonCenterDialogue_::
 +.checkRockTunnelPokecenter
 +	cp ROCK_TUNNEL_POKECENTER
 +	jr nz, .regularCenter
-+	ld c, 14
++	ld c, 12
 +	ld b, FLAG_SET
 +	ld hl, wTownVisitedFlag   ; mark town as visited (for flying)
 +	predef FlagActionPredef
