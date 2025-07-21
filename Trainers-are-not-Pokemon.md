@@ -304,27 +304,27 @@ Afterwards, modify [scripts/CeruleanCity.asm](https://github.com/pret/pokered/bl
 ```diff
 ...
 .Charmander
- 	ld a, $9
- .done
- 	ld [wTrainerNo], a
+	ld a, $9
+.done
+	ld [wTrainerNo], a
 +	ld a, 1
 +	ld [wIsTrainerBattle], a
- 
- 	xor a
- 	ldh [hJoyHeld], a
+
+	xor a
+	ldh [hJoyHeld], a
 	call CeruleanCityFaceRivalScript
- 	ld a, SCRIPT_CERULEANCITY_RIVAL_DEFEATED
- 	ld [wCeruleanCityCurScript], a
- 	ret
- 
- CeruleanCityRivalDefeatedScript:
- 	ld a, [wIsInBattle]
- 	cp $ff
- 	jp z, CeruleanCityClearScripts
+	ld a, SCRIPT_CERULEANCITY_RIVAL_DEFEATED
+	ld [wCeruleanCityCurScript], a
+	ret
+
+CeruleanCityRivalDefeatedScript:
+	ld a, [wIsInBattle]
+	cp $ff
+	jp z, CeruleanCityClearScripts
 +	xor a
 +	ld [wIsTrainerBattle], a
- 	call CeruleanCityFaceRivalScript
- 	ld a, D_RIGHT | D_LEFT | D_UP | D_DOWN
+	call CeruleanCityFaceRivalScript
+	ld a, PAD_CTRL_PAD
 ...
 ```
 
