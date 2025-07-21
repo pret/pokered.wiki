@@ -144,13 +144,13 @@ We use the variable `wWasTrainerBattle` to determine if we should remove the spr
 +	jr z, .skipRemoveSprite ; the two 7F scripts call EndTrainerBattle manually after wIsTrainerBattle has been unset
 	ld hl, wMissableObjectList
 	ld de, $2
- 	ld a, [wSpriteIndex]
- 	call IsInArray              ; search for sprite ID
- 	inc hl
- 	ld a, [hl]
- 	ld [wMissableObjectIndex], a   ; load corresponding missable object index and remove it
- 	predef HideObject
- .skipRemoveSprite
+	ld a, [wSpriteIndex]
+	call IsInArray              ; search for sprite ID
+	inc hl
+	ld a, [hl]
+	ld [wMissableObjectIndex], a   ; load corresponding missable object index and remove it
+	predef HideObject
+.skipRemoveSprite
 +	xor a
 +	ld [wWasTrainerBattle], a
  	ld hl, wStatusFlags5
@@ -163,41 +163,41 @@ We use the variable `wWasTrainerBattle` to determine if we should remove the spr
 	xor a
 +	ld [wIsTrainerBattle], a
 +	ld [wWasTrainerBattle], a
- 	ld [wJoyIgnore], a
- 	ldh [hJoyHeld], a
- 	ldh [hJoyPressed], a
- 	ldh [hJoyReleased], a
- 	ld [wCurMapScript], a               ; reset battle status
- 	ret
+	ld [wJoyIgnore], a
+	ldh [hJoyHeld], a
+	ldh [hJoyPressed], a
+	ldh [hJoyReleased], a
+	ld [wCurMapScript], a               ; reset battle status
+	ret
 ...
 ```
 Head down a bit further to around line 240 and modify `InitBattleEnemyParameters`:
 ```diff
 ...
 InitBattleEnemyParameters::
- 	ld a, [wEngagedTrainerClass]
- 	ld [wCurOpponent], a
- 	ld [wEnemyMonOrTrainerClass], a
+	ld a, [wEngagedTrainerClass]
+	ld [wCurOpponent], a
+	ld [wEnemyMonOrTrainerClass], a
 -	cp OPP_ID_OFFSET
 +	ld a, [wIsTrainerBattle]
 +	and a
- 	ld a, [wEngagedTrainerSet]
+	ld a, [wEngagedTrainerSet]
 -	jr c, .noTrainer
 +	jr z, .noTrainer
- 	ld [wTrainerNo], a
- 	ret
- .noTrainer
- 	ld [wCurEnemyLevel], a
- 	ret
+	ld [wTrainerNo], a
+	ret
+.noTrainer
+	ld [wCurEnemyLevel], a
+	ret
 ...
 ```
 And now to `EngageMapTrainer` and make these changes:
 ```diff
 ...
 	add hl, de     ; seek to engaged trainer data
- 	ld a, [hli]    ; load trainer class
- 	ld [wEngagedTrainerClass], a
- 	ld a, [hl]     ; load trainer mon set
+	ld a, [hli]    ; load trainer class
+	ld [wEngagedTrainerClass], a
+	ld a, [hl]     ; load trainer mon set
 +	bit 7, a
 +	jr nz, .pokemon
 +	ld [wEngagedTrainerSet], a
@@ -206,10 +206,10 @@ And now to `EngageMapTrainer` and make these changes:
 +	jp PlayTrainerMusic
 +.pokemon
 +	and $7F
- 	ld [wEngagedTrainerSet], a
+	ld [wEngagedTrainerSet], a
 +	xor a
 +	ld [wIsTrainerBattle], a
- 	jp PlayTrainerMusic
+	jp PlayTrainerMusic
 ...
 ```
 Lastly, the `EndTrainerBattle` subroutine is not called for all trainer fights (e.g. Rival fights), therefore, we initialize `wWasTrainerBattle` to be zero at the start of every fight.
