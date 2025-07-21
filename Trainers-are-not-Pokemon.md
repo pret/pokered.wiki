@@ -359,27 +359,27 @@ And then [scripts/PokemonTower2F.asm](https://github.com/pret/pokered/blob/maste
 ```diff
 ...
 PokemonTower2FDefeatedRivalScript:
- 	ld a, [wIsInBattle]
- 	cp $ff
- 	jp z, PokemonTower2FResetRivalEncounter
+	ld a, [wIsInBattle]
+	cp $ff
+	jp z, PokemonTower2FResetRivalEncounter
 +	xor a
 +	ld [wIsTrainerBattle], a
- 	ld a, D_RIGHT | D_LEFT | D_UP | D_DOWN
- 	ld [wJoyIgnore], a
+	ld a, PAD_CTRL_PAD
+	ld [wJoyIgnore], a
 ...
 ```
 And down a bit further:
 ```diff
 ...
 .Charmander
- 	ld a, $6
- .done
- 	ld [wTrainerNo], a
- 
+	ld a, $6
+.done
+	ld [wTrainerNo], a
+
 +	ld a, 1
 +	ld [wIsTrainerBattle], a
 	ld a, SCRIPT_POKEMONTOWER2F_DEFEATED_RIVAL
- 	ld [wPokemonTower2FCurScript], a
+	ld [wPokemonTower2FCurScript], a
 ...
 ```
 
