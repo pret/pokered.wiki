@@ -460,23 +460,23 @@ Lastly, we need to change the scripts for the Snorlax encounters. Snorlax is an 
 ```diff
 ...
 	ld [wCurOpponent], a
- 	ld a, 30
- 	ld [wCurEnemyLVL], a
+	ld a, 30
+	ld [wCurEnemyLVL], a
 +	xor a
 +	ld [wIsTrainerBattle], a
- 	ld a, HS_ROUTE_12_SNORLAX
- 	ld [wMissableObjectIndex], a
+	ld a, HS_ROUTE_12_SNORLAX
+	ld [wMissableObjectIndex], a
 ...
 ```
 And [scripts/Route16.asm](https://github.com/pret/pokered/blob/master/scripts/Route16.asm#L35):
 ```diff
 ...
 	ld [wCurOpponent], a
- 	ld a, 30
- 	ld [wCurEnemyLVL], a
+	ld a, 30
+	ld [wCurEnemyLVL], a
 +	xor a
 +	ld [wIsTrainerBattle], a
- 	ld a, HS_ROUTE_16_SNORLAX
- 	ld [wMissableObjectIndex], a
+	ld a, HS_ROUTE_16_SNORLAX
+	ld [wMissableObjectIndex], a
 ...
 ```
