@@ -409,23 +409,23 @@ And finally [scripts/ChampionsRoom.asm](https://github.com/pret/pokered/blob/mas
 ```diff
 ...
 .saveTrainerId
- 	ld [wTrainerNo], a
+	ld [wTrainerNo], a
 +	ld a, 1
 +	ld [wIsTrainerBattle], a
- 
- 	xor a
- 	ldh [hJoyHeld], a
- 	ld a, SCRIPT_CHAMPIONSROOM_RIVAL_DEFEATED
- 	ld [wChampionsRoomCurScript], a
- 	ret
- 
- ChampionsRoomRivalDefeatedScript:
- 	ld a, [wIsInBattle]
- 	cp $ff
- 	jp z, ResetRivalScript
+
+	xor a
+	ldh [hJoyHeld], a
+	ld a, SCRIPT_CHAMPIONSROOM_RIVAL_DEFEATED
+	ld [wChampionsRoomCurScript], a
+	ret
+
+ChampionsRoomRivalDefeatedScript:
+	ld a, [wIsInBattle]
+	cp $ff
+	jp z, ResetRivalScript
 +	xor a
 +	ld [wIsTrainerBattle], a
- 	call UpdateSprites
+	call UpdateSprites
 ...
 ```
 
