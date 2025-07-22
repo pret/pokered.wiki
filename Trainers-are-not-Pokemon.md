@@ -445,10 +445,10 @@ Note that the hexadecimal number, `$80`, is `%10000000` in binary. Now we are go
 ...
 
 	def_object_events
-	object_event  4, 15, SPRITE_BOULDER, STAY, NONE, 1 ; person
-	object_event  5, 15, SPRITE_BOULDER, STAY, NONE, 2 ; person
--	object_event  6,  1, SPRITE_BIRD, STAY, DOWN, 3, ARTICUNO, 50
-+	object_event  6,  1, SPRITE_BIRD, STAY, DOWN, 3, ARTICUNO, 50 | OW_POKEMON
+	object_event  4, 15, SPRITE_BOULDER, STAY, NONE, TEXT_SEAFOAMISLANDSB4F_BOULDER1
+	object_event  5, 15, SPRITE_BOULDER, STAY, NONE, TEXT_SEAFOAMISLANDSB4F_BOULDER2
+-	object_event  6,  1, SPRITE_BIRD, STAY, DOWN, TEXT_SEAFOAMISLANDSB4F_ARTICUNO, ARTICUNO, 50
++	object_event  6,  1, SPRITE_BIRD, STAY, DOWN, TEXT_SEAFOAMISLANDSB4F_ARTICUNO, ARTICUNO, 50 | OW_POKEMON
 	def_warps_to SEAFOAM_ISLANDS_B4F
 ```
 Do this for all the other overworld Pokemon **except** for Snorlax. You can find these overworld Pokemon in: [data/maps/objects/PowerPlant.asm](https://github.com/pret/pokered/blob/master/data/maps/objects/PowerPlant.asm), [data/maps/objects/VictoryRoad2F.asm](https://github.com/pret/pokered/blob/master/data/maps/objects/VictoryRoad2F.asm), and [data/maps/objects/CeruleanCaveB1F.asm](https://github.com/pret/pokered/blob/master/data/maps/objects/CeruleanCaveB1F.asm).
