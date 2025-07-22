@@ -437,7 +437,7 @@ DEF RIGHT      EQU $D3
 DEF NONE       EQU $FF
 
 +DEF OW_POKEMON EQU $80
-
++
 DEF BOULDER_MOVEMENT_BYTE_2 EQU $10
 ```
 Note that the hexadecimal number, `$80`, is `%10000000` in binary. Now we are going to append `| OW_POKEMON` in the object files for the overworld Pokemon: Voltorb, Electrode, Zapdos, Articuno, Moltres, and Mewtwo. So say for Articuno, open up, [data/maps/objects/SeafoamIslandsB4F.asm](https://github.com/pret/pokered/blob/master/data/maps/objects/SeafoamIslandsB4F.asm#L17) and make the change,
