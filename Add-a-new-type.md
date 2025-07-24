@@ -19,7 +19,7 @@ Edit [constants/type_constants.asm](../blob/master/constants/type_constants.asm)
 ; TypeNames indexes (see data/types/names.asm)
 	const_def
 
-PHYSICAL EQU const_value
+DEF PHYSICAL EQU const_value
 	const NORMAL       ; $00
 	const FIGHTING     ; $01
 	const FLYING       ; $02
@@ -30,9 +30,11 @@ PHYSICAL EQU const_value
 	const BUG          ; $07
 	const GHOST        ; $08
 
+DEF UNUSED_TYPES EQU const_value
 	const_next 20
+DEF UNUSED_TYPES_END EQU const_value
 
-SPECIAL EQU const_value
+DEF SPECIAL EQU const_value
 	const FIRE         ; $14
 	const WATER        ; $15
 	const GRASS        ; $16
@@ -42,7 +44,7 @@ SPECIAL EQU const_value
 	const DRAGON       ; $1A
 +	const DARK         ; $1B
 
-NUM_TYPES EQU const_value
+DEF NUM_TYPES EQU const_value
 ```
 
 ## 2. Give the type a name
