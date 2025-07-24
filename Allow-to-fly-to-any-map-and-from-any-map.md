@@ -131,21 +131,33 @@ Btw, some of the code above it inspired from pokeyellow, so you can take a look 
 Edit [scripts/MtMoonPokecenter.asm](../blob/master/scripts/MtMoonPokecenter.asm):
 ```diff
  MtMoonPokecenter_Script:
-+	lb bc, FLAG_SET, FLYLOC_ROUTE_4_CENTER
-+	ld hl, wTownVisitedFlag
-+	predef FlagActionPredef
++	call .markAsVisited
  	call Serial_TryEstablishingExternallyClockedConnection
  	jp EnableAutoTextBoxDrawing
++.markAsVisited
++	ld hl, wCurrentMapScriptFlags
++	bit BIT_CUR_MAP_LOADED_1, [hl]
++	res BIT_CUR_MAP_LOADED_1, [hl]
++	ret z
++	lb bc, FLAG_SET, FLYLOC_ROUTE_4_CENTER
++	ld hl, wTownVisitedFlag
++	predef_jump FlagActionPredef
 ```
 
 Edit [scripts/RockTunnelPokecenter.asm](../blob/master/scripts/RockTunnelPokecenter.asm):
 ```diff
  RockTunnelPokecenter_Script:
-+	lb bc, FLAG_SET, FLYLOC_ROUTE_10_CENTER
-+	ld hl, wTownVisitedFlag
-+	predef FlagActionPredef
++	call .markAsVisited
  	call Serial_TryEstablishingExternallyClockedConnection
  	jp EnableAutoTextBoxDrawing
++.markAsVisited
++	ld hl, wCurrentMapScriptFlags
++	bit BIT_CUR_MAP_LOADED_1, [hl]
++	res BIT_CUR_MAP_LOADED_1, [hl]
++	ret z
++	lb bc, FLAG_SET, FLYLOC_ROUTE_10_CENTER
++	ld hl, wTownVisitedFlag
++	predef_jump FlagActionPredef
 ```
 We're done!
 We need to make these locations being registered.
