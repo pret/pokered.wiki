@@ -20,7 +20,6 @@ The following change makes it so that the **entire pokedex** is temporarily set 
  StarterDex:
 -    ld a, 1 << (DEX_BULBASAUR - 1) | 1 << (DEX_IVYSAUR - 1) | 1 << (DEX_CHARMANDER - 1) | 1 << (DEX_SQUIRTLE - 1)
 -    ld [wPokedexOwned], a
-+    push hl
 +    ld hl, wPokedexOwned
 +    ld b, DATA_SIZE ; pokedex data length
 +    ld a, $ff ; $ff functions to set pokedex the data to fully completed
@@ -38,7 +37,6 @@ The following change makes it so that the **entire pokedex** is temporarily set 
 +    ld [hli], a
 +    dec b
 +    jr nz, .clearOwned
-+    pop hl
      ret
 +
 +PURGE DATA_SIZE
