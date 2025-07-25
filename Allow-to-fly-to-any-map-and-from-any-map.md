@@ -15,9 +15,9 @@ The idea is to expand the allowed destinations. This is achieved by editing the 
 +
 +DEF NUM_FLY_LOCATIONS EQU NUM_CITY_MAPS + 2
 +
-+const_def NUM_CITY_MAPS
-+const FLYLOC_ROUTE_4_CENTER
-+const FLYLOC_ROUTE_10_CENTER
++	const_def NUM_CITY_MAPS
++	const FLYLOC_ROUTE_4_CENTER
++	const FLYLOC_ROUTE_10_CENTER
 ```
 The `+2` allows to hold 2 more destinations. Modify it according to your needs; as a reminder, this tutorial covers how to add exactly 2 fly destinations.
 
