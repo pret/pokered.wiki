@@ -143,7 +143,7 @@ PewterGymBrockText:
 +.refused
 +	ld hl, .PreBattleRematchRefusedText
 +	call PrintText
-+	jr. done
++	jr .done
 +.endBattle
 	ld a, SCRIPT_PEWTERGYM_BROCK_POST_BATTLE
 	ld [wPewterGymCurScript], a
