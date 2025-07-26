@@ -158,15 +158,15 @@ PewterGymBrockText:
 	text_far _PewterGymBrockPostBattleAdviceText
 	text_end
 
-+.PreBattleRematchText
++.PreBattleRematchText:
 +	text_far _PewterGymRematchPreBattleText
 +	text_end
 	
-+.PreBattleRematchAcceptedText
++.PreBattleRematchAcceptedText:
 +	text_far _PewterGymRematchAcceptedText
 +	text_end
 	
-+.PreBattleRematchRefusedText
++.PreBattleRematchRefusedText:
 +	text_far _PewterGymRematchRefusedText
 +	text_end
 
