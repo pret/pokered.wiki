@@ -16,8 +16,8 @@ First, let's add a helper in [engine/items/town_map.asm][1]. All it does is prov
  
 +GetMapName::
 +	ld a, e
-+	ld de, wNameBuffer ; LoadTownMapEntry write in [de], 
-+                          ; to avoid any issues that could arise from a random write in a random place 
++	ld de, wNameBuffer ; LoadTownMapEntry write in [de].
++                          ; To avoid any issues that could arise from a random write in a random place 
 +                          ; we point DE at an armless address that we are going to overwrite anyway.
 +	call LoadTownMapEntry
 +	ld de, wNameBuffer
