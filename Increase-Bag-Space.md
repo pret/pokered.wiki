@@ -32,7 +32,7 @@ Look at line 1827 and make the following changes
 -       ds 128
 +	;;;;;;;;; note: CHANGED: this empty space is now used for bigger bag space
 +	UNION
-+	 original size of this empty space
++	; original size of this empty space
 +	ds 128
 
 +	NEXTU
