@@ -299,6 +299,38 @@ IsCryMove:
 ```
 There's a few things to consider with these last two modifications. If you have an alternative animation that makes use of the Pokemon's cry, then it will not play that cry. So just keep that in mind if you have other plans in the future.
 
+
+Edit: 5th August 2025 - If you followed this tutorial prior to this date, you might (probably) want to add this bit.
+Still in [engine/battle/animations.asm](https://github.com/pret/pokered/blob/master/engine/battle/animations.asm), navigate to the `ShareMoveAnimations:` subroutine. 
+We will make the following modification:
+```diff
+ShareMoveAnimations:
+; some moves just reuse animations from status conditions
+	ldh a, [hWhoseTurn]
+	and a
+	ret z
+
+	; opponent's turn
+
+	ld a, [wAnimationID]
+
+	cp AMNESIA
+	ld b, CONF_ANIM
+	jr z, .replaceAnim
+
+	cp REST
+	ld b, SLP_ANIM
+	ret nz
+
+.replaceAnim
+	ld a, b
+	ld [wAnimationID], a
++	ld [wAltAnimationID], a
+	ret
+```
+Without this change, you would find that the move animations for Amnesia and Rest are wrong, but only when used by the enemy.
+
+
 ## 6. Edge Cases
 The remainder of this tutorial is just making sure we correctly load/modify `wAnimationID` and `wAltAnimationId`.
 
