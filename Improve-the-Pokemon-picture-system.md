@@ -94,7 +94,6 @@ UncompressMonSprite::
 -	ld a, BANK("Pics 4")
 -	jr c, .GotBank
 -	ld a, BANK("Pics 5")
--
 .GotBank
 	jp UncompressSpriteData
 ...
