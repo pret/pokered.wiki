@@ -152,6 +152,7 @@ Here's all we have so far:
 Feel free to contribute one of these!
 - How to add a new move effect (ex. attack and defense up)
 - Fix AI glitch of Sabrina's Alakazam only using Recover against other Psychic Pokemon
+- Split single special stat to both ATK/DEF like 2nd gen'
 - Effectively everything. We need to add tutorials.
 - Improvements to the AI (make it smarter).
 - Add weather effect moves. E.g. Sandstorm, Rain Dance, etc...
