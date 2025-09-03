@@ -37,7 +37,7 @@ Edit `HoFLoadPlayerPics:` in [engine\movie\hall_of_fame.asm](https://github.com/
 +	nop
 	ld c, $1
 
-HoFLoadMonPlayerPicTileIDs
+HoFLoadMonPlayerPicTileIDs:
 ...
 ```
 
