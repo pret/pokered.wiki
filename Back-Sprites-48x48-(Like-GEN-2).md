@@ -13,6 +13,7 @@ LoadMonFrontSprite::
 	ld c, a
 	pop de
 	; fall through
+
 ; postprocesses uncompressed sprite chunks to a 2bpp sprite and loads it into video ram
 ; calculates alignment parameters to place both sprite chunks in the center of the 7*7 tile sprite buffers
 ; de: destination location
