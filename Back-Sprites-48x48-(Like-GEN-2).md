@@ -1,4 +1,4 @@
-[home\pics.asm](https://github.com/pret/pokered/blob/master/home/pics.asm):
+Edit [home\pics.asm](https://github.com/pret/pokered/blob/master/home/pics.asm):
 
 ``` diff
 ...
@@ -22,7 +22,7 @@ LoadUncompressedSpriteData::
 ...
 ```
 
-[engine\movie\hall_of_fame.asm](https://github.com/pret/pokered/blob/master/engine/movie/hall_of_fame.asm):
+Edit `HoFLoadPlayerPics:` in [engine\movie\hall_of_fame.asm](https://github.com/pret/pokered/blob/master/engine/movie/hall_of_fame.asm):
 ``` diff
 ...
 	ld de, RedPicBack
@@ -41,7 +41,7 @@ HoFLoadMonPlayerPicTileIDs
 ...
 ```
 
-[engine\battle\core.asm](https://github.com/pret/pokered/blob/master/engine/battle/core.asm):
+Edit [engine\battle\core.asm](https://github.com/pret/pokered/blob/master/engine/battle/core.asm):
 ``` diff
 ...
 	ld a, BANK(RedPicBack)
