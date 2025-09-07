@@ -109,6 +109,7 @@ Here's all we have so far:
 - [Remove Dakutens and Handakutens feature](https://github.com/pret/pokered/wiki/Remove-Dakutens-and-Handakutens-feature)
 - [Remove Japanese Opening Quote and put BOLD P in gfx/font/font_battle_extra.png](https://github.com/pret/pokered/wiki/Remove-Japanese-Opening-Quote-and-put-BOLD-P-in-gfx-font-font_battle_extra.png)
 - [Remove Blank Leader Name](https://github.com/pret/pokered/wiki/Remove-Blank-Leader-Names)
+- [Remove Stat EXP](https://github.com/pret/pokered/wiki/Remove-stat-EXP)
 
 ## Restoring features
 - [Restoring/adding PC tiles to the Celadon Hotel invisible PC](https://github.com/pret/pokered/wiki/Restore-the-invisible-PC-in-the-Celadon-Hotel)
