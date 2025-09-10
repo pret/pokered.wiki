@@ -83,3 +83,5 @@ Also make these changes to [engine\battle\core.asm](https://github.com/pret/poke
 +	push de
 +	jp LoadUncompressedBackSprite
 ```
+
+Replace all in-battle 32×32 back sprites with a compatible 48×48 version. This includes Red at [gfx/player/redb.png](https://github.com/pret/pokered/blob/master/gfx/player/redb.png), The Old Man at [gfx/battle/oldmanb.png](https://github.com/pret/pokered/blob/master/gfx/battle/oldmanb.png), all 151 Pokémon species backsprites at [gfx/pokemon/back](https://github.com/pret/pokered/blob/master/gfx/pokemon/back), as well as any others added such as if you added [Oak's backsprite as it is in Yellow](https://github.com/pret/pokeyellow/blob/master/gfx/battle/prof.oakb.png) or any additionally added Pokémon species.
