@@ -12,7 +12,7 @@ LancePic::         INCBIN "gfx/trainers/lance.pic"
 +CrobatPicBack::   INCBIN "gfx/pokemon/back/crobatb.pic"
 ```
 
-This method does assume that the pics for fossil kabutops, fossil aerodactyl, and ghost are all included in the same bank, so we will move them to `Pics 7` as well.
+This method does assume that the pics for fossil kabutops, fossil aerodactyl, and ghost are all included in the same bank, so we will move them to `Pics 7` as well. Additionally, the back sprite for the player character (Red) and the backsprite for the old man in Viridian City who shows how to catch a Pokémon must also remain with each other, so if you move one, move the other with it.
 
 ```diff
 ...
