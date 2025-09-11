@@ -98,6 +98,7 @@ Here's all we have so far:
 - [In-battle EXP bar](https://github.com/pret/pokered/wiki/In%E2%80%90battle-EXP-bar)
 - [Gen 7+ critical hit chance mechanic](https://github.com/pret/pokered/wiki/Gen-7--critical-hit-chance-mechanic)
 - [Enemy Pokémon Use PP](https://github.com/pret/pokered/wiki/Enemy-Pok%C3%A9mon-Use-PP)
+- [Split the Special Stat](https://github.com/pret/pokered/wiki/Split-the-Special-Stat)
 
 ## Removing features
 - [Remove Artificial Save Delay](https://github.com/pret/pokered/wiki/Remove-Artificial-Save-Delay)
@@ -153,7 +154,6 @@ Here's all we have so far:
 Feel free to contribute one of these!
 - How to add a new move effect (ex. attack and defense up)
 - Fix AI glitch of Sabrina's Alakazam only using Recover against other Psychic Pokemon
-- Split single special stat to both ATK/DEF like 2nd gen'
 - Effectively everything. We need to add tutorials.
 - Improvements to the AI (make it smarter).
 - Add weather effect moves. E.g. Sandstorm, Rain Dance, etc...
