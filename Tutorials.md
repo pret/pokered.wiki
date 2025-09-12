@@ -160,3 +160,5 @@ Feel free to contribute one of these!
 - Held items
 - New Pokeballs. E.g. Fast ball, Heavy ball, Net ball, etc...
 - Make inventory larger?
+- Gendered Pokémon
+- Shiny Pokémon
