@@ -189,7 +189,7 @@ If the result of the formula is 255 (dec) or greater the catch will succeed. If 
 +	ld b, a
 +	ld a, [wEnemyMonMaxHP + 1]
 +	ld c, 1
-+.loop
++.divisionLoop
 +	srl b
 +	jr c, .lastRotate
 +	jr z, .foundEnd
@@ -199,7 +199,7 @@ If the result of the formula is 255 (dec) or greater the catch will succeed. If 
 +	jr nc, .noOverflow
 +	ld c, $FF
 +.noOverflow
-+	jr .loop
++	jr .divisionLoop
 +.foundEnd
 +	and a
 +	jr nz, .notDividingBy0
