@@ -2,7 +2,7 @@ Red and Blue share the same starter roster, but what if you wanted a different r
 
 In this tutorial we will replace the starters only in blue version.
 
-Let's start by editing the pokemon constants:
+Let's start by editing the pokemon constants in [constants/pokemon_constants.asm](https://github.com/pret/pokered/blob/master/constants/pokemon_constants.asm):
 ```diff
 -DEF STARTER1 EQU CHARMANDER
 -DEF STARTER2 EQU SQUIRTLE
@@ -39,7 +39,7 @@ Fire types are really unlucky in Kanto, there is no other fire line with 3 membe
 
 Next apply [this tutorial](https://github.com/pret/pokered/wiki/Make-Custom-Starter-Dex-Entries-Show-at-Oak's-Lab) to ensure that your starters' dex entries are visible in the starter selection scene.
 
-Next let's edit Oak's parties as well as the rival's parties in data/trainers/parties.asm:
+Next let's edit Oak's parties as well as the rival's parties in [data/trainers/parties.asm](https://github.com/pret/pokered/blob/master/data/trainers/parties.asm):
 ```diff
  Rival1Data:
 -	db 5, SQUIRTLE, 0
@@ -113,7 +113,7 @@ Next let's edit Oak's parties as well as the rival's parties in data/trainers/pa
 ```
 Note that we didn't edit other trainers' parties that have starter stages in them since we don't want them to change.
 
-Edit text/OaksLab.asm to have dynamic names:
+Edit [text/OaksLab.asm](https://github.com/pret/pokered/blob/master/text/OaksLab.asm) to have dynamic names:
 ```diff
  _OaksLabYouWantCharmanderText::
  	text "So! You want the"
@@ -147,7 +147,7 @@ Edit text/OaksLab.asm to have dynamic names:
 ```
 The name was already loaded by the dex entry so you can just reuse it.
 
-Lastly, remove the useless call to GetMonName in scripts/OaksLab.asm:
+Lastly, remove the useless call to GetMonName in [scripts/OaksLab.asm](https://github.com/pret/pokered/blob/master/scripts/OaksLab.asm):
 ```diff
  	jr nz, OaksLabMonChoiceEnd
  	ld a, [wCurPartySpecies]
