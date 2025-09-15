@@ -2,7 +2,7 @@
 
 Greetings, by following this short tutorial, you will be able to make your Pokédex load up in the exact position it was in the last time you used it.
 
-There are many reasons you might want this kind of functionality, but for me, it was to help out in search for a roaming Mew, that was implemented similar to the three legendary beasts in gen 2. This made it easy to keep checking Mew's page.
+There are many reasons you might want this kind of functionality, but for me, it was to help out in searching for a roaming Mew, that was implemented similar to the three legendary beasts in gen 2. This made it easy to keep checking Mew's Area page in the Pokédex.
 
 ## 1. Allocate some WRAM
 
@@ -57,4 +57,4 @@ This is responsible for loading the values stored in the two RAM addresses you a
 
 This saves those two aforementioned values into the two RAM addresses as you exit the Pokédex.
 
-With this, your Pokédex should now keep it's location.
+With this, your Pokédex should now remember it's location.
