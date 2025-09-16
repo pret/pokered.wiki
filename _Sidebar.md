@@ -1,3 +1,4 @@
 - [Home](Home)
 - [Tutorials](Tutorials)
+- [Branches](Branches)
 - [Trivia](Trivia)
