@@ -32,6 +32,8 @@ Open the file [constants/move_constants.asm](https://github.com/pret/pokered/blo
  	const SUBSTITUTE   ; a4
  	const STRUGGLE     ; a5
  DEF NUM_ATTACKS EQU const_value - 1
+
+ DEF CANNOT_MOVE EQU $ff
  
 -	; Moves do double duty as animation identifiers.
 +	; Separate other battle animations
