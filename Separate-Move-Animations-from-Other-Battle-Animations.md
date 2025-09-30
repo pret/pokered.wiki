@@ -65,7 +65,7 @@ Now we need to also separate the animations defined by the moves. Head to [data/
  	assert_table_length NUM_ATTACKS
 +
 +AlternativeAnimationPointers:
-+	table_width 2, AlternativeAnimationPointers
++	table_width 2
  	dw ShowPicAnim
  	dw EnemyFlashAnim
  	dw PlayerFlashAnim
