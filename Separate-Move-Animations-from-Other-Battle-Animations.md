@@ -173,7 +173,7 @@ PlayAnimation:
  	vc_hook Stop_reducing_move_anim_flashing_Guillotine
  	jr .animationLoop
 .AnimationOver
-;;; make sure we zero out the alt animation ID after we're finished with the animation.
++;;; make sure we zero out the alt animation ID after we're finished with the animation.
 +	xor a
 +	ld [wAltAnimationID], a
  	ret
