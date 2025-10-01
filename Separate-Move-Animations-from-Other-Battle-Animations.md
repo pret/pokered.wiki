@@ -268,7 +268,7 @@ Lastly, we modify `DoSpecialEffectByAnimationId:`.
  .done
 ```
 Again, we just need to make sure we load the correct list depending on which animation we are using.
-A few small things to finish here. Moves like Growl and Roar which play the Pokemon's cry can mess up the the alternative animations from playing correctly. We modify `DrawFrameBlock:` 
+A few small things to finish here. Moves like Growl and Roar which play the Pokemon's cry can mess up the alternative animations from playing correctly. We modify `DrawFrameBlock:` 
 ```diff
 ...
  	cp FRAMEBLOCKMODE_04
