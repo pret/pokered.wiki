@@ -242,7 +242,7 @@ Now checkout `TossBallAnimation:` and make the following change:
 ...
 ```
 Since the ball toss/ball block animations are not attack animations, we want to load the alternative animation ID instead.
-Lastly, we modify `DoSpecialEffectByAnimationId`.
+Lastly, we modify `DoSpecialEffectByAnimationId:`.
 ```diff
  DoSpecialEffectByAnimationId:
  	push hl
