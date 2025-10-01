@@ -158,10 +158,9 @@ PlayAnimation:
 +	ld de, AlternativeAnimationPointers
 +	jr nz, .gotAnimationType
  	ld a, [wAnimationID] ; get animation number
--	dec a
 +	ld de, AttackAnimationPointers  ; animation command stream pointers
 +.gotAnimationType
-+	dec a	
+	dec a
  	ld l, a
  	ld h, 0
  	add hl, hl
