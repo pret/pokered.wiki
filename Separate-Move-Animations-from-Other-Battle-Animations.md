@@ -273,7 +273,7 @@ A few small things to finish here. Moves like Growl and Roar which play the Poke
 ...
  	cp FRAMEBLOCKMODE_04
  	jr z, .done ; skip cleaning OAM buffer and don't advance the frame block destination address
-;;; Need to "CleanOAM" if using an alternative animation
++;;; Need to "CleanOAM" if using an alternative animation
 +	ld a, [wAltAnimationID]
 +	and a
 +	jr nz, .skipGrowlCheck
