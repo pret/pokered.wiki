@@ -171,11 +171,11 @@ chmod +x transform_parties_data.rb
 ```
 Then you can run it to preview the changes (you need to replace path/to/parties.asm with the actual path):
 ```bash
-transform_parties_data.rb path/to/parties.asm | less
+./transform_parties_data.rb path/to/parties.asm | less
 ```
 If everything looks right to you, you can run it in rewrite mode:
 ```bash
-transform_parties_data.rb --rewrite path/to/parties.asm
+./transform_parties_data.rb --rewrite path/to/parties.asm
 ```
 
 Now it should build and the ROM should still match the checksum you had before the changes (pokered's if you didn't change anything yet).
