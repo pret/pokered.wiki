@@ -163,3 +163,4 @@ Feel free to contribute one of these!
 - Make inventory larger?
 - Gendered Pokémon
 - Shiny Pokémon
+- Named trainers
