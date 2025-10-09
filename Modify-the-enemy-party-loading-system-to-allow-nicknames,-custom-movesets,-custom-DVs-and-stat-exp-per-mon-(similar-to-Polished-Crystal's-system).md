@@ -173,6 +173,7 @@ Then you can run it to preview the changes (you need to replace path/to/parties.
 ```bash
 ./transform_parties_data.rb path/to/parties.asm | less
 ```
+You can quit the preview by pressing the `q` key.  
 If everything looks right to you, you can run it in rewrite mode:
 ```bash
 ./transform_parties_data.rb --rewrite path/to/parties.asm
