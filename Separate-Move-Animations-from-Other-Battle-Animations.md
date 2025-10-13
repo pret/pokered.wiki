@@ -361,9 +361,12 @@ Now we will comb through the `core.asm` and see what animations need to call `Pl
 This is most likely the point where your will need to adapt the tutorial to your own needs. 
 Since, if you added a lot of different moves, it's likely you've modified `engine/battle/core.asm`, and need to adapt accordingly.
 Here are the changes you need to make based on the original code.
-Starting with the subroutine `HandlePoisonBurnLeechSeed:`
+Starting with the subroutine `HandlePoisonBurnLeechSeed:` in `.poinsoned`
 ```diff
 ...
+.poisoned
+	call PrintText
+	xor a
  	ld [wAnimationType], a
  	ld a, BURN_PSN_ANIM
 -	call PlayMoveAnimation   ; play burn/poison animation
