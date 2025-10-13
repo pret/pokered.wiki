@@ -374,7 +374,7 @@ Starting with the subroutine `HandlePoisonBurnLeechSeed:`, `.poisoned`
  	pop hl
 ...
 ```
-Subroutine `SendOutMon:`
+Subroutine `SendOutMon:`, `.skipDrawingEnemyHUDAndHPBar`
 ```diff
 ...
  	ldh [hWhoseTurn], a
@@ -385,7 +385,7 @@ Subroutine `SendOutMon:`
  	predef AnimateSendingOutMon
 ...
 ```
-Subroutine `playerCheckIfFlyOrChargeEffect:`
+Subroutine `playerCheckIfFlyOrChargeEffect:`, `.playAnim`
 ```diff
 ...
 .playAnim
@@ -400,17 +400,24 @@ Subroutine `playerCheckIfFlyOrChargeEffect:`
 Subroutine `CheckPlayerStatusConditions:`
 ```diff
 ...
+; fast asleep
+	xor a
  	ld [wAnimationType], a
  	ld a, SLP_PLAYER_ANIM
 -	call PlayMoveAnimation
 +	call PlayAltAnimation
  	ld hl, FastAsleepText
  	call PrintText
+	jr .sleepDone
+.WakeUp
 ...
 ```
-Subroutine `CheckPlayerStatusConditions:`
+further down Subroutine `CheckPlayerStatusConditions:`, `.IsConfused` & `.FlyOrChargeEffect`
 ```diff
 ...
+.IsConfused
+	ld hl, IsConfusedText
+	call PrintText
  	xor a
  	ld [wAnimationType], a
  	ld a, CONF_PLAYER_ANIM
@@ -431,7 +438,7 @@ Subroutine `CheckPlayerStatusConditions:`
  .NotFlyOrChargeEffect
 ...
 ```
-Subroutine `EnemyCheckIfFlyOrChargeEffect:`
+Subroutine `EnemyCheckIfFlyOrChargeEffect:`, `.playAnim`
 ```diff
 ...
 .playAnim
@@ -455,6 +462,10 @@ Subroutine `CheckEnemyStatusConditions:`
 ...
 
 ...
+.isConfused
+	ld hl, IsConfusedText
+	call PrintText
+	xor a
  	ld [wAnimationType], a
  	ld a, CONF_ANIM
 -	call PlayMoveAnimation
@@ -464,6 +475,7 @@ Subroutine `CheckEnemyStatusConditions:`
 ...
 
 ...
+.flyOrChargeEffect
  	xor a
  	ld [wAnimationType], a
  	ld a, STATUS_AFFECTED_ANIM
