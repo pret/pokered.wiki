@@ -760,7 +760,7 @@ Make the following change to the subroutine, `Trade_ShowAnimation:`
 ```
 
 ## 7. Fix field moves
-Lastly, there is an unused field indexed by `ANIM_B4`. We will get rid of this 
+Lastly, there is an unused field indexed by `ANIM_B4`. We will get rid of this in `data/moves/field_moves.asm`
 ```diff
 FieldMoveDisplayData:
  	; move id, FieldMoveNames index, leftmost tile
