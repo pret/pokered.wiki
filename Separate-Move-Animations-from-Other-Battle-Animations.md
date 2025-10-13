@@ -673,7 +673,7 @@ Subroutine `UpdateStatDone:`. The reason for this change will be more clear when
  	ld de, wEnemyMoveNum
  	ld bc, wEnemyMonMinimized
 .playerTurn
-; check if we used an X-stat up item
++; check if we used an X-stat up item
 +	ld a, [wAltAnimationID]
 +	and a
 +	jr nz, .notMinimize
