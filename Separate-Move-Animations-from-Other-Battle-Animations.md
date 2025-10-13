@@ -622,7 +622,7 @@ Subroutine `ThrashPetalDanceEffect:`
 ```
 
 Subroutine `ChargeEffect:`. For this subroutine, the structure is a little bit more complicated.
-Essentially it could play play either a move animation or an alternative animation.
+Essentially it could play either a move animation or an alternative animation.
 I've made a quick hack to handle this situation, but there is probably a cleaner way to handle it.
 ```diff
 ...
