@@ -350,7 +350,7 @@ PlayMoveAnimation:
 +	ld [wAltAnimationID], a
  	predef_jump MoveAnimation
 
-; call this subroutine if we are playing an alternative animation. 
++; call this subroutine if we are playing an alternative animation. 
 +PlayAltAnimation:
 +	ld [wAltAnimationID], a
 +	predef_jump MoveAnimation
