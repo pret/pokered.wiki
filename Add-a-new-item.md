@@ -9,7 +9,7 @@ This tutorial is for how to add different kinds of new items, including a healin
    - [`UnusableItem`: Big Nugget](#no-effect-big-nugget)
    - [`ItemUseMedicine`: Sweet Heart](#itemusemedicine-sweet-heart)
    - [`ItemUseBall`: Hydro Ball](#itemuseball-hydro-ball)
-   - [`ItemUseEvoStone`: Mist Stone](#itemuseevostone-mist-stone)
+   - [`ItemUseEvoStone`: Sun Stone](#itemuseevostone-sun-stone)
    - [`ItemUseXStat`: X Sp.Def](#itemusexstat-x-spdef)
    - [`ItemUseTownMap`: Town Map](#itemusetownmap-town-map)
 
@@ -107,18 +107,6 @@ TBD
 
 TBD
 
-### `ItemUseEvoStone`: Mist Stone
-
-TBD
-
-### `ItemUseXStat`: X Sp.Def
-
-TBD
-
-### `ItemUseTownMap`: Town Map
-
-TBD
-
 ### `ItemUseEvoStone`: Sun Stone
 
 Edit [constants/item_constants.asm](../blob/master/constants/item_constants.asm):
@@ -174,3 +162,12 @@ Edit [data/items/key_items.asm](../blob/master/data/items/key_items.asm):
 +	dbit FALSE ; SUN_STONE
 	dbit TRUE  ; BIKE_VOUCHER
 ```
+
+### `ItemUseXStat`: X Sp.Def
+
+TBD
+
+### `ItemUseTownMap`: Town Map
+
+TBD
+
