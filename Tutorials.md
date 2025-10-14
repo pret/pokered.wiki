@@ -35,7 +35,7 @@ Here's all we have so far:
 - [Pokémon Yellow Tutorials](https://github.com/pret/pokeyellow/wiki/Tutorials)
 
 ## How to add a new...
-- [Pokémon](https://github.com/pret/pokered/wiki/Adding-a-New-Pokemon)
+- [Pokémon (Crobat)](https://github.com/pret/pokered/wiki/Adding-a-New-Pokemon)
 - [Type (Dark)](https://github.com/pret/pokered/wiki/Add-a-new-Type)
 - [Item (Big Nugget)](https://github.com/pret/pokered/wiki/Add-a-new-item)
 - [Move (Heart Stamp)](https://github.com/pret/pokered/wiki/Add-a-new-move)
