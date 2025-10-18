@@ -179,6 +179,14 @@ If everything looks right to you, you can run it in rewrite mode:
 ./transform_parties_data.rb --rewrite path/to/parties.asm
 ```
 
+Include the macros at the top of `data/trainers/parties.asm`
+```diff
++INCLUDE "constants/trainer_data_constants.asm"
++INCLUDE "data/trainers/macros.asm"
++
+ TrainerDataPointers:
+```
+
 Now it should build and the ROM should still match the checksum you had before the changes (pokered's if you didn't change anything yet).
 
 Be glad, you'll no longer get weird party problems because of forgetting a separator.
