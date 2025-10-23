@@ -1012,7 +1012,7 @@ StatModifierUpEffect:
 	ld [hl], b
 	ld a, c
 -	cp $4
-+	cp NUM_STATS
++	cp NUM_STATS-1 ; HP is not a modifiable stat through move effects, hence -1
 	jr nc, UpdateStatDone ; jump if mod affected is evasion/accuracy
 ...
 StatModifierDownEffect:
@@ -1026,7 +1026,7 @@ StatModifierDownEffect:
 	ld [hl], b ; save modified mod
 	ld a, c
 -	cp $4
-+	cp NUM_STATS
++	cp NUM_STATS-1 ; HP is not a modifiable stat through move effects, hence -1
 	jr nc, UpdateLoweredStatDone ; jump for evasion/accuracy
 ```
 
