@@ -777,7 +777,32 @@ Add moves to party data in `end_trainer`:
  ENDM
 ```
 
-Edit the trainer parties to include custom moves on gym leaders, elite 4 and champion.  
+Edit the trainer parties to include custom moves on gym leaders, elite 4 and champion.
+
+If you're using pokeyellow or implemented its format, I have [a ruby script](https://github.com/kagnusdev/misc_scripts/blob/master/pret_disassemblies/gen_1/insert_yellow_moves_into_parties_data.rb) to insert the moves into parties macros.
+
+To use it in preview mode:
+```bash
+ruby path/to/insert_yellow_moves_into_parties_data.rb path/to/pokeyellow | less
+```
+Use `q` key to quit preview
+
+To write into parties file:
+```bash
+ruby path/to/insert_yellow_moves_into_parties_data.rb --rewrite path/to/pokeyellow
+```
+
+If you're on pokered with yellow's format after following [the Edit the trainer movesets tutorial](https://github.com/pret/pokered/wiki/Edit-the-trainer-movesets), you'll need to add the `--skip-check` option:
+```bash
+ruby path/to/insert_yellow_moves_into_parties_data.rb --skip-check path/to/pokered | less
+```
+and
+```bash
+ruby path/to/insert_yellow_moves_into_parties_data.rb --skip-check --rewrite path/to/pokered
+```
+
+For vanilla pokered just add the moves manually.
+
 Giovanni:
 ```diff
 ; Viridian Gym
@@ -2412,6 +2437,8 @@ While not in the scope of this tutorial, some features are related to trainer pa
 I extracted this tutorial from [a branch with all those changes on my fork](https://github.com/kagnusdev/pokered/tree/feature/refactor_trainer_parties).
 
 Some changes were not made in the same order as in the tutorial because I fixed problems as I stumbled on them, so if you notice any problem I've missed, please notify me. I'll update the branch and the tutorial.
+
+I also adapted it for pokeyellow in [a branch on my pokeyellow fork](https://github.com/kagnusdev/pokeyellow/tree/feature/refactor_trainer_parties).
 
 I plan to sync the branch with pret's master regularly.  
 You are encouraged to use it as a feature branch.
