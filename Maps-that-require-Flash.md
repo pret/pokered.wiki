@@ -81,7 +81,7 @@ If it is sent to the sub-section ".notRockTunnel", then it jumps (jr) here.
 ```
 
 Nothing fancy, just loads PlayMapChangeSound. 
-Whether iit skips down or continues down both will complete with the last 2 lines. 
+Whether it skips down or continues down both will complete with the last 2 lines. 
 These are musical notation and completion. 
 ```diff
 	call PlayMapChangeSound
