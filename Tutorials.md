@@ -160,7 +160,8 @@ Feel free to contribute one of these!
 - Add weather effect moves. E.g. Sandstorm, Rain Dance, etc...
 - Held items
 - New Pokeballs. E.g. Fast ball, Heavy ball, Net ball, etc...
-- Make inventory larger?
+- Make inventory larger
+- Make PC storage larger (both items & Pokémon)
 - Gendered Pokémon
 - Shiny Pokémon
 - Named trainers
