@@ -35,8 +35,30 @@ make the following change,
         xor a
 ...
 ```
-This should also be true for your opponent, so head to line 5815 and
-make the change
+This should also be true for your opponent, so let's change the corresponding code for the opposing Pokemon. Go down to line 2945 (within the SelectEnemyMove section) and remove the following:
+```diff
+...
+.noLinkBattle
+	ld a, [wEnemyBattleStatus2]
+	and (1 << NEEDS_TO_RECHARGE) | (1 << USING_RAGE) ; need to recharge or using rage
+	ret nz
+	ld hl, wEnemyBattleStatus1
+	ld a, [hl]
+	and (1 << CHARGING_UP) | (1 << THRASHING_ABOUT) ; using a charging move or thrash/petal dance
+	ret nz
+	ld a, [wEnemyMonStatus]
+-	and (1 << FRZ) | SLP_MASK
++	and (1 << FRZ)
+	ret nz
+	ld a, [wEnemyBattleStatus1]
+	and (1 << USING_TRAPPING_MOVE) | (1 << STORING_ENERGY) ; using a trapping move like wrap or bide
+	ret nz
+	ld a, [wPlayerBattleStatus1]
+	bit USING_TRAPPING_MOVE, a ; caught in player's trapping move (e.g. wrap)
+	jr z, .canSelectMove
+...
+```
+This allows the opponent to choose a new move when waking up from sleep; otherwise, they'll simply repeat the last move they used before being put to sleep (which has some awkward effects when the opponent uses Rest in particualar). Now head to line 5815 and make the following change:
 ```diff
 ...
 .wokeUp
