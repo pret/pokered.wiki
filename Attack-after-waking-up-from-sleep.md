@@ -35,7 +35,7 @@ make the following change,
         xor a
 ...
 ```
-This should also be true for your opponent, so let's change the corresponding code for the opposing Pokemon. Go down to line 2945 (within the SelectEnemyMove section) and remove the following:
+This should also be true for your opponent, so let's change the corresponding code for the opposing Pokemon. Go to line 2945 (within the SelectEnemyMove section) and remove the following:
 ```diff
 ...
 .noLinkBattle
@@ -58,7 +58,7 @@ This should also be true for your opponent, so let's change the corresponding co
 	jr z, .canSelectMove
 ...
 ```
-This allows the opponent to choose a new move when waking up from sleep; otherwise, they'll simply repeat the last move they used before being put to sleep (which has some awkward effects when the opponent uses Rest in particualar). Now head to line 5815 and make the following change:
+This allows the opponent to choose a new move when waking up from sleep; otherwise, they'll simply repeat the last move they used before being put to sleep (which has some awkward effects when the opponent uses Rest in particular). Now head to line 5815 and make the following change:
 ```diff
 ...
 .wokeUp
