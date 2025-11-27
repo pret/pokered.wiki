@@ -78,6 +78,7 @@ Here's all we have so far:
 - [Increase the total amount of money that can be won from trainer battles](https://github.com/pret/pokered/wiki/Increase-the-total-amount-of-money-that-can-be-won-from-trainer-battles)
 - [Adding hard mode](https://github.com/pret/pokered/wiki/Adding-hard-mode)
 - [Improve the Catching System](https://github.com/pret/pokered/wiki/Improved-Catching-System)
+- [Improving Fishing Rod Encounters](https://github.com/pret/pokered/wiki/Improving-Fishing-Rod-Encounters)
 - [Increase Bag Space](https://github.com/pret/pokered/wiki/Increase-Bag-Space)
 - [Infinite TMs](https://github.com/pret/pokered/wiki/Infinite-Use-TMs)
 - [Allow to fly to any map and from any map](https://github.com/pret/pokered/wiki/Allow-to-fly-to-any-map-and-from-any-map)
