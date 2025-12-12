@@ -32,7 +32,7 @@ out, the value of `c` stays at (max HP)/8.
 
 **More Detailed Remarks**: Remember that Max HP is is stored across two bytes of data and is done in a "big endian" format. This subroutine loads the max HP into registers `b` and `c`. Then the bit shifting and rotating operations are performed on `b` and `c`. These are the `srl` and `rr` instructions, respectively. Notice the assumption in the comment that the HP < 1024. Without going into too many details on assembly, notice there are only two bit shifts performed on register `b` and four rotates/shifts on register `c`, in the original code. If HP < 1024, then two bit shifts (to the right) will zero out register `b`, hence no more bit shifts are necessary. 
 
-Make sure to check out the [CPU opcode](https://rgbds.gbdev.io/docs/v0.5.1/gbz80.7/) page to see exactly how these assembly instructions work.
+Make sure to check out the [CPU opcode](https://rgbds.gbdev.io/docs/gbz80.7) page to see exactly how these assembly instructions work.
 
 However, this change currently also affects toxic damage. Toxic damage is supposed to be dealt in increasing increments of 1/16th of the pokemon's max hp, so we will need to make another charge for it to still function as intended. A little further down in `HandlePoisonBurnLeechSeed_DecreaseOwnHP:`, make the following change:
 ```diff

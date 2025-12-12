@@ -1873,7 +1873,7 @@ The rest of this tutorial is optional but highly recommended anyway.
 
 ## 10. Going further
 
-We have a minimal working customizable party system and could just stop here but using it as is will highlight its shortcomings. The improvement will involve more complex macros so if you're already uneasy with the ones used so far, take a break and [review your knowledge of macros](https://rgbds.gbdev.io/docs/v0.9.3/rgbasm.5#THE_MACRO_LANGUAGE).
+We have a minimal working customizable party system and could just stop here but using it as is will highlight its shortcomings. The improvement will involve more complex macros so if you're already uneasy with the ones used so far, take a break and [review your knowledge of macros](https://rgbds.gbdev.io/docs/rgbasm.5#THE_MACRO_LANGUAGE).
 
 We'll start with an easier change with simple macros.
 
@@ -2225,7 +2225,7 @@ default values:
 The inputs are now more user friendly, we can write inputs like:
 ```
 		tr_dvs 15 all
-		; equivalent of modern 252 EVs, 2nd form lets you visualize the amohttps://rgbds.gbdev.io/docs/v0.9.2/rgbasm.5#THE_MACRO_LANGUAGEunt gained at lv 100
+		; equivalent of modern 252 EVs, 2nd form lets you visualize the amount gained at lv 100
 		tr_stat_exp 252 ** 2 hp, (63 * 4) ** 2 def
 ```
 
