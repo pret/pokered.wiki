@@ -23,7 +23,7 @@ Here are the lines you gotta add in [home/overworld.asm](https://github.com/pret
 +	jr z, .surfFaster
 +	; Holding B makes you run at 2x walking speed
 +	ld a, [hJoyHeld]
-+	and B_BUTTON
++	and PAD_B
 +	jr z, .notRunning
 +.surfFaster
 +	call DoBikeSpeedup
