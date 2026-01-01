@@ -225,7 +225,7 @@ Edit [data/items/key_items.asm](../blob/master/data/items/key_items.asm):
 
 ### `ItemUseXStat`: X Sp.Def
 
-Covered in greater detail in [this tutorial for splitting the Special stat.](../Split-the-Special-Stat)
+Covered in greater detail in [this tutorial for splitting the Special stat.](https://github.com/pret/pokered/wiki/Split-the-Special-Stat)
 
 ### `ItemUseTownMap`: Town Map
 
