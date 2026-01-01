@@ -101,7 +101,67 @@ Screenshot TBD
 
 ### `ItemUseMedicine`: Sweet Heart
 
-TBD
+Edit [constants/item_constants.asm](../blob/master/constants/item_constants.asm):
+
+```diff
+	const SECRET_KEY    ; $2B
+-	const UNUSED_ITEM   ; $2C "?????"
++	const SWEET_HEART   ; $2C
+	const BIKE_VOUCHER  ; $2D
+```
+Edit [data/items/names.asm](../blob/master/data/items/names.asm):
+
+```diff
+	li "SECRET KEY"
+-	li "?????"
++	li "SWEET HEART"
+	li "BIKE VOUCHER"
+```
+
+Edit [data/items/prices.asm](../blob/master/data/items/prices.asm):
+
+```diff
+	bcd3 0     ; SECRET_KEY
+-       bcd3 0     ; ?????
++	bcd3 100   ; SWEET_HEART
+	bcd3 0     ; BIKE_VOUCHER
+```
+
+Edit [engine/items/item_effects.asm](../blob/master/engine/items/item_effects.asm):
+
+```diff
+	dw UnusableItem      ; SECRET_KEY
+-       dw UnusableItem
++	dw ItemUseMedicine   ; SWEET_HEART
+	dw UnusableItem      ; BIKE_VOUCHER
+```
+```diff
+	ld a, [wCurItem]
++	cp SWEET_HEART
++	ld b, 20 ; Sweet Heart heal amount
++	jr z, .addHealAmount
+	cp SODA_POP
+	ld b, 60 ; Soda Pop heal amount
+	jr z, .addHealAmount
+```
+
+Edit [data/items/use_party.asm](../blob/master/data/items/use_party.asm):
+
+```diff
+UsableItems_PartyMenu:
+	db MOON_STONE
++	db SWEET_HEART
+	db ANTIDOTE
+```
+
+Edit [data/items/key_items.asm](../blob/master/data/items/key_items.asm):
+
+```diff
+	dbit TRUE  ; SECRET_KEY
+-	dbit TRUE  ; UNUSED_ITEM
++	dbit FALSE ; SWEET_HEART
+	dbit TRUE  ; BIKE_VOUCHER
+```
 
 ### `ItemUseBall`: Hydro Ball
 
@@ -165,7 +225,7 @@ Edit [data/items/key_items.asm](../blob/master/data/items/key_items.asm):
 
 ### `ItemUseXStat`: X Sp.Def
 
-TBD
+Covered in greater detail in [this tutorial for splitting the Special stat.](../Split-the-Special-Stat)
 
 ### `ItemUseTownMap`: Town Map
 
