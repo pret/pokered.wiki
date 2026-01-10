@@ -310,96 +310,85 @@ We're done with the first oakspeech file. We move onto oakspeech2.asm. We will e
 +    		ld hl, YourNameIsText
 +   		jp PrintText
 ```
-You can see what this is supposed to do. Load the other names. Now let's add some names to be loaded. Open data/player_names.asm and add:
+You can see what this is supposed to do. Load the other names. Now let's add some names to be loaded. Open constants/player_constants.asm and add:
 ```diff
 	IF DEF(_RED)
-	DefaultNamesPlayer:
-		db   "NEW NAME"
-		next "RED"
-		next "ASH"
-		next "JACK"
-		db   "@"
+	DEF PLAYERNAME1 EQUS "RED"
+	DEF PLAYERNAME2 EQUS "ASH"
+	DEF PLAYERNAME3 EQUS "JACK"
 
-+	DefaultNamesGirl:
-+  		db   "NEW NAME"
-+   		next "GREEN"
-+    		next "LEAF"
-+    		next "AMANDA"
-+   		db   "@"
++	DEF GIRLNAME1 EQUS "GREEN"
++	DEF GIRLNAME2 EQUS "LEAF"
++	DEF GIRLNAME3 EQUS "AMANDA"
 
-	DefaultNamesRival:
-		db   "NEW NAME"
-		next "BLUE"
-		next "GARY"
-		next "JOHN"
-		db   "@"
+	DEF RIVALNAME1 EQUS "BLUE"
+	DEF RIVALNAME2 EQUS "GARY"
+	DEF RIVALNAME3 EQUS "JOHN"
 	ENDC
 
 	IF DEF(_BLUE)
-	DefaultNamesPlayer:
-		db   "NEW NAME"
-		next "BLUE"
-		next "GARY"
-		next "JOHN"
-		db   "@"
+	DEF PLAYERNAME1 EQUS "BLUE"
+	DEF PLAYERNAME2 EQUS "GARY"
+	DEF PLAYERNAME3 EQUS "JOHN"
 
-+	DefaultNamesGirl:
-+  		db   "NEW NAME"
-+   		next "GREEN"
-+    		next "LEAF"
-+    		next "AMANDA"
-+   		db   "@"
++	DEF GIRLNAME1 EQUS "GREEN"
++	DEF GIRLNAME2 EQUS "LEAF"
++	DEF GIRLNAME3 EQUS "AMANDA"
 
-	DefaultNamesRival:
-		db   "NEW NAME"
-		next "RED"
-		next "ASH"
-		next "JACK"
-		db   "@"
+	DEF RIVALNAME1 EQUS "RED"
+	DEF RIVALNAME2 EQUS "ASH"
+	DEF RIVALNAME3 EQUS "JACK"
 	ENDC
 ```
-We do pretty much the same thing on player_names_list.asm.
+Then add this under data/player/names.asm:
+
 ```diff
-	IF DEF(_RED)
+	DefaultNamesPlayer:
+		db "NEW NAME"
+	FOR n, 1, NUM_PLAYER_NAMES + 1
+		next #PLAYERNAME{d:n}
+	ENDR
+		db "@"
+
++	DefaultNamesGirl:
++		db "NEW NAME"
++	FOR n, 1, NUM_PLAYER_NAMES + 1
++		next #GIRLNAME{d:n}
++	ENDR
++		db "@"
+
+	DefaultNamesRival:
+		db "NEW NAME"
+	FOR n, 1, NUM_PLAYER_NAMES + 1
+		next #RIVALNAME{d:n}
+	ENDR
+		db "@"
+```
+We do pretty much the same thing on names_list.asm.
+```diff
 	DefaultNamesPlayerList:
 		db "NEW NAME@"
-		db "RED@"
-		db "ASH@"
-		db "JACK@"
+		list_start PLAYER_NAME_LENGTH - 1
+	FOR n, 1, NUM_PLAYER_NAMES + 1
+		li #PLAYERNAME{d:n}
+	ENDR
+		assert_list_length NUM_PLAYER_NAMES
 
 +	DefaultNamesGirlList:
-+    		db "NEW NAME@"
-+   	 	db "GREEN@"
-+   		db "LEAF@"
-+    		db "AMANDA@"
++		db "NEW NAME@"
++		list_start PLAYER_NAME_LENGTH - 1
++	FOR n, 1, NUM_PLAYER_NAMES + 1
++		li #GIRLNAME{d:n}
++	ENDR
++		assert_list_length NUM_PLAYER_NAMES
 
 	DefaultNamesRivalList:
 		db "NEW NAME@"
-		db "BLUE@"
-		db "GARY@"
-		db "JOHN@"
-	ENDC
-
-	IF DEF(_BLUE)
-	DefaultNamesPlayerList:
-		db "NEW NAME@"
-		db "BLUE@"
-		db "GARY@"
-		db "JOHN@"
-
-+	DefaultNamesGirlList:
-+    		db "NEW NAME@"
-+   	 	db "GREEN@"
-+   		db "LEAF@"
-+    		db "AMANDA@"
-
-
-	DefaultNamesRivalList:
-		db "NEW NAME@"
-		db "RED@"
-		db "ASH@"
-		db "JACK@"
-	ENDC
+		list_start PLAYER_NAME_LENGTH - 1
+	FOR n, 1, NUM_PLAYER_NAMES + 1
+		li #RIVALNAME{d:n}
+	ENDR
+		assert_list_length NUM_PLAYER_NAMES
 ```
 We go to data/text/text_2.asm and add these lines of code.
 ```diff
@@ -577,4 +566,4 @@ The last thing we're gonna do is make sure that her sprite shows up on the Train
 +	.AreBoy
 +    		predef DisplayPicCenteredOrUpperRight
 ```
-And there we have it. Another gender in Pokemon Red. Huge thanks to Mateo for writing the tutorial.
+And there we have it. Another gender in Pokemon Red. Huge thanks to Mateo for writing the tutorial
