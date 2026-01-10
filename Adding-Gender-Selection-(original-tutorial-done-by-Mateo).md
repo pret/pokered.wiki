@@ -566,4 +566,5 @@ The last thing we're gonna do is make sure that her sprite shows up on the Train
 +	.AreBoy
 +    		predef DisplayPicCenteredOrUpperRight
 ```
+**OPTIONAL**: You may also want to include text that reflects the newly-added gender and add gender checks for such text strings. For an example on this page, let's work on the dialogue spoken by the player's mother at the start of the game, as well as the movie being shown on TV.
 And there we have it. Another gender in Pokemon Red. Huge thanks to Mateo for writing the tutorial
