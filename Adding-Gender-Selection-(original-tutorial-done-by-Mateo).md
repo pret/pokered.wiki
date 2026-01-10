@@ -566,5 +566,86 @@ The last thing we're gonna do is make sure that her sprite shows up on the Train
 +	.AreBoy
 +    		predef DisplayPicCenteredOrUpperRight
 ```
-**OPTIONAL**: You may also want to include text that reflects the newly-added gender and add gender checks for such text strings. For an example on this page, let's work on the dialogue spoken by the player's mother at the start of the game, as well as the movie being shown on TV.
+**OPTIONAL**: You may also want to include text that reflects the newly-added gender and add gender checks for such text strings. For an example on this page, let's work on the dialogue spoken by the player's mother at the start of the game, as well as the movie being shown on TV. Go to scripts/RedsHouse1F.asm and add:
+```diff
+	RedsHouse1FMomText:
+		text_asm
+		ld a, [wStatusFlags4]
+		bit BIT_GOT_STARTER, a
+		jr nz, .heal
+		ld hl, .WakeUpText
+		ld a, [wPlayerGender]
+		and a
+		jr nz, .girl1
+		ld hl, .WakeUpText
+		call PrintText
+		jr .done
+	.girl1
+		ld hl, .WakeUpText2
+		call PrintText
+		jr .done
+	.heal
+		call RedsHouse1FMomHealScript
+	.done
+		jp TextScriptEnd
+
+	.WakeUpText:
+		text_far _RedsHouse1FMomWakeUpText
+		text_end
+
+	.WakeUpText2:
+		text_far _RedsHouse1FMomWakeUpText2
+		text_end
+[...]
+	RedsHouse1FTVText:
+		text_asm
+		ld a, [wSpritePlayerStateData1FacingDirection]
+		cp SPRITE_FACING_UP
+		ld hl, .WrongSideText
+		jr nz, .got_text
+		ld a, [wPlayerGender]
+		and a
+		jr nz, .girl2
+		ld hl, .StandByMeMovieText
+		jr .got_text
+	.girl2
+		ld hl, .WizardOfOzText
+	.got_text
+		call PrintText
+		jp TextScriptEnd
+
+	.StandByMeMovieText:
+		text_far _RedsHouse1FTVStandByMeMovieText
+		text_end
+
++	.WizardOfOzText:
++		text_far _RedsHouse1FTVWizardOfOzMovieText
++		text_end
+```
+Then, on text/RedsHouse1F, add below the original "wake up" text:
+```diff
+	_RedsHouse1FMomWakeUpText2::
+		text "MOM: Right."
+		line "All girls dream"
+		cont "of traveling."
+		cont "It said so on TV."
+
+		para "PROF.OAK, next"
+		line "door, is looking"
+		cont "for you."
+		done
+```
+And below the "Stand by Me" text:
+```diff
+	_RedsHouse1FTVWizardOfOzMovieText::
+		text "There's a movie"
+		line "on TV. A girl"
+		cont "with her hair"
+		cont "in pigtails is"
+		cont "walking up a"
+		cont "brick road."
+
+		para "I better go too."
+		done
+```
 And there we have it. Another gender in Pokemon Red. Huge thanks to Mateo for writing the tutorial
