@@ -573,7 +573,6 @@ The last thing we're gonna do is make sure that her sprite shows up on the Train
 		ld a, [wStatusFlags4]
 		bit BIT_GOT_STARTER, a
 		jr nz, .heal
-		ld hl, .WakeUpText
 +		ld a, [wPlayerGender]
 +		and a
 +		jr nz, .girl1
