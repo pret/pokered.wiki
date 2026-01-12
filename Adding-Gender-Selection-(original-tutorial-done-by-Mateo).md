@@ -593,9 +593,9 @@ The last thing we're gonna do is make sure that her sprite shows up on the Train
 		text_far _RedsHouse1FMomWakeUpText
 		text_end
 
-	.WakeUpText2:
-		text_far _RedsHouse1FMomWakeUpText2
-		text_end
++	.WakeUpText2:
++		text_far _RedsHouse1FMomWakeUpText2
++		text_end
 [...]
 	RedsHouse1FTVText:
 		text_asm
