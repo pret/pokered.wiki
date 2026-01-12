@@ -603,12 +603,12 @@ The last thing we're gonna do is make sure that her sprite shows up on the Train
 		cp SPRITE_FACING_UP
 		ld hl, .WrongSideText
 		jr nz, .got_text
-		ld a, [wPlayerGender]
-		and a
-		jr nz, .girl2
++		ld a, [wPlayerGender]
++		and a
++		jr nz, .girl2
 		ld hl, .StandByMeMovieText
-		jr .got_text
-	.girl2
++		jr .got_text
++	.girl2
 		ld hl, .WizardOfOzText
 	.got_text
 		call PrintText
