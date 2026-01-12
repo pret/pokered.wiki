@@ -608,7 +608,7 @@ The last thing we're gonna do is make sure that her sprite shows up on the Train
 		ld hl, .StandByMeMovieText
 +		jr .got_text
 +	.girl2
-+		ld hl, .WizardOfOzText
++		ld hl, .WizardOfOzMovieText
 	.got_text
 		call PrintText
 		jp TextScriptEnd
@@ -617,7 +617,7 @@ The last thing we're gonna do is make sure that her sprite shows up on the Train
 		text_far _RedsHouse1FTVStandByMeMovieText
 		text_end
 
-+	.WizardOfOzText:
++	.WizardOfOzMovieText:
 +		text_far _RedsHouse1FTVWizardOfOzMovieText
 +		text_end
 ```
