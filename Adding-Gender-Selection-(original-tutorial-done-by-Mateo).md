@@ -580,10 +580,10 @@ The last thing we're gonna do is make sure that her sprite shows up on the Train
 		ld hl, .WakeUpText
 		call PrintText
 		jr .done
-	.girl1
-		ld hl, .WakeUpText2
-		call PrintText
-		jr .done
++	.girl1
++		ld hl, .WakeUpText2
++		call PrintText
++		jr .done
 	.heal
 		call RedsHouse1FMomHealScript
 	.done
