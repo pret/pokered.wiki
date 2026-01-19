@@ -577,10 +577,10 @@ The last thing we're gonna do is make sure that her sprite shows up on the Train
 +		and a
 +		jr nz, .girl1
 		ld hl, .WakeUpText
-		call PrintText
-		jr .done
+		jr .next
 +	.girl1
 +		ld hl, .WakeUpText2
++	.next
 +		call PrintText
 +		jr .done
 	.heal
