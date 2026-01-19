@@ -406,7 +406,7 @@ Hurray! We added the option on the intro. Now let's add the girl sprites in the 
 		set 6, [hl] ; reserve the last 4 OAM entries
 -		ld de, RedSprite
 -		ld hl, vNPCSprites tile $00
--		lb bc, BANK(RedSprite), 12
+-		lb bc, BANK(RedSprite), $c
 -		call CopyVideoData
 -		ld a, $4
 -		ld hl, RedFishingTiles
@@ -416,7 +416,7 @@ Hurray! We added the option on the intro. Now let's add the girl sprites in the 
 +    		jr z, .BoySpriteLoad
 +    		ld de, GreenSprite
 +    		ld hl, vNPCSprites
-+    		ld bc, (BANK(GreenSprite) << 8) + $0c
++    		lb bc, BANK(GreenSprite), $c
 +    		jr .KeepLoadingSpriteStuff
 +	.BoySpriteLoad
 +    		ld de, RedSprite
@@ -450,7 +450,7 @@ GreenFishingTiles:
 	fishing_gfx GreenFishingTilesFront, 2, $02
 	fishing_gfx GreenFishingTilesBack,  2, $06
 	fishing_gfx GreenFishingTilesSide,  2, $0a
-	fishing_gfx RedFishingRodTiles,   3, $fd
+	fishing_gfx RedFishingRodTiles,     3, $fd
 ```
 We only added fishing tiles. Let's add walking and cycling tiles too. Open home/overworld.asm and look for LoadWalkingPlayerSpriteGraphics. Add these lines of code:
 ```diff
