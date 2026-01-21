@@ -16,26 +16,26 @@ As mentioned in the tutorial for simply editing wild encounters, all wild encoun
 The wild encounter slots can be found in [data/wild/probabilities.asm](../blob/master/data/wild/probabilities.asm).
 Edit
 ```diff
-	db  50, $00 ; 51/256 = 19.9% chance of slot 0
-	db 101, $02 ; 51/256 = 19.9% chance of slot 1
--	db 140, $04 ; 39/256 = 15.2% chance of slot 2
-+	db 126, $04 ; 25/256 =  9.8% chance of slot 2
--	db 165, $06 ; 25/256 =  9.8% chance of slot 3
-+	db 151, $06 ; 25/256 =  9.8% chance of slot 3
--	db 190, $08 ; 25/256 =  9.8% chance of slot 4
-+	db 176, $08 ; 25/256 =  9.8% chance of slot 4
--	db 215, $0A ; 25/256 =  9.8% chance of slot 5
-+	db 201, $0A ; 25/256 =  9.8% chance of slot 5
--	db 228, $0C ; 13/256 =  5.1% chance of slot 6
-+	db 214, $0C ; 13/256 =  5.1% chance of slot 6
--	db 241, $0E ; 13/256 =  5.1% chance of slot 7
-+	db 227, $0E ; 13/256 =  5.1% chance of slot 7
--	db 252, $10 ; 11/256 =  4.3% chance of slot 8
-+	db 238, $10 ; 11/256 =  4.3% chance of slot 8
--	db 255, $12 ;  3/256 =  1.2% chance of slot 9
-+	db 249, $12 ; 11/256 =  4.3% chance of slot 9
-+	db 252, $14 ;  3/256 =  1.2% chance of slot 10
-+	db 255, $16 ;  3/256 =  1.2% chance of slot 11
+	wild_chance 51 ; 51/256 = 19.9% chance of slot 0
+	wild_chance 51 ; 51/256 = 19.9% chance of slot 1
+-	wild_chance 39 ; 39/256 = 15.2% chance of slot 2
++	wild_chance 25 ; 25/256 =  9.8% chance of slot 2
+-	wild_chance 25 ; 25/256 =  9.8% chance of slot 3
++	wild_chance 25 ; 25/256 =  9.8% chance of slot 3
+-	wild_chance 25 ; 25/256 =  9.8% chance of slot 4
++	wild_chance 25 ; 25/256 =  9.8% chance of slot 4
+-	wild_chance 25 ; 25/256 =  9.8% chance of slot 5
++	wild_chance 25 ; 25/256 =  9.8% chance of slot 5
+-	wild_chance 13 ; 13/256 =  5.1% chance of slot 6
++	wild_chance 13 ; 13/256 =  5.1% chance of slot 6
+-	wild_chance 13 ; 13/256 =  5.1% chance of slot 7
++	wild_chance 13 ; 13/256 =  5.1% chance of slot 7
+-	wild_chance 11 ; 11/256 =  4.3% chance of slot 8
++	wild_chance 11 ; 11/256 =  4.3% chance of slot 8
+-	wild_chance  3 ;  3/256 =  1.2% chance of slot 9
++	wild_chance 11 ; 11/256 =  4.3% chance of slot 9
++	wild_chance  3 ;  3/256 =  1.2% chance of slot 10
++	wild_chance  3 ;  3/256 =  1.2% chance of slot 11
 ```
 
 ## 3. Change the number of wild Pokemon constant
