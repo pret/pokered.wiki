@@ -61,11 +61,21 @@ JamesText:
 	ld hl, wPartyMon1DVs ; Load DVs into hl
 	ld bc, wPartyMon2 - wPartyMon1 ; This gets to the right slot for DVs
 	call AddNTimes ; Gets us there
-	ld a, %11111111 ; Load FFFF FFFF, perfect 15s
-	ld [hli], a ; Load 1111 to Attack + Defence
-	ld [hl], a ; Now load 1111 to Speed + Special
+	ld a, %11111111 ; Load FF, perfect 15s (NOTE: if you want lowered Attack for confusion purposes, see below)
+	ld [hli], a ; Load FF to Attack + Defence
+	ld [hl], a ; Now load FF to Speed + Special
 	; And we're done!
 	
+	; If you want an Attack DV of 1, use this instead:
+	ld a, [wWhichPokemon] ; Find the Pokemon's position in party.
+	ld hl, wPartyMon1DVs ; Load DVs into hl
+	ld bc, wPartyMon2 - wPartyMon1 ; This gets to the right slot for DVs
+	call AddNTimes ; Gets us there
+	ld a, %00011111 ; Load 1F (instead of FF)
+	ld [hli], a ; Load 1F to Attack + Defence (Attack will be low while Defence will be perfect)
+	ld a, %11111111 ; *NOW* load FF, two perfect 15 DVs
+	ld [hl], a ; Finally, load FF to Speed + Special
+
 	; Currently, this doesn't automatically change the stats. Vitamins don't either, so you could say it's consistent, but it's also inconvenient.
 	
 	; Bottle Cap removal service
@@ -188,5 +198,4 @@ And that's it! You now have your own Mr. Hyper (or James!). All you need to do n
 
 There are some shortcomings of my implementation that you may want to try and modify yourself. If you do, feel free to edit this page so everyone else can do a better implementation!
 * There's no SFX, which may make it feel less impactful than it should.
-* The Bottle Cap system here is solely for Gold Bottle Cap-like functionality. In vanilla RBY, there are situations where you may want lower Attack, such as for confusion damage, but on the other hand, higher Attack means winning Struggle wars. Otherwise, though, there is little reason to implement single Bottle Cap functionality. In fact, it may be better to have a "Rusty Bottle Cap" that tanks the Attack stat instead.
 * Stats aren't recalculated immediately - this doesn't happen for vitamins either. Ergo, players need to use the Box Trick or level up to see the results of the training. In trying to do this, I experienced some hardship (even when calling CalcStats), so I'm not entirely sure how to do it.
