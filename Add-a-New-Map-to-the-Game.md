@@ -23,8 +23,8 @@ Replace that line with a line like so:
 - The first part 'mapconst' is required and can't be changed
 - The second part 'TEST_MAP_1' is where you put the name of your map
 	- NOTE: You should follow the same naming format the other maps use to avoid issues down the road
-- The two numbers after the name are the height and width of the map
-	- This needs to match the height and width you used when creating the .blk map file
+- The two numbers after the name are the width and height of the map
+	- This needs to match the width and height you used when creating the .blk map file
 - Anything after a semi-colon at the end of a line is a comment, it's not actual code and just used for reference
 
 ### 3. Create the following file: /data/maps/headers/TestMap1.asm
