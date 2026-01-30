@@ -77,9 +77,20 @@ Edit [data/items/prices.asm](../blob/master/data/items/prices.asm):
 ```diff
 ...
 	bcd3 0     ; SECRET_KEY
--       bcd3 0     ; ITEM_2C
+-	bcd3 0     ; ITEM_2C
 +	bcd3 20000 ; BIG_NUGGET
 	bcd3 0     ; BIKE_VOUCHER
+...
+```
+
+Edit [data/items/key_items.asm](../blob/master/data/items/key_items.asm):
+
+```diff
+...
+	dbit TRUE  ; SECRET_KEY
+-	dbit TRUE  ; ITEM_2C
++	dbit FALSE ; BIG_NUGGET
+	dbit TRUE  ; BIKE_VOUCHER
 ...
 ```
 
@@ -88,7 +99,7 @@ Edit [engine/items/item_effects.asm](../blob/master/engine/items/item_effects.as
 ```diff
 ...
 	dw UnusableItem      ; SECRET_KEY
--       dw UnusableItem      ; ITEM_2C
+-	dw UnusableItem      ; ITEM_2C
 +	dw UnusableItem      ; BIG_NUGGET
 	dw UnusableItem      ; BIKE_VOUCHER
 ...
@@ -131,7 +142,7 @@ Edit [engine/items/item_effects.asm](../blob/master/engine/items/item_effects.as
 
 ```diff
 	dw UnusableItem      ; SECRET_KEY
--       dw UnusableItem
+-	dw UnusableItem
 +	dw ItemUseMedicine   ; SWEET_HEART
 	dw UnusableItem      ; BIKE_VOUCHER
 ```
