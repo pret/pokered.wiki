@@ -65,7 +65,7 @@ TestMap1_Object:
 		- Use a map editor like Polished Map to find map coordinates
     - The fourth number is a 'warp ID' that indicates which warp to go to on the following map
 		- Warps are counted in the order they are listed in the file, starting from 0
-        - So the first warp in a file has an ID of 0, the second has an ID of 1, etc.
+        - So the first warp in a file has an ID of 1, the second has an ID of 2, etc.
         - In my example, I'm warping from my TestMap1 to REDS_HOUSE_2F. If you open data/maps/objects/RedsHouse2F.asm and look at the list of warps, you'll only see one warp (the stairway going downstairs). This is the first (and only) warp on that map, so it's ID is 0
 		- The name after the warp ID is the name of the map you are warping to
 			- Notice the capitalization and underscores, this is required
