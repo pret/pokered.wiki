@@ -1,5 +1,5 @@
 *Date created: 2020-12-01*
-*Updated 14th June 2023*
+*Updated 30th January 2026*
 
 This tutorial is for adding a new map to the game. This is NOT a map making tutorial--this tutorial shows the exact files that need edited to add a map into the game. Therefore it is assumed that you have already created your own custom map. I'll be using the name 'TestMap1' for the tutorial, but you should swap in your own map name.
 
