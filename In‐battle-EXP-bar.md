@@ -331,7 +331,7 @@ LoadHpBarAndStatusTilePatterns::
 -	ldh a, [rLCDC]
 -	bit rLCDC_ENABLE, a
 -	jr nz, .on
--.off
+-; off
 -	ld hl, HpBarAndStatusGraphics
 -	ld de, vChars2 tile $62
 -	ld bc, HpBarAndStatusGraphicsEnd - HpBarAndStatusGraphics
