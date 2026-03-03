@@ -340,12 +340,12 @@ LoadHpBarAndStatusTilePatterns::
 -.on
 	ld de, HpBarAndStatusGraphics
 	ld hl, vChars2 tile $62
-	lb bc, BANK(HpBarAndStatusGraphics), (HpBarAndStatusGraphicsEnd - HpBarAndStatusGraphics) / $10
+	lb bc, BANK(HpBarAndStatusGraphics), (HpBarAndStatusGraphicsEnd - HpBarAndStatusGraphics) / TILE_SIZE
 -	jp CopyVideoData ; if LCD is on, transfer during V-blank
 +	call GoodCopyVideoData
 +	ld de, EXPBarGraphics
 +	ld hl, vChars1 tile $40
-+	lb bc, BANK(EXPBarGraphics), (EXPBarGraphicsEnd - EXPBarGraphics) / $10
++	lb bc, BANK(EXPBarGraphics), (EXPBarGraphicsEnd - EXPBarGraphics) / TILE_SIZE
 +	jp GoodCopyVideoData
 +
 +GoodCopyVideoData:
