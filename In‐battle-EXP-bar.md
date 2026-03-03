@@ -136,7 +136,7 @@ CalcEXPBarPixelLength:
 	callfar CalcExperience
 
 	; get the address of the active Pokemon's current experience
-	ld hl, wPartyMon1Exp
+	ld hl, MON_EXP
 	call BattleMonPartyAttr
 
 	; current exp - base exp
