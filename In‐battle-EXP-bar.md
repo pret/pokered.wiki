@@ -18,6 +18,10 @@ DrawPlayerHUDAndHPBar:
 	call CenterMonName
 	call PlaceString
 +	callfar PrintEXPBar
+	ld hl, wBattleMonSpecies
+	ld de, wLoadedMon
+	ld bc, wBattleMonDVs - wBattleMonSpecies
+	[...]
 ```
 
 **engine/battle/experience.asm**
