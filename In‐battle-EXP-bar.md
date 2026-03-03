@@ -41,7 +41,7 @@ GainExperience:
 	call LoadMonData
 +	call AnimateEXPBar
 	pop hl
-	ld bc, wPartyMon1Level - wPartyMon1Exp
+	ld bc, MON_LEVEL - MON_EXP
 	add hl, bc
 	push hl
 	farcall CalcLevelFromExperience
