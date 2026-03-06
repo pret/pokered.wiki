@@ -16,6 +16,8 @@ I have not done any testing with link cable battles, so there is a good chance t
 
 The following prerequisite is being added to the guide on 6th March 2026. If you implemented this mod prior to this, please see this section and also the "Additional Moves" section below.
 
+If you are working with the pokeyellow disassembly, you do not need to apply this prerequisite (you already have it).
+
 Before implementing this guide, it is recommended to apply https://github.com/pret/pokered/wiki/Edit-the-trainer-movesets
 Further details in the "Additional Moves" section below.
 
@@ -486,12 +488,12 @@ In engine/battle/effects.asm:
 
 ## Additional Moves
 
-Please see the "Prerequisites" section before applying this part of the mod.
+Please see the "Prerequisites" section before applying this part of the mod (unless you are working with pokeyellow).
 As you may know, some trainers have "additional moves" on their Pokemon eg/ Brock's Onix has Bide.
 The code that changes these moves doesn not take care of applying the correct amount of PP to the move.
 We need to fix that, but the way that Red/Blue apply the additional moves to the enemy trainer party is messy and cumbersome.
 Therefore, it is recommended to apply the mod mentioned in Prerequisites which swaps out that whole system for the (improved) system of Pokemon Yellow.
-The changes below assume you have already done so.
+The changes below assume you have either already done so, or that you are working with pokeyellow.
 
 In engine\battle\read_trainer_party.asm:
 ```diff
