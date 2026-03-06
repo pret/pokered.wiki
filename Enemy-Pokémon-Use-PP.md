@@ -12,6 +12,13 @@ It is possible to solve this, but the act of catching a Pokémon triggers LoadEn
 
 I have not done any testing with link cable battles, so there is a good chance they will be buggy.
 
+## Prerequisites
+
+The following prerequisite is being added to the guide on 6th March 2026. If you implemented this mod prior to this, please see this section and also the "Additional Moves" section below.
+
+Before implementing this guide, it is recommended to apply https://github.com/pret/pokered/wiki/Edit-the-trainer-movesets
+Further details in the "Additional Moves" section below.
+
 ## Decrementing the Enemy's PP
 
 A function called 'DecrementPP' exists which is responsible for making the player's PP drop by one in both the battlemon data and party data when we use a move.
@@ -475,6 +482,43 @@ In engine/battle/effects.asm:
 ;.playerTurnLinkBattle
 	push hl
 	ld hl, wEnemyMonPP
+```
+
+## Additional Moves
+
+Please see the "Prerequisites" section before applying this part of the mod.
+As you may know, some trainers have "additional moves" on their Pokemon eg/ Brock's Onix has Bide.
+The code that changes these moves doesn not take care of applying the correct amount of PP to the move.
+We need to fix that, but the way that Red/Blue apply the additional moves to the enemy trainer party is messy and cumbersome.
+Therefore, it is recommended to apply the mod mentioned in Prerequisites which swaps out that whole system for the (improved) system of Pokemon Yellow.
+The changes below assume you have already done so.
+
+In engine\battle\read_trainer_party.asm:
+```diff
+.writeAdditionalMoveDataLoop
+...
+	add hl, bc
+	ld a, [de]
+	inc de
+	ld [hl], a
++	dec a
++	push hl
++	push de
++	ld hl, Moves
++	ld bc, MOVE_LENGTH
++	call AddNTimes
++	ld de, wMoveData
++	ld a, BANK(Moves)
++	call FarCopyData; Copy bc bytes from a:hl to de.
++	pop de
++	pop hl
++	ld a, wEnemyMon1PP - wEnemyMon1Moves
++	ld c, a
++	ld b, 0
++	add hl, bc
++	ld a, [wMoveData + MOVE_PP] ; a now holds the Max PP for the move
++	ld [hl], a ; PP written
+	jr .writeAdditionalMoveDataLoop
 ```
 
 ## [OPTIONAL] Additional Provisions for PP Reducing Moves
