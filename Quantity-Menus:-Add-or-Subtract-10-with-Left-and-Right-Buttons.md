@@ -78,13 +78,13 @@ DisplayChooseQuantityMenu::
 
 ## 2. Instant Regret
 
-Oh shucks. You've just added 53 bytes to your Home bank, and even if your game compiles, you know it's always better to think twice about cramming more stuff into the extremely full Home bank! Fear not, it's going to be okay. In fact, it's going to be better than okay.
+Oh shucks. You've just added 53 bytes to your Home bank, and even if your game compiles, you know it's always better to think twice before cramming more stuff into the extremely full Home bank! Fear not, it's going to be okay. In fact, it's going to be better than okay.
 
 ## 3. Get This Thing Out of Here
 
 We're now going to move the whole thing out of the Home bank, freeing up a whopping 262 bytes from your Home bank! Huzzah!
 
-(In case you're insterested, that's the original 217 byte function, the extra 53 bytes we just carelessly added, minus 8 bytes that we're going to add to make this work)
+(In case you're interested, that's the original 217 byte function, the extra 53 bytes we just carelessly added, minus 8 bytes that we're going to add to make this work)
 
 Once again, modify [home/list_menu.asm](../blob/master/home/list_menu.asm):
 ```diff
