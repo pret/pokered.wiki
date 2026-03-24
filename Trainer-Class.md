@@ -2,7 +2,9 @@ Adding a new trainer class is fairly straightforward. A lot the changes are just
 
 This tutorial will specifically replace the unused classes, UNUSED_JUGGLER and CHIEF. If you want to add more than this you can repeat the process but add them at the end of the each list if you'd like.
 
-[constants\trainer_constants.asm](https://github.com/pret/pokered/blob/master/constants/trainer_constants.asm):
+## 1. Update trainer constants
+
+[constants/trainer_constants.asm](https://github.com/pret/pokered/blob/master/constants/trainer_constants.asm):
 ``` diff
 DEF OPP_ID_OFFSET EQU 200
 
@@ -72,8 +74,10 @@ ENDM
 	trainer_const LANCE          ; $2F
 DEF NUM_TRAINERS EQU const_value - 1
 ```
-Note that we've moved the position of the trainer that is replacing the `UNUSED_JUGGLER` to be below `PROF_OAK`. This is important when we need to modify the code for loading 
-[data\trainers\ai_pointers.asm](https://github.com/pret/pokered/blob/master/data/trainers/ai_pointers.asm):
+
+## 2. Update AI pointers
+
+[data/trainers/ai_pointers.asm](https://github.com/pret/pokered/blob/master/data/trainers/ai_pointers.asm):
 
 ``` diff
 TrainerAIPointers:
@@ -133,9 +137,12 @@ TrainerAIPointers:
 	dbw 1, LanceAI ; lance
 	assert_table_length NUM_TRAINERS
 ```
+
+## 3. Update encounter types (Optional)
+
 Encounter Types: for default Male/Gym trainers encounter music, just not put in any list.
 
-[data\trainers\encounter_types.asm](https://github.com/pret/pokered/blob/master/data/trainers/encounter_types.asm):
+[data/trainers/encounter_types.asm](https://github.com/pret/pokered/blob/master/data/trainers/encounter_types.asm):
 
 ``` diff
 FemaleTrainerList::
@@ -156,7 +163,10 @@ EvilTrainerList::
 	db OPP_ROCKET
 	db -1 ; end
 ```
-[data\trainers\move_choices.asm](https://github.com/pret/pokered/blob/master/data/trainers/move_choices.asm):
+
+## 4. Update move_choices
+
+[data/trainers/move_choices.asm](https://github.com/pret/pokered/blob/master/data/trainers/move_choices.asm):
 
 ``` diff
 MACRO move_choices
@@ -221,7 +231,10 @@ TrainerClassMoveChoiceModifications:
 	move_choices 1, 3    ; LANCE
 	assert_list_length NUM_TRAINERS
 ```
-[data\trainers\name_pointers.asm](https://github.com/pret/pokered/blob/master/data/trainers/name_pointers.asm):
+
+## 5. Update name pointers
+
+[data/trainers/name_pointers.asm](https://github.com/pret/pokered/blob/master/data/trainers/name_pointers.asm):
 
 ``` diff
 TrainerNamePointers:
@@ -303,7 +316,9 @@ TrainerNamePointers:
 .CooltrainerFName:  db "COOLTRAINER♀@"
 ```
 
-[data\trainers\names.asm](https://github.com/pret/pokered/blob/master/data/trainers/names.asm):
+## 6. Update trainer names
+
+[data/trainers/names.asm](https://github.com/pret/pokered/blob/master/data/trainers/names.asm):
 
 ``` diff
 TrainerNames::
@@ -359,7 +374,10 @@ TrainerNames::
 	li "LANCE"
 	assert_list_length NUM_TRAINERS
 ```
-[data\trainers\parties.asm](https://github.com/pret/pokered/blob/master/data/trainers/parties.asm):
+
+## 7. Update parties
+
+[data/trainers/parties.asm](https://github.com/pret/pokered/blob/master/data/trainers/parties.asm):
 
 ``` diff
 TrainerDataPointers:
@@ -425,7 +443,9 @@ ProfOakData:
 
 ScientistData:
 ```
-[data\trainers\pic_pointers_money.asm](https://github.com/pret/pokered/blob/master/data/trainers/pic_pointers_money.asm):
+## 8. Update pic pointers and base reward money
+
+[data/trainers/pic_pointers_money.asm](https://github.com/pret/pokered/blob/master/data/trainers/pic_pointers_money.asm):
 
 ``` diff
 MACRO pic_money
@@ -489,16 +509,42 @@ TrainerPicAndMoneyPointers::
 	assert_table_length NUM_TRAINERS
 ```
 
-Now, if you want to create new trainer class sprites, you need to create a new SECTION to them.
+## 9. Handling Trainer Pics section growing too big
 
-[engine\battle\core.asm](https://github.com/pret/pokered/blob/master/engine/battle/core.asm):
+In the original game, trainer pics share their bank ($13) with other data. Adding pics will eventually make the bank grow too big. You have multiple ways of handling it.
+
+### 9.1. Allow the trainer pics section to be in any bank
+
+This is the simplest solution as long as all your pics can fit into a single bank.
+
+Simply edit [layout.link](https://github.com/pret/pokered/blob/master/layout.link):
+```diff
+ ROMX $13
+-	"Trainer Pics"
+ 	"Maps 9"
+ 	"Predefs"
+ ROMX $14
+```
+The linker will automatically put your pics into a bank they can fit into instead of trying to put them in bank $13.
+
+You probably won't need to split the section but just in case, here are 2 ways you can approach splitting the section.
+
+### 9.2. Splitting the section (hardcoded way)
+
+One way to split the section is to load the bank based on the trainer class ID. This assumes that trainer pics are ordered by trainer class ID.
+
+In this example, the section is split at Prof Oak's trainer class.
+
+First, modify _LoadTrainerPic to handle multiple banks
+[engine/battle/core.asm](https://github.com/pret/pokered/blob/master/engine/battle/core.asm):
 
 ``` diff
+ _LoadTrainerPic:
 ...
 	ld d, a ; de contains pointer to trainer pic
 	ld a, [wLinkState]
 	and a
--	ld a, BANK("Pics 6") ; this is where all the trainer pics are (not counting Red's)
+-	ld a, BANK("Trainer Pics")
 -	jr z, .loadSprite
 +	jr nz, .useRed
 +	ld a, [wTrainerClass]
@@ -508,15 +554,17 @@ Now, if you want to create new trainer class sprites, you need to create a new S
 +	ld a, BANK("Trainer Pics 1")
 +	jr .loadSprite
 +.useRed
-	ld a, BANK(RedPicFront)
-.loadSprite
-	call UncompressSpriteFromDE
+ 	ld a, BANK(RedPicFront)
+ .loadSprite
+ 	call UncompressSpriteFromDE
 ...
 ```
 
+Then split the section in 2
+[gfx/pics.asm](https://github.com/pret/pokered/blob/master/gfx/pics.asm):
 ``` diff
 ...
--SECTION "Pics 6", ROMX
+-SECTION "Trainer Pics", ROMX
 +SECTION "Trainer Pics 1", ROMX
 
 YoungsterPic::     INCBIN "gfx/trainers/youngster.pic"
@@ -543,12 +591,13 @@ TamerPic::         INCBIN "gfx/trainers/tamer.pic"
 BirdKeeperPic::    INCBIN "gfx/trainers/birdkeeper.pic"
 BlackbeltPic::     INCBIN "gfx/trainers/blackbelt.pic"
 Rival1Pic::        INCBIN "gfx/trainers/rival1.pic"
-+NameHere1Pic::    INCBIN "gfx/trainers/newtrainer1.pic"
++NewTrainer1Pic::  INCBIN "gfx/trainers/newtrainer1.pic"
 
 +SECTION "Trainer Pics 2", ROMX
 
 ProfOakPic::       INCBIN "gfx/trainers/prof.oak.pic"
 -ChiefPic::
++NewTrainer2Pic::  INCBIN "gfx/trainers/newtrainer2.pic"
 ScientistPic::     INCBIN "gfx/trainers/scientist.pic"
 GiovanniPic::      INCBIN "gfx/trainers/giovanni.pic"
 RocketPic::        INCBIN "gfx/trainers/rocket.pic"
@@ -569,5 +618,136 @@ LoreleiPic::       INCBIN "gfx/trainers/lorelei.pic"
 ChannelerPic::     INCBIN "gfx/trainers/channeler.pic"
 AgathaPic::        INCBIN "gfx/trainers/agatha.pic"
 LancePic::         INCBIN "gfx/trainers/lance.pic"
-+NameHere2Pic::    INCBIN "gfx/trainers/newtrainer2.pic"
+```
+
+If you don't want to add a check for each new section, you may want to try the dynamic way.
+
+### 9.3. Splitting the section (dynamic way)
+
+One other way of splitting the section is to include the bank directly into TrainerPicAndMoneyPointers.
+If you don't mind using some space in the home bank, the WRAM byte after wTrainerPicPointer and one more byte per entry in TrainerPicAndMoneyPointers data, you can use this way instead of the hardcoded one.
+
+Reserve wTrainerPicBank in [ram/wram.asm](https://github.com/pret/pokered/blob/master/ram/wram.asm):
+```diff
+ wTrainerPicPointer:: dw
+ 
+-	ds 1
++wTrainerPicBank:: db
+```
+
+Update TrainerPicAndMoneyPointers to include the bank [data/trainers/pic_pointers_money.asm](https://github.com/pret/pokered/blob/master/data/trainers/pic_pointers_money.asm)
+```diff
+ MACRO pic_money
+-	dw \1
++	dab \1
+ 	bcd3 \2
+ ENDM
+ 
+ TrainerPicAndMoneyPointers::
+-	table_width 5
++	table_width 6
+ 	; pic pointer, base reward money
+ 	; money received after battle = base money × level of last enemy mon
+ 	pic_money YoungsterPic,    1500
+```
+
+Update [home/trainers2.asm](https://github.com/pret/pokered/blob/master/home/trainers2.asm):
+```diff
+ GetTrainerInformation::
+ ; ...
+ 	ld a, [wTrainerClass]
+ 	dec a
+ 	ld hl, TrainerPicAndMoneyPointers
+-	ld bc, $5
++	ld bc, 6
+ 	call AddNTimes
+ 	ld de, wTrainerPicPointer
+ 	ld a, [hli]
+ 	ld [de], a
+ 	inc de
+ 	ld a, [hli]
+ 	ld [de], a
++	ASSERT wTrainerPicPointer + 2 == wTrainerPicBank, "wTrainerPicBank should follow wTrainerPicPointer"
++	inc de
++	ld a, [hli]
++	ld [de], a
+ 	ld de, wTrainerBaseMoney
+ 	ld a, [hli]
+ 	ld [de], a
+```
+
+Update _LoadTrainerPic in [engine/battle/core.asm](https://github.com/pret/pokered/blob/master/engine/battle/core.asm):
+```diff
+ 	ld d, a ; de contains pointer to trainer pic
+ 	ld a, [wLinkState]
+ 	and a
+-	ld a, BANK("Trainer Pics")
++	ld a, [wTrainerPicBank]
+ 	jr z, .loadSprite
+ 	ld a, BANK(RedPicFront)
+ .loadSprite
+```
+
+split the section however you want
+[gfx/pics.asm](https://github.com/pret/pokered/blob/master/gfx/pics.asm):
+``` diff
+...
+-SECTION "Trainer Pics", ROMX
++SECTION "Trainer Pics 1", ROMX
+
+YoungsterPic::     INCBIN "gfx/trainers/youngster.pic"
+BugCatcherPic::    INCBIN "gfx/trainers/bugcatcher.pic"
+LassPic::          INCBIN "gfx/trainers/lass.pic"
+SailorPic::        INCBIN "gfx/trainers/sailor.pic"
+JrTrainerMPic::    INCBIN "gfx/trainers/jr.trainerm.pic"
+JrTrainerFPic::    INCBIN "gfx/trainers/jr.trainerf.pic"
+PokemaniacPic::    INCBIN "gfx/trainers/pokemaniac.pic"
+SuperNerdPic::     INCBIN "gfx/trainers/supernerd.pic"
+HikerPic::         INCBIN "gfx/trainers/hiker.pic"
+BikerPic::         INCBIN "gfx/trainers/biker.pic"
+BurglarPic::       INCBIN "gfx/trainers/burglar.pic"
+EngineerPic::      INCBIN "gfx/trainers/engineer.pic"
+FisherPic::        INCBIN "gfx/trainers/fisher.pic"
+SwimmerPic::       INCBIN "gfx/trainers/swimmer.pic"
+CueBallPic::       INCBIN "gfx/trainers/cueball.pic"
+GamblerPic::       INCBIN "gfx/trainers/gambler.pic"
+BeautyPic::        INCBIN "gfx/trainers/beauty.pic"
+PsychicPic::       INCBIN "gfx/trainers/psychic.pic"
+RockerPic::        INCBIN "gfx/trainers/rocker.pic"
+JugglerPic::       INCBIN "gfx/trainers/juggler.pic"
+TamerPic::         INCBIN "gfx/trainers/tamer.pic"
+BirdKeeperPic::    INCBIN "gfx/trainers/birdkeeper.pic"
+BlackbeltPic::     INCBIN "gfx/trainers/blackbelt.pic"
+Rival1Pic::        INCBIN "gfx/trainers/rival1.pic"
++NewTrainer1Pic::  INCBIN "gfx/trainers/newtrainer1.pic"
++
++SECTION "Trainer Pics 2", ROMX
++
+ProfOakPic::       INCBIN "gfx/trainers/prof.oak.pic"
+-ChiefPic::
+ScientistPic::     INCBIN "gfx/trainers/scientist.pic"
+GiovanniPic::      INCBIN "gfx/trainers/giovanni.pic"
+RocketPic::        INCBIN "gfx/trainers/rocket.pic"
+CooltrainerMPic::  INCBIN "gfx/trainers/cooltrainerm.pic"
+CooltrainerFPic::  INCBIN "gfx/trainers/cooltrainerf.pic"
+BrunoPic::         INCBIN "gfx/trainers/bruno.pic"
++
++SECTION "Trainer Pics 3", ROMX
+BrockPic::         INCBIN "gfx/trainers/brock.pic"
+MistyPic::         INCBIN "gfx/trainers/misty.pic"
+LtSurgePic::       INCBIN "gfx/trainers/lt.surge.pic"
+ErikaPic::         INCBIN "gfx/trainers/erika.pic"
+KogaPic::          INCBIN "gfx/trainers/koga.pic"
+BlainePic::        INCBIN "gfx/trainers/blaine.pic"
+SabrinaPic::       INCBIN "gfx/trainers/sabrina.pic"
++
++SECTION "Trainer Pics 4", ROMX
+GentlemanPic::     INCBIN "gfx/trainers/gentleman.pic"
+Rival2Pic::        INCBIN "gfx/trainers/rival2.pic"
+Rival3Pic::        INCBIN "gfx/trainers/rival3.pic"
+LoreleiPic::       INCBIN "gfx/trainers/lorelei.pic"
+ChannelerPic::     INCBIN "gfx/trainers/channeler.pic"
+AgathaPic::        INCBIN "gfx/trainers/agatha.pic"
+LancePic::         INCBIN "gfx/trainers/lance.pic"
++NewTrainer2Pic::  INCBIN "gfx/trainers/newtrainer2.pic"
 ```
