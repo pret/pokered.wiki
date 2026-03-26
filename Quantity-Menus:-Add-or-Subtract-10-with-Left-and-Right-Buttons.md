@@ -14,17 +14,17 @@ DisplayChooseQuantityMenu::
 .waitForKeyPressLoop
 	call JoypadLowSensitivity
 	ldh a, [hJoyPressed] ; newly pressed buttons
-	bit BIT_A_BUTTON, a
+	bit B_PAD_A, a
 	jp nz, .buttonAPressed
-	bit BIT_B_BUTTON, a
+	bit B_PAD_B, a
 	jp nz, .buttonBPressed
-	bit BIT_D_UP, a
+	bit B_PAD_UP, a
 	jr nz, .incrementQuantity
-	bit BIT_D_DOWN, a
+	bit B_PAD_DOWN, a
 	jr nz, .decrementQuantity
-+	bit BIT_D_RIGHT, a
++	bit B_PAD_RIGHT, a
 +	jr nz, .incrementQuantityBy10
-+	bit BIT_D_LEFT, a
++	bit B_PAD_LEFT, a
 +	jr nz, .decrementQuantityBy10
 	jr .waitForKeyPressLoop
 .incrementQuantity
@@ -55,21 +55,15 @@ DisplayChooseQuantityMenu::
 +	ld [hl], a
 +	jr .handleNewQuantity
 +.decrementQuantityBy10
-+	ld a, [wMaxItemQuantity]
-+	inc a
-+	ld b, a
 +	ld hl, wItemQuantity ; current quantity
 +	ld a, [hl]
-+	sub 10
-+	ld [hl], a
-+	cp 0
-+	jr z, .tooLow
-+	cp b
-+	jr c, .handleNewQuantity
-+; Fallthrough if above the Max. Explanation: if we went below 0, then it is now a big number, and we can probably assume bigger than the max
++	sub 11 ; sub 11 instead of 10 to also set carry when a is 10,
++; this is to avoid an extra jr z that is slower than the inc a below
++	jr nc, .adjustDecrementedQuantity
 +; Set to 1 if the player goes below 1
-+.tooLow
-+	ld a, 1
++	xor a ; fallthrough will set it to 1
++.adjustDecrementedQuantity
++	inc a ; [hl] - 11 + 1 = [hl] - 10
 +	ld [hl], a
 +	jr .handleNewQuantity
 .decrementQuantity
@@ -118,17 +112,17 @@ DisplayChooseQuantityMenu::
 -.waitForKeyPressLoop
 -	call JoypadLowSensitivity
 -	ldh a, [hJoyPressed] ; newly pressed buttons
--	bit BIT_A_BUTTON, a
+-	bit B_PAD_A, a
 -	jp nz, .buttonAPressed
--	bit BIT_B_BUTTON, a
+-	bit B_PAD_B, a
 -	jp nz, .buttonBPressed
--	bit BIT_D_UP, a
+-	bit B_PAD_UP, a
 -	jr nz, .incrementQuantity
--	bit BIT_D_DOWN, a
+-	bit B_PAD_DOWN, a
 -	jr nz, .decrementQuantity
--	bit BIT_D_RIGHT, a
+-	bit B_PAD_RIGHT, a
 -	jr nz, .incrementQuantityBy10
--	bit BIT_D_LEFT, a
+-	bit B_PAD_LEFT, a
 -	jr nz, .decrementQuantityBy10
 -	jr .waitForKeyPressLoop
 -.incrementQuantity
@@ -159,21 +153,15 @@ DisplayChooseQuantityMenu::
 -	ld [hl], a
 -	jr .handleNewQuantity
 -.decrementQuantityBy10
--	ld a, [wMaxItemQuantity]
--	inc a
--	ld b, a
 -	ld hl, wItemQuantity ; current quantity
 -	ld a, [hl]
--	sub 10
--	ld [hl], a
--	cp 0
--	jr z, .tooLow
--	cp b
--	jr c, .handleNewQuantity
--; Fallthrough if above the Max. Explanation: if we went below 0, then it is now a big number, and we can probably assume bigger than the max
+-	sub 11 ; sub 11 instead of 10 to also set carry when a is 10,
+-; this is to avoid an extra jr z that is slower than the inc a below
+-	jr nc, .adjustDecrementedQuantity
 -; Set to 1 if the player goes below 1
--.tooLow
--	ld a, 1
+-	xor a ; fallthrough will set it to 1
+-.adjustDecrementedQuantity
+-	inc a ; [hl] - 11 + 1 = [hl] - 10
 -	ld [hl], a
 -	jr .handleNewQuantity
 -.decrementQuantity
@@ -280,17 +268,17 @@ _DisplayChooseQuantityMenu::
 .waitForKeyPressLoop
 	call JoypadLowSensitivity
 	ldh a, [hJoyPressed] ; newly pressed buttons
-	bit BIT_A_BUTTON, a
+	bit B_PAD_A, a
 	jp nz, .buttonAPressed
-	bit BIT_B_BUTTON, a
+	bit B_PAD_B, a
 	jp nz, .buttonBPressed
-	bit BIT_D_UP, a
+	bit B_PAD_UP, a
 	jr nz, .incrementQuantity
-	bit BIT_D_DOWN, a
+	bit B_PAD_DOWN, a
 	jr nz, .decrementQuantity
-	bit BIT_D_RIGHT, a
+	bit B_PAD_RIGHT, a
 	jr nz, .incrementQuantityBy10
-	bit BIT_D_LEFT, a
+	bit B_PAD_LEFT, a
 	jr nz, .decrementQuantityBy10
 	jr .waitForKeyPressLoop
 .incrementQuantity
@@ -321,21 +309,15 @@ _DisplayChooseQuantityMenu::
 	ld [hl], a
 	jr .handleNewQuantity
 .decrementQuantityBy10
-	ld a, [wMaxItemQuantity]
-	inc a
-	ld b, a
 	ld hl, wItemQuantity ; current quantity
 	ld a, [hl]
-	sub 10
-	ld [hl], a
-	cp 0
-	jr z, .tooLow
-	cp b
-	jr c, .handleNewQuantity
-; Fallthrough if above the Max. Explanation: if we went below 0, then it is now a big number, and we can probably assume bigger than the max
+	sub 11 ; sub 11 instead of 10 to also set carry when a is 10,
+; this is to avoid an extra jr z that is slower than the inc a below
+	jr nc, .adjustDecrementedQuantity
 ; Set to 1 if the player goes below 1
-.tooLow
-	ld a, 1
+	xor a ; fallthrough will set it to 1
+.adjustDecrementedQuantity
+	inc a ; [hl] - 11 + 1 = [hl] - 10
 	ld [hl], a
 	jr .handleNewQuantity
 .decrementQuantity
