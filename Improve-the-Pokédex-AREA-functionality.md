@@ -5,6 +5,37 @@ There is even a function fully dedicated to get rid of copies of the same entry,
 
 In `engine/items/item_effects.asm`, just edit the following:
 ```diff
+FindWildLocationsOfMon:
+	ld hl, WildDataPointers
+	ld de, wBuffer
+	ld c, $0
+.loop
+	inc hl
+	ld a, [hld]
+	inc a
+	jr z, .done
+	push hl
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	ld a, [hli]
+	and a
+	call nz, CheckMapForMon ; land
++	jr c, .passWaterCheck
+	ld a, [hli]
+	and a
+	call nz, CheckMapForMon ; water
++.passWaterCheck
+	pop hl
+	inc hl
+	inc hl
+	inc c
+	jr .loop
+.done
+	ld a, $ff ; list terminator
+	ld [de], a
+	ret
+
 CheckMapForMon:
 	inc hl
 	ld b, NUM_WILDMONS
@@ -16,6 +47,7 @@ CheckMapForMon:
 	ld [de], a
 	inc de
 +	inc hl
++	scf ; set c flag if match found
 +	ret
 .nextEntry
 	inc hl
@@ -23,5 +55,6 @@ CheckMapForMon:
 	dec b
 	jr nz, .loop
 	dec hl
++	and a ; clear flags if no match found
 	ret
 ```
