@@ -46,7 +46,6 @@ CheckMapForMon:
 	ld a, c
 	ld [de], a
 	inc de
-+	inc hl
 +	scf ; set c flag if match found
 +	ret
 .nextEntry
