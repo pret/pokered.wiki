@@ -101,6 +101,7 @@ Here's all we have so far:
 - [Enemy Pokémon Use PP](https://github.com/pret/pokered/wiki/Enemy-Pok%C3%A9mon-Use-PP)
 - [Split the Special Stat](https://github.com/pret/pokered/wiki/Split-the-Special-Stat)
 - [Quantity Menus: Add or Subtract 10 with Left and Right Buttons](https://github.com/pret/pokered/wiki/Quantity-Menus:-Add-or-Subtract-10-with-Left-and-Right-Buttons)
+- [Evolution Moves](https://github.com/pret/pokered/wiki/Evolution-Moves)
 
 ## Removing features
 - [Remove Artificial Save Delay](https://github.com/pret/pokered/wiki/Remove-Artificial-Save-Delay)
