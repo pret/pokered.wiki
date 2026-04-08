@@ -68,7 +68,6 @@ Here's all we have so far:
 - [Improve the Pokémon picture system](https://github.com/pret/pokered/wiki/Improve-the-Pokemon-picture-system)
 - [Add All Unique Party Menu Sprite Icons](https://github.com/pret/pokered/wiki/Add-All-Unique-Party-Menu-Sprite-Icons)
 - [Trainers are not Pokémon](https://github.com/pret/pokered/wiki/Trainers-are-not-Pokemon)
-- [Making the Debug Fight Function use moves other than Pound](https://github.com/pret/pokered/wiki/Making-the-Debug-Fight-Function-use-moves-other-than-Pound)
 - [Experience System & Exp. All Enhancements](https://github.com/pret/pokered/wiki/Experience-System-&-Exp.-All-Enhancements-(Single-message,-etc))
 - [Free some space in the Home BANK](https://github.com/pret/pokered/wiki/Free-MORE-some-space-in-the-Home-BANK)
 - [Add Item Sorting In Bag](https://github.com/pret/pokered/wiki/Add-Item-Sorting-In-Bag)
@@ -130,9 +129,14 @@ Here's all we have so far:
 - [Restore the Japanese main Pokédex layout](https://github.com/pret/pokered/wiki/Restoring-to-the-Japanese-Pokedex-Screen)
 - [Restore the Japanese flower animation (Overworld)](https://github.com/pret/pokered/wiki/Restore-the-Japanese-flower-animation-(Overworld))
 
-## Miscellaneous
+## Debug Related
 - [How to use pokeblue_debug.gbc's debugging features](https://github.com/pret/pokered/wiki/How-to-use-pokeblue_debug.gbc-debugging-features)
 - [Build pokered with pokeblue_debug.gbc's debugging features (a pokered_debug.gbc of sorts)](https://github.com/pret/pokered/wiki/Add-debug-mode-to-red)
+- [Making the Debug Fight Function use moves other than Pound](https://github.com/pret/pokered/wiki/Making-the-Debug-Fight-Function-use-moves-other-than-Pound)
+- [Sound Test in Debug Menu](https://github.com/pret/pokered/wiki/Sound-Test-in-Debug-Menu)
+- [Choosing RUN in a trainer battle makes you win on DEBUG mode](https://github.com/pret/pokered/wiki/Choosing-RUN-in-a-trainer-battle-makes-you-win-on-DEBUG-mode)
+
+## Miscellaneous
 - [Adding an NPC that will trade your own Pokémon back for evolution purposes](https://github.com/pret/pokered/wiki/Adding-an-NPC-that-will-trade-your-own-pokemon-back-for-evolution-purposes)
 - [Nuzlocke Mode](https://github.com/pret/pokered/wiki/Nuzlocke-Mode)
 - [Elite Four Members play Gym Leader Battle Theme](https://github.com/pret/pokered/wiki/Elite-Four-Members-play-Gym-Leader-Battle-Theme)
@@ -141,7 +145,6 @@ Here's all we have so far:
 - [Out of Bounds don't Crash the Game](https://github.com/pret/pokered/wiki/Out-of-Bounds-don't-Crash-the-Game)
 - [Fix No-Mon Scenarios Softlock](https://github.com/pret/pokered/wiki/Fix-No-Mon-Scenarios-Softlock)
 - [Collision check when Jumping a Ledge](https://github.com/pret/pokered/wiki/Collision-check-when-Jumping-a-Ledge)
-- [Sound Test in Debug Menu](https://github.com/pret/pokered/wiki/Sound-Test-in-Debug-Menu)
 - [Improve the Pokédex AREA functionality](https://github.com/pret/pokered/wiki/Improve-the-Pok%C3%A9dex-AREA-functionality)
 - [Make Custom Starter Dex Entries Show at Oak's Lab](https://github.com/pret/pokered/wiki/Make-Custom-Starter-Dex-Entries-Show-at-Oak's-Lab)
 - [Left Shore can spawn Pokémon](https://github.com/pret/pokered/wiki/Left-Shore-can-spawn-Pok%C3%A9mon)
@@ -150,7 +153,6 @@ Here's all we have so far:
 - [Adding Gym Leader Rematches](https://github.com/pret/pokered/wiki/Adding-gym-leader-rematches)
 - [Use different starter rosters for each version](https://github.com/pret/pokered/wiki/Use-different-starter-rosters-for-each-version)
 - [Modify the enemy party loading system to allow nicknames, custom movesets, custom DVs and stat exp per mon (similar to Polished Crystal's system)](https://github.com/pret/pokered/wiki/Modify-the-enemy-party-loading-system-to-allow-nicknames,-custom-movesets,-custom-DVs-and-stat-exp-per-mon-(similar-to-Polished-Crystal's-system))
-- [Choosing RUN in a trainer battle makes you win on DEBUG mode](https://github.com/pret/pokered/wiki/Choosing-RUN-in-a-trainer-battle-makes-you-win-on-DEBUG-mode)
 - [Make the Pokédex Remember Your Position](https://github.com/pret/pokered/wiki/Make-the-Pokedex-Remember-Your-Position)
 
 
