@@ -101,7 +101,7 @@ Here's all we have so far:
 - [Split the Special Stat](https://github.com/pret/pokered/wiki/Split-the-Special-Stat)
 - [Quantity Menus: Add or Subtract 10 with Left and Right Buttons](https://github.com/pret/pokered/wiki/Quantity-Menus:-Add-or-Subtract-10-with-Left-and-Right-Buttons)
 - [Evolution Moves](https://github.com/pret/pokered/wiki/Evolution-Moves)
-- [Longer Move Names (13 or 14(WIP) characters)](https://github.com/pret/pokered/wiki/Longer-Move-Names-(13-or-14-characters))
+- [Longer Move Names (13 or 14 characters)](https://github.com/pret/pokered/wiki/Longer-Move-Names-(13-or-14-characters))
 
 ## Removing features
 - [Remove Artificial Save Delay](https://github.com/pret/pokered/wiki/Remove-Artificial-Save-Delay)
