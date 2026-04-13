@@ -29,7 +29,7 @@ In the case of using TMs, a different buffer is used: `wTempMoveNameBuffer` this
 
 ### The limitations of the text box
 
-<img width="480" height="432" alt="image" src="https://github.com/user-attachments/assets/09d0ad3f-456b-4d3c-91bc-384554044802" />
+<img width="480" alt="image" src="https://github.com/user-attachments/assets/09d0ad3f-456b-4d3c-91bc-384554044802" />
 
 The text box is able to display 18 characters in the first row, and (typically) 17 characters in subsequent rows. The reason for the difference here is the downward facing arrow icon we see at the end of line 2. In some cases, the arrow is not displayed, which allows for 18 characters on line 2.
 
@@ -37,21 +37,21 @@ With this in mind, as we increase the maximum length of move names, we need to a
 
 |Scenario|Image|Problem for 13 Characters?|Problem for 14 Characters?|
 |:---:|:---:|:---:|:---:|
-|Booting up TM|<img width="320" height="288" alt="image" src="https://github.com/user-attachments/assets/d4e228c0-ab5d-483e-9379-5d6ce7d457f3" />|X|X|
-|Use TM?|<img width="320" height="288" alt="image" src="https://github.com/user-attachments/assets/135572d4-4341-4a0b-9103-06d428712e66" />|✔|✔|
-|Pokemon incompatible with TM|<img width="320" height="288" alt="image" src="https://github.com/user-attachments/assets/75db2f87-216d-4de3-b1f6-3e6ad2cc4cdc" />|X|X|
-|Can't learn the move|<img width="320" height="288" alt="image" src="https://github.com/user-attachments/assets/88b44d97-c19c-4199-86a7-72dd3c1b11ec" />|X|X|
-|Move already known|<img width="320" height="288" alt="image" src="https://github.com/user-attachments/assets/b43200c1-bf40-44e5-997b-f831356231c5" />|X|X|
-|Trying to learn move|<img width="320" height="288" alt="image" src="https://github.com/user-attachments/assets/e29419c5-43b0-41e4-b1a2-b39d9e16ea0e" />|X|X|
-|Make room for move?|<img width="320" height="288" alt="image" src="https://github.com/user-attachments/assets/1cfe2cf4-2d41-486e-9eaf-3b907c1f7651" />|X|✔|
-|Abandon learning move?|<img width="320" height="288" alt="image" src="https://github.com/user-attachments/assets/ec294a66-07aa-4386-b0d2-d5734621650b" />|X|X|
-|Did not learn move|<img width="320" height="288" alt="image" src="https://github.com/user-attachments/assets/e7dfb03c-c278-46ee-a415-a69b3f1604a4" />|X|X|
-|Learned move|<img width="320" height="288" alt="image" src="https://github.com/user-attachments/assets/8a4fd761-f495-48f6-a438-b5ec913d1685" />|X|X|
-|Player's Pokemon used move|<img width="320" height="288" alt="image" src="https://github.com/user-attachments/assets/4ba25a5d-7970-4ebb-a041-45b8f914648f" />|✔|✔|
-|Opponents's Pokemon used move|<img width="320" height="288" alt="image" src="https://github.com/user-attachments/assets/2f8221d8-03d0-4384-8c89-6b95484f8c17" />|✔|✔|
-|Move was disabled|<img width="320" height="288" alt="image" src="https://github.com/user-attachments/assets/21ae17b6-a186-4bd6-8cc2-9b96f38ea28c" />|X|X|
-|Move is disabled|<img width="320" height="288" alt="image" src="https://github.com/user-attachments/assets/9d054aa6-fdfe-452a-a705-52b5fe7d9f19" />|X|X|
-|Temporarily learned a move via Mimic|<img width="320" height="288" alt="image" src="https://github.com/user-attachments/assets/1e818ff6-39ad-4e25-ada8-f46ebe6eae5a" />|X|X|
+|Booting up TM|<img width="320" alt="image" src="https://github.com/user-attachments/assets/d4e228c0-ab5d-483e-9379-5d6ce7d457f3" />|X|X|
+|Use TM?|<img width="320" alt="image" src="https://github.com/user-attachments/assets/135572d4-4341-4a0b-9103-06d428712e66" />|✔|✔|
+|Pokemon incompatible with TM|<img width="320" alt="image" src="https://github.com/user-attachments/assets/75db2f87-216d-4de3-b1f6-3e6ad2cc4cdc" />|X|X|
+|Can't learn the move|<img width="320" alt="image" src="https://github.com/user-attachments/assets/88b44d97-c19c-4199-86a7-72dd3c1b11ec" />|X|X|
+|Move already known|<img width="320" alt="image" src="https://github.com/user-attachments/assets/b43200c1-bf40-44e5-997b-f831356231c5" />|X|X|
+|Trying to learn move|<img width="320" alt="image" src="https://github.com/user-attachments/assets/e29419c5-43b0-41e4-b1a2-b39d9e16ea0e" />|X|X|
+|Make room for move?|<img width="320" alt="image" src="https://github.com/user-attachments/assets/1cfe2cf4-2d41-486e-9eaf-3b907c1f7651" />|X|✔|
+|Abandon learning move?|<img width="320" alt="image" src="https://github.com/user-attachments/assets/ec294a66-07aa-4386-b0d2-d5734621650b" />|X|X|
+|Did not learn move|<img width="320" alt="image" src="https://github.com/user-attachments/assets/e7dfb03c-c278-46ee-a415-a69b3f1604a4" />|X|X|
+|Learned move|<img width="320" alt="image" src="https://github.com/user-attachments/assets/8a4fd761-f495-48f6-a438-b5ec913d1685" />|X|X|
+|Player's Pokemon used move|<img width="320" alt="image" src="https://github.com/user-attachments/assets/4ba25a5d-7970-4ebb-a041-45b8f914648f" />|✔|✔|
+|Opponents's Pokemon used move|<img width="320" alt="image" src="https://github.com/user-attachments/assets/2f8221d8-03d0-4384-8c89-6b95484f8c17" />|✔|✔|
+|Move was disabled|<img width="320" alt="image" src="https://github.com/user-attachments/assets/21ae17b6-a186-4bd6-8cc2-9b96f38ea28c" />|X|X|
+|Move is disabled|<img width="320" alt="image" src="https://github.com/user-attachments/assets/9d054aa6-fdfe-452a-a705-52b5fe7d9f19" />|X|X|
+|Temporarily learned a move via Mimic|<img width="320" alt="image" src="https://github.com/user-attachments/assets/1e818ff6-39ad-4e25-ada8-f46ebe6eae5a" />|X|X|
 
 ## Other places that display move names
 
@@ -59,11 +59,11 @@ Aside from text boxes, we can see move names displayed on the following screens:
 
 |Scenario|Image|Problem for 13 Characters?|Problem for 14 Characters?|
 |:---:|:---:|:---:|:---:|
-|Status screen|<img width="320" height="288" alt="image" src="https://github.com/user-attachments/assets/614a579c-339a-4c91-98ca-375b04c3286a" />|X|X|
-|Fight menu|<img width="320" height="288" alt="image" src="https://github.com/user-attachments/assets/fa834701-87dc-45fa-aaaa-5b82f8c920c3" />|X|✔|
-|Select a move to Mimic screen|<img width="320" height="288" alt="image" src="https://github.com/user-attachments/assets/0c64fcf0-303c-4a92-a6b6-0c3bac41f368" />|X|✔|
-|PP UP or restore PP with an Ether|<img width="320" height="288" alt="image" src="https://github.com/user-attachments/assets/f4eeed26-90af-40de-bbb2-e8214595bd98" />|X|✔|
-|Select a move to forget screen|<img width="320" height="288" alt="image" src="https://github.com/user-attachments/assets/64c49c52-a295-4cfe-9db7-5bce0488c268" />|X|✔|
+|Status screen|<img width="320" alt="image" src="https://github.com/user-attachments/assets/614a579c-339a-4c91-98ca-375b04c3286a" />|X|X|
+|Fight menu|<img width="320" alt="image" src="https://github.com/user-attachments/assets/fa834701-87dc-45fa-aaaa-5b82f8c920c3" />|X|✔|
+|Select a move to Mimic screen|<img width="320" alt="image" src="https://github.com/user-attachments/assets/0c64fcf0-303c-4a92-a6b6-0c3bac41f368" />|X|✔|
+|PP UP or restore PP with an Ether|<img width="320" alt="image" src="https://github.com/user-attachments/assets/f4eeed26-90af-40de-bbb2-e8214595bd98" />|X|✔|
+|Select a move to forget screen|<img width="320" alt="image" src="https://github.com/user-attachments/assets/64c49c52-a295-4cfe-9db7-5bce0488c268" />|X|✔|
 
 
 Interestingly, we can see that move selection boxes always have space for 13 character move names. When we consider that the smallest buffer used for a move name is 14 bytes (13 characters + "@"), we might imagine that at some point during development, Game Freak were planning to have at least one more with a 13 character name. This is purely speculation, but if I had to guess, I think `POISONPOWDER` may have been `POISON POWDER` at one point.
@@ -72,8 +72,8 @@ Interestingly, we can see that move selection boxes always have space for 13 cha
 
 The game is already broadly able to deal with 13 character move names. We only need to make changes to deal with two scenarios:
 
-<img width="320" height="288" alt="image" src="https://github.com/user-attachments/assets/50750a69-f16e-48c9-8304-9bd95442c9ed" />
-<img width="320" height="288" alt="image" src="https://github.com/user-attachments/assets/1205d656-260f-4ae2-94f4-49bca17646e4" />
+<img width="320" alt="image" src="https://github.com/user-attachments/assets/50750a69-f16e-48c9-8304-9bd95442c9ed" />
+<img width="320" alt="image" src="https://github.com/user-attachments/assets/1205d656-260f-4ae2-94f4-49bca17646e4" />
 
 ## Teach ************* to a Pokemon?
 
@@ -98,7 +98,7 @@ _TeachMachineMoveText::
 
 The result in game should look like this:
 
-<img width="320" height="288" alt="image" src="https://github.com/user-attachments/assets/456073e6-12d6-4802-841e-687c14bcc1dc" />
+<img width="320" alt="image" src="https://github.com/user-attachments/assets/456073e6-12d6-4802-841e-687c14bcc1dc" />
 
 As you can see, this also makes plenty of space for the additional increase to 14 characters.
 
@@ -322,7 +322,7 @@ This buffer is only used when learning a move via TM/HM. (Caution: if you have i
 
 Because only 14 bytes are copied to the buffer, when we try to teach a TM with a 14 character name, we get a result like this:
 
-<img width="320" height="288" alt="image" src="https://github.com/user-attachments/assets/c7c695f9-1887-4333-bdbc-5af98f545d9f" />
+<img width="320" alt="image" src="https://github.com/user-attachments/assets/c7c695f9-1887-4333-bdbc-5af98f545d9f" />
 
 This is likely because the "@" terminator is missing.
 
@@ -375,7 +375,7 @@ Modify [engine/items/item_effects.asm](https://github.com/pret/pokered/blob/mast
 ```
 That should have solved the issue as shown below, and we can now move onto the adjustments.
 
-<img width="320" height="288" alt="image" src="https://github.com/user-attachments/assets/51b0e1cf-d7d4-49eb-a47a-521a08d494da" />
+<img width="320" alt="image" src="https://github.com/user-attachments/assets/51b0e1cf-d7d4-49eb-a47a-521a08d494da" />
 
 ## Make room for ... learning a 14 character move!
 
@@ -413,13 +413,13 @@ Modify [data/text/text_4.asm](https://github.com/pret/pokered/blob/master/data/t
 
 The result should look something like this:
 
-<img width="320" height="288" alt="image" src="https://github.com/user-attachments/assets/ee40ce2a-d533-4683-846f-652a20510261" />
+<img width="320" alt="image" src="https://github.com/user-attachments/assets/ee40ce2a-d533-4683-846f-652a20510261" />
 
 ## Choose a (14 character) move!
 
 With the text box scenarios out of the way, we just need to deal with the move selection boxes, we'll start by doing three at once, the fight menu, the Mimic menu, and the PP restore/PP UP menu.
 
-<img width="320" height="288" alt="image" src="https://github.com/user-attachments/assets/2700f4f1-9f76-4170-a2c4-3968d8b071ed" />
+<img width="320" alt="image" src="https://github.com/user-attachments/assets/2700f4f1-9f76-4170-a2c4-3968d8b071ed" />
 
 Modify [engine/battle/core.asm](https://github.com/pret/pokered/blob/master/engine/battle/core.asm)
 
@@ -485,11 +485,11 @@ Modify [engine/battle/core.asm](https://github.com/pret/pokered/blob/master/engi
 ...
 ```
 Result:
-|Scenario|After|
+|Scenario|Image|
 |:---:|:---:|
-|Fight Menu|<img width="320" height="288" alt="image" src="https://github.com/user-attachments/assets/497d3d50-64cf-4b02-8211-77fb23877382" />|
-|Mimic Menu|<img width="320" height="288" alt="image" src="https://github.com/user-attachments/assets/ca1001ac-fc19-42c3-99f5-17231e7eabdc" />|
-|PP UP or PP Restore|<img width="320" height="288" alt="image" src="https://github.com/user-attachments/assets/a0324ade-3eed-4507-90c6-c957d2d245e1" />|
+|Fight Menu|<img width="320" alt="image" src="https://github.com/user-attachments/assets/497d3d50-64cf-4b02-8211-77fb23877382" />|
+|Mimic Menu|<img width="320" alt="image" src="https://github.com/user-attachments/assets/ca1001ac-fc19-42c3-99f5-17231e7eabdc" />|
+|PP UP or PP Restore|<img width="320" alt="image" src="https://github.com/user-attachments/assets/a0324ade-3eed-4507-90c6-c957d2d245e1" />|
 
 ## Forget a (14 character) move!
 
@@ -529,7 +529,7 @@ Modify [engine/pokemon/learn_move.asm](https://github.com/pret/pokered/blob/mast
 
 Result:
 
-<img width="320" height="288" alt="image" src="https://github.com/user-attachments/assets/476b5eae-7f58-42d1-8c0a-49f0397023ee" />
+<img width="320" alt="image" src="https://github.com/user-attachments/assets/476b5eae-7f58-42d1-8c0a-49f0397023ee" />
 
 And with that, you have successfully increased the character limit to 14.
 
