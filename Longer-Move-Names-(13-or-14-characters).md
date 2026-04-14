@@ -49,7 +49,7 @@ With this in mind, as we increase the maximum length of move names, we need to a
 |Learned move|<img width="320" alt="image" src="https://github.com/user-attachments/assets/8a4fd761-f495-48f6-a438-b5ec913d1685" />|X|X|
 |Player's Pokemon used move|<img width="320" alt="image" src="https://github.com/user-attachments/assets/4ba25a5d-7970-4ebb-a041-45b8f914648f" />|✔|✔|
 |Opponents's Pokemon used move|<img width="320" alt="image" src="https://github.com/user-attachments/assets/2f8221d8-03d0-4384-8c89-6b95484f8c17" />|✔|✔|
-|Move was disabled|<img width="320" alt="image" src="https://github.com/user-attachments/assets/21ae17b6-a186-4bd6-8cc2-9b96f38ea28c" />|X|X|
+|Move was disabled|<img width="320" alt="image" src="https://github.com/user-attachments/assets/21ae17b6-a186-4bd6-8cc2-9b96f38ea28c" />|X|✔|
 |Move is disabled|<img width="320" alt="image" src="https://github.com/user-attachments/assets/9d054aa6-fdfe-452a-a705-52b5fe7d9f19" />|X|X|
 |Temporarily learned a move via Mimic|<img width="320" alt="image" src="https://github.com/user-attachments/assets/1e818ff6-39ad-4e25-ada8-f46ebe6eae5a" />|X|X|
 
@@ -414,6 +414,27 @@ Modify [data/text/text_4.asm](https://github.com/pret/pokered/blob/master/data/t
 The result should look something like this:
 
 <img width="320" alt="image" src="https://github.com/user-attachments/assets/ee40ce2a-d533-4683-846f-652a20510261" />
+
+## 14 character move... was disabled!
+
+For this one, we simple need to move "was" to the following line:
+
+```diff
+_MoveWasDisabledText::
+	text "<TARGET>'s"
+	line "@"
+	text_ram wNameBuffer
+-	text " was"
+-	cont "disabled!"
++	text_start
++	cont "was disabled!"
+	prompt
+```
+
+Result:
+
+<img width="320" alt="image" src="https://github.com/user-attachments/assets/fac6b256-783b-41f5-b0c1-0c50b1678b1b" />
+
 
 ## Choose a (14 character) move!
 
