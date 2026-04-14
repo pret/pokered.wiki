@@ -388,6 +388,7 @@ Before:
 "for MOONGEIST BEAM?"
 ```
 After:
+```
 "Delete a move to"
 "make room for"
 "MOONGEIST BEAM?"
