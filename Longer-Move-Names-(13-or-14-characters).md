@@ -206,7 +206,7 @@ PlaceCommandCharacter::
 	call PlaceString
 	ld h, b
 ```
-Modify [data/text/text2.asm](https://github.com/pret/pokered/blob/master/data/text/text_2.asm)
+Modify [data/text/text_2.asm](https://github.com/pret/pokered/blob/master/data/text/text_2.asm)
 
 ```diff
 ...
@@ -418,7 +418,9 @@ The result should look something like this:
 
 ## 14 character move... was disabled!
 
-For this one, we simple need to move "was" to the following line:
+For this one, we simple need to move "was" to the following line.
+
+Modify [data/text/text_3.asm](https://github.com/pret/pokered/blob/master/data/text/text_3.asm)
 
 ```diff
 _MoveWasDisabledText::
