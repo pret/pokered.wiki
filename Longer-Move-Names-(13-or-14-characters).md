@@ -561,7 +561,7 @@ And with that, you have successfully increased the character limit to 14.
 
 This tutorial does not cover even longer move names, but if you want to attempt it, here are some things to consider:
 - The move selection box on the party screen will grow even larger, meaning that some party icons will need to be hidden. Otherwise, they will show up on top of the box. 
-- The in-battle text strings "was disabled" and "is disabled" will become problematic, so care needs to be taken there.
+- The in-battle text string "is disabled" will become problematic, so care needs to be taken there.
 
 ## An alternative to going longer than 14 characters
 
