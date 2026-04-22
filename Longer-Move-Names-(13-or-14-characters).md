@@ -133,22 +133,41 @@ Modify [constant/charmap.asm](https://github.com/pret/pokered/blob/master/consta
 
 ```diff
 ...
+	charmap "<USER>",    $5a
+-	charmap "<PC>",      $5b ; "PC"
++	charmap "<USER2>",   $5b ; Same as <USER> but appends "Enemy" conditionally. Was the unused "PC" slot
+	charmap "<TM>",      $5c ; "TM"
+	charmap "<TRAINER>", $5d ; "TRAINER"
 	charmap "<ROCKET>",  $5e ; "ROCKET"
 	charmap "<DEXEND>",  $5f
-+	charmap "<USER2>",   $78 ; Same as <USER> but appends "Enemy" conditionally
 ...
-	charmap "ぁ",         $76 ; hiragana small a, unused
-	charmap "ぇ",         $77 ; hiragana small e, unused
--	charmap "ぉ",         $78 ; hiragana small o, unused
 ```
+
+Here we have removed the unused control character "<PC>", so we also need to remove the unused references to it, and add functionality for the new control character: "<USER2>"
 
 Modify [home/text.asm](https://github.com/pret/pokered/blob/master/home/text.asm)
 
 ```diff
 ...
+	dict "#",         PlacePOKe
+	dict "<ROCKET>",  RocketChar
+	dict "<TM>",      TMChar
+	dict "<TRAINER>", TrainerChar
+-	dict "<PC>",      PCChar
+	dict "<CONT>",    ContText
+	dict "<……>",      SixDotsChar
+	dict "<DONE>",    DoneText
+	dict "<PROMPT>",  PromptText
+	dict "<PKMN>",    PlacePKMN
+	dict "<DEXEND>",  PlaceDexEnd
 	dict "<TARGET>",  PlaceMoveTargetsName
 	dict "<USER>",    PlaceMoveUsersName
 +	dict "<USER2>",   PlaceMoveUsersName2
+...
+TrainerChar:: print_name TrainerCharText
+TMChar::      print_name TMCharText
+-PCChar::      print_name PCCharText
+RocketChar::  print_name RocketCharText
 ...
 PlaceMoveTargetsName::
 	ldh a, [hWhoseTurn]
@@ -205,6 +224,16 @@ PlaceMoveUsersName::
 PlaceCommandCharacter::
 	call PlaceString
 	ld h, b
+	ld l, c
+	pop de
+	inc de
+	jp PlaceNextChar
+
+TMCharText::      db "TM@"
+TrainerCharText:: db "TRAINER@"
+-PCCharText::      db "PC@"
+RocketCharText::  db "ROCKET@"
+PlacePOKeText::   db "POKé@"
 ```
 Modify [data/text/text_2.asm](https://github.com/pret/pokered/blob/master/data/text/text_2.asm)
 
