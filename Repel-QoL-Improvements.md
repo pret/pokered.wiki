@@ -104,7 +104,7 @@ DisplayRepelWoreOffText::
 +	ld b, SUPER_REPEL					; otherwise, load SUPER_REPEL into 'b'
 +	call IsItemInBag					; is SUPER_REPEL in bag?
 +	jr nz, .OfferAutoUseRepelText		; if so, jump to OfferAutoUseRepel
-+	inc b								; MAX_REPEL's ItemID immediately follows SUPER_REPEL's, so inc works here
++	ld b, MAX_REPEL						; otherwise, load MAX_REPEL into 'b'
 +	call IsItemInBag					; is MAX_REPEL in bag?
 +	jr nz, .OfferAutoUseRepelText		; if so, jump to OfferAutoUseRepel
 +.NoRepelsLeftText
