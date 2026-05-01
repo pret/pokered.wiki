@@ -40,7 +40,7 @@ BoulderText::
 MartSignText::
 ...
 ```
-Now we need to create `CheckPartyForStrength`. We're going to place this somewhere else entirely and use a `farcall` in order to avoid putting this sizeable chunk of code in HOME. As you may have guessed from earlier, HOME space isn't all that abundant...
+Now we need to create `CheckPartyForStrength`. We're going to place this somewhere else entirely and use a `farcall`.
 
 ## Make a Way to Check Your Party's Moves
 Go open `engine\overworld\field_move_messages.asm` and Copy/Paste the following right at the beginning of the file (annotations aplenty!)
