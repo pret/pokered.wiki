@@ -3,9 +3,10 @@
 **WHY?** The main motivation for this tutorial is to make it easier to implement new moves such as Mud Slap, Fire Lash, Chilling Water, Low
 Sweep, Mud Shot, etc...
 
+**EDIT:** We can now also implement guaranteed STATUS on damaging moves, making it possible to introduce moves like Zap Cannon, Sacred Fire, DynamicPunch, etc...
+
 In particular, this applies to any move with a move effect belonging to the list `ResidualEffects2` which is found in `data/battle/residual_effects_2.asm`. 
-The `ResidualEffects2` include all stat up and stat down moves along with `BIDE_EFFECT` and `SLEEP_EFFECT` which correspond to the moves `BIDE` and `SPORE`, respectively. 
-Currently, the changes outlined in this tutorial will not cover damaging moves that have a 100% chance of causing a status effect on the opponent; e.g. Zap Cannon. 
+The `ResidualEffects2` include all stat up and stat down moves along with `BIDE_EFFECT` and `SLEEP_EFFECT` which correspond to the moves `BIDE` and `SPORE`, respectively.  
 
 Let's consider an example move: Mud Slap. 
 The base power is 20 and the move always lowers the targets accuracy (assuming the move didn't miss). 
@@ -103,6 +104,274 @@ Go down a bit further and make the following changes to the subroutine `UpdateLo
 .ApplyBadgeBoostsAndStatusPenalties
 ...
 ```
-That's it. Note that these changes should work for any of the stat up or down effects listed
+Now move back up just a bit to `StatModifierDownEffect:` and insert the following:
+```diff
+StatModifierDownEffect:
+	ld hl, wEnemyMonStatMods
+	ld de, wPlayerMoveEffect
+	ld bc, wEnemyBattleStatus1
+	ldh a, [hWhoseTurn]
+	and a
+	jr z, .statModifierDownEffect
+	ld hl, wPlayerMonStatMods
+	ld de, wEnemyMoveEffect
+	ld bc, wPlayerBattleStatus1
+	ld a, [wLinkState]
+	cp LINK_STATE_BATTLING
+	jr z, .statModifierDownEffect
++	ld a, [wEnemyMovePower]			; if enemy move power != 0, we skip the RNG call that is
++	and a							; applied to NPC trainers' status moves... otherwise, their
++	jr nz, .statModifierDownEffect	; "guaranteed" post-damage effects will fail 25% of the time
+	call BattleRandom
+	cp 25 percent + 1 ; chance to miss by in regular battle
+	jp c, MoveMissed
+.statModifierDownEffect
+...
+```
+As noted in the annotations, if we don't insert this Move Power check, there will be a 25% chance that enemy attacks won't trigger the stat reduction, even if they're supposed to be guaranteed to occur.
+
+Now to get that pesky "Nothing happened." text to stop displaying when you land a hit and the opponent's stat in question is already at -6. Find the `CantLowerAnymore` subroutine and insert the following:
+```diff
+CantLowerAnymore:
+	ld a, [de]
+	cp ATTACK_DOWN_SIDE_EFFECT
+	ret nc
++	ld a, [hWhoseTurn]
++	and a
++	ld a, [wPlayerMovePower]
++	jr z, .gotUsersPower3
++	ld a, [wEnemyMovePower]
++.gotUsersPower3
++	and a
++	ret nz
+	ld hl, NothingHappenedText
+	jp PrintText
+```
+Now we've made it so that, if the last move used was NOT zero power, we exit the routine without displaying the text.
+
+That's it for guaranteed stat alterations on damaging moves. Note that these changes should work for any of the stat up or down effects listed
 in [data/battle/residual_effects_2.asm](https://github.com/pret/pokered/blob/master/data/battle/residual_effects_2.asm)
 
+## Guaranteed Status Effects on Damaging Moves
+You'll first go to `constants\move_effect_constants.asm`. Near the end of the list you'll find a convenient pocket of slots labeled `const_skip`. Replace them with the following:
+```diff
+...
+	const SPECIAL_DOWN_SIDE_EFFECT   ; $47
+-	const_skip                       ; $48
+-	const_skip                       ; $49
+-	const_skip                       ; $4A
+-	const_skip                       ; $4B
++	const CONFUSION_SIDE_EFFECT2     ; $48 guaranteed confusion after dealing damage
++	const POISON_SIDE_EFFECT3        ; $49 guaranteed poison after dealing damage
++	const PARALYZE_SIDE_EFFECT3      ; $4A guaranteed paralysis after dealing damage
++	const BURN_SIDE_EFFECT3          ; $4B guaranteed burn after dealing damage
+	const CONFUSION_SIDE_EFFECT      ; $4C
+...
+```
+Now go to `data\moves\effects_pointers.asm` and make the following insertions in the corresponding slots:
+```diff
+...
+	dw StatModifierDownEffect    ; SPECIAL_DOWN_SIDE_EFFECT
+-	dw StatModifierDownEffect    ; unused effect
+-	dw StatModifierDownEffect    ; unused effect
+-	dw StatModifierDownEffect    ; unused effect
+-	dw StatModifierDownEffect    ; unused effect
++	dw ConfusionSideEffect       ; CONFUSION_SIDE_EFFECT2
++	dw PoisonEffect              ; POISON_SIDE_EFFECT3
++	dw FreezeBurnParalyzeEffect  ; PARALYZE_SIDE_EFFECT3
++	dw FreezeBurnParalyzeEffect  ; BURN_SIDE_EFFECT3
+	dw ConfusionSideEffect       ; CONFUSION_SIDE_EFFECT
+...
+```
+Note that the entries need to be in the same order on both of these lists, if you're considering adding some new effect to the game.
+
+Now we incorporate these new effects into the battle engine. Move over to `engine\battle\effects.asm`. We'll start with the guaranteed poison effect. Find the subroutine `.poisonEffect` and insert these two lines:
+```diff
+...
+.poisonEffect
+	call CheckTargetSubstitute
+	jr nz, .noEffect ; can't poison a substitute target
+	ld a, [hli]
+	ld b, a
+	and a
+	jr nz, .noEffect ; miss if target is already statused
+	ld a, [hli]
+	cp POISON ; can't poison a poison-type target
+	jr z, .noEffect
+	ld a, [hld]
+	cp POISON ; can't poison a poison-type target
+	jr z, .noEffect
+	ld a, [de]
++	cp POISON_SIDE_EFFECT3	; is 'guranteed poison' the current move's side effect?
++	jr z, .inflictPoison	; if so, bypass RNG and jump straight to .inflictPoison
+	cp POISON_SIDE_EFFECT1
+	ld b, 20 percent + 1 ; chance of poisoning
+	jr z, .sideEffectTest
+...
+```
+Guaranteed poison is done! It's that easy! Now we'll do paralysis and burn. Move on down to the `FreezeBurnParalyzeEffect:` routine:
+```diff
+FreezeBurnParalyzeEffect:
+	xor a
+	ld [wAnimationType], a
+	call CheckTargetSubstitute
+	ret nz ; return if they have a substitute, can't effect them
+	ldh a, [hWhoseTurn]
+	and a
+	jp nz, .opponentAttacker
+	ld a, [wEnemyMonStatus]
+	and a
+	jp nz, CheckDefrost ; can't inflict status if opponent is already statused
+	ld a, [wPlayerMoveType]
+	ld b, a
+	ld a, [wEnemyMonType1]
+	cp b ; do target type 1 and move type match?
+	ret z  ; return if they match (an ice move can't freeze an ice-type, body slam can't paralyze a normal-type, etc.)
+	ld a, [wEnemyMonType2]
+	cp b ; do target type 2 and move type match?
+	ret z  ; return if they match
+	ld a, [wPlayerMoveEffect]
++	cp PARALYZE_SIDE_EFFECT3
++	jr z, .paralyze1
++	cp BURN_SIDE_EFFECT3
++	jr z, .burn1
+	cp PARALYZE_SIDE_EFFECT1 + 1
+	ld b, 10 percent + 1
+	jr c, .regular_effectiveness
+; extra effectiveness
+	ld b, 30 percent + 1
+	ASSERT PARALYZE_SIDE_EFFECT2 - PARALYZE_SIDE_EFFECT1 == BURN_SIDE_EFFECT2 - BURN_SIDE_EFFECT1
+	ASSERT PARALYZE_SIDE_EFFECT2 - PARALYZE_SIDE_EFFECT1 == FREEZE_SIDE_EFFECT2 - FREEZE_SIDE_EFFECT1
+	sub PARALYZE_SIDE_EFFECT2 - PARALYZE_SIDE_EFFECT1 ; treat extra effective as regular from now on
+.regular_effectiveness
+	push af
+	call BattleRandom ; get random 8bit value for probability test
+	cp b
+	pop bc
+	ret nc ; do nothing if random value is >= 1A or 4D [no status applied]
+	ld a, b ; what type of effect is this?
+	cp BURN_SIDE_EFFECT1
+	jr z, .burn1
+	cp FREEZE_SIDE_EFFECT1
+	jr z, .freeze1
+-; .paralyze1
++.paralyze1 ; we're just un-commenting this
+	ld a, 1 << PAR
+	ld [wEnemyMonStatus], a
+	call QuarterSpeedDueToParalysis ; quarter speed of affected mon
+	ld a, ENEMY_HUD_SHAKE_ANIM
+	call PlayBattleAnimation
+	jp PrintMayNotAttackText ; print paralysis text
+.burn1
+	ld a, 1 << BRN
+	ld [wEnemyMonStatus], a
+	call HalveAttackDueToBurn ; halve attack of affected mon
+	ld a, ENEMY_HUD_SHAKE_ANIM
+	call PlayBattleAnimation
+	ld hl, BurnedText
+	jp PrintText
+```
+That takes care of auto-burn and auto-paralysis for player moves. Now we implement the same for opponent moves. Find the `.opponentAttacker` subroutine just a bit further down:
+```diff
+.opponentAttacker
+	ld a, [wBattleMonStatus] ; mostly same as above with addresses swapped for opponent
+	and a
+	jp nz, CheckDefrost
+	ld a, [wEnemyMoveType]
+	ld b, a
+	ld a, [wBattleMonType1]
+	cp b
+	ret z
+	ld a, [wBattleMonType2]
+	cp b
+	ret z
+	ld a, [wEnemyMoveEffect]
++	cp PARALYZE_SIDE_EFFECT3
++	jr z, .paralyze2
++	cp BURN_SIDE_EFFECT3
++	jr z, .burn2
+	cp PARALYZE_SIDE_EFFECT1 + 1
+	ld b, 10 percent + 1
+	jr c, .regular_effectiveness2
+; extra effectiveness
+	ld b, 30 percent + 1
+	sub BURN_SIDE_EFFECT2 - BURN_SIDE_EFFECT1 ; treat extra effective as regular from now on
+.regular_effectiveness2
+	push af
+	call BattleRandom
+	cp b
+	pop bc
+	ret nc
+	ld a, b
+	cp BURN_SIDE_EFFECT1
+	jr z, .burn2
+	cp FREEZE_SIDE_EFFECT1
+	jr z, .freeze2
+-; .paralyze2
++.paralyze2 ; un-commenting this, same as before
+	ld a, 1 << PAR
+	ld [wBattleMonStatus], a
+	call QuarterSpeedDueToParalysis
+	jp PrintMayNotAttackText
+.burn2
+	ld a, 1 << BRN
+	ld [wBattleMonStatus], a
+	call HalveAttackDueToBurn
+	ld hl, BurnedText
+	jp PrintText
+```
+Paralysis and burn are done. Now there's quite a bit to do for confusion. Move way down and find `ConfusionSideEffect:` and add the following:
+```diff
+ConfusionSideEffect:
++	ld a, [hWhoseTurn]
++	and a
++	ld a, [wPlayerMoveEffect]
++	jr z, .checkGuaranteedConfusionEffect
++	ld a, [wEnemyMoveEffect]
++.checkGuaranteedConfusionEffect
++	cp CONFUSION_SIDE_EFFECT2
++	jr z, ConfusionSideEffectSuccess
+	call BattleRandom
+	cp 10 percent ; chance of confusion
+	ret nc
+	jr ConfusionSideEffectSuccess
+```
+This checks whether the current move's effect is `CONFUSION_SIDE_EFFECT2` (our new guaranteed confusion effect); if it is, skip the RNG call.
+
+Now move down to `.confuseTarget`. Here we'll prevent the move animation from replaying when the opponent becomes Confused:
+```diff
+.confuseTarget
+	bit CONFUSED, [hl] ; is mon confused?
+	jr nz, ConfusionEffectFailed
+	set CONFUSED, [hl] ; mon is now confused
+	push af
+	call BattleRandom
+	and $3
+	inc a
+	inc a
+	ld [bc], a ; confusion status will last 2-5 turns
+	pop af
+	cp CONFUSION_SIDE_EFFECT
+-	call nz, PlayCurrentMoveAnimation2
++	jr z, .displayBecameConfusedText
++	cp CONFUSION_SIDE_EFFECT2
++	jr z, .displayBecameConfusedText
++	call PlayCurrentMoveAnimation2
++.displayBecameConfusedText
+	ld hl, BecameConfusedText
+	jp PrintText
+```
+And finally, let's eliminate that 50 frame (nearly 1 second) delay if the target is already Confused and Confusion therefore fails to be reapplied. Move down just a bit further and find `ConfusionEffectFailed`:
+```diff
+ConfusionEffectFailed:
+	cp CONFUSION_SIDE_EFFECT
+	ret z
++	cp CONFUSION_SIDE_EFFECT2
++	ret z
+	ld c, 50
+	call DelayFrames
+	jp ConditionalPrintButItFailed
+```
+And with that, we can have our damaging moves apply guaranteed Confusion, Paralysis, Burn, or Poison! Using this knowledge, you can probably figure out how to apply 100% Freeze as well... I didn't include it because I assumed everyone might find it just a wee bit overpowered...
+
+Thanks for reading, and good luck!
