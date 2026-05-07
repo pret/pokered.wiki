@@ -130,12 +130,9 @@ StatModifierDownEffect:
 ```
 As noted in the annotations, if we don't insert this Move Power check, there will be a 25% chance that enemy attacks won't trigger the stat reduction, even if they're supposed to be guaranteed to occur.
 
-Now to get that pesky "Nothing happened." text to stop displaying when you land a hit and the opponent's stat in question is already at -6. Find the `CantLowerAnymore` subroutine and insert the following:
+Now to get that pesky "Nothing happened." text to stop displaying when you land a hit and the stat in question is already at +/-6. First go to `PrintNothingHappenedText:` and insert the following:
 ```diff
-CantLowerAnymore:
-	ld a, [de]
-	cp ATTACK_DOWN_SIDE_EFFECT
-	ret nc
+PrintNothingHappenedText:
 +	ld a, [hWhoseTurn]
 +	and a
 +	ld a, [wPlayerMovePower]
@@ -147,7 +144,24 @@ CantLowerAnymore:
 	ld hl, NothingHappenedText
 	jp PrintText
 ```
-Now we've made it so that, if the last move used was NOT zero power, we exit the routine without displaying the text.
+That takes care of the "Nothing happened" message when attempting to boost a stat at +6. Now find the `CantLowerAnymore:` subroutine and insert the following (these additions are pretty much identical):
+```diff
+CantLowerAnymore:
+	ld a, [de]
+	cp ATTACK_DOWN_SIDE_EFFECT
+	ret nc
++	ld a, [hWhoseTurn]
++	and a
++	ld a, [wPlayerMovePower]
++	jr z, .gotUsersPower4
++	ld a, [wEnemyMovePower]
++.gotUsersPower4
++	and a
++	ret nz
+	ld hl, NothingHappenedText
+	jp PrintText
+```
+Now we've done the same message elimination when trying to lower a stat that's already at -6.
 
 That's it for guaranteed stat alterations on damaging moves. Note that these changes should work for any of the stat up or down effects listed
 in [data/battle/residual_effects_2.asm](https://github.com/pret/pokered/blob/master/data/battle/residual_effects_2.asm)
@@ -202,7 +216,7 @@ Now we incorporate these new effects into the battle engine. Move over to `engin
 	cp POISON ; can't poison a poison-type target
 	jr z, .noEffect
 	ld a, [de]
-+	cp POISON_SIDE_EFFECT3	; is 'guranteed poison' the current move's side effect?
++	cp POISON_SIDE_EFFECT3	; is 'guaranteed poison' the current move's side effect?
 +	jr z, .inflictPoison	; if so, bypass RNG and jump straight to .inflictPoison
 	cp POISON_SIDE_EFFECT1
 	ld b, 20 percent + 1 ; chance of poisoning
@@ -231,10 +245,10 @@ FreezeBurnParalyzeEffect:
 	cp b ; do target type 2 and move type match?
 	ret z  ; return if they match
 	ld a, [wPlayerMoveEffect]
-+	cp PARALYZE_SIDE_EFFECT3
-+	jr z, .paralyze1
-+	cp BURN_SIDE_EFFECT3
-+	jr z, .burn1
++	cp PARALYZE_SIDE_EFFECT3 ; is 'guaranteed paralysis' our move's secondary effect?
++	jr z, .paralyze1         ; if so, bypass RNG call and jump straight to paralyzing the enemy
++	cp BURN_SIDE_EFFECT3     ; same check for 'guaranteed burn'
++	jr z, .burn1             ; jump straight to burning the enemy
 	cp PARALYZE_SIDE_EFFECT1 + 1
 	ld b, 10 percent + 1
 	jr c, .regular_effectiveness
@@ -255,7 +269,7 @@ FreezeBurnParalyzeEffect:
 	cp FREEZE_SIDE_EFFECT1
 	jr z, .freeze1
 -; .paralyze1
-+.paralyze1 ; we're just un-commenting this
++.paralyze1 ; we're just un-commenting this to create a destination for the 'jr z, .paralyze1' inserted above
 	ld a, 1 << PAR
 	ld [wEnemyMonStatus], a
 	call QuarterSpeedDueToParalysis ; quarter speed of affected mon
@@ -286,10 +300,10 @@ That takes care of auto-burn and auto-paralysis for player moves. Now we impleme
 	cp b
 	ret z
 	ld a, [wEnemyMoveEffect]
-+	cp PARALYZE_SIDE_EFFECT3
-+	jr z, .paralyze2
-+	cp BURN_SIDE_EFFECT3
-+	jr z, .burn2
++	cp PARALYZE_SIDE_EFFECT3 ; is 'guaranteed paralysis' our opponent's secondary effect?
++	jr z, .paralyze2         ; if so, bypass RNG call and jump straight to paralyzing our Mon
++	cp BURN_SIDE_EFFECT3     ; same check for burn
++	jr z, .burn2             ; jump straight to burning our Mon
 	cp PARALYZE_SIDE_EFFECT1 + 1
 	ld b, 10 percent + 1
 	jr c, .regular_effectiveness2
