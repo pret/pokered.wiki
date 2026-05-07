@@ -130,6 +130,49 @@ StatModifierDownEffect:
 ```
 As noted in the annotations, if we don't insert this Move Power check, there will be a 25% chance that enemy attacks won't trigger the stat reduction, even if they're supposed to be guaranteed to occur.
 
+However, something funky happens when the "guaranteed stat drop" move user has had its accuracy lowered. This is my best guess at what's happening in the background:
+* The RNG first rolls to check whether the moves hits and deals damage
+* If that roll is successful, the RNG then rolls AGAIN to determine whether the stat drop "hits" as well
+* If the second roll fails, the move will not apply its stat drop after dealing damage
+
+To prevent this, we need to create another safeguard. Go to `.nonSideEffect` and insert the following to bypass this separate accuracy check:
+```diff
+.nonSideEffect ; non-side effects only
+	push hl
+	push de
+	push bc
++	ld a, [hWhoseTurn]			; begin process for finding power of last move used
++	and a						; identify whose turn it is, 0 = player, nonzero = enemy
++	ld a, [wPlayerMovePower]	; load player move power
++	jr z, .checkDamagingMove	; jump if it is player's turn
++	ld a, [wEnemyMovePower]		; otherwise, load enemy move power
++.checkDamagingMove		; checks if status move or damaging move w/ guaranteed side effect
++	and a				; did the last move have 0 power?
++	jr nz, .getStatMod1	; if not (i.e. it's a damaging move), skip acc. check on side effect
+	call MoveHitTest ; apply accuracy tests
+	pop bc
+	pop de
+	pop hl
+	ld a, [wMoveMissed]
+	and a
+	jp nz, MoveMissed
+	ld a, [bc]
+	bit INVULNERABLE, a ; fly/dig
+	jp nz, MoveMissed
++	jr .getStatMod2
++.getStatMod1	; we still need to pop these values, as in the subroutine above
++	pop bc
++	pop de
++	pop hl
++.getStatMod2	; now back to the usual prep for stat modification
+	ld a, [de]
+	sub ATTACK_DOWN1_EFFECT
+	cp EVASION_DOWN1_EFFECT + $3 - ATTACK_DOWN1_EFFECT ; covers all -1 effects
+	jr c, .decrementStatMod
+	sub ATTACK_DOWN2_EFFECT - ATTACK_DOWN1_EFFECT ; map -2 effects to corresponding -1 effect
+.decrementStatMod
+...
+```
 Now to get that pesky "Nothing happened." text to stop displaying when you land a hit and the stat in question is already at +/-6. First go to `PrintNothingHappenedText:` and insert the following:
 ```diff
 PrintNothingHappenedText:
