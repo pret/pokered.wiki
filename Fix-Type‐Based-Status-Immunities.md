@@ -81,14 +81,14 @@ Now that we've deleted the faulty status-immunity check, let's put in one that's
 	ld a, 1 << FRZ
 ...
 ```
-Now our moves won't inflict inappropriate Burns and Freezes on opponents. Next we make sure we have the same protection from enemy status. Move down to `.burn2` and make the exact same changes:
+Now our moves won't inflict inappropriate Burns and Freezes on opponents. Next we make sure we have the same protection from enemy status. Move down to `.burn2` and make these changes:
 ```diff
 ...
 .burn2
-+	ld a, [wEnemyMonType1]
++	ld a, [wBattleMonType1]
 +	cp FIRE
 +	ret z
-+	ld a, [wEnemyMonType2]
++	ld a, [wBattleMonType2]
 +	cp FIRE
 +	ret z
 	ld a, 1 << BRN
@@ -97,10 +97,10 @@ Now our moves won't inflict inappropriate Burns and Freezes on opponents. Next w
 	ld hl, BurnedText
 	jp PrintText
 .freeze2
-+	ld a, [wEnemyMonType1]
++	ld a, [wBattleMonType1]
 +	cp ICE
 +	ret z
-+	ld a, [wEnemyMonType2]
++	ld a, [wBattleMonType2]
 +	cp ICE
 +	ret z	; the following fix is OPTIONAL
 -; hyper beam bits aren't reset for opponent's side
@@ -137,10 +137,10 @@ Now go down to where `.paralyze2` is commented and do the same:
 ```diff
 ...
 ; .paralyze2
-+	ld a, [wEnemyMonType1]
++	ld a, [wBattleMonType1]
 +	cp ELECTRIC
 +	ret z
-+	ld a, [wEnemyMonType2]
++	ld a, [wBattleMonType2]
 +	cp ELECTRIC
 +	ret z
 	ld a, 1 << PAR
@@ -231,14 +231,14 @@ Go to `engine\battle\move_effects\paralyze.asm` (if you're not there already) an
 ```
 Now Grass-types are immune to Stun Spore.
 
-Next, we'll make them immune to Sleep Powder and Stun Spore. Go to `engine\battle\effects.asm` and find the `SleepEffect:` routine (near the top):
+Next, we'll make them immune to Sleep Powder and Spore. Go to `engine\battle\effects.asm` and find the `SleepEffect:` routine (near the top):
 ```diff
 SleepEffect:
 +	ld hl, wPlayerSelectedMove
 +	ldh a, [hWhoseTurn]
 +	and a
 +	jr z, .checkIfPowderMove
-+	inc hl
++	inc hl ; 'hl' now equals wEnemySelectedMove
 +.checkIfPowderMove
 +	ld a, [hl]
 +	cp SLEEP_POWDER
