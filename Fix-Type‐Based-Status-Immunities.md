@@ -110,11 +110,10 @@ Now our moves won't inflict inappropriate Burns and Freezes on opponents. Next w
 +	call ClearHyperBeam ; OPTIONAL
 ...
 ```
-Now secondary Burn and Freeze effects will never be applied to Fire-types and Ice-types, respectively.
+Now secondary Burn and Freeze effects will never be applied to Fire-types and Ice-types, respectively. But what about dedicated status moves, like Will-o-Wisp, whose sole function is to cause Burn? The above fix doesn't cover that, but don't despair! Just a bit further down I'll show you how to (OPTIONALLY) prevent Electric-types from EVER being paralyzed. You can probably copy and adapt that following update to suit your Fire- and Ice-type immunity needs. But first...
 
-But what about dedicated status moves, like Will-o-Wisp, whose sole function is to cause Burn? This fix doesn't cover that. Read on and I'll show you how to (OPTIONALLY) prevent Electric-types from ever being paralyzed. You can probably copy and adapt the following update to Thunder Wave to suit your Fire- and Ice-type immunity needs.
-## (OPTIONAL) Make Electric-Types Entirely Immune to Paralysis
-RBY purists may scoff at this, but I'll also show how to implement modern day "Electric-type Paralysis immunity." We'll be staying in the same file for now... `engine\battle\effects.asm`. Find where `.paralyze1` is commented and insert the following:
+## Make Electric-Types Immune to Paralysis Side Effects
+In the vanilla games, Electric-types cannot be paralyzed as a side effect of damaging Electric moves, so we'll implement the same immunity here. We'll be staying in the same file for now... `engine\battle\effects.asm`. Find where `.paralyze1` is commented and insert the following:
 ```diff
 ...
 ; .paralyze1
@@ -150,7 +149,10 @@ Now go down to where `.paralyze2` is commented and do the same:
 .burn2
 ...
 ```
-Now Electric-types are protected from paralysis resulting from secondary effects. But what about paralysis from Thunder Wave, Stun Spore, and Glare? Go to `engine\battle\move_effects\paralyze.asm` and insert the following, right at the beginning of the file:
+Now Electric-types are protected from paralysis resulting from secondary effects. 
+
+## (OPTIONAL) Make Electric-Types Entirely Immune to Paralysis
+RBY purists may scoff at this, but I'll also show how to implement modern day "Electric-type Paralysis immunity." This covers paralysis from Thunder Wave, Stun Spore, and Glare. Go to `engine\battle\move_effects\paralyze.asm` and insert the following, right at the beginning of the file:
 ```diff
 ParalyzeEffect_:
 +	ld hl, wEnemyMonType1
@@ -174,7 +176,7 @@ ParalyzeEffect_:
 ```
 This grants full blanket-immunity for all Electric-types to any paralyzing status move.
 
-**NOTE:** If you're looking to implement the same full immunity for Fire-types against stuff like Will-o-Wisp, this is probably what you want to take and adapt (subbing FIRE in place of ELECTRIC, of course)... I'm assuming that, if you've implemented such a move into your ROMhack, you probably created a file like `engine\battle\move_effects\burn.asm` or similar, to handle dedicated "Burn" status moves.
+**NOTE:** If you're looking to implement the same full immunity for Fire-types against stuff like Will-o-Wisp, this is probably what you want to take and adapt (subbing FIRE in place of ELECTRIC, of course)... I'm assuming that, if you've implemented a move like Will-o-Wisp into your ROMhack, you probably created a file like `engine\battle\move_effects\burn.asm` or similar, to handle dedicated "Burn" status moves.
 ## (OPTIONAL) Make Grass-Types Immune to Powder Moves
 Here's another fix that Genwunners might shun... in modern games Grass-types are completely unaffected by powder moves. For our purposes, that means we need to code a Grass-type immunity against Poisonpowder, Stun Spore, Sleep Powder, and Spore. The way we'll do this is basically to create an exception for each move in its respective status effect routine. Fortunately, Sleep Powder and Spore are both Grass-type Sleep-inducing moves, so they can be handled together, meaning we only have to do this three times.
 
