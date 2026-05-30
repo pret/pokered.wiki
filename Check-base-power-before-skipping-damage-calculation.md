@@ -173,6 +173,85 @@ To prevent this, we need to create another safeguard. Go to `.nonSideEffect` and
 .decrementStatMod
 ...
 ```
+We have yet another issue to address now; if a stat-boosting damaging move (i.e. Flame Charge) KO's the target, the game handles the Pokemon-fainting routine without applying the stat boost. First we need to find `StatModifierUpEffect:` and add an extra colon, as follows:
+```diff
+-StatModifierUpEffect:
++StatModifierUpEffect::
+	ld hl, wPlayerMonStatMods
+	ld de, wPlayerMoveEffect
+	ldh a, [hWhoseTurn]
+	and a
+...
+```
+This exports the `StatModifierUpEffect` routine so that it can be called via the `call` instruction elsewhere outside this file. Now open `engine\battle\core.asm` and find `HandleEnemyMonFainted:`. We'll insert the following move effect check:
+```diff
+HandleEnemyMonFainted:
++	ld b, ATTACK_UP1_EFFECT			; the first +1 effect (see \constants\move_effect_constants.asm)
++	ld c, EVASION_UP1_EFFECT		; the last +1 effect, will be used to end the upcoming loop
++	ld de, wPlayerMoveEffect
++.checkOneStageBoostLoop
++	ld a, [de]						; 'a' now equals [wPlayerMoveEffect]
++	cp b							; does the effect in 'a' match the current effect in 'b'?
++	jr z, .boostBattleMonStats		; if so, boost appropriate Mon stat before the enemy faints
++	ld a, b							; copy 'b' into 'a'
++	inc b							; 'b' now points to the next +1 effect
++	cp c							; does 'a' equal 'c' (EVASION_UP1_EFFECT, i.e. end of +1 effects list)?
++	jr nz, .checkOneStageBoostLoop	; if not, loop back and check for next +1 effect
++; we're done checking for +1 effects, now we check for +2 effects
++	ld b, ATTACK_UP2_EFFECT			; the first +2 effect
++	ld c, EVASION_UP2_EFFECT		; the last +2 effect, will be used to end the upcoming loop
++.checkTwoStageBoostLoop
++	ld a, [de]						; 'a' once again equals [wPlayerMoveEffect]
++	cp b							; same process as above, except we're checking for +2 boosts instead
++	jr z, .boostBattleMonStats
++	ld a, b
++	inc b
++	cp c
++	jr nz, .checkTwoStageBoostLoop
++	jr .faintEnemyPokemon			; if the KO-ing move does not boost stats, jump to .faintEnemyPokemon subroutine
++.boostBattleMonStats
++	call StatModifierUpEffect		; this is why we needed the "double colon"
++.faintEnemyPokemon					; finally, things proceed as normal from here
+	xor a
+	ld [wInHandlePlayerMonFainted], a
+	call FaintEnemyPokemon
+	call AnyPartyAlive
+...
+```
+Of course, in the interest of fairness we'll want the same benefit for our opponent. Find `HandlePlayerMonFainted:` and Copy/Paste the same check as above (with the appropriate addresses swapped...):
+```diff
+HandlePlayerMonFainted:
++	ld b, ATTACK_UP1_EFFECT
++	ld c, EVASION_UP1_EFFECT
++	ld de, wEnemyMoveEffect
++.checkOneStageBoostLoop
++	ld a, [de]
++	cp b
++	jr z, .boostEnemyMonStats
++	ld a, b
++	inc b
++	cp c
++	jr nz, .checkOneStageBoostLoop
++; we're done checking for +1 effects, now we check for +2 effects
++	ld b, ATTACK_UP2_EFFECT
++	ld c, EVASION_UP2_EFFECT
++.checkTwoStageBoostLoop
++	ld a, [de]
++	cp b
++	jr z, .boostEnemyMonStats
++	ld a, b
++	inc b
++	cp c
++	jr nz, .checkTwoStageBoostLoop
++	jr .faintPlayerPokemon
++.boostEnemyMonStats
++	call StatModifierUpEffect
++.faintPlayerPokemon
+	ld a, 1
+	ld [wInHandlePlayerMonFainted], a
+	call RemoveFaintedPlayerMon
+...
+```
 Now to get that pesky "Nothing happened." text to stop displaying when you land a hit and the stat in question is already at +/-6. First go to `PrintNothingHappenedText:` and insert the following:
 ```diff
 PrintNothingHappenedText:
