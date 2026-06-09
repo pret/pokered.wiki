@@ -2054,6 +2054,20 @@ Due to a bug in `GetName`, it'll get TM/HM names for all names instead of only T
 	push bc
 	push de
 ```
+**Note:** Applying this fix introduces a new crash when selecting a TM/HM from the bag after previously using one, because `DisplayListMenuIDLoop` does not reset `wNameListType` before calling `GetName`. This is documented in [issue #518](https://github.com/pret/pokered/issues/518). 
+
+**Fix:** Edit `DisplayListMenuIDLoop` in [home/list_menu.asm](https://github.com/pret/pokered/blob/master/home/list_menu.asm):
+```diff
+ .skipGettingQuantity
+ 	ld a, [wCurItem]
+ 	ld [wNameListIndex], a
++	ld a, ITEM_NAME
++	ld [wNameListType], a
+ 	ld a, BANK(ItemNames)
+ 	ld [wPredefBank], a
+ 	call GetName
+ 	jr .storeChosenEntry
+```
 
 
 ### `wd732` isn't cleared when starting a new game at the Cycling Road
