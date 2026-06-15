@@ -63,6 +63,7 @@ Here's all we have so far:
 - [Remove 25% chance for enemy stat down moves to miss](https://github.com/pret/pokered/wiki/Remove-25%25-chance-for-enemy-stat-down-moves-to-miss)
 - [Implement move priority system](https://github.com/pret/pokered/wiki/Implement-move-priority-system)
 - [Swift will not hit through fly or dig](https://github.com/pret/pokered/wiki/Swift-will-not-hit-through-fly-or-dig)
+- [Fix Trianer AI glitch of Sabrina's Alakazam only using Recover against other Psychic Pokemon](https://github.com/pret/pokered/wiki/Fix-Trianer-AI-glitch-of-Sabrina's-Alakazam-only-using-Recover-against-other-Psychic-Pokemon)
 
 ## Upgrades to existing features
 - [Improve the Pokémon picture system](https://github.com/pret/pokered/wiki/Improve-the-Pokemon-picture-system)
@@ -160,7 +161,6 @@ Here's all we have so far:
 ## To do
 Feel free to contribute one of these!
 - How to add a new move effect (ex. attack and defense up)
-- Fix AI glitch of Sabrina's Alakazam only using Recover against other Psychic Pokemon
 - Effectively everything. We need to add tutorials.
 - Improvements to the AI (make it smarter).
 - Add weather effect moves. E.g. Sandstorm, Rain Dance, etc...
