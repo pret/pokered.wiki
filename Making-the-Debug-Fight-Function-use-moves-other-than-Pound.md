@@ -18,16 +18,20 @@ In `engine\battle\core.asm`:
 ```diff
 .player
 	ld de, wPlayerMoveNum
-	ld a, [wFlags_D733]
+	; Apply InitBattleVariables to TestBattle.
+	ld a, [wStatusFlags7]
 -	bit BIT_TEST_BATTLE, a
 -	ld a, [wTestBattlePlayerSelectedMove]
 	jr nz, .selected
 	ld a, [wPlayerSelectedMove]
 .selected
-	ld [wd0b5], a
+	ld [wNameListIndex], a
 	dec a
 	ld hl, Moves
 	ld bc, MOVE_LENGTH
+	call AddNTimes
+	ld a, BANK(Moves)
+	call FarCopyData
 ```
 These pesky lines are the cause of all your troubles. It's checking if you're in the test battle and then loading `wTestBattlePlayerSelectedMove` - which contains Pound - as the move you selected if true (Not 0). You'll notice `wPlayerSelectedMove` comes after - it skips this when `wTestBattlePlayerSelectedMove` is set, see? That's how it eats up your inputs!
 
@@ -49,12 +53,11 @@ If you want some more flexibility, it's quite trivial to add moves to the Pokemo
 
 In `engine\debug\debug_menu.asm`:
 ```diff
-	; Give the player a
-	; level 20 Rhydon.
+	; Give the player a level 20 Rhydon.
 	ld a, RHYDON
-	ld [wcf91], a
+	ld [wCurPartySpecies], a
 	ld a, 20
-	ld [wCurEnemyLVL], a
+	ld [wCurEnemyLevel], a
 	xor a
 	ld [wMonDataLocation], a
 	ld [wCurMap], a
@@ -69,8 +72,7 @@ In `engine\debug\debug_menu.asm`:
 
 And if you want to change the level of what you're fighting, you can do this:
 ```diff
-	; Fight against a
-	; level 20 Rhydon.
+	; Fight against a level 20 Rhydon.
 	ld a, RHYDON
 	ld [wCurOpponent], a
 +	ld a, 100 ; Set the level you want here.
