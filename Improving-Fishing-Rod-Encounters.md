@@ -140,24 +140,31 @@ Now THIS looks promising! If you open `data/wild/super_rod.asm` you'll find that
 If you look through the encounter groups at `data/wild/super_rod.asm`, you'll find that they're quite lackluster, but this still provides a great template to build on. Now let's get to work improving all the rods!
 
 ## Making All the Rods Function Like the Super Rod, Part 1:
-If you didn't read the preceding section, go ahead and open `engine\items\item_effects.asm`. We'll start by modifying the Old Rod code to match the functionality of the Super Rod code. The Old Rod code begins on line 1833 (in an unmodified file); you can also use your editor's Find function and search for "ItemUseOldRod". Once you find the spot, make the following changes:
-
+If you didn't read the preceding section, go ahead and open `engine\items\item_effects.asm`. We'll start with a little housekeeping in the `ItemUsePtrTable`, right at the beginning of the file. We're going to replace each individual UseRod routine with a single generic one:
 ```diff
-ItemUseOldRod:
-	call FishingInit
-	jp c, ItemUseNotTime
+...
+	dw UnusableItem      ; EXP_ALL
+-	dw ItemUseOldRod     ; OLD_ROD
+-	dw ItemUseGoodRod    ; GOOD_ROD
+-	dw ItemUseSuperRod   ; SUPER_ROD
++	dw ItemUseRod        ; OLD_ROD
++	dw ItemUseRod        ; GOOD_ROD
++	dw ItemUseRod        ; SUPER_ROD
+	dw ItemUsePPUp       ; PP_UP
+...
+```
+Next, we'll eliminate the `ItemUseOldRod` and `ItemUseGoodRod` routines and repurpose `ItemUseSuperRod` to be the generic, all-purpose routine:
+```diff
+-ItemUseOldRod:
+-	call FishingInit
+-	jp c, ItemUseNotTime
 -	lb bc, 5, MAGIKARP
 -	ld a, $1 ; set bite
-+	call ReadOldRodData
-+	ld a, e
-	jr RodResponse
-```
-**Note:** this change will render the game temporarily "unmakeable" due to the line `call ReadOldRodData`, which references something that doesn't exist... yet. We'll fix this in Part 2 below. For now, let's do the same update to the Good Rod code, located immediately after the stuff we just changed:
-
-```diff
-ItemUseGoodRod:
-	call FishingInit
-	jp c, ItemUseNotTime
+-	jr RodResponse
+-
+-ItemUseGoodRod:
+-	call FishingInit
+-	jp c, ItemUseNotTime
 -.RandomLoop
 -	call Random
 -	srl a
@@ -179,119 +186,70 @@ ItemUseGoodRod:
 -	ld a, 0
 -	rla
 -	xor 1
-+	call ReadGoodRodData
-+	ld a, e
-	jr RodResponse
+-	jr RodResponse
 -
 -INCLUDE "data/wild/good_rod.asm"
+-
+-ItemUseSuperRod:
++ItemUseRod:
+	call FishingInit
+	jp c, ItemUseNotTime
+-	call ReadSuperRodData
++	call ReadRodData
+	ld a, e
+RodResponse:
+...
 ```
-Similarly, `call ReadGoodRodData` causes issues that will be solved shortly. But for now, we've reached the end of Part 1! There is no need to modify the Super Rod data; you may notice that the new code for the Old and Good Rod is actually modeled based directly on the Super Rod code.
+Note that we deleted the line `INCLUDE "data/wild/good_rod.asm"`. This is a necessary bit of code and will be restored in a different place shortly.
+
+Similarly, `call ReadSuperRodData` has been replaced with a generic `call ReadRodData`. This will be defined and addressed in the following section.
 
 ## Making All the Rods Function Like the Super Rod, Part 2:
-We remain within the same file here (`engine\item\item_effects.asm`), but move down near the very end of the file. Around line 2817 you'll find the routine `ReadSuperRodData:`. We'll be inserting the following code directly preceding it:
-
+We remain within the same file here (`engine\item\item_effects.asm`), but move down near the very end of the file. Around line 2817 you'll find the routine `ReadSuperRodData:`. Like earlier, we'll be repurposing the Super Rod code to function as the generic code that covers all rod encounters. We'll start by creating a list of checks so that the game knows which rod we're using:
 ```diff
-...
- INCLUDE "data/tilesets/water_tilesets.asm"
-
-+ReadOldRodData:
-+; return e = 2 if no fish on this map
-+; return e = 1 if a bite, bc = level,species
-+; return e = 0 if no bite
-+	ld a, [wCurMap]
-+	ld de, 3 ; each fishing group is three bytes wide
+-ReadSuperRodData:
++ReadRodData:
+; return e = 2 if no fish on this map
+; return e = 1 if a bite, bc = level,species
+; return e = 0 if no bite
++	ld a, [wCurItem]
++	cp OLD_ROD
 +	ld hl, OldRodData
-+	call IsInArray
-+	jr c, .ReadFishingGroup
-+	ld e, $2 ; $2 if no fishing groups found
-+	ret
-+
-+.ReadFishingGroup
-+; hl points to the fishing group entry in the index
-+	inc hl ; skip map id
-+
-+	; read fishing group address
-+	ld a, [hli]
-+	ld h, [hl]
-+	ld l, a
-+
-+	ld b, [hl] ; how many mons in group
-+	inc hl ; point to data
-+	ld e, $0 ; no bite yet
-+
-+.RandomLoop
-+	call Random
-+	srl a
-+	ret c ; 50% chance of no battle
-+
-+	and %11 ; 2-bit random number
-+	cp b
-+	jr nc, .RandomLoop ; if a is greater than the number of mons, regenerate
-+
-+	; get the mon
-+	add a
-+	ld c, a
-+	ld b, $0
-+	add hl, bc
-+	ld b, [hl] ; level
-+	inc hl
-+	ld c, [hl] ; species
-+	ld e, $1 ; $1 if there's a bite
-+	ret
-+
-+INCLUDE "data/wild/old_rod.asm"
-+
-+ReadGoodRodData:
-+; return e = 2 if no fish on this map
-+; return e = 1 if a bite, bc = level,species
-+; return e = 0 if no bite
-+	ld a, [wCurMap]
-+	ld de, 3 ; each fishing group is three bytes wide
++	jr z, .FindFishingGroup
++	cp GOOD_ROD
 +	ld hl, GoodRodData
-+	call IsInArray
-+	jr c, .ReadFishingGroup
-+	ld e, $2 ; $2 if no fishing groups found
-+	ret
++	jr z, .FindFishingGroup
++	ld hl, SuperRodData
 +
-+.ReadFishingGroup
-+; hl points to the fishing group entry in the index
-+	inc hl ; skip map id
-+
-+	; read fishing group address
-+	ld a, [hli]
-+	ld h, [hl]
-+	ld l, a
-+
-+	ld b, [hl] ; how many mons in group
-+	inc hl ; point to data
-+	ld e, $0 ; no bite yet
-+
-+.RandomLoop
-+	call Random
-+	srl a
-+	ret c ; 50% chance of no battle
-+
-+	and %11 ; 2-bit random number
-+	cp b
-+	jr nc, .RandomLoop ; if a is greater than the number of mons, regenerate
-+
-+	; get the mon
-+	add a
-+	ld c, a
-+	ld b, $0
-+	add hl, bc
-+	ld b, [hl] ; level
-+	inc hl
-+	ld c, [hl] ; species
-+	ld e, $1 ; $1 if there's a bite
-+	ret
-+
-+INCLUDE "data/wild/good_rod.asm"
-+
-ReadSuperRodData:
++.FindFishingGroup
+	ld a, [wCurMap]
+	ld de, 3 ; each fishing group is three bytes wide
+-	ld hl, SuperRodData
+	call IsInArray
+	jr c, .ReadFishingGroup
+	ld e, $2 ; $2 if no fishing groups found
+	ret
+
+.ReadFishingGroup
 ...
 ```
-Now we've eliminated the `call` issues, but there's one final problem to address: `INCLUDE "data/wild/old_rod.asm"` breaks things because we're trying to include a file that doesn't exist... yet. Fortunately, we'll fix that in the next section.
+Now we need to `INCLUDE` the encounter data for the Old and Good Rods. Move down past the `.RandomLoop` section and simply insert these lines:
+```diff
+...
+	ld c, [hl] ; species
+	ld e, $1 ; $1 if there's a bite
+	ret
+
++INCLUDE "data/wild/old_rod.asm"
++INCLUDE "data/wild/good_rod.asm"
+INCLUDE "data/wild/super_rod.asm"
+
+; reloads map view and processes sprite data
+; for items that cause the overworld to be displayed
+ItemUseReloadOverworldData:
+...
+```
+One problem remains: `data/wild/old_rod.asm` doesn't exist! Fear not: we'll fix that in the next section.
 
 ## Making All the Rods Function Like the Super Rod, Part 3:
 Still with me? Good... here's the part where we restore full functionality to all the rods. Go open the following two files:
@@ -512,9 +470,52 @@ Now save this file with the file name `old_rod.asm`. Make sure it has the `.asm`
 
 Congratulations! All three fishing rods are now fully functional!
 
-One small snag you may have picked up on... all the rods now fish up the EXACT same sets of encounters. In the next (and final!) section we'll cover how to modify the encounters so you can customize them to your liking!
+One small snag you may have picked up on... all the rods now fish up the EXACT same sets of encounters. In the final section we'll cover how to modify the encounters so you can customize them to your liking! For now, though, a couple of QoL things that might interest you...
 
-## Modifying the Encounters
+## Modifying Rod Success Rates and Expanding Encounter Tables
+Now let's talk about how we can change the odds of a rod hooking a Pokemon. Back over in `engine\items\item_effects.asm`, find your newly modified `ReadRodData` routine and move down to the `.RandomLoop` section, which starts like this:
+```diff
+.RandomLoop
+	call Random
+	srl a
+	ret c ; 50% chance of no battle
+...
+```
+Basically, the game generates a random number 0-255, then (by way of the `srl a` instruction) checks if that random number is even or odd. If it's odd, the rod fails to hook a Pokemon. This means that only 50% of potential results will produce a battle. If you want to make it a 100% chance, simply try this:
+```diff
+.RandomLoop
+	call Random
+-	srl a
+-	ret c ; 50% chance of no battle
+...
+```
+That's it! With those two lines gone, your rods will never fail again.
+
+Now, look at the very next bit of code:
+```diff
+...
+	and %11 ; 2-bit random number
+	cp b
+	jr nc, .RandomLoop ; if a is greater than the number of mons, regenerate
+...
+```
+The `and %11` instruction essentially limits the size of your rod encounter tables to only 4 Mons. While I have not personally tested an extensive variety of changes, I HAVE found that this works:
+```diff
+-	and %11 ; 2-bit random number
++	and $f ; 4-bit random number
+	cp b
+	jr nc, .RandomLoop ; if a is greater than the number of mons, regenerate
+...
+```
+This allows your rod encounter tables (detailed in the below sections) to hold up to SIXTEEN Mons. I tested this particular change VERY extensively...
+
+(I recorded the encounter rates while having a full table of 16 Mons over the course of 5,000 fishing encounters... YOU'RE WELCOME!)
+
+Not only did all 16 potential Mons appear, but they did so with practically equal chances. I also did some lighter testing with <16 Mons in the table, and all those seem to appear at equal rates as well, so it seems to work fine.
+
+Now finally, we get to adjust exactly what we can fish up!
+
+## Customizing the Rod Encounters
 Rest assured; all the heavy stuff is now behind us. All the remaining work is very simple, if perhaps tedious. Let's look at `data\wild\old_rod.asm` to get started. We can see that the encounter data is structured as follows (repeated from the explanation section at the beginning):
 - There are 10 distinct Fishing Groups
 - Each area of the game with water tiles is assigned one of the groups
@@ -537,15 +538,13 @@ But what if we want to expand the list of Pokemon in a specific group? Sticking 
 ```diff
 .Group1:
 -	db 2
-+	db 4
++	db 4 ; with the above change, you can use a no. =<16, just make sure your no. of group members matches
 	db 10, MAGIKARP
 	db 10, GOLDEEN
 +	db 10, HORSEA
 +	db 10, PSYDUCK
 ```
 Now, once you `make` the game, your fishing encounters in Pallet Town and Viridian City will include Horsea and Psyduck alongside the Magikarp and Goldeen that were already there. With this knowledge you can now edit each group however you desire.
-
-**Note:** To the best of my knowledge, each group has a maximum size of 4. Higher numbers and longer lists will not create any errors when you `make` the game, but group entries beyond the 4th Pokemon just seem to be ignored entirely. They'll never be encountered despite being listed.
 
 Changing an area's Fishing Group assignment is extremely simple. Try the following edit:
 
