@@ -82,6 +82,7 @@ Here's all we have so far:
 - [Increase Bag Space](https://github.com/pret/pokered/wiki/Increase-Bag-Space)
 - [Infinite TMs](https://github.com/pret/pokered/wiki/Infinite-Use-TMs)
 - [Allow to fly to any map and from any map](https://github.com/pret/pokered/wiki/Allow-to-fly-to-any-map-and-from-any-map)
+- [Use Cut, Surf, and Strength from the Overworld](https://github.com/pret/pokered/wiki/Use-Cut-Surf-Strength-From-the-Overworld)
 
 ## Features from different generations
 - [Running Shoes](https://github.com/pret/pokered/wiki/Running-Shoes)
