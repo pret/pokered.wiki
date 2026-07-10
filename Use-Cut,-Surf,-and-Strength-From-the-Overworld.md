@@ -165,7 +165,7 @@ CanMoveBouldersText:
 IsSurfingAllowed:
 ...
 ```
-This will enable the game to search our party for any move stored in register a. This is important because we need the game to know whether a specific field move is present on any Mon's moveset prior to allowing us to use it from the overworld. Additionally, if the move in question is found, the user's name and cry (if applicable) will be loaded in for use in the text that follows.
+This will enable the game to search our party for any move stored in register a. This is important because we need the game to know whether a specific field move is present on any Mon's moveset prior to allowing us to use it from the overworld. Additionally, if the move in question is found, the user's name (and cry, if applicable) will be loaded in for use in the text that follows.
 
 Before we leave this file, we'll also need to export the following (by adding an extra colon):
 ```diff
@@ -193,7 +193,7 @@ Time for another small, easy addition. Open `data\text_predef_pointers.asm` and 
 	add_tx_pre PokemonCenterPCText                  ; 1F
 ...
 ```
-This is needed to get our Water and Cut Tree text working. We don't need to include anything about boulders here; boulders are sprites, and we can already interact with them by default. However, water and trees are tiles, not sprites, and it's much more difficult to interact with a tile than a sprite!
+This is needed to eventually get our Water and Cut Tree text working. We don't need to include anything about boulders here; boulders are sprites, and we can already interact with them by default. However, water and trees are tiles, not sprites, and it's much more difficult to interact with a tile than a sprite!
 
 Before we move on, some housekeeping is in order. Since we eliminated the predef for UnusedBenchGuy3Text, we also need to delete the text itself. Go to `engine\events\hidden_objects\bench_guys.asm` and delete his text pointers there:
 ```diff
@@ -230,7 +230,7 @@ _VermilionPokecenterGuyText::
 And that's it for this step.
 
 ## Creating the Text Routines
-Open `home\overworld_text.asm` and insert this big block of stuff:
+Now for the reason we had to clear HOME bank space. Open `home\overworld_text.asm` and insert this big block of stuff:
 ```diff
 ...
 BoulderText::
@@ -475,7 +475,29 @@ Now we follow up by expanding the list of BookshelfTileIDs. Open `data\tilesets\
 +	bookshelf_tile GYM,          $50, CutTreeText
 	db -1 ; end
 ```
-Now the game knows if we're looking at the water or a tree, and it know what routine to execute (we haven't actually yet defined the text that will be displayed... we'll get to that in just a moment).
+Now the game knows if we're looking at the water or a tree, and it knows what routine to execute (though we haven't actually yet defined the text that will be displayed... we'll get to that in just a moment).
+
+We also need to create a check to prevent triggering the Water text while we're already surfing. This is simple enough... go to `home\overworld.asm` and insert this within the `OverworldLoop:` section:
+```diff
+...
+; if A is pressed
+	ld a, [wStatusFlags5]
+	bit BIT_UNKNOWN_5_2, a
+	jp nz, .noDirectionButtonsPressed
+	call IsPlayerCharacterBeingControlledByGame
+	jr nz, .checkForOpponent
++	ld a, [wWalkBikeSurfState] 		; prevent triggering water text while surfing
++	ld [wWalkBikeSurfStateCopy], a
++	cp 2							; value used while surfing
++	jr z, .checkNextTileForSprite	; if we're surfing, skip to check if we're looking at a sign/sprite
+	call CheckForHiddenObjectOrBookshelfOrCardKeyDoor
+	ldh a, [hItemAlreadyFound]
+	and a
+	jp z, OverworldLoop ; jump if a hidden object or bookshelf was found, but not if a card key door was found
++.checkNextTileForSprite
+	call IsSpriteOrSignInFrontOfPlayer
+...
+```
 
 The end is in sight... just two changes left.
 
