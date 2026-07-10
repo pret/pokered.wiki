@@ -82,7 +82,6 @@ Here's all we have so far:
 - [Increase Bag Space](https://github.com/pret/pokered/wiki/Increase-Bag-Space)
 - [Infinite TMs](https://github.com/pret/pokered/wiki/Infinite-Use-TMs)
 - [Allow to fly to any map and from any map](https://github.com/pret/pokered/wiki/Allow-to-fly-to-any-map-and-from-any-map)
-- [Use Cut, Surf, and Strength from the Overworld](https://github.com/pret/pokered/wiki/Use-Cut-Surf-Strength-From-the-Overworld)
 
 ## Features from different generations
 - [Running Shoes](https://github.com/pret/pokered/wiki/Running-Shoes)
@@ -104,6 +103,7 @@ Here's all we have so far:
 - [Quantity Menus: Add or Subtract 10 with Left and Right Buttons](https://github.com/pret/pokered/wiki/Quantity-Menus:-Add-or-Subtract-10-with-Left-and-Right-Buttons)
 - [Evolution Moves](https://github.com/pret/pokered/wiki/Evolution-Moves)
 - [Longer Move Names (13 or 14 characters)](https://github.com/pret/pokered/wiki/Longer-Move-Names-(13-or-14-characters))
+- [Use Cut, Surf, and Strength from the Overworld](https://github.com/pret/pokered/wiki/Use-Cut,-Surf,-and-Strength-From-the-Overworld)
 
 ## Removing features
 - [Remove Artificial Save Delay](https://github.com/pret/pokered/wiki/Remove-Artificial-Save-Delay)
