@@ -85,4 +85,4 @@ Go to `TryRunningFromBattle.trainerBattle`
 +	ret
 +ENDC
 ```
-Only this change is needed since Yellow's _InitBattleCommon calls startbattle and then callsendofbattle.
+Only this change is needed since Yellow's _InitBattleCommon is located in another file in another bank as well.
