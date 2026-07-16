@@ -69,3 +69,20 @@ _InitBattleCommon:
 .emptyString
 	db "@"
 ```
+
+If using this tutorial for Yellow Version we will use a slight different version below
+
+In `engine/battle/core.asm`
+
+Go to `TryRunningFromBattle.trainerBattle`
+
+```diff
+.trainerBattle
++IF DEF(_DEBUG)
++	call FaintEnemyPokemon
++	call TrainerBattleVictory
++	scf
++	ret
++ENDC
+```
+Only this change is needed since Yellow's _InitBattleCommon calls startbattle and then callsendofbattle.
