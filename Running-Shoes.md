@@ -161,7 +161,7 @@ Add this code to the bottom of the page
     
 +    ; Update running flag from B button
 +    ld a, [hJoyHeld]
-+    and B_BUTTON
++    and PAD_B
 +    ld b, a
 +    ld a, [wPlayerIsRunning]
 +    cp b
