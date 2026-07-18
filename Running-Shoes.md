@@ -57,7 +57,7 @@ RedSprite::              INCBIN "gfx/sprites/red.2bpp"
 +RedRunningSprite::       INCBIN "gfx/sprites/red_run.2bpp"
 ...
 ```
-__Red Running Sprite__
+__Red Running Sprite__\
 <img width="16" height="96" alt="red_run" src="https://github.com/user-attachments/assets/0eaed942-50ae-40f5-a46c-61be14602fbb" />
 
 The original code was modified, since it did check B for speed up on surf or biking.\
