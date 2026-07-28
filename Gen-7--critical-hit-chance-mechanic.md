@@ -24,7 +24,7 @@ Almost every line is commented, I hope it is easier to understand. This is compa
 	and a
 -	ld a, [wEnemyMonSpecies]
 -	jr nz, .handleEnemy
-	ld a, [wBattleMonSpecies]
+-	ld a, [wBattleMonSpecies]
 -.handleEnemy
 -	ld [wd0b5], a
 -	call GetMonHeader
@@ -39,7 +39,6 @@ Almost every line is commented, I hope it is easier to understand. This is compa
 -	jr z, .calcCriticalHitProbability
 -	ld hl, wEnemyMovePower
 +	jr z, .checkIfDamageMove            ; if player's turn jump
-+	ld a, [wEnemyMonSpecies]
 +	ld hl, wEnemyMovePower
 	ld de, wEnemyBattleStatus2
 -.calcCriticalHitProbability
@@ -158,11 +157,9 @@ CriticalHitTest:
 	ld [wCriticalHitOrOHKO], a
 	ldh a, [hWhoseTurn]                 ; check whose turn is this, player or enemy
 	and a
-	ld a, [wBattleMonSpecies]
 	ld hl, wPlayerMovePower
 	ld de, wPlayerBattleStatus2
 	jr z, .checkIfDamageMove            ; if player's turn jump
-	ld a, [wEnemyMonSpecies]
 	ld hl, wEnemyMovePower
 	ld de, wEnemyBattleStatus2
 .checkIfDamageMove
