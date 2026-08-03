@@ -215,3 +215,95 @@ Let's pause here, there are a few considerations to call out.
 
 * Somewhat unrelated, this is a good time to revisit surfing encounters via water_wildmons. In the base game, you won't find any surfing encounters outside of "SeaRoutes" like Route 19, 20, and 21. Seems silly that the ponds and rivers scattered over the rest of Kanto don't have surf encounters. As you go through and add fish encounter data for each map, you may also want to add more surfing encounters to those same bodies of water.  
 
+
+***
+
+### Step 5
+
+Now, all we've done so far is create architecture for FishMons mirroring that of GrassMons and WaterMons, but we can't actually access yet. In order to make use of all this, we need to edit ReadSuperRodData: in `item_effects.asm`. You may notice ItemUseSuperRod: above in the same file, that routine only governs the player using the rod out of the bag and loading the wild battle. All of the encounter data is handled within ReadSuperRodData: so there's no need to change anything in ItemUseSuperRod: itself. Let's replace ReadSuperRodData:.
+
+This new routine takes inspiration from `wild_encounters.asm`. It accomplishes two new things. One, instead of having the Super Rod do a 50/50 chance if we get a bite, it uses the new FishRate from the given map to determine how frequently we'll get a Pokemon on the hook. Two, instead of reading the fishing groups, it now pulls from the FishMons encounter table per map, using the same logic as GrassMons, WaterMons, and `probabilities.asm`. 
+
+```Diff
+ReadSuperRodData:
+-   ; return e = 2 if no fish on this map
+-   . . .
+-   Delete Full Code
+-   . . .
+-   INCLUDE "data/wild/super_rod.asm"
++
++	ld a, [wFishRate]
++	and a
++	jr z, .NoFish
++
++; determine if there is a bite
++	call Random
++	ld b, a
++
++	ld a, [wFishRate]
++	cp b
++	jr c, .NoBite
++
++; determine encounter slot
++	call Random
++	ld b, a
++
++	ld hl, HardcodedFishEncounterSlotChances
++
++.determineEncounterSlot
++	ld a, [hli]
++	cp b
++	jr nc, .gotEncounterSlot
++	inc hl
++	jr .determineEncounterSlot
++
++.gotEncounterSlot
++	; HL points to slot offset byte
++	ld c, [hl]
++	ld b, 0
++
++	ld hl, wFishMons
++	add hl, bc
++
++	ld b, [hl]
++	inc hl
++	ld c, [hl]
++
++	ld e, 1
++	ret
++
++.NoBite
++	ld e, 0
++	ret
++
++.NoFish
++	ld e, 2
++	ret
++
++; hardcode table became necessary since calling regular WildMonEncounterSlotChances in probabilities.asm wouldn't start the battle
++HardcodedFishEncounterSlotChances:
++	db 51, 0
++	db 103, 2
++	db 129, 4
++	db 155, 6
++	db 181, 8
++	db 207, 10
++	db 220, 12
++	db 233, 14
++	db 244, 16
++	db 255, 18
+```
+
+Here's where my inexperience shows. I could not get the actual WildMonEncounterSlotChances in `probabilities.asm` to work in this routine. From my understanding, the data came through one byte off or was shifted one byte off either here or in ItemUseSuperRod:. This would typically cause no encounter to follow "Oh, a bite!", instead it would just return to a normal game state without launching into battle. I have not been able to find the correct workaround, but hardcoding the encounter table (and this allows you to either match the one in `probabilities.asm` or set your own rates unique to fishing) into the routine seems to work just fine. 
+
+
+***
+
+### Additional Considerations and Implications
+
+1. We have only overwritten the Super Rod code. This means the Old Rod and Good Rod can still use their original routines, the routines from [Lotsob's Tutorial](https://github.com/pret/pokered/wiki/Improving-Fishing-Rod-Encounters), or simply be removed from the game entirely. 
+
+2. You'll need to consider what you want from a gameplay perspective. Personally, I removed the Old and Good Rods entirely and then renamed the Super Rod just "Fishing Rod" and made it available earlier in the game. If you do the same, the scripts and text for each of the fishing guru's need to be updated. I prefer this method to reduce redundant items, save bag space, shrink `item_effects.asm`, delete `good_rod.asm` and `super_rod.asm` and create operational symmetry with other encounters. All that said, I'm not sure if I've saved any space or not since each of the map files has grown. 
+
+
+
