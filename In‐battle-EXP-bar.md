@@ -381,7 +381,11 @@ SECTION "Diploma", ROMX
 
 **ram/wram.asm**
 ```diff
-wBoxDataEnd::
+wPlayerMonMinimized:: db
+
+-ds 13
++ds 2
+
 
 +wEXPBarPixelLength::  ds 1
 +wEXPBarBaseEXP::      ds 3
