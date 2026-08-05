@@ -394,5 +394,4 @@ wPlayerMonMinimized:: db
 +wEXPBarKeepFullFlag:: ds 1
 +
 
-SECTION "Stack", WRAM0
 ```
