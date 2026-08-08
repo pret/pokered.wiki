@@ -157,7 +157,7 @@ Here's all we have so far:
 - [Use different starter rosters for each version](https://github.com/pret/pokered/wiki/Use-different-starter-rosters-for-each-version)
 - [Modify the enemy party loading system to allow nicknames, custom movesets, custom DVs and stat exp per mon (similar to Polished Crystal's system)](https://github.com/pret/pokered/wiki/Modify-the-enemy-party-loading-system-to-allow-nicknames,-custom-movesets,-custom-DVs-and-stat-exp-per-mon-(similar-to-Polished-Crystal's-system))
 - [Make the Pokédex Remember Your Position](https://github.com/pret/pokered/wiki/Make-the-Pokedex-Remember-Your-Position)
-
+- [Trim the SGB tilemap (claiming back nearly 1kB of space)](https://github.com/pret/pokered/wiki/Trim-the-SGB-tilemap-(claiming-back-nearly-1kB-of-space))
 
 ## To do
 Feel free to contribute one of these!
