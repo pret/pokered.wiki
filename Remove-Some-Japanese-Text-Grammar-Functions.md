@@ -82,7 +82,7 @@ UsedMoveText:
 -	ld hl, UsedMove2Text
 -	ret c
 -	ld hl, UsedMove1Text
-+	ld hl, UsedMoveText
++	ld hl, MonUsedMoveText
 	ret
 
 -UsedMove1Text:
@@ -92,7 +92,7 @@ UsedMoveText:
 -
 -UsedMove2Text:
 -	text_far _UsedMove2Text
-+UsedMoveText:
++MonUsedMoveText:
 +	text_far _UsedMoveText
 	text_asm
 	; fall through
