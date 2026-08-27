@@ -3,8 +3,9 @@ The SGB tilemap is a large 32 * 32 area of 16-bit tile data. That's a whole 2kB 
 ## Contents
 
 1. [Edit SGB copy functions](#1-edit-sgb-copy-functions)
-2. [Trim the SGB tilemap](#2-trim-the-sgb-tilemap)
-3. [(Optional) Trim the border palettes](#3-optional-trim-the-border-palettes)
+2. [Add a tilemap trimming tool](#2-add-a-tilemap-trimming-tool)
+3. [Trim the SGB tilemap](#3-trim-the-sgb-tilemap)
+4. [(Optional) Trim the border palettes](#4-optional-trim-the-border-palettes)
 
 ## 1. Edit SGB copy functions
 First edit [engine/gfx/palettes.asm](../blob/master/engine/gfx/palettes.asm). We want to add a new check for loading the SGB tilemap to VRAM, besides the existing ones (plain copy, and border Gfx copy).
@@ -98,7 +99,128 @@ ClearBytes::
 	jr nz, .loop
 	ret
 ```
-## 2. Trim the SGB tilemap
+## 2. Add a tilemap trimming tool
+Now we'll automate the cropping of the GB screen area within the tilemap file. Create a new file named `trim_sgb_tilemap.c` in [tools/](../blob/master/tools), and paste the following lines.
+```c
+#define PROGRAM_NAME "trim_sgb_tilemap"
+#define USAGE_OPTS "[-h|--help] [-r|--revert] infile.tilemap outfile.tilemap"
+
+#include "common.h"
+
+void parse_args(int argc, char *argv[], bool *revert) {
+    struct option long_options[] = {
+        {"revert", no_argument, 0, 'r'},
+        {"help", no_argument, 0, 'h'},
+        {0}
+    };
+    for (int opt; (opt = getopt_long(argc, argv, "rh", long_options)) != -1;) {
+        switch (opt) {
+            case 'r':
+                *revert = true;
+                break;
+            case 'h':
+                usage_exit(0);
+                break;
+            default:
+                usage_exit(1);
+        }
+    }
+}
+
+uint8_t output[0x700];
+int frame_start = (5 * 32 + 6) * 2;
+
+void trim_tilemap(const uint8_t *data, long filesize) {
+    int pos = 0;
+    int frame_end = (22 * 32 + 26) * 2;
+
+    for (int i = 0; i < frame_start; i++) {
+        output[pos++] = data[i];
+    }
+
+    for (int row = 0; row < 17; row++) {
+        for (int  i = 0; i < 12 * 2; i++) {
+            output[pos++] = data[frame_start + 20 * 2 + row * 32 * 2 + i];
+        }
+    }
+
+    for (int i = frame_end; i < filesize; i++) {
+        output[pos++] = data[i];
+    }
+}
+
+void expand_tilemap(const uint8_t *data, long filesize) {
+    int pos = 0;
+    int frame_end = frame_start + 18 * 12 * 2;
+
+    for (int i = 0; i < frame_start; i++) {
+        output[pos++] = data[i];
+    }
+
+    for (int row = 0; row < 18; row++) {
+        for (int i = 0; i < 20 * 2; i++) {
+            output[pos++] = 0;
+        }
+        for (int  i = 0; i < 12 * 2; i++) {
+            output[pos++] = data[frame_start + row * 12 * 2 + i];
+        }
+    }
+
+    for (int i = frame_end; i < filesize; i++) {
+        output[pos++] = data[i];
+    }
+}
+
+int main(int argc, char *argv[]) {
+    bool revert = false;
+    parse_args(argc, argv, &revert);
+
+    argc -= optind;
+    argv += optind;
+    if (argc < 1) {
+        usage_exit(1);
+    }
+
+    int in_size  = revert ? 0x430 : 0x700;
+
+    long filesize;
+    uint8_t *data = read_u8(argv[0], &filesize);
+    if (filesize != in_size) {
+        error_exit("Input SGB tilemap has wrong size.");
+    }
+
+    if (revert) {
+        expand_tilemap(data, filesize);
+    } else {
+        trim_tilemap(data, filesize);
+    }
+    write_u8(argv[1], output, revert ? 0x700 : 0x430);
+
+    free(data);
+    return 0;
+}
+```
+Edit [tools/Makefile](../blob/master/tools/Makefile) to add this file to build:
+```diff
+tools := \
+	gfx \
+	make_patch \
+	pkmncompress \
++	trim_sgb_tilemap \
+	scan_includes
+```
+Add a line to [tools/.gitignore](../blob/master/tools/.gitignore).
+```diff
+gfx
+make_patch
+pkmncompress
++ trim_sgb_tilemap 
+scan_includes
+```
+
+The tool has a `--reverse` option that can be used to restore a full 32 * 32 tilemap from a cropped one, if needed.
+
+## 3. Trim the SGB tilemap
 Edit [data/sgb/sgb_border.asm](../blob/master/data/sgb/sgb_border.asm):
 ```Diff
 BorderPalettes:
@@ -113,7 +235,7 @@ ENDC
 
 -	ds $100
 ```
-Finally, edit [Makefile](../blob/master/Makefile) to add the same rule as in pokegold:
+Finally, edit [Makefile](../blob/master/Makefile):
 ```Diff
 clean: tidy
 	find gfx \
@@ -125,18 +247,19 @@ clean: tidy
 	     -delete
 ```
 ```Diff
-gfx/trade/game_boy.2bpp: tools/gfx += --remove-duplicates
+%.pic: %.2bpp
+	tools/pkmncompress $< $@
 
-+ gfx/sgb/blue_border.sgb.tilemap: gfx/sgb/blue_border.tilemap ; tr < $< -d '\000' > $@
-+ gfx/sgb/red_border.sgb.tilemap: gfx/sgb/red_border.tilemap ; tr < $< -d '\000' > $@
++ %.sgb.tilemap: %.tilemap
++	tools/trim_sgb_tilemap $< $@
 
 
-### Catch-all graphics rules
+### File extensions that are never generated and should be manually created
 ```
 
 That's it, the net decrease is about 900 bytes.
 
-## 3. (Optional) Trim the border palettes
+## 4. (Optional) Trim the border palettes
 If you have kept the original borders (or if your own custom borders still use only 4 colors in each border palette), you can trim all the unused color slots, and pad with zeros during function call.
 Edit the previous `CopySGBTilemapPals` function:
 ```Diff
