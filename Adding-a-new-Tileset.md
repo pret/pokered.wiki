@@ -187,6 +187,11 @@ DungeonTilesets:
 +	db NAMEHERE
 	db -1 ; end
 ```
+Please note that this is separate from maps that allow the use of an Escape Rope/Dig, those are defined in the next section. The actual purpose of the DungeonTilesets list is a little more complex and I'll try to explain it below, but here is the main point to consider:
+
+**If you have added a new tileset and you are warping between two maps that both use that tileset, and you are having issues where you arrive at the wrong coordinates, you'll want to try adding that tileset to the DungeonTilesets list.**
+
+Explanation: There is some code in Engine/overworld/tilesets.asm that has to decide whether or not to recalculate the player's coordinates when switching maps. The reason this is necessary is that when you "connect" between two maps (like walking between Pallet Town and Route 1 - this is called a "connection") the player's coordinates have already been handled separately. To avoid accidentally overriding the player coordinates, the game skips the process if the maps you are walking between both share a tileset. Since most outdoor maps use the OVERWORLD tileset, this solves the problem. However, it introduces another one. Now, if you warp between two interior maps, for example two floors of the Silph Co., the player coordinates would not be recalculated when entering the new map. To solve this, Game Freak included the DungeonTilesets list. If the current map tileset is on the list, the game will ALWAYS recalculate the players coordinates.
 
 ## Making the Escape Rope usable
 If you want to escape with the Escape Rope, you need to do a similar thing in `data/tilesets/escape_rope_tilesets.asm`.
