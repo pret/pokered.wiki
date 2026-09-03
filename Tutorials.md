@@ -104,6 +104,7 @@ Here's all we have so far:
 - [Evolution Moves](https://github.com/pret/pokered/wiki/Evolution-Moves)
 - [Longer Move Names (13 or 14 characters)](https://github.com/pret/pokered/wiki/Longer-Move-Names-(13-or-14-characters))
 - [Use Cut, Surf, and Strength from the Overworld](https://github.com/pret/pokered/wiki/Use-Cut,-Surf,-and-Strength-From-the-Overworld)
+- [Shiny Pokemon (and How to Update Pokemon Palettes)](https://github.com/pret/pokered/wiki/Shiny-Pokemon-(and-How-to-Update-Pokemon-Palettes))
 
 ## Removing features
 - [Remove Artificial Save Delay](https://github.com/pret/pokered/wiki/Remove-Artificial-Save-Delay)
@@ -170,5 +171,4 @@ Feel free to contribute one of these!
 - Make inventory larger
 - Make PC storage larger (both items & Pokémon)
 - Gendered Pokémon
-- Shiny Pokémon
 - Named trainers
