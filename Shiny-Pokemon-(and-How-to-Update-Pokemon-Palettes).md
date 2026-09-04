@@ -1,18 +1,3 @@
-# Shiny Pokemon (and How to Update Pokemon Palettes)
-***
-
-### LAST UPDATED 9/3/2026: fully-functional (but rudimentary) shiny system is active... see to-do list for updates yet to come!
-
-**CREATOR NOTE:** This tutorial is quite long. If you're seeing this message, I haven't completed it quite yet! I have a full working version of this in my own ROMhack, so I know what I need to write... it just takes a while to get _everything_ written out. Just be patient, I'll have it all together in time.
-
-To-Do:
-* Adding shiny star graphics
-* Adding said graphics to status screens
-* Adding said graphics to battle HUD
-* Adding a special notification when encountering wild shinies
-***
-
-
 Greetings! With this tutorial, you'll be able to introduce shiny Pokemon into your own Gen 1 ROMhack. I've opted to go with the Gen2 method of using DVs to determine shininess. There's a LOT of stuff to do with adding addresses, writing new routines, and adjusting existing routines, so let's get right into it.
 
 **Note:** This change will only be noticeable if playing on SBG (Super GameBoy) or emulating using a SGB core. If you don't (or can't) use a SGB (core), I'm afraid there's not much point in going any further.
@@ -22,7 +7,7 @@ Greetings! With this tutorial, you'll be able to introduce shiny Pokemon into yo
 We'll be adding 4 new named addresses to `ram\wram.asm` to hold data that the game will use to determine shininess in various sprite-viewing scenarios. The addresses are as follows:
 * `wShinyMon`: used to determine whether to load a normal or shiny Mon sprite
 * `wShinyBattleMon`: used exclusively to determine whether to draw "shiny stars" on the player Mon's battle HUD
-* `wTradeOccuring`: used to display shiny sprites during in-game trades (and also when viewing the Hall of Fame using the PC)
+* `wTradeOccurring`: used to display shiny sprites during in-game trades (and also when viewing the Hall of Fame using the PC)
 * `wPlayerTradedMonDVs`: used exclusviely to hold the DVs of player's outgoing traded Mon
 
 Where you insert the addresses is largely unimportant, save for one important caveat:
@@ -535,3 +520,281 @@ Stay in the same file and move down to `Trade_ShowEnemyMon:`
 ...
 ```
 With all that out of the way, we now have a rudimentary system that allows for shiny Pokemon sprites. You can stop here if you really want... or you can read on to see how we can add some visual polish to wild encounters, status screens, and the battle HUD.
+## Play Jingle and Display Different Text When Meeting Shiny Wild Pokemon
+With this bit, wild shiny encounters will cause the "Level-Up" jingle to play while displaying a text box saying, "What's this?" Go to `engine\battle\common_text.asm` and insert this:
+```diff
+PrintBeginningBattleText:
+	ld a, [wIsInBattle]
+	dec a
+	jr nz, .trainerBattle
+	ld a, [wCurMap]
+	cp POKEMON_TOWER_3F
+	jr c, .notPokemonTower
+	cp POKEMON_TOWER_7F + 1
+	jr c, .pokemonTower
+.notPokemonTower
++	ld a, [wShinyMon]
++	and a
++	jr z, .standardBattleIntro
++	callfar DrawAllPokeballs
++	ld hl, WhatsThisText
++	call PrintText
++	ld a, SFX_LEVEL_UP
++	call PlaySound
++	call WaitForSoundToFinish
++	ld c, 20
++	call DelayFrames
++.standardBattleIntro
+	ld a, [wEnemyMonSpecies2]
+	call PlayCry
+	ld hl, WildMonAppearedText
+	ld a, [wMoveMissed]
+	and a
+	jr z, .notFishing
+	ld hl, HookedMonAttackedText
+.notFishing
+	jr .wildBattle
+.trainerBattle
+	call .playSFX
+	ld c, 20
+	call DelayFrames
+	ld hl, TrainerWantsToFightText
+.wildBattle
+-	push hl
+-	callfar DrawAllPokeballs
+-	pop hl
+	call PrintText
+	jr .done
+...
+```
+I opted to move the instruction `callfar DrawAllPokeballs` to be earlier. It makes virtually no difference for standard wild encounters, but it will cause the PokeBall graphic to display during the shiny battle intro (as opposed to leaving what was IMO an awkward empty space).
+
+Anyway, move on down in the same file and insert:
+```diff
+...
+.done
+	ret
+
++WhatsThisText:
++	text_far _WhatsThisText
++	text_end
+
+WildMonAppearedText:
+	text_far _WildMonAppearedText
+	text_end
+...
+```
+Then go to `data\text\text_2.asm` and define the text:
+```diff
+...
+_GrewLevelText::
+	text_ram wNameBuffer
+	text " grew"
+	line "to level @"
+	text_decimal wCurEnemyLevel, 1, 3
+	text "!@"
+	text_end
+
++_WhatsThisText::
++	text "What's this?"
++	done
++
+<img width="128" height="64" alt="font" src="https://github.com/user-attachments/assets/9d48e778-cd12-48f3-8c84-c708835daf09" />
+
+_WildMonAppearedText::
+	text "Wild @"
+	text_ram wEnemyMonNick
+	text_start
+	line "appeared!"
+	prompt
+...
+```
+That completes the special battle intro when encountering a wild shiny Pokemon. I opted NOT to create a similar special sequence when shinies are in trainer battles... it just ends up making battles feel sluggish having to wait for a flashy sequence every time a shiny comes out. To preserve that special, distinctive feeling, we'll make a small shiny star symbol (similar to the Gen2 graphic) for the status screen and battle HUD.
+
+Now to alter some game graphics...
+## Create a Shiny Star HUD Graphic, Replacing Unused Japanese Characters
+Go to `gfx\font\font.png`. Open it using any image-editing program that'll let you work at the pixel-level... even something as simple as MS Paint will do. The image looks like this:
+
+<img width="512" height="256" alt="font" src="https://github.com/user-attachments/assets/eefa936c-5ae6-46d1-af34-0df2f8108875" />
+
+We're going to take the three unused Japanese characters and convert them into two different variants of the shiny star symbol. One variant will take up two tiles and will be used on the status screen, while the other variant will take only one tile and will be used on the battle HUD.
+
+Each star you draw will be composed of two intersecting lines, each 3 pixels in length. Distribute them across the tiles as seen in the following image:
+
+<img width="512" height="256" alt="font2 " src="https://github.com/user-attachments/assets/7e8e307b-136e-4ff6-a503-f1d8f86fa7e8" />
+
+**NOTE:** This probably goes without saying, but DO NOT include the red lines in your own edit. I only put them there to illustrate the tile borders. `rgb.asm` will have a conniption if you try to include actual colors in any sort of graphic like this one.
+
+Having said that, go to `constants\charmap.asm` and assign "names" to those star tiles. You'll replace the entries for the Japanese characters you drew over:
+```diff
+...
+	charmap "!",         $e7
+	charmap ".",         $e8
+
+-	charmap "ァ",        $e9 ; katakana small a, unused
+-	charmap "ゥ",        $ea ; katakana small u, unused
+-	charmap "ェ",        $eb ; katakana small e, unused
++	charmap "<*>",       $e9 ; shiny star, 1 on left tile
++	charmap "<**>",      $ea ; shiny stars, 2 on right tile
++	charmap "<***>",     $eb ; shiny stars, 3 on single tile
+
+	charmap "▷",         $ec
+	charmap "▶",         $ed
+...
+```
+Don't neglect the "<>" symbols around the asterisks.
+
+Once this is all in place, you'll apply these new graphics to their intended locations.
+## Adding Shiny Stars to Status Screens
+Go to `engine\pokemon\status_screen.asm`. Find the lengthy `StatusScreen:` routine and locate the `.StatusWritten` section, where you'll insert the following:
+```diff
+...
+	predef IndexToPokedex
+	hlcoord 3, 7
+	ld de, wPokedexNum
+	lb bc, LEADING_ZEROES | 1, 3
+	call PrintNumber ; Pokémon no.
++; check whether to print stars for shiny Mon
++	ld a, [wShinyMon]
++	and a
++	jr z, .PrintType
++	hlcoord 6, 7
++	ld de, ShinyStarsText
++	call PlaceString
++.PrintType
+	hlcoord 11, 10
+	predef PrintMonType
+...
+```
+Now define `ShinyStarsText:` just a bit further down in the same file:
+```diff
+...
+OKText:
+	db "OK@"
+
++ShinyStarsText:
++	db "<*><**>@"
++
+; Draws a line starting from hl high b and wide c
+DrawLineBox:
+...
+```
+This will cause stars to display next to the shiny Pokemon's Dex number on any status screen, whether the screen is accessed from the START menu, the PC, or during battle.
+## Adding Shiny Stars to the Battle HUD
+Go to `engine\battle\core.asm`. We'll start by adding stars to the enemy HUD. Find `DrawEnemyHUDAndHPBar:` and simply insert the following:
+```diff
+...
+	call ClearScreenArea
+	callfar PlaceEnemyHUDTiles
++	ld a, [wShinyMon]
++	and a
++	jr z, .getEnemyMonName
++	hlcoord 8, 1
++	ld de, ShinyStarsBattleText
++	call PlaceString
++.getEnemyMonName
+	ld de, wEnemyMonNick
+	hlcoord 1, 0
+	call CenterMonName
+...
+```
+Now we need to draw stars on our own shiny Pokemon's battle HUD. In the same file, go to 'DrawPlayerHUDAndHPBar:` and make a similar insertion to the previous one:
+```diff
+...
+	call CenterMonName
+	call PlaceString
++; check to see if we need to print shiny stars on the player HUD
++	ld a, [wShinyBattleMon]
++	and a
++	jr z, .getBattleMonData
++	hlcoord 18, 8
++	ld de, ShinyStarsBattleText
++	call PlaceString
++.getBattleMonData
+	ld hl, wBattleMonSpecies
+...
+```
+But wait! We need to make a change to the order in which HUD elements are loaded for the player's side; as things stand, the appearance/disappearance of the player HUD shiny stars will be delayed (in many cases significantly) when Pokemon are swapped in and out of battle. To solve this, find the `SendOutMon:` routine and move the `SET_PAL_BATTLE` instruction:
+```diff
+SendOutMon:
+	callfar PrintSendOutMonMessage
+	ld hl, wEnemyMonHP
+	ld a, [hli]
+	or [hl] ; is enemy mon HP zero?
+	jp z, .skipDrawingEnemyHUDAndHPBar ; if HP is zero, skip drawing the HUD and HP bar
+	call DrawEnemyHUDAndHPBar
+.skipDrawingEnemyHUDAndHPBar
++	ld b, SET_PAL_BATTLE
++	call RunPaletteCommand
+	call DrawPlayerHUDAndHPBar
+	predef LoadMonBackPic
+	xor a
+	ldh [hStartTileID], a
+	ld hl, wBattleAndStartSavedMenuItem
+	ld [hli], a
+	ld [hl], a
+	ld [wBoostExpByExpAll], a
+	ld [wDamageMultipliers], a
+	ld [wPlayerMoveNum], a
+	ld hl, wPlayerUsedMove
+	ld [hli], a
+	ld [hl], a
+	ld hl, wPlayerStatsToDouble
+	ld [hli], a
+	ld [hli], a
+	ld [hli], a
+	ld [hli], a
+	ld [hl], a
+	ld [wPlayerDisabledMove], a
+	ld [wPlayerDisabledMoveNumber], a
+	ld [wPlayerMonMinimized], a
+-	ld b, SET_PAL_BATTLE
+-	call RunPaletteCommand
+	ld hl, wEnemyBattleStatus1
+	res USING_TRAPPING_MOVE, [hl]
+...
+```
+Moving `SET_PAL_BATTLE` forces the game to update the value in `wShinyBattleMon` so the player's battle HUD shiny stars will in turn update in a timely manner. This comes with the VERY negligible side effect of delaying the update of the player battle HUD as a whole when a Pokemon is sent out. The delay is literally only a few frames, but it's JUST enough to be noticeable if playing at regular speed (and if you've been playing this game for nearly 30 years and are accustomed to the EXACT timing of HUD updates...).
+
+We're pretty much done... finally. All that's left is to enable shiny-sprite-toggling in the Pokedex, and we'll be finished!
+## Toggling Shiny Sprites in the Pokedex Using the SELECT Button
+Open `engine\menus\pokedex.asm`. Find `ShowPokedexDataInternal:` and add this to the beginning of the routine:
+```diff
+; function to display pokedex data from inside the pokedex
+ShowPokedexDataInternal:
++	xor a
++	ld [wShinyMon], a ; ensure the Pokedex shows standard palettes by default
+	ld hl, wStatusFlags2
+	set BIT_NO_AUDIO_FADE_OUT, [hl]
+...
+```
+Now, in the same routine, scroll way down to `.waitForButtonPress`:
+```diff
+...
+.waitForButtonPress
+	call JoypadLowSensitivity
++	ldh a, [hJoyPressed]
++	bit B_PAD_SELECT, a
++	jr z, .checkIfAOrBPressed
++; SELECT was pressed
++	ld a, [wShinyMon]
++	and a					; are shiny palettes already active?
++	jr nz, .resetDexPalette	; if so, jump to reset standard palettes
++	inc a					; 'a' now equals 1 (the shiny palette value)
++	jr .swapDexPalette
++.resetDexPalette
++	xor a					; 'a' now equals 0 (the standard palette value)
++.swapDexPalette
++	ld [wShinyMon], a		; load new value into wShinyMon
++	ld b, SET_PAL_POKEDEX
++	call RunPaletteCommand	; change on-screen Mon palette
++	jr .waitForButtonPress
++.checkIfAOrBPressed
+	ldh a, [hJoy5]
+	and PAD_A | PAD_B
+	jr z, .waitForButtonPress
+...
+```
+Now pressing the SELECT button will toggle shininess for the currently-viewed Pokemon. The only small hitch is that the toggle will only work after you've scrolled to the end of the Pokedex text, but that's a minor issue.
+
+And that's it! I think I've managed to cram in all the shiny-related stuff I have in my own ROMhack. Try it out for yourself!
