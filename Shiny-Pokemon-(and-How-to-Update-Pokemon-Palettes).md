@@ -614,7 +614,6 @@ _GrewLevelText::
 +	text "What's this?"
 +	done
 +
-
 _WildMonAppearedText::
 	text "Wild @"
 	text_ram wEnemyMonNick
@@ -770,6 +769,17 @@ SendOutMon:
 ```
 Moving `SET_PAL_BATTLE` forces the game to update the value in `wShinyBattleMon` earlier so the player's battle HUD shiny stars will in turn update in a timely manner. This comes with the VERY negligible side effect of delaying the update of the player battle HUD as a whole when a Pokemon is sent out. The delay is literally only a few frames, but it's JUST enough to be noticeable if playing at regular speed (and if you've been playing this game for nearly 30 years and are accustomed to the EXACT timing of HUD updates...).
 
+Now define `ShinyStarsBattleText`. Scroll down to the very end of the file and add this:
+```diff
+...
+	ldh a, [hLoadedROMBank]
+	ld b, a
+	jp CopyVideoData
+
++ShinyStarsBattleText:
++	db "<***>@"
++
+```
 We're pretty much done... finally. All that's left is to enable shiny-sprite-toggling in the Pokedex, and we'll be finished!
 ## OPTIONAL: Toggling Shiny Sprites in the Pokedex Using the SELECT Button
 Open `engine\menus\pokedex.asm`. Find `ShowPokedexDataInternal:` and add this to the beginning of the routine:
