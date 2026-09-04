@@ -1,5 +1,5 @@
 ***
-### Last edited 9/3/2026. Shinies are completely functional, I just need to include a tutorial for palette updating... though at this point, maybe that should just be its own separate thing X_X
+### Last edited 9/4/2026. Shinies are completely functional, I just need to include a tutorial for palette updating... though at this point, maybe that should just be its own separate thing X_X
 ***
 
 Greetings! With this tutorial, you'll be able to introduce shiny Pokemon into your own Gen 1 ROMhack. I've opted to go with the Gen2 method of using DVs to determine shininess. There's a LOT of stuff to do with adding addresses, writing new routines, and adjusting existing routines, so let's get right into it.
@@ -396,6 +396,19 @@ LeaguePCShowTeam:
 +	ld a, 3
 +	ld [wTradeOccurring], a ; this address is also used to force non-shiny HoF sprites 
 	call LeaguePCShowMon
+...
+```
+We now need to make sure that `[wTradeOccurring]` gets reset to zero, or else viewing the PC Hall of Fame causes shiny sprites to not be displayed specifically during evolution. Back up slightly (still in the same file) to the `.doneShowingTeams` section of the previous routine and add just one line:
+```diff
+...
+.doneShowingTeams
+	pop af
+	ldh [hTileAnimations], a
+	pop af
+	ld [wUpdateSpritesEnabled], a
++	ld [wTradeOccurring], a ; resets [wTradeOccurring] to zero
+	pop hl
+	res BIT_NO_TEXT_DELAY, [hl]
 ...
 ```
 And that's that. Do note that, for what it's worth, shiny Pokemon **CAN** display their alternate coloration when they're being INDUCTED into the Hall of Fame (just before the credits roll). We'll cover that now.
