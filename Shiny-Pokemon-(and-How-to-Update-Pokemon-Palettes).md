@@ -562,29 +562,9 @@ PrintBeginningBattleText:
 +.standardBattleIntro
 	ld a, [wEnemyMonSpecies2]
 	call PlayCry
-	ld hl, WildMonAppearedText
-	ld a, [wMoveMissed]
-	and a
-	jr z, .notFishing
-	ld hl, HookedMonAttackedText
-.notFishing
-	jr .wildBattle
-.trainerBattle
-	call .playSFX
-	ld c, 20
-	call DelayFrames
-	ld hl, TrainerWantsToFightText
-.wildBattle
--	push hl
--	callfar DrawAllPokeballs
--	pop hl
-	call PrintText
-	jr .done
 ...
 ```
-I opted to move the instruction `callfar DrawAllPokeballs` to be earlier. It makes virtually no difference for standard wild encounters, but it will cause the PokeBall graphic to display during the shiny battle intro (as opposed to leaving what was IMO an awkward empty space).
-
-Anyway, move on down in the same file and insert:
+Now, move on down in the same file and insert:
 ```diff
 ...
 .done
