@@ -1,8 +1,8 @@
-***
-### Last edited 9/4/2026. Shinies are completely functional, I just need to include a tutorial for palette updating... though at this point, maybe that should just be its own separate thing X_X
-***
 
-Greetings! With this tutorial, you'll be able to introduce shiny Pokemon into your own Gen 1 ROMhack. I've opted to go with the Gen2 method of using DVs to determine shininess. There's a LOT of stuff to do with adding addresses, writing new routines, and adjusting existing routines, so let's get right into it.
+<img width="1252" height="189" alt="Shiny Lineup" src="https://github.com/user-attachments/assets/4f39fe60-7627-41fe-8fe1-c80b5884a8e3" />
+
+
+Greetings! With this tutorial, you'll be able to introduce shiny Pokemon into your own Gen 1 ROMhack. I've opted to go with the Gen 2 method of using DVs to determine shininess. There's a LOT of stuff to do with adding addresses, writing new routines, and adjusting existing routines, so let's get right into it.
 
 **Note:** This change will only be noticeable if playing on SBG (Super GameBoy) or emulating using a SGB core. If you don't (or can't) use a SGB (core), I'm afraid there's not much point in going any further.
 
@@ -72,7 +72,7 @@ Address additions are done. Now for a routine to check shininess:
 Here I'll give two versions of a `CheckForShinyMon` routine. The first will use the Gen2 formula (giving the infamous "1 in 8,192" shiny odds), the second will allow you to tweak shiny odds to your liking. Regardless of the version you use, I recommend inserting the routine just ahead of `InitPartyMenuBlkPacket`.
 
 ### `CheckForShinyMon`, version 1:
-In Gen 2, a Mon is shiny only if its Defense, Speed, and Special DVs are all EXACTLY 10, with the Attack DV being 1 of 8 possible values. To implement this system, use the following routine:
+In Gen 2, a Pokemon is shiny only if its Defense, Speed, and Special DVs are all EXACTLY 10, with the Attack DV being 1 of 8 possible values. To implement this system, use the following routine:
 ```diff
 ...
 	add hl, de
@@ -259,7 +259,7 @@ Go to `data\pokemon\palettes.asm`. My suggestion is to highlight and copy the EN
 ```
 Now this part is up to you and your tastes... you'll need go through the `ShinyMonsterPalettes` list and assign a new palette to every Pokemon to tell the game what colors to give to the shiny versions of each Pokemon.
 
-**NOTE:** DO NOT adjust the `PAL_MEWMON` entry for Missingno. on the `ShinyMonsterPalettes:` list (or on the standard `MonsterPalettes:`, for that matter). Trainer sprites use the Missingno. slot to determine the color palette to load. If you mess with that specific entry, you'll get "shiny Trainers" if the game detects a shiny palette should be loaded. By leaving that value alone, the standard palette will always load for trainer sprites. Other entries using the `PAL_MEWMON` palette CAN be adjusted safely.
+**NOTE:** DO NOT adjust the `PAL_MEWMON` entry for Missingno. on the `ShinyMonsterPalettes:` list (or on the standard `MonsterPalettes:` list, for that matter). Trainer sprites use the Missingno. slot to determine the color palette to load. If you mess with that specific entry, you'll get "shiny Trainers" if the game detects a shiny palette should be loaded. By leaving that value alone, the standard palette will always load for trainer sprites. Other entries using the `PAL_MEWMON` palette CAN be adjusted safely.
 ## Edit the Various "SetPal" Commands
 Now to put the `wShinyMon` address to work. Return to `engine\gfx\palettes.asm` and make the following edits:
 
@@ -532,7 +532,11 @@ Stay in the same file and move down to `Trade_ShowEnemyMon:`
 	call Trade_Delay100
 ...
 ```
-It also bears mentioning that in-game traded Pokemon come with totally random DVs... so there's a small chance the NPC might send you a shiny Pokemon. Surprise!
+It also bears mentioning that in-game traded Pokemon come with totally random DVs... so there's a small chance the NPC might send you a shiny Pokemon. 
+
+<img width="639" height="575" alt="Shiny Traded Mon" src="https://github.com/user-attachments/assets/ab760b16-b134-48e1-84fc-9176bee26869" />
+
+Surprise!
 
 With all that out of the way, we now have a rudimentary system that allows for shiny Pokemon sprites. You can stop here if you really want... or you can read on to see how we can add some visual polish to wild encounters, status screens, and the battle HUD.
 ## Play Jingle and Display Different Text When Meeting Shiny Wild Pokemon
@@ -602,19 +606,23 @@ _WildMonAppearedText::
 	prompt
 ...
 ```
+The result:
+
+<img width="479" height="431" alt="Shiny Encounter" src="https://github.com/user-attachments/assets/e3a13640-eb92-44bd-a60e-0e8eda383b56" />
+
 That completes the special battle intro when encountering a wild shiny Pokemon. I opted NOT to create a similar special sequence when shinies are in trainer battles... it just ends up making battles feel sluggish having to wait for a flashy sequence every time a shiny comes out. To preserve that special, distinctive feeling, we'll make a small shiny star symbol (similar to the Gen 2 symbol) for the status screen and battle HUD.
 
 Now to alter some game graphics...
 ## Create a Shiny Star HUD Graphic, Replacing Unused Japanese Characters
 Go to `gfx\font\font.png`. Open it using any image-editing program that'll let you work at the pixel-level... even something as simple as MS Paint will do. The image looks like this:
 
-<img width="512" height="256" alt="font" src="https://github.com/user-attachments/assets/eefa936c-5ae6-46d1-af34-0df2f8108875" />
+<img width="767" height="384" alt="font" src="https://github.com/user-attachments/assets/9f0e8955-a1fc-4028-aff1-28f5cfed69e0" />
 
 We're going to take the three unused Japanese characters and convert them into two different variants of the shiny star symbol. One variant will take up two tiles and will be used on the status screen (where the two-tile format will allow it to center nicely), while the other variant will take only one tile and will be used on the battle HUD (the one-tile format is good here, since space is limited).
 
 Each star you draw will be composed of two intersecting lines, each 3 pixels in length. Distribute them across the tiles as seen in the following image:
 
-<img width="512" height="256" alt="font2 " src="https://github.com/user-attachments/assets/7e8e307b-136e-4ff6-a503-f1d8f86fa7e8" />
+<img width="768" height="384" alt="font2" src="https://github.com/user-attachments/assets/2b5e67f7-a9de-4cef-927e-da41c90be81d" />
 
 **NOTE:** This probably goes without saying, but DO NOT include the red lines in your own edit. I only put them there to illustrate the tile borders. `rgb.asm` will have a conniption if you try to include actual colors in any sort of graphic like this one.
 
@@ -672,7 +680,10 @@ OKText:
 DrawLineBox:
 ...
 ```
-This will cause stars to display next to the shiny Pokemon's Dex number on any status screen, whether the screen is accessed from the START menu, the PC, or during battle.
+This will cause stars to display next to the shiny Pokemon's Dex number on any status screen, whether the screen is accessed from the START menu, the PC, or during battle, as seen below:
+
+<img width="478" height="428" alt="ShinyStatusScreen" src="https://github.com/user-attachments/assets/2d40d263-d2b6-425f-900b-a140f9ef2f6c" />
+
 ## Adding Shiny Stars to the Battle HUD
 Go to `engine\battle\core.asm`. We'll start by adding stars to the enemy HUD. Find `DrawEnemyHUDAndHPBar:` and simply insert the following:
 ```diff
@@ -760,6 +771,10 @@ Now define `ShinyStarsBattleText`. Scroll down to the very end of the file and a
 +	db "<***>@"
 +
 ```
+The battle HUD will now look like this when shiny Pokemon are in battle:
+
+<img width="479" height="432" alt="Shiny Battle Screen" src="https://github.com/user-attachments/assets/02dcec3f-ad11-4d64-a9eb-da37733228ab" />
+
 We're pretty much done... finally. All that's left is to enable shiny-sprite-toggling in the Pokedex, and we'll be finished!
 ## OPTIONAL: Toggling Shiny Sprites in the Pokedex Using the SELECT Button
 Open `engine\menus\pokedex.asm`. Find `ShowPokedexDataInternal:` and add this to the beginning of the routine:
@@ -802,5 +817,3 @@ Now, in the same routine, scroll way down to `.waitForButtonPress`:
 Now pressing the SELECT button will toggle shininess for the currently-viewed Pokemon. The only small hitch is that the toggle will only work after you've scrolled to the end of the Pokedex text, but that's a minor issue.
 
 And that's it! I think I've managed to cram in all the shiny-related stuff I have in my own ROMhack. Try it out for yourself!
-
-### To-Do: end with a proper (if brief) tutorial on updating palettes...
