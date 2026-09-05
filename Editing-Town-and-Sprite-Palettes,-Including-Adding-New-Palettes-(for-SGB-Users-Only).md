@@ -46,6 +46,8 @@ This makes it slightly darker, as seen in Muk's sprite:
 <img width="809" height="363" alt="Muk Before After" src="https://github.com/user-attachments/assets/44d88ee7-e848-450a-972e-1e8c7328027f" />
 
 That's that for adjustments. Have fun messing with colors!
+
+**NOTE:** if you adjust `PAL_GRAYMON`, you'll end up messing with the palette for `CEMETERY` maps (i.e. Pokemon Tower and Agatha's Room). See the following section for how to prevent this.
 # Adding a New Palette
 This is as simple as adding to the list in `constants\palette_constants.asm`, then defining its RGB values in the corresponding slot in `data\sgb\sgb_palettes.asm`. I'll show how I added a new palette I called `PAL_GOLDMON`.
 
@@ -77,6 +79,35 @@ Now assign the palette to a Pokemon in `data\pokemon\palettes.asm`. Let's give i
 And here's what it looks like when picking your starter in Oak's Lab:
 
 <img width="638" height="574" alt="Gold Charmander" src="https://github.com/user-attachments/assets/5cd793a0-c6b2-4e77-96ae-21eef915bb05" />
+
+If you want to adjust `PAL_GRAYMON` without changing the `CEMETERY` maps, just add in a new constant called something like `PAL_TOWER` and assign the vanilla `PAL_GRAYMON` RGB values to it. Follow these instructions:
+
+Open `constants\palette_constants.asm` and insert your new constant (I put mine after the `PAL_CAVE` constant, near the end):
+```diff
+...
+	const PAL_CAVE       ; $26
++	const PAL_TOWER      ; $27
+	const PAL_GAMEFREAK  ; $28
+...
+```
+Open `data\sgb\sgb_palettes.asm`:
+```diff
+...
+	RGB 31,29,31, 21,14,09, 18,24,22, 03,02,02 ; PAL_CAVE
+	RGB 31,29,31, 26,21,22, 15,15,18, 03,02,02 ; PAL_TOWER, using the vanilla PAL_GRAYMON values
+	RGB 31,29,31, 31,28,14, 24,20,10, 03,02,02 ; PAL_GAMEFREAK
+...
+```
+Finally, open `engine\gfx\palettes.asm`, find the `SetPal_Overworld:` routine, and scroll down to `.PokemonTowerOrAgatha`:
+```diff
+...
+.PokemonTowerOrAgatha
+-	ld a, PAL_GRAYMON - 1
++	ld a, PAL_TOWER - 1
+	jr .town
+...
+```
+Now your `CEMETERY` maps will remain the same color while you adjust your Pokemon palettes.
 
 One final note: if you create a new overworld city/town map, you'll want to define a color palette for it, then list it in `constants\palette_constants.asm` and `data\sgb\sgb_palettes.asm` in the same slot (relative to the other cities/towns) as where you put it in `constants\map_constants.asm`.
 
