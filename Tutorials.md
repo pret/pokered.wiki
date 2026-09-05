@@ -55,6 +55,7 @@ Here's all we have so far:
 - [Wild encounters](https://github.com/pret/pokered/wiki/Edit-the-wild-encounters)
 - [Maps that require FLASH](https://github.com/pret/pokered/wiki/Maps-that-require-Flash)
 - [Trainer movesets](https://github.com/pret/pokered/wiki/Edit-the-trainer-movesets)
+- [Town and Sprite Palettes (SGB Users Only] (https://github.com/pret/pokered/wiki/Editing-Town-and-Sprite-Palettes,-Including-Adding-New-Palettes-(for-SGB-Users-Only))
 
 ## Battle engine changes
 - [Attack after waking up from sleep](https://github.com/pret/pokered/wiki/Attack-after-waking-up-from-sleep)
@@ -104,7 +105,7 @@ Here's all we have so far:
 - [Evolution Moves](https://github.com/pret/pokered/wiki/Evolution-Moves)
 - [Longer Move Names (13 or 14 characters)](https://github.com/pret/pokered/wiki/Longer-Move-Names-(13-or-14-characters))
 - [Use Cut, Surf, and Strength from the Overworld](https://github.com/pret/pokered/wiki/Use-Cut,-Surf,-and-Strength-From-the-Overworld)
-- [Shiny Pokemon (and How to Update Pokemon Palettes)](https://github.com/pret/pokered/wiki/Shiny-Pokemon-(and-How-to-Update-Pokemon-Palettes))
+- [Shiny Pokemon (SGB Users Only)](https://github.com/pret/pokered/wiki/Shiny-Pokemon-(SGB-Users-Only))
 
 ## Removing features
 - [Remove Artificial Save Delay](https://github.com/pret/pokered/wiki/Remove-Artificial-Save-Delay)
