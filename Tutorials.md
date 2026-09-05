@@ -55,7 +55,7 @@ Here's all we have so far:
 - [Wild encounters](https://github.com/pret/pokered/wiki/Edit-the-wild-encounters)
 - [Maps that require FLASH](https://github.com/pret/pokered/wiki/Maps-that-require-Flash)
 - [Trainer movesets](https://github.com/pret/pokered/wiki/Edit-the-trainer-movesets)
-- [Town and Sprite Palettes (SGB Users Only] (https://github.com/pret/pokered/wiki/Editing-Town-and-Sprite-Palettes,-Including-Adding-New-Palettes-(for-SGB-Users-Only))
+- [Town and Sprite Palettes (SGB Users Only)](https://github.com/pret/pokered/wiki/Editing-Town-and-Sprite-Palettes,-Including-Adding-New-Palettes-(for-SGB-Users-Only))
 
 ## Battle engine changes
 - [Attack after waking up from sleep](https://github.com/pret/pokered/wiki/Attack-after-waking-up-from-sleep)
