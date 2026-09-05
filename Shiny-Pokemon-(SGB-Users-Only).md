@@ -1,10 +1,9 @@
-
-<img width="1252" height="189" alt="Shiny Lineup" src="https://github.com/user-attachments/assets/4f39fe60-7627-41fe-8fe1-c80b5884a8e3" />
+<img width="1050" height="159" alt="Shiny Lineup" src="https://github.com/user-attachments/assets/8777fe2d-462a-4ce5-885f-d7e31dd1d15e" />
 
 
 Greetings! With this tutorial, you'll be able to introduce shiny Pokemon into your own Gen 1 ROMhack. I've opted to go with the Gen 2 method of using DVs to determine shininess. There's a LOT of stuff to do with adding addresses, writing new routines, and adjusting existing routines, so let's get right into it.
 
-**Note:** This change will only be noticeable if playing on SBG (Super GameBoy) or emulating using a SGB core. If you don't (or can't) use a SGB (core), I'm afraid there's not much point in going any further.
+**Note:** This change will only be noticeable if playing on SGB (Super GameBoy) or emulating using a SGB core. If you don't (or can't) use a SGB (core), I'm afraid there's not much point in going any further.
 
 ## Adding Named Addresses to `ram\wram.asm`
 
@@ -534,7 +533,7 @@ Stay in the same file and move down to `Trade_ShowEnemyMon:`
 ```
 It also bears mentioning that in-game traded Pokemon come with totally random DVs... so there's a small chance the NPC might send you a shiny Pokemon. 
 
-<img width="639" height="575" alt="Shiny Traded Mon" src="https://github.com/user-attachments/assets/ab760b16-b134-48e1-84fc-9176bee26869" />
+<img width="476" height="429" alt="Shiny Traded Mon" src="https://github.com/user-attachments/assets/8dd370d2-3ee5-4c98-ab8c-c8e7bcf597f0" />
 
 Surprise!
 
@@ -606,7 +605,7 @@ _WildMonAppearedText::
 	prompt
 ...
 ```
-The result:
+This is what you'll see before the standard "Wild [Pokemon] appeared!" text:
 
 <img width="479" height="431" alt="Shiny Encounter" src="https://github.com/user-attachments/assets/e3a13640-eb92-44bd-a60e-0e8eda383b56" />
 
