@@ -5,7 +5,7 @@ Greetings! With this tutorial, you'll be able to introduce shiny Pokemon into yo
 
 **Note:** This change will only be noticeable if playing on SGB (Super GameBoy) or emulating using a SGB core. If you don't (or can't) use a SGB (core), I'm afraid there's not much point in going any further.
 
-## Adding Named Addresses to `ram\wram.asm`
+# Adding Named Addresses
 
 We'll be adding 4 new named addresses to `ram\wram.asm` to hold data that the game will use to determine shininess in various sprite-viewing scenarios. The addresses are as follows:
 * `wShinyMon`: used to determine whether to load a normal or shiny Mon sprite
@@ -25,12 +25,13 @@ wCompletedInGameTradeFlags:: dw
 -
 -	ds 2
 -
-+; usually 0, used to display shiny sprites during in-game trades
++; usually 0, altered during in-game trades and while viewing PC Hall of Fame
 +; set to 1 before displaying outgoing player Mon's sprite
 +; set to 2 before displaying incoming NPC Mon's sprite
-+; reset to 0 after displaying incoming NPC Mon's sprite
++; set to 3 while viewing Hall of Fame through the League PC
++; reset to 0 after displaying incoming NPC Mon's sprite or exiting HoF
 +wTradeOccurring:: db 
-+wPlayerTradedMonDVs::db ; holds the DVs of player's outgoing traded Mon
++wPlayerTradedMonDVs::db ; holds the Attack and Defense DVs of player's outgoing traded Mon
 +	ds 1 ; don't remove, holds Speed and Special DVs for traded Mon
 wWarpedFromWhichWarp:: db
 wWarpedFromWhichMap:: db
@@ -67,8 +68,8 @@ wTownVisitedFlag:: flag_array NUM_CITY_MAPS
 ```
 Address additions are done. Now for a routine to check shininess:
 
-## Go to `engine\gfx\palettes.asm` and Add a `CheckForShinyMon` Routine (Two Options)
-Here I'll give two versions of a `CheckForShinyMon` routine. The first will use the Gen2 formula (giving the infamous "1 in 8,192" shiny odds), the second will allow you to tweak shiny odds to your liking. Regardless of the version you use, I recommend inserting the routine just ahead of `InitPartyMenuBlkPacket`.
+# Add a `CheckForShinyMon` Routine (Two Options)
+Go to `engine\gfx\palettes.asm`. Here I'll give two versions of a `CheckForShinyMon` routine. The first will use the Gen 2 formula (giving the infamous "1 in 8,192" shiny odds), the second will allow you to tweak shiny odds to your liking. Regardless of the version you use, I recommend inserting the routine just ahead of `InitPartyMenuBlkPacket`.
 
 ### `CheckForShinyMon`, version 1:
 In Gen 2, a Pokemon is shiny only if its Defense, Speed, and Special DVs are all EXACTLY 10, with the Attack DV being 1 of 8 possible values. To implement this system, use the following routine:
@@ -209,9 +210,9 @@ InitPartyMenuBlkPacket:
 ```
 Of course, you can edit the `ShinyDVValues` list to your liking. Change the acceptable values, remove values from the list to reduce shiny odds, add values to the list to increase shiny odds... it's all up to you.
 
-Whichever routine you choose to implement, we now have a way to alter our new `wShinyMon` address. Before putting that address to work, however, consider the following:
+Whichever routine you choose to implement, you now have a way to alter your new `wShinyMon` address. Before putting that address to work, however, consider the following:
 ## OPTIONAL: Edit the Debug Party to Have Shiny DVs
-This is helpful to check how your shiny Pokemon will look when in battle and while viewing the status screen. It's simple enough to implement... go to `engine\debug\debug_party.asm` and insert the following:
+If you frequently use the debug version of the game, this is helpful to check how your shiny Pokemon will look when in battle and while viewing the status screen. It's simple enough to implement... go to `engine\debug\debug_party.asm` and insert the following:
 ```diff
 ...
 	; Pikachu gets Surf.
@@ -234,7 +235,7 @@ This is helpful to check how your shiny Pokemon will look when in battle and whi
 	ld de, DebugNewGameItemsList
 ...
 ```
-If you want more team members to be shiny, you can Copy+Paste that and substitute `wPartyMon[X]DVs` in place of `wPartyMon1DVs`, with [X] being the team slot you want to change to a shiny.
+If you want more team members to be shiny, you can Copy+Paste additional instances of the above additioin and substitute `wPartyMon[X]DVs` in place of `wPartyMon1DVs`, with [X] being the team slot you want to change to a shiny.
 
 ## OPTIONAL: Make Shinies Easier to Find, for Testing Purposes
 Additionally, if you want trainers to have shiny Pokemon, simply add the values `$8` and `$9` to your `ShinyDVValues` list (assuming you haven't modified the fixed trainer DVs, or course). All trainer Pokemon have fixed DVs of `$9888` in the vanilla game.
@@ -242,8 +243,8 @@ Additionally, if you want trainers to have shiny Pokemon, simply add the values 
 If you want shiny wild Mons, my only suggestion is to add tons of different values to your `ShinyDVValues` list to greatly increase the chances of finding a shiny.
 
 When you're satisfied with your testing, don't forget to edit `ShinyDVValues` to only contain your intended values!
-## Assign Shiny Palettes
-Go to `data\pokemon\palettes.asm`. My suggestion is to highlight and copy the ENTIRE `MonsterPalettes` list, then Paste it at the end so you have TWO identical instances of the list. Next, change the name of the second list to `ShinyMonsterPalettes`, as seen below:
+# Assign Shiny Palettes
+Go to `data\pokemon\palettes.asm`. My suggestion is to highlight and copy the ENTIRE `MonsterPalettes:` list, then Paste it at the end so you have TWO identical instances of the list. Next, change the name of the second list to `ShinyMonsterPalettes:`, as seen below:
 ```diff
 ...
 	db PAL_MEWMON    ; MEWTWO
@@ -258,8 +259,8 @@ Go to `data\pokemon\palettes.asm`. My suggestion is to highlight and copy the EN
 ```
 Now this part is up to you and your tastes... you'll need go through the `ShinyMonsterPalettes` list and assign a new palette to every Pokemon to tell the game what colors to give to the shiny versions of each Pokemon.
 
-**NOTE:** DO NOT adjust the `PAL_MEWMON` entry for Missingno. on the `ShinyMonsterPalettes:` list (or on the standard `MonsterPalettes:` list, for that matter). Trainer sprites use the Missingno. slot to determine the color palette to load. If you mess with that specific entry, you'll get "shiny Trainers" if the game detects a shiny palette should be loaded. By leaving that value alone, the standard palette will always load for trainer sprites. Other entries using the `PAL_MEWMON` palette CAN be adjusted safely.
-## Edit the Various "SetPal" Commands
+**NOTE:** DO NOT adjust the `PAL_MEWMON` entry for Missingno. on the `ShinyMonsterPalettes:` list (or on the standard `MonsterPalettes:` list, for that matter). Trainer sprites use the Missingno. slot to determine the color palette to load. If you mess with that specific entry, you'll change the palette of Trainer sprites if the game detects a shiny palette should be loaded. By leaving that value alone, the standard palette will always load for trainer sprites. Other entries using the `PAL_MEWMON` palette CAN be adjusted safely.
+# Edit the Various "SetPal" Commands
 Now to put the `wShinyMon` address to work. Return to `engine\gfx\palettes.asm` and make the following edits:
 
 Find `SetPal_Battle:`
@@ -337,23 +338,26 @@ SetPal_PokemonWholeScreen:
 	ld a, PAL_BLACK
 	jr nz, .next
 	ld a, [wWholeScreenPaletteMonSpecies]
-+	push af ; stores [wWholeScreenPaletteMonSpecies]
-+	ld a, [wTradeOccurring] ; checks if in-game trade is occurring or if viewing Hall of Fame
-+	and a
-+	jr z, .getMonTeamslot 			; jump if not in a trade or not viewing Hall of Fame
++	push af 					; stores [wWholeScreenPaletteMonSpecies]
++	ld a, [wTradeOccurring] 	; begin checking if in-game trade is occurring or if viewing Hall of Fame
++	and a						; does 'a' = 0?
++	jr z, .getPartyMonTeamslot	; jump if 'a' = 0, i.e. not in a trade nor viewing Hall of Fame
 +	cp 1
 +	jr z, .getOutgoingPlayerMonDVs	; jump if loading player's outgoing traded Mon's sprite
 +	cp 2
-+	ld a, 5 						; teamslot 6, the destination of the incoming traded Mon
-+	jr z, .getMonDVs				; jump if loading NPC's incoming traded Mon's sprite
-+	xor a							; if we make it here, we're viewing the HoF... set 'a' to 0
-+	ld [wShinyMon], a				; force Mon sprites to be standard palette
-+	jr .getPalette					; skips the usual shiny check
++	jr z, .getIncomingNPCMonTeamslot	; jump if loading NPC's incoming traded Mon's sprite
++	xor a								; if we make it here, we're viewing the HoF... set 'a' to 0
++	ld [wShinyMon], a					; force Mon sprites to be standard palette
++	jr .getPalette						; skips the usual shiny check
 +.getOutgoingPlayerMonDVs
 +	ld hl, wPlayerTradedMonDVs
 +	jr .checkIfMonIsShiny
-+.getMonTeamslot
-+	ld a, [wWhichPokemon]
++.getIncomingNPCMonTeamslot
++	ld a, [wPartyCount]	; ensures DVs of final team Mon (aka incoming traded Mon) will be read
++	dec a				; accounts for offset between wPartyCount and wWhichPokemon
++	jr .getMonDVs
++.getPartyMonTeamslot
++	ld a, [wWhichPokemon]	; gets teamslot for DV checking
 +.getMonDVs
 +	ld hl, wPartyMon1DVs
 +	ld bc, wPartyMon2 - wPartyMon1
@@ -361,7 +365,7 @@ SetPal_PokemonWholeScreen:
 +.checkIfMonIsShiny
 +	call CheckForShinyMon
 +.getPalette
-+	pop af ; restores [wWholeScreenPaletteMonSpecies]
++	pop af 							; restores [wWholeScreenPaletteMonSpecies]
 	call DeterminePaletteIDOutOfBattle
 .next
 	ld [wPalPacket + 1], a
@@ -385,7 +389,7 @@ Find `DeterminePaletteID:` and move down to `.skipDexNumConversion`
 	ld a, [hl]
 	ret
 ```
-## Force Standard Palettes for Hall of Fame Pokemon When Viewed Through the PC
+# Force Standard Palettes for Hall of Fame Pokemon When Viewed Through the PC
 Unfortunately, due to data structure limitations I was unable to find a way to store shiny Mons in the HoF. Additionally, without the above check in `SetPal_PokemonWholeScreen` the shininess for the HoF sprites would actually be determined by the shininess of your party Pokemon. I figured that the best way to address this was to just force HoF Pokemon to have their normal palettes. To do this, open `engine\menus\league_pc.asm` and insert just two lines:
 ```diff
 LeaguePCShowTeam:
@@ -397,7 +401,7 @@ LeaguePCShowTeam:
 	call LeaguePCShowMon
 ...
 ```
-We now need to make sure that `[wTradeOccurring]` gets reset to zero, or else viewing the PC Hall of Fame causes shiny sprites to not be displayed specifically during evolution. Back up slightly (still in the same file) to the `.doneShowingTeams` section of the previous routine and add just one line:
+We now need to make sure that `[wTradeOccurring]` gets reset to zero, or else viewing the PC Hall of Fame prevents shiny sprites being displayed during evolution. Back up slightly (still in the same file) to the `.doneShowingTeams` section of the previous routine and add just one line:
 ```diff
 ...
 .doneShowingTeams
@@ -411,12 +415,12 @@ We now need to make sure that `[wTradeOccurring]` gets reset to zero, or else vi
 ...
 ```
 And that's that. Do note that, for what it's worth, shiny Pokemon **CAN** display their alternate coloration when they're being INDUCTED into the Hall of Fame (just before the credits roll). We'll cover that now.
-## Display Shiny Colors during HoF Ceremony
+# Display Shiny Colors during HoF Ceremony
 Go to `engine\movie\credits.asm` and insert two lines right at the beginning:
 ```diff
 HallOfFamePC:
 +	xor a
-+	ld [wWhichPokemon], a ; used to determine if any shiny Mons are entering HoF
++	ld [wWhichPokemon], a ; initializes to first teamslot to begin checking for shiny Mons
 	farcall AnimateHallOfFame
 	call ClearScreen
 ...
@@ -436,7 +440,7 @@ Next, go to `engine\movie\hall_of_fame.asm`, find `HoFShowMonOrPlayer:`, and go 
 ...
 ```
 Now your precious shinies will display all their off-color glory before the credits roll.
-## Display Shiny Colors during In-Game Trades
+# Display Shiny Colors during In-Game Trades
 Next we adjust how trading works. First go to `engine\events\in_game_trades.asm` and find `InGameTrade_DoTrade:`
 ```diff
 ...
@@ -495,7 +499,7 @@ Next we adjust how trading works. First go to `engine\events\in_game_trades.asm`
 	call InGameTrade_CopyDataToReceivedMon
 ...
 ```
-This will save your outgoing Mon's DVs, and it shifts the timing with which the game removes your traded Pokemon from your party and adds the NPC Pokemon in its stead. We want to be able to read the incoming Pokemon's DVs before its sprite is to be displayed, and the original order of events simply didn't allow for that. Honestly, it doesn't matter WHEN the party update occurs, so long as your original Pokemon is the party before the trade and the new Pokemon is in your party after the trade is completed. 
+This will save your outgoing Mon's DVs, and it shifts the timing with which the game removes your traded Pokemon from your party and adds the NPC Pokemon in its stead. We want to be able to read the incoming Pokemon's DVs before its sprite is to be displayed, and the original order of events simply didn't allow for that. And honestly, it doesn't matter WHEN the party update occurs, so long as your original Pokemon is the party before the trade commences and the new Pokemon is in your party after the trade is completed. 
 
 Now go to `engine\movie\trade.asm` and find `Trade_ShowPlayerMon:`
 ```diff
@@ -538,7 +542,7 @@ It also bears mentioning that in-game traded Pokemon come with totally random DV
 Surprise!
 
 With all that out of the way, we now have a rudimentary system that allows for shiny Pokemon sprites. You can stop here if you really want... or you can read on to see how we can add some visual polish to wild encounters, status screens, and the battle HUD.
-## Play Jingle and Display Different Text When Meeting Shiny Wild Pokemon
+# Play Jingle and Display Different Text When Meeting Shiny Wild Pokemon
 With this bit, wild shiny encounters will cause the "Level-Up" jingle to play while displaying a text box saying, "What's this?" Go to `engine\battle\common_text.asm` and insert this:
 ```diff
 PrintBeginningBattleText:
@@ -609,15 +613,17 @@ This is what you'll see before the standard "Wild [Pokemon] appeared!" text:
 
 <img width="479" height="431" alt="Shiny Encounter" src="https://github.com/user-attachments/assets/e3a13640-eb92-44bd-a60e-0e8eda383b56" />
 
-That completes the special battle intro when encountering a wild shiny Pokemon. I opted NOT to create a similar special sequence when shinies are in trainer battles... it just ends up making battles feel sluggish having to wait for a flashy sequence every time a shiny comes out. To preserve that special, distinctive feeling, we'll make a small shiny star symbol (similar to the Gen 2 symbol) for the status screen and battle HUD.
+**NOTE:** I tried to create a graphical effect as well (similar to Gen 2's dark-screen-flash and spiral-star-sparkle), but I assume you need to load some alternative `BANK` prior to loading/executing any graphical sequences... someone more knowledgeable in that area might be able to figure something out.
+
+Anyway, that completes the special battle intro when encountering a wild shiny Pokemon. I opted NOT to create a similar special sequence when shinies are in trainer battles... it just ends up making battles feel sluggish having to wait for a flashy sequence every time a shiny comes out. To preserve SOME special, distinctive feeling, we'll make a small shiny star symbol (similar to the Gen 2 symbol) for the status screen and battle HUD.
 
 Now to alter some game graphics...
-## Create a Shiny Star HUD Graphic, Replacing Unused Japanese Characters
+# Create a Shiny Star HUD Graphic, Replacing Unused Japanese Characters
 Go to `gfx\font\font.png`. Open it using any image-editing program that'll let you work at the pixel-level... even something as simple as MS Paint will do. The image looks like this:
 
 <img width="767" height="384" alt="font" src="https://github.com/user-attachments/assets/9f0e8955-a1fc-4028-aff1-28f5cfed69e0" />
 
-We're going to take the three unused Japanese characters and convert them into two different variants of the shiny star symbol. One variant will take up two tiles and will be used on the status screen (where the two-tile format will allow it to center nicely), while the other variant will take only one tile and will be used on the battle HUD (the one-tile format is good here, since space is limited).
+We're going to take the three unused Japanese characters and convert them into two different variants of the shiny star symbol. One variant will take up two tiles and will be used on the status screen (where the two-tile format will allow it to center nicely next to the Pokemon's Dex number), while the other variant will take only one tile and will be used on the battle HUD (the one-tile format is good here, since space is more limited).
 
 Each star you draw will be composed of two intersecting lines, each 3 pixels in length. Distribute them across the tiles as seen in the following image:
 
@@ -645,7 +651,7 @@ Having said that, go to `constants\charmap.asm` and assign "names" to those star
 Don't neglect the "<>" symbols around the asterisks.
 
 Once this is all in place, you'll apply these new graphics to their intended locations.
-## Adding Shiny Stars to Status Screens
+# Adding Shiny Stars to Status Screens
 Go to `engine\pokemon\status_screen.asm`. Find the lengthy `StatusScreen:` routine and locate the `.StatusWritten` section, where you'll insert the following:
 ```diff
 ...
@@ -683,12 +689,13 @@ This will cause stars to display next to the shiny Pokemon's Dex number on any s
 
 <img width="478" height="428" alt="ShinyStatusScreen" src="https://github.com/user-attachments/assets/2d40d263-d2b6-425f-900b-a140f9ef2f6c" />
 
-## Adding Shiny Stars to the Battle HUD
+# Adding Shiny Stars to the Battle HUD
 Go to `engine\battle\core.asm`. We'll start by adding stars to the enemy HUD. Find `DrawEnemyHUDAndHPBar:` and simply insert the following:
 ```diff
 ...
 	call ClearScreenArea
 	callfar PlaceEnemyHUDTiles
++; check to see if we need to print shiny stars on the enemy HUD
 +	ld a, [wShinyMon]
 +	and a
 +	jr z, .getEnemyMonName
@@ -757,7 +764,7 @@ SendOutMon:
 	res USING_TRAPPING_MOVE, [hl]
 ...
 ```
-Moving `SET_PAL_BATTLE` forces the game to update the value in `wShinyBattleMon` earlier so the player's battle HUD shiny stars will in turn update in a timely manner. This comes with the VERY negligible side effect of delaying the update of the player battle HUD as a whole when a Pokemon is sent out. The delay is literally only a few frames, but it's JUST enough to be noticeable if playing at regular speed (and if you've been playing this game for nearly 30 years and are accustomed to the EXACT timing of HUD updates...).
+Moving `SET_PAL_BATTLE` forces the game to update the value in `wShinyBattleMon` earlier so the player's battle HUD shiny stars will in turn update in a timely manner. This comes with the VERY negligible side effect of delaying the update of the player battle HUD as a whole when a Pokemon is sent out. The delay is literally only a few frames, but it's JUST enough to be noticeable if playing at regular speed (and if, like me, you've been playing this game for nearly 30 years and are accustomed to the EXACT timing of the battle HUD updates...).
 
 Now define `ShinyStarsBattleText`. Scroll down to the very end of the file and add this:
 ```diff
@@ -774,8 +781,8 @@ The battle HUD will now look like this when shiny Pokemon are in battle:
 
 <img width="479" height="432" alt="Shiny Battle Screen" src="https://github.com/user-attachments/assets/02dcec3f-ad11-4d64-a9eb-da37733228ab" />
 
-We're pretty much done... finally. All that's left is to enable shiny-sprite-toggling in the Pokedex, and we'll be finished!
-## OPTIONAL: Toggling Shiny Sprites in the Pokedex Using the SELECT Button
+We're pretty much done... finally. All that's left is to enable shiny-sprite-toggling in the Pokedex (if you so desire), and we'll be finished!
+# OPTIONAL: Toggling Shiny Sprites in the Pokedex Using the SELECT Button
 Open `engine\menus\pokedex.asm`. Find `ShowPokedexDataInternal:` and add this to the beginning of the routine:
 ```diff
 ; function to display pokedex data from inside the pokedex
