@@ -88,15 +88,9 @@ In Gen 2, a Pokemon is shiny only if its Defense, Speed, and Special DVs are all
 +	push hl				; store Mon's ATK/DEF DVs to be recalled later
 +	ld a, [hl]			; 'a' = ATK/DEF DVs
 +	swap a				; moves ATK DV to low nybble
-+	and $0f				; isolates ATK DV
-+	ld b, a				; 'b' = ATK DV
-+	ld hl, ShinyAttackDVValues
-+.checkAttackDVLoop
-+	ld a, [hli]					; 'a' = current 'ShinyAttackDVValues' list entry
-+	cp -1						; did we reach end of list with no success?
-+	jr z, .notShinyMon			; exit if so
-+	cp b						; compare list entry to ATK DV
-+	jr nz, .checkAttackDVLoop	; loop back if no match
++	srl a				; moves bit 0 from 'a' to carry flag
++	srl a				; moves bit 1 from 'a' to carry flag
++	jr nc, .notShinyMon	; exit routine if carry flag = 0
 +; proceed if valid Attack DV was found
 +	pop hl								; restore ATK/DEF DV values
 +; get Defense DV
@@ -120,17 +114,6 @@ In Gen 2, a Pokemon is shiny only if its Defense, Speed, and Special DVs are all
 +	pop hl ; clears DVs from stack prior to exit
 +	ret
 +
-+ShinyAttackDVValues: ; these are identical to the acceptable Attack DVs in Gen 2
-+	db $2
-+	db $3
-+	db $6
-+	db $7
-+	db $a
-+	db $b
-+	db $e
-+	db $f
-+	db -1 ; end
-+
 +IsolateDVAndCheckIfShinyValue:
 +	and $0f
 +	cp $a
@@ -140,7 +123,7 @@ InitPartyMenuBlkPacket:
 ...
 ```
 ### `CheckForShinyMon`, version 2:
-If you wish to be more flexible with the allowed shiny DV values, ignore the above version and try this routine instead:
+If you wish to be more flexible with the allowed shiny DV values, ignore the above version and try this (slightly longer) routine instead:
 ```diff
 ...
 	add hl, de
@@ -235,10 +218,12 @@ If you frequently use the debug version of the game, this is helpful to check ho
 	ld de, DebugNewGameItemsList
 ...
 ```
-If you want more team members to be shiny, you can Copy+Paste additional instances of the above additioin and substitute `wPartyMon[X]DVs` in place of `wPartyMon1DVs`, with [X] being the team slot you want to change to a shiny.
+If you want more team members to be shiny, you can Copy+Paste more instances of the above addition and substitute `wPartyMon[X]DVs` in place of `wPartyMon1DVs`, with [X] being the team slot you want to change to a shiny.
 
 ## OPTIONAL: Make Shinies Easier to Find, for Testing Purposes
-Additionally, if you want trainers to have shiny Pokemon, simply add the values `$8` and `$9` to your `ShinyDVValues` list (assuming you haven't modified the fixed trainer DVs, or course). All trainer Pokemon have fixed DVs of `$9888` in the vanilla game.
+**Note:** This section assumes you're using the second version of the `CheckForShinyMon` routine given above.
+
+If you want trainers to have shiny Pokemon, simply add the values `$8` and `$9` to your `ShinyDVValues` list (assuming you haven't modified the fixed trainer DVs, or course). All trainer Pokemon have fixed DVs of `$9888` in the vanilla game.
 
 If you want shiny wild Mons, my only suggestion is to add tons of different values to your `ShinyDVValues` list to greatly increase the chances of finding a shiny.
 
@@ -305,18 +290,18 @@ SetPal_StatusScreen:
 	jr c, .pokemon
 	ld a, $1 ; not pokemon
 +	jr .getPalette
-.pokemon
+.pokemon ; whether to display a shiny Mon on the status screen
 +	push af	; saves [wCurPartySpecies] currently in 'a'
-+	ld a, [wMiscFlags]
-+	bit BIT_USING_GENERIC_PC, a ; check if in the PC or the START menu
-+	ld a, [wWhichPokemon]
-+	ld hl, wPartyMon1DVs
++	ld a, [wMonDataLocation]		; is this is a PartyMon or a BoxMon?
++	and a							; check if 'a' = 0 (i.e. viewing a PartyMon)
++	ld a, [wWhichPokemon]			; 'a' = current PartyMon/BoxMon slot
++	ld hl, wPartyMon1DVs			; load PartyMonDVs
 +	ld bc, wPartyMon2 - wPartyMon1
-+	jr z, .getDVsAndCheckIfShiny ; use PartyMonDVs if in START menu
-+	ld hl, wBoxMon1DVs ; load BoxMonDVs if in PC
++	jr z, .getDVsAndCheckIfShiny	; jump if [wMonDataLocation] = 0
++	ld hl, wBoxMon1DVs 				; otherwise, load BoxMonDVs if in PC
 +	ld bc, wBoxMon2 - wBoxMon1
 +.getDVsAndCheckIfShiny
-+	call AddNTimes
++	call AddNTimes					; moves 'hl' to correct Mon's DVs
 +	call CheckForShinyMon
 +	pop af	; restores [wCurPartySpecies] to 'a'
 +.getPalette
@@ -613,7 +598,7 @@ This is what you'll see before the standard "Wild [Pokemon] appeared!" text:
 
 <img width="479" height="431" alt="Shiny Encounter" src="https://github.com/user-attachments/assets/e3a13640-eb92-44bd-a60e-0e8eda383b56" />
 
-**NOTE:** I tried to create a graphical effect as well (similar to Gen 2's dark-screen-flash and spiral-star-sparkle), but I assume you need to load some alternative `BANK` prior to loading/executing any graphical sequences... someone more knowledgeable in that area might be able to figure something out.
+**NOTE:** I tried to create a graphical effect as well (similar to Gen 2's dark-screen-flash and spiral-star-sparkle), but I assume you need to load some alternative `BANK` prior to loading/executing any graphical sequences... someone more knowledgeable than me in that area might be able to figure something out. I'm still working on it myself...
 
 Anyway, that completes the special battle intro when encountering a wild shiny Pokemon. I opted NOT to create a similar special sequence when shinies are in trainer battles... it just ends up making battles feel sluggish having to wait for a flashy sequence every time a shiny comes out. To preserve SOME special, distinctive feeling, we'll make a small shiny star symbol (similar to the Gen 2 symbol) for the status screen and battle HUD.
 
