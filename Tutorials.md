@@ -106,6 +106,7 @@ Here's all we have so far:
 - [Longer Move Names (13 or 14 characters)](https://github.com/pret/pokered/wiki/Longer-Move-Names-(13-or-14-characters))
 - [Use Cut, Surf, and Strength from the Overworld](https://github.com/pret/pokered/wiki/Use-Cut,-Surf,-and-Strength-From-the-Overworld)
 - [Shiny Pokemon (SGB Users Only)](https://github.com/pret/pokered/wiki/Shiny-Pokemon-(SGB-Users-Only))
+- [Pokémon Gender](https://github.com/pret/pokered/wiki/Pok%C3%A9mon-Gender)
 
 ## Removing features
 - [Remove Artificial Save Delay](https://github.com/pret/pokered/wiki/Remove-Artificial-Save-Delay)
@@ -171,5 +172,4 @@ Feel free to contribute one of these!
 - New Pokeballs. E.g. Fast ball, Heavy ball, Net ball, etc...
 - Make inventory larger
 - Make PC storage larger (both items & Pokémon)
-- Gendered Pokémon
 - Named trainers
