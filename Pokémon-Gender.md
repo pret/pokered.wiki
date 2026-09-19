@@ -2,6 +2,9 @@
 
 ## _It is also compatible with Pokémon Yellow_.
 
+<img width="480" height="432" alt="gender_battle" src="https://github.com/user-attachments/assets/ab50d794-61b3-4ee3-a516-23cb1267a150" />
+<img width="480" height="432" alt="gender_status" src="https://github.com/user-attachments/assets/01fa0f14-db3a-48fc-8b30-e990ec4d4c1d" />
+
 # 1. Create a new file `gender_constants.asm` in [constants/](https://github.com/pret/pokered/tree/master/constants)
 ```diff
 +; See data/gender_ratios.asm
