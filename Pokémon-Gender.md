@@ -1,6 +1,6 @@
-### This tutorial adds Pokémon gender like in gen2.
+# **This tutorial adds Pokémon genders like in Gen II.**
 
-### It is also compatible with pokemon yellow.
+## _It is also compatible with Pokémon Yellow_.
 
 # 1. Create a new file `gender_constants.asm` in [constants/](https://github.com/pret/pokered/tree/master/constants)
 ```diff
@@ -23,8 +23,7 @@
 ```
 
 # 2. Create a new file `gender_ratios.asm` in [data/](https://github.com/pret/pokered/tree/master/data)
-### This will define how likely a pokémon is to be male/female or genderless in few cases
-### This will define how likely a pokémon is to be male/female or genderless in few cases
+##### This defines how likely a Pokémon is to be male or female, or whether it is genderless in certain cases.
 ```diff
 +MonGenderRatios:
 +	db SAME_BOTH_GENDERS ; RHYDON
@@ -220,7 +219,8 @@
 +	
 ```
 
-#3. Edit [engine/battle/core.asm](https://github.com/pret/pokered/tree/master/engine/battle/core.asm)
+# 3. Edit [engine/battle/core.asm](https://github.com/pret/pokered/tree/master/engine/battle/core.asm)
+##### This will show the actual male/female icon in the battle screen.
 ```diff
 DrawPlayerHUDAndHPBar:
 	xor a
@@ -254,7 +254,7 @@ DrawEnemyHUDAndHPBar:
 ...
 ```
 
-And add this new routine at the bottom:
+## And add this new routine at the bottom of the same file
 ```diff
 +PrintPlayerMonGender:
 +	ld a, [wBattleMonSpecies]
@@ -287,7 +287,8 @@ And add this new routine at the bottom:
 +
 ```
 
-#4. Create a new file `mon_gender.asm` in [engine/](https://github.com/pret/pokered/tree/master/engine)
+# 4. Create a new file `mon_gender.asm` in [engine/](https://github.com/pret/pokered/tree/master/engine)
+##### This routine calculates the gender based on the Attack DV, like in Gen II.
 ```diff
 +GetMonGender::
 +	ld hl, MonGenderRatios
@@ -339,7 +340,8 @@ And add this new routine at the bottom:
 +INCLUDE "data/gender_ratios.asm"
 ```
 
-#5. Edit [engine/pokemon/status_screen.asm](https://github.com/pret/pokered/tree/master/engine/pokemon/status_screen.asm)
+# 5. Edit [engine/pokemon/status_screen.asm](https://github.com/pret/pokered/tree/master/engine/pokemon/status_screen.asm)
+##### This will show the male/female icon on the status screen.
 ```diff
 StatusScreen:
 ...
@@ -367,7 +369,7 @@ hlcoord 12, 16
 	ldh [hTileAnimations], a
 	ret
 ```
-And add this new routine at the bottom:
+## And add this new routine at the bottom of the same file
 ```diff
 +PrintGenderStatusScreen:
 +	ld de, wLoadedMonDVs
@@ -386,12 +388,13 @@ And add this new routine at the bottom:
 +
 ```
 
-#6. Edit [includes.asm](https://github.com/pret/pokered/tree/master/includes.asm) adding this line at the bottom
+# 6. Edit [includes.asm](https://github.com/pret/pokered/tree/master/includes.asm) adding this line at the bottom
 ```diff
 +INCLUDE "constants/gender_constants.asm"
 ```
 
-#7. Edit [main.asm](https://github.com/pret/pokered/tree/master/main.asm) adding an INCLUDE wherever you have space, in the example below it uses bank6 for no particular reason other than it had a lot of free space.
+# 7. Edit [main.asm](https://github.com/pret/pokered/tree/master/main.asm) 
+### In the example below, I used bank 6 for no particular reason other than that it had a lot of free space. Feel free to move it if needed.
 ```diff
 SECTION "Battle Engine 2", ROMX
 
@@ -412,9 +415,17 @@ INCLUDE "engine/play_time.asm"
 SECTION "Doors and Ledges", ROMX
 ```
 
-#8. Define a new variable in [ram/wram.asm](https://github.com/pret/pokered/tree/master/ram/wram.asm). In the example below I used an unused byte.
-```
+# 8. Define a new variable in [ram/wram.asm](https://github.com/pret/pokered/tree/master/ram/wram.asm).
+### In both the examples below I used an unused byte. Choose one depending on which ROM you are using or feel free to move it somewhere else.
+### pokered (and pokeblue)
+```diff
 ; used for TestBattle (unused in non-debug builds)
 +wGenderTemp::
 wTestBattlePlayerSelectedMove:: db
+```
+### pokeyellow
+```diff
+NEXTU
++wGenderTemp::
+wUnusedCreditsByte:: db
 ```
