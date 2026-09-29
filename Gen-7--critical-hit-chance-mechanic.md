@@ -78,8 +78,7 @@ Almost every line is commented, I hope it is easier to understand. This is compa
 +	jr nz, .checkIfHighCritMoveLoop     ; check the next move in HighCriticalMoves
 +	jr .checkForFocusEnergy             ; continue as a normal move
 +.highCriticalMove
-+	inc b                               ; +2 stages for high crit moves
-+	inc b
++	inc b                               ; +1 stage for high crit moves
 +.checkForFocusEnergy
 	ld a, [de]
 -	bit GETTING_PUMPED, a        ; test for focus energy
@@ -93,7 +92,8 @@ Almost every line is commented, I hope it is easier to understand. This is compa
 -	sla b                        ; (effective ((base speed*2)*2))
 -	jr nc, .noFocusEnergyUsed
 -	ld b, $ff                    ; cap at 255/256
-+	inc b                               ; focus energy +1 stage
++	inc b                               ; +2 stages for focus energy / dire hit 
++	inc b
 .noFocusEnergyUsed
 	ld a, b
 -	inc a ; optimization of "cp $ff"
@@ -177,13 +177,13 @@ CriticalHitTest:
 	jr nz, .checkIfHighCritMoveLoop     ; check the next move in HighCriticalMoves
 	jr .checkForFocusEnergy             ; continue as a normal move
 .highCriticalMove
-	inc b                               ; +2 stages for high crit moves
-	inc b
+	inc b                               ; +1 stage for high crit moves
 .checkForFocusEnergy
 	ld a, [de]
 	bit GETTING_PUMPED, a               ; test for focus energy
 	jr z, .noFocusEnergyUsed
-	inc b                               ; focus energy +1 stage
+	inc b                               ; +2 stages for focus energy / dire hit 
+	inc b  
 .noFocusEnergyUsed
 	ld a, b
 	cp 3                                ; stage 3+ 100% chance
