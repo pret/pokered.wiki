@@ -26,6 +26,8 @@ But we have to move those wram bytes elsewhere…
 
  To increase bag space to any bigger size, we need to find a bigger wram byte space. Fortunately there is a section with 128 byes of free space.
 
+FOR RED V1:
+
 Look at line 1827 and make the following changes
 **ram/wram.asm**
 ``` diff
@@ -45,7 +47,7 @@ Look at line 1827 and make the following changes
 +       ;;;;;;;;;;
 ```
 
-FOR YELLOW VERSION: We have to apply the same principle but use a different location.
+FOR YELLOW VERSION OR ANOTHER LOCATION IN RED AS V2: We have to apply the same principle but use a different location.
 
 Look at line 2298  and make the following changes
 **ram/wram.asm**
