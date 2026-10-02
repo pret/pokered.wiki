@@ -12,7 +12,7 @@ First we need to find where the bag capacity is located. Menu Constants will sho
 We are changing the 20 to 50 because we want the Item bag to be able to carry 50 items now instead of 20.
 
 
-Next step is to go to Wram and down to line 1750 and make the following changes
+Next step is to go to Wram and down to line 1750 in red or line 1938 in yellow and make the following changes
 **ram/wram.asm**
 ```diff
 -       wNumBagItems:: db
@@ -45,7 +45,36 @@ Look at line 1827 and make the following changes
 +       ;;;;;;;;;;
 ```
 
-We are dedicating a portion of the unused big space by moving the bag space wram bytes to this location. 
+FOR YELLOW VERSION: We have to apply the same principle but use a different location.
+
+Look at line 2298  and make the following changes
+**ram/wram.asm**
+``` diff
+
+-  wRoute18Gate1FCurScript:: db
+-	ds 78
+-  wGameProgressFlagsEnd::
+
+-	ds 56
+
++  wRoute18Gate1FCurScript:: db
++	ds 6
++  wGameProgressFlagsEnd::
+
++       UNION
++       ; original size of this empty space
++	ds 128
++	NEXTU
++	wNumBagItems:: db
++	; item, quantity
++       wBagItems:: ds BAG_ITEM_CAPACITY * 2 + 1 ; now holds 50 items
++       ;;;;
++       ; 26 bytes left to use
++       ENDU
++       ;;;;;;;;;;
+```
+
+We are dedicating a portion of the unused big spaces in red or yellow by moving the bag space wram bytes to this location. 
 
 
 The Same equation as above applies: NUM ITEM X 2 + 1 (50 bag space items X 2 + 1) = 101 bytes needed + the byte for NumBagItems (1) which equals 102 bytes.  128-102 = 26 bytes of free space left to use for other new additions.
