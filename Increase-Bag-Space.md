@@ -18,7 +18,7 @@ Next step is to go to Wram and down to line 1750 in red or line 1938 in yellow a
 -       wNumBagItems:: db
 -       ; item, quantity
 -       wBagItems:: ds BAG_ITEM_CAPACITY * 2 + 1
-+	ds 42
++	 ds 42
 ```
 The reason we make this ds 42 is bag space equation is NUM ITEM X 2 + 1 (20 bag space itemsX 2 + 1) = 41 + the byte for NumBagItems (1) which equals 42. Since we need to move it, we add 42 bytes of free space back to this location.
 
@@ -62,11 +62,11 @@ Look at line 2298  and make the following changes
 +  wGameProgressFlagsEnd::
 
 +       UNION
-+       ; original size of this empty space
++ ; original size of this empty space
 +	ds 128
 +	NEXTU
-+	wNumBagItems:: db
-+	; item, quantity
++	  wNumBagItems:: db
++ ; item, quantity
 +       wBagItems:: ds BAG_ITEM_CAPACITY * 2 + 1 ; now holds 50 items
 +       ;;;;
 +       ; 26 bytes left to use
