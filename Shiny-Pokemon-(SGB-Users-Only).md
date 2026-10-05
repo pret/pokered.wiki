@@ -266,14 +266,26 @@ SetPal_Battle:
 	call DeterminePaletteID
 	ld b, a
 +	push bc
-+	ld hl, wEnemyMonDVs
 +	ld a, [wEnemyMonSpecies2]
-+	cp RESTLESS_SOUL ; prevent Ghost Marowak being shiny
-+	ld a, 0
++	cp RESTLESS_SOUL
++	jr z, .monNotShiny ; prevent Ghost Marowak being shiny
++	ld b, SILPH_SCOPE
++	call IsItemInBag
++	jr nz, .doShinyCheck ; if Silph Scope is in bag, check for shininess normally
++	ld a, [wCurMap]
++	cp POKEMON_TOWER_3F
++	jr c, .doShinyCheck
++	cp POKEMON_TOWER_7F + 1
++	jr nc, .doShinyCheck
++; if player is in Pokemon Tower with no Silph Scope, force normal palettes for GHOSTS
++.monNotShiny
++	xor a
 +	ld [wShinyMon], a
-+	jr z, .skipShinyCheck
++	jr .doneCheckingIfShiny
++.doShinyCheck
++	ld hl, wEnemyMonDVs
 +	call CheckForShinyMon ; check if enemy Mon is shiny
-+.skipShinyCheck
++.doneCheckingIfShiny
 +	pop bc
 	ld a, [wEnemyBattleStatus3]
 ...
@@ -528,17 +540,33 @@ Surprise!
 
 With all that out of the way, we now have a rudimentary system that allows for shiny Pokemon sprites. You can stop here if you really want... or you can read on to see how we can add some visual polish to wild encounters, status screens, and the battle HUD.
 # Play Jingle and Display Different Text When Meeting Shiny Wild Pokemon
-With this bit, wild shiny encounters will cause the "Level-Up" jingle to play while displaying a text box saying, "What's this?" Go to `engine\battle\common_text.asm` and insert this:
+With this bit, wild shiny encounters will cause the "Level-Up" jingle to play while displaying a text box saying, "What's this?"
+
+Go to `engine\battle\common_text.asm`. We'll be inserting an enemy ShinyMon check as well as changing the order of some Pokemon Tower-related checks to ensure that no false positives (or negatives!) occur during Tower battles. Make the following adjustments:
+
 ```diff
 PrintBeginningBattleText:
 	ld a, [wIsInBattle]
 	dec a
 	jr nz, .trainerBattle
++; we'll be moving various Pokemon Tower-related checks to come first
++; check first if fighting Ghost Marowak
++	ld a, [wEnemyMonSpecies2]
++	cp RESTLESS_SOUL
++	jr z, .isMarowak ; jump if opponent is Ghost Marowak
++; next check if player has Silph Scope
++; if Silph Scope is in bag, treat as standard encounter
++	ld b, SILPH_SCOPE			
++	call IsItemInBag
++	jr nz, .notPokemonTower
++; if no Silph Scope, check if player is in Pokemon Tower
 	ld a, [wCurMap]
 	cp POKEMON_TOWER_3F
 	jr c, .notPokemonTower
 	cp POKEMON_TOWER_7F + 1
-	jr c, .pokemonTower
++; this jump only occurs if in Pokemon Tower with no Silph Scope
++	jr c, .noSilphScope
+-	jr c, .pokemonTower
 .notPokemonTower
 +	ld a, [wShinyMon]
 +	and a
@@ -554,6 +582,54 @@ PrintBeginningBattleText:
 +.standardBattleIntro
 	ld a, [wEnemyMonSpecies2]
 	call PlayCry
+...
+```
+Next, move down to `.wildBattle`:
+```diff
+...
+.wildBattle
+	push hl
+	callfar DrawAllPokeballs
+	pop hl
+	call PrintText
+	jr .done
+-.pokemonTower
+-	ld b, SILPH_SCOPE
+-	call IsItemInBag
+-	ld a, [wEnemyMonSpecies2]
+-	ld [wCurPartySpecies], a
+-	cp RESTLESS_SOUL
+-	jr z, .isMarowak
+-	ld a, b
+-	and a
+-	jr z, .noSilphScope
+-	callfar LoadEnemyMonData
+-	jr .notPokemonTower
+.noSilphScope
+	ld hl, EnemyAppearedText
+	call PrintText
+	ld hl, GhostCantBeIDdText
+	call PrintText
+	jr .done
+.isMarowak
+-	ld a, b
+-	and a
++	ld b, SILPH_SCOPE
++	call IsItemInBag
+	jr z, .noSilphScope
+	ld hl, EnemyAppearedText
+	call PrintText
+	ld hl, UnveiledGhostText
+	call PrintText
+	callfar LoadEnemyMonData
+	callfar MarowakAnim
++	ld a, MAROWAK ; make Marowak's cry play after unveiling
++	call PlayCry
+	ld hl, WildMonAppearedText
+	call PrintText
++	jr .done
+
+.playSFX
 ...
 ```
 Now, move on down in the same file and insert:
