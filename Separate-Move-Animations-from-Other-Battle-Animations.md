@@ -353,6 +353,8 @@ PlayMoveAnimation:
 +; call this subroutine if we are playing an alternative animation. 
 +PlayAltAnimation:
 +	ld [wAltAnimationID], a
++	xor a
++	ld [wAnimationID], a
 +	predef_jump MoveAnimation
 +
 ...
@@ -680,6 +682,12 @@ Subroutine `UpdateStatDone:`. The reason for this change will be more clear when
  	ld a, [de]
  	cp MINIMIZE
 ...
+.notMinimize
+	call PlayCurrentMoveAnimation
++	ld a, [wAltAnimationID]
++	and a
++	jr nz, .applyBadgeBoostsAndStatusPenalties
+	ld a, [de]
 ```
 
 ### engine/items/item_effects.asm
