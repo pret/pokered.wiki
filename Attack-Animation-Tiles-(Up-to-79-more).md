@@ -236,7 +236,7 @@ Let's break this down.
 IF _NARG == 4
 ```
 
-The there are four arguments provided with battle_anim, the data is configured one way, otherwise it is configured a different way.
+If there are four arguments provided with battle_anim, the data is configured one way, otherwise it is configured a different way.
 In the case of a special effect, we only specify two arguments to the macro:
 ```
 	battle_anim NO_MOVE, SE_SLIDE_ENEMY_MON_OFF
