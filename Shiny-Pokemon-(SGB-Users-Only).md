@@ -245,6 +245,57 @@ Go to `data\pokemon\palettes.asm`. My suggestion is to highlight and copy the EN
 Now this part is up to you and your tastes... you'll need go through the `ShinyMonsterPalettes` list and assign a new palette to every Pokemon to tell the game what colors to give to the shiny versions of each Pokemon.
 
 **NOTE:** DO NOT adjust the `PAL_MEWMON` entry for Missingno. on the `ShinyMonsterPalettes:` list (or on the standard `MonsterPalettes:` list, for that matter). Trainer sprites use the Missingno. slot to determine the color palette to load. If you mess with that specific entry, you'll change the palette of Trainer sprites if the game detects a shiny palette should be loaded. By leaving that value alone, the standard palette will always load for trainer sprites. Other entries using the `PAL_MEWMON` palette CAN be adjusted safely.
+# Prevent Ghost Marowak Being Shiny
+Before we utilize the `wShinyMon` address, let's first lay the groundwork to force Ghost Marowak to have a standard sprite. After all, it'd feel pretty bad to encounter an un-catchable Shiny, right?
+
+The simplest way I found was to first create a new event entry in `constants\event_constants.asm` under the Lavender Town section:
+```diff
+...
+	const EVENT_BEAT_POKEMONTOWER_6_TRAINER_0
+	const EVENT_BEAT_POKEMONTOWER_6_TRAINER_1
+	const EVENT_BEAT_POKEMONTOWER_6_TRAINER_2
+-	const_skip 3
++	const_skip 2
++	const EVENT_FIGHTING_GHOST_MAROWAK
+	const EVENT_BEAT_GHOST_MAROWAK
+	const_skip
+...
+```
+Now go to `scripts\PokemonTower6F.asm` and define when to set/reset this new event. Find `PokemonTower6FDefaultScript:` and insert:
+```diff
+...
+	ld a, TEXT_POKEMONTOWER6F_BEGONE
+	ldh [hTextID], a
+	call DisplayTextID
++	SetEvent EVENT_FIGHTING_GHOST_MAROWAK
+	ld a, RESTLESS_SOUL
+	ld [wCurOpponent], a
+...
+```
+Then move down to `PokemonTower6FMarowakBattleScript:` and insert:
+```diff
+...
+	ld a, [wBattleResult]
+	and a
+	jr nz, .did_not_defeat
++	ResetEvent EVENT_FIGHTING_GHOST_MAROWAK
+	SetEvent EVENT_BEAT_GHOST_MAROWAK
+	ld a, TEXT_POKEMONTOWER6F_MAROWAK_DEPARTED
+	ldh [hTextID], a
+	call DisplayTextID
+	xor a
+	ld [wJoyIgnore], a
+	ld a, SCRIPT_POKEMONTOWER6F_DEFAULT
+	ld [wPokemonTower6FCurScript], a
+	ld [wCurMapScript], a
+	ret
+.did_not_defeat
++	ResetEvent EVENT_FIGHTING_GHOST_MAROWAK
+	ld a, $1
+	ld [wSimulatedJoypadStatesIndex], a
+...
+```
+The game will now know when you're fighting Ghost Marowak, so we can take the appropriate steps to prevent it being shiny.
 # Edit the Various "SetPal" Commands
 Now to put the `wShinyMon` address to work. Return to `engine\gfx\palettes.asm` and make the following edits:
 
@@ -266,9 +317,8 @@ SetPal_Battle:
 	call DeterminePaletteID
 	ld b, a
 +	push bc
-+	ld a, [wEnemyMonSpecies2]
-+	cp RESTLESS_SOUL
-+	jr z, .monNotShiny ; prevent Ghost Marowak being shiny
++	CheckEvent EVENT_FIGHTING_GHOST_MAROWAK
++	jr nz, .monNotShiny ; prevent Ghost Marowak being shiny
 +	ld b, SILPH_SCOPE
 +	call IsItemInBag
 +	jr nz, .doShinyCheck ; if Silph Scope is in bag, check for shininess normally
@@ -551,9 +601,8 @@ PrintBeginningBattleText:
 	jr nz, .trainerBattle
 +; we'll be moving various Pokemon Tower-related checks to come first
 +; check first if fighting Ghost Marowak
-+	ld a, [wEnemyMonSpecies2]
-+	cp RESTLESS_SOUL
-+	jr z, .isMarowak ; jump if opponent is Ghost Marowak
++	CheckEvent EVENT_FIGHTING_GHOST_MAROWAK
++	jr nz, .isMarowak ; jump if opponent is Ghost Marowak
 +; next check if player has Silph Scope
 +; if Silph Scope is in bag, treat as standard encounter
 +	ld b, SILPH_SCOPE			
@@ -614,12 +663,6 @@ Next, move down to `.wildBattle`:
 .isMarowak
 -	ld a, b
 -	and a
-+ ; check if we're fighting the Marowak in Pokemon Tower
-+	ld a, [wCurMap]
-+	cp POKEMON_TOWER_3F
-+	jr c, .notPokemonTower
-+	cp POKEMON_TOWER_7F + 1
-+	jr nc, .notPokemonTower
 +	ld b, SILPH_SCOPE
 +	call IsItemInBag
 	jr z, .noSilphScope
