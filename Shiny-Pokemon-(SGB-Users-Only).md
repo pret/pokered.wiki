@@ -614,6 +614,12 @@ Next, move down to `.wildBattle`:
 .isMarowak
 -	ld a, b
 -	and a
++ ; check if we're fighting the Marowak in Pokemon Tower
++	ld a, [wCurMap]
++	cp POKEMON_TOWER_3F
++	jr c, .notPokemonTower
++	cp POKEMON_TOWER_7F + 1
++	jr nc, .notPokemonTower
 +	ld b, SILPH_SCOPE
 +	call IsItemInBag
 	jr z, .noSilphScope
@@ -632,6 +638,8 @@ Next, move down to `.wildBattle`:
 .playSFX
 ...
 ```
+**NOTE:** You may be wondering about the extra map check in the `.isMarowak` section. Without it, ALL Marowak encounters (regardless of location) will run through the Silph Scope check, resulting in EVERY wild Marowak encounter either displaying the "Can't be ID'd" text or playing the "unveiled" animation.
+
 Now, move on down in the same file and insert:
 ```diff
 ...
