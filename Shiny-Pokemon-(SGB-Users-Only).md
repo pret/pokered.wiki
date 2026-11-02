@@ -681,8 +681,6 @@ Next, move down to `.wildBattle`:
 .playSFX
 ...
 ```
-**NOTE:** You may be wondering about the extra map check in the `.isMarowak` section. Without it, ALL Marowak encounters (regardless of location) will run through the Silph Scope check, resulting in EVERY wild Marowak encounter either displaying the "Can't be ID'd" text or playing the "unveiled" animation.
-
 Now, move on down in the same file and insert:
 ```diff
 ...
@@ -730,20 +728,20 @@ This is what you'll see before the standard "Wild [Pokemon] appeared!" text:
 Anyway, that completes the special battle intro when encountering a wild shiny Pokemon. I opted NOT to create a similar special sequence when shinies are in trainer battles... it just ends up making battles feel sluggish having to wait for a flashy sequence every time a shiny comes out. To preserve SOME special, distinctive feeling, we'll make a small shiny star symbol (similar to the Gen 2 symbol) for the status screen and battle HUD.
 
 Now to alter some game graphics...
-# Create a Shiny Star HUD Graphic, Replacing Unused Japanese Characters
+# Create a Shiny Star HUD Graphic, Replacing Unused Characters
 Go to `gfx\font\font.png`. Open it using any image-editing program that'll let you work at the pixel-level... even something as simple as MS Paint will do. The image looks like this:
 
 <img width="767" height="384" alt="font" src="https://github.com/user-attachments/assets/9f0e8955-a1fc-4028-aff1-28f5cfed69e0" />
 
-We're going to take the three unused Japanese characters and convert them into two different variants of the shiny star symbol. One variant will take up two tiles and will be used on the status screen (where the two-tile format will allow it to center nicely next to the Pokemon's Dex number), while the other variant will take only one tile and will be used on the battle HUD (the one-tile format is good here, since space is more limited).
+We're going to take the three unused characters and convert them into two different variants of the shiny star symbol. One variant will take up two tiles and will be used on the status screen (where the two-tile format will allow it to center nicely next to the Pokemon's Dex number), while the other variant will take only one tile and will be used on the battle HUD (the one-tile format is good here, since space is more limited).
 
 Each star you draw will be composed of two intersecting lines, each 3 pixels in length. Distribute them across the tiles as seen in the following image:
 
 <img width="768" height="384" alt="font2" src="https://github.com/user-attachments/assets/2b5e67f7-a9de-4cef-927e-da41c90be81d" />
 
-**NOTE:** This probably goes without saying, but DO NOT include the red lines in your own edit. I only put them there to illustrate the tile borders. `rgb.asm` will have a conniption if you try to include actual colors in any sort of graphic like this one.
+**NOTE:** This probably goes without saying, but DO NOT include the red lines in your own edit. I only put them there to illustrate the tile borders. `rgb.asm` will have a conniption if you try to include actual colors in any sort of greyscale graphic like this one.
 
-Having said that, go to `constants\charmap.asm` and assign "names" to those star tiles. You'll replace the entries for the Japanese characters you drew over:
+Having said that, go to `constants\charmap.asm` and assign "names" to those star tiles. You'll replace the entries for the 'katakana' characters you just drew over:
 ```diff
 ...
 	charmap "!",         $e7
