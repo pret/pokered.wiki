@@ -107,6 +107,7 @@ Here's all we have so far:
 - [Use Cut, Surf, and Strength from the Overworld](https://github.com/pret/pokered/wiki/Use-Cut,-Surf,-and-Strength-From-the-Overworld)
 - [Shiny Pokemon (SGB Users Only)](https://github.com/pret/pokered/wiki/Shiny-Pokemon-(SGB-Users-Only))
 - [Pokémon Gender](https://github.com/pret/pokered/wiki/Pok%C3%A9mon-Gender)
+- [Auto-Repel](https://github.com/pret/pokered/wiki/Auto%E2%80%90Repel-when-Repel-runs-out)
 
 ## Removing features
 - [Remove Artificial Save Delay](https://github.com/pret/pokered/wiki/Remove-Artificial-Save-Delay)
