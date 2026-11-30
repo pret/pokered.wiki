@@ -77,7 +77,7 @@ ItemUseRepel:
 
 ItemUseSuperRepel:
 -       ld b, 200
-+.      ld b, SUPER_REPEL_NUMBER_STEPS
++       ld b, SUPER_REPEL_NUMBER_STEPS
 	jp ItemUseRepelCommon
 
 ItemUseMaxRepel:
