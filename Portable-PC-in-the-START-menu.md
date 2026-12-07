@@ -105,6 +105,38 @@ PrintStartMenuItem:
 [...]
 ```
 
+# Edit the START menu's initial dimensions
+
+Open `engine/menus/display_text_id_init.asm`. There is a function here that is somewhat redundant with the one we just edited. However, if we don't change this one, then the START menu will initialize with the wrong height prior to the text being printed.
+
+Make the following quick change near the very beginning of the file:
+
+```diff
+; function that performs initialization for DisplayTextID
+DisplayTextIDInit::
+	xor a
+	ld [wListMenuID], a
+	ld a, [wAutoTextBoxDrawingControl]
+	bit BIT_NO_AUTO_TEXT_BOX, a
+	jr nz, .skipDrawingTextBoxBorder
+	ldh a, [hTextID]
+	and a
+	jr nz, .notStartMenu
+; if text ID is 0 (i.e. the start menu)
+; Note that the start menu text border is also drawn in the function directly
+; below this, so this seems unnecessary.
+	CheckEvent EVENT_GOT_POKEDEX
+-; start menu with pokedex
++; edited: start menu with pokedex and portable PC
+	hlcoord 10, 0
+-	ld b, $0e
++	ld b, $10
+	ld c, $08
+	jr nz, .drawTextBoxBorder
+...
+```
+Now the START menu initializes to the correct size before the text gets printed.
+
 # Edit how the START menu behaves
 
 Finally, edit `home/start_menu.asm`, as it follows:
