@@ -19,7 +19,9 @@ StartMenu_PortablePC:: ; new
 	cp LANCES_ROOM
 	jr z, .cantUseItHere
 ; if none of the above cp is met, let's open the pc and do the things
+	call SetMapTextPointer ; prevent text display issues
 	callfar ActivatePC ; main part
+	call RestoreMapTextPointer ; prevent text display issues
 	jr .done
 .cantUseItHere ; no cheese!
 	ld hl, CantUsePCHere
