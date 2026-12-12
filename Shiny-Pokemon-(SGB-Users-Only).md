@@ -452,11 +452,12 @@ We now need to make sure that `[wTradeOccurring]` gets reset to zero, or else vi
 ```diff
 ...
 .doneShowingTeams
++	xor a
++	ld [wTradeOccurring], a ; resets [wTradeOccurring] to zero
 	pop af
 	ldh [hTileAnimations], a
 	pop af
 	ld [wUpdateSpritesEnabled], a
-+	ld [wTradeOccurring], a ; resets [wTradeOccurring] to zero
 	pop hl
 	res BIT_NO_TEXT_DELAY, [hl]
 ...
